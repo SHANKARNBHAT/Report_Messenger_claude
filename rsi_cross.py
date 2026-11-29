@@ -15,9 +15,10 @@ to compare the two. No capital cap.
     14 or the RSI crossing below 40.
   * Gap: no CE on a day the stock opened above the previous day's high, no PE on a day it opened below
     the previous day's low.
-  * Exit: 2H trades at the 3:15 PM square-off of the day. 4H and Daily trades are held: SL the option's
-    previous HA candle low on that timeframe (4H / Daily of the option's own premium), trailed to each
-    completed one's HA low, never down. Out at the SL, or at 3:15 PM on the contract's last day
+  * Exit: SL the option's previous HA candle low on the trade's timeframe (2H / 4H / Daily of the
+    option's own premium), trailed to each completed one's HA low, never down. 2H trades are also out at
+    the 3:15 PM square-off of the day (the 2H SL since 29 Nov 2026, on request). 4H and Daily trades are
+    held: out at the SL, or at 3:15 PM on the contract's last day
     (the day before expiry for a stock option, physically settled; the expiry day for an index).
   * Expiry: stock options the current month while more than ROLL_DAYS days are left, else the next month;
     indices the nearest (the next one on expiry day).
@@ -38,7 +39,7 @@ SYSTEM = "OPT RSI X"  # not "RSI ...": the RSI strategies' exits (auto_trader.se
 NAME = "Stock RSI 60 / SMA 14 cross · ATM option, no gap"
 COLUMNS = {"2H": "[0] 2 hour", "4H": "[0] 4 hour", "Daily": "daily"}  # Chartink's candle of each timeframe
 FRAME_MINUTES = {"2H": 120, "4H": 240, "Daily": 375}  # the option's HA candles (Daily: one per session)
-HELD = {"4H", "Daily"}  # held with the option's HA trail; 2H out at 3:15 PM
+HELD = {"4H", "Daily"}  # held overnight; 2H out at 3:15 PM (all trail the option's HA low)
 QUERY = ("select {0} Open as 'Open', {0} High as 'High', {0} Low as 'Low', {0} Close as 'Close' "
          "WHERE( {{33489}} ( daily close > 0 ) ) GROUP BY symbol ORDER BY 1 desc")
 CANDLES = 200  # enough for the RSI's smoothing (Chartink answers up to about 220)
@@ -52,7 +53,7 @@ SESSION_OPEN, SESSION_CLOSE = time(9, 15), time(15, 30)
 LAST_ENTRY = time(15, 0)
 SQUARE_OFF = time(15, 15)
 LOOKBACK = timedelta(minutes=30)  # entry moments at most this long ago (a late run makes no stale entry)
-HA_DAYS = {"4H": 14, "Daily": 45}  # calendar days of the option's 15-minute bars for its HA candles
+HA_DAYS = {"2H": 10, "4H": 14, "Daily": 45}  # calendar days of the option's 15-minute bars for its HA candles
 NO_VALUE = 1e300
 
 
@@ -262,17 +263,18 @@ def initial_sl(bars15: list[tuple], frame: str, moment: int) -> float | None:
 def step(position: dict, bars: list[tuple], bars15: list[tuple] | None, now: datetime) -> dict:
     """Carry a position on from position["checked"] (s) over the option's 1-minute bars: {"status": "open",
     "stop", "high", "low", "ltp", "checked"} or {"status": "closed", "exit", "exit_time" (ms), "reason",
-    "high", "low"}. 2H: out at 3:15 PM of the entry day. 4H / Daily: the SL trailed to each completed HA
-    candle's low (bars15: the option's 15-minute bars), out at it or at 3:15 PM of the last day."""
+    "high", "low"}. All: the SL trailed to each completed HA
+    candle's low (bars15: the option's 15-minute bars), out at it; 2H also at 3:15 PM of the entry day,
+    4H / Daily at 3:15 PM of the last day."""
     frame = position["frame"]
     held = frame in HELD
     entered = position["time"] // 1000
     end_day = last_day(position["expiry"], position.get("instrument", "OPTSTK")) if held else \
         datetime.fromtimestamp(entered, dd.IST).date()
-    stop = position.get("stop") if held else None
+    stop = position.get("stop")
     high, low, ltp = position.get("high", position["entry"]), position.get("low", position["entry"]), position.get("ltp")
     checked = max(position.get("checked", entered), entered)
-    lows = ha_lows(bars15 or [], frame, now.timestamp()) if held else []
+    lows = ha_lows(bars15 or [], frame, now.timestamp())
     lows = [(end, low_) for end, low_ in lows if end > entered]
     for bar in bars:
         if bar[0] < checked or bar[0] + 60 > now.timestamp():
@@ -282,7 +284,7 @@ def step(position: dict, bars: list[tuple], bars15: list[tuple] | None, now: dat
             reason = "3:15 PM square-off" if not held else "Last day before expiry"
             return {"status": "closed", "exit": bar[1], "exit_time": bar[0] * 1000, "reason": reason,
                     "high": high, "low": low}
-        if held:
+        if stop is not None:
             stop = max([stop] + [low_ for end, low_ in lows if end <= bar[0]])
             if bar[3] <= stop:
                 price = min(bar[1], stop)
@@ -291,7 +293,7 @@ def step(position: dict, bars: list[tuple], bars15: list[tuple] | None, now: dat
                         "high": max(high, bar[2]), "low": min(low, price)}
         high, low, ltp = max(high, bar[2]), min(low, bar[3]), bar[4]
         checked = bar[0] + 60
-    if held:
+    if stop is not None:
         stop = max([stop] + [low_ for end, low_ in lows if end <= now.timestamp()])
     if now.date() > end_day or (now.date() == end_day and now.time() >= SQUARE_OFF):  # no bar after (yet)
         return {"status": "closed", "exit": ltp or position["entry"], "exit_time": int(now.timestamp() * 1000),

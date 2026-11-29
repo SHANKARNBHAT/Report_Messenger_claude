@@ -137,7 +137,7 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
                "while this one is above it. PE: the mirror (SMA of RSI below 60; below the SMA 14, or RSI under 40). "
                "Bought (1 lot) at the candle's open if it opens past the level, else at its close (a close after 3 PM: "
                "the next 9:15 AM open). No CE on a day it opens above the previous day's high, no PE below its low. "
-               "2H: out at 3:15 PM. 4H / Daily: held, SL the option's previous 4H / Daily HA candle low, trailed; out by "
+               "SL the option's previous HA candle low on the trade's timeframe (2H / 4H / Daily), trailed. 2H: also out at 3:15 PM. 4H / Daily: held, out by "
                f"3:15 PM of the day before expiry. Stock options roll to the next month with {rsi_cross.ROLL_DAYS} days or fewer left. "
                "Run beside OPT RSI to compare.")
     trades = history[history["System"] == rsi_cross.SYSTEM]

@@ -644,7 +644,7 @@ def settle_options(files: Files, account: dict, now: datetime, note) -> None:
     (and an OPT RSI X 4H / Daily one on its 15-minute bars for the HA trail)."""
     for position in [p for p in account["positions"] if p.get("system") in OPTION_SYSTEMS]:
         cross = position.get("system") == rsi_cross.SYSTEM
-        held = cross and position.get("frame") in rsi_cross.HELD
+        held = cross  # every OPT RSI X trade trails its option's HA low (2H too, since 29 Nov 2026)
         try:
             bars = opt_atm.bars_of(position["security_id"], position.get("instrument", "OPTIDX"))
             bars15 = rsi_cross.dd.candles(position["security_id"], minutes=15, days=rsi_cross.HA_DAYS[position["frame"]],
@@ -899,7 +899,7 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
         if u is None or not lot:
             finish("no strike data" if u is None else "no lot size")
             continue
-        held = t["frame"] in rsi_cross.HELD
+        held = True  # every frame has the HA-low SL (2H too)
         try:
             group = "OPTSTK" if u["instrument"] == "OPTSTK" else symbol
             if group not in expiries:
