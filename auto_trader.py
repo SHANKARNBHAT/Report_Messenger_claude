@@ -71,6 +71,7 @@ import ha_vp
 import ha_weekly
 import opt_atm
 import opt_ha_alert
+import rsi_cross
 import rsi_opt
 import telegram_alerts
 from chartink_dashboard import NO_VALUE
@@ -218,6 +219,7 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
         "agrees": position.get("agrees"), "sma_rsi": position.get("sma_rsi"),
         "gross": round(gross, 2), "charges": round(cost, 2),
         "net": round(gross - cost, 2),
+        **{k: position[k] for k in ("underlying", "expiry", "strike", "frame", "why") if position.get(k) is not None},
     })
     files.changed.add(f"trades/{month_of(when_ms)}.json")
     account["positions"].remove(position)
@@ -501,7 +503,7 @@ INDEX_SYSTEM = "HA IDX"
 INDEX_SYSTEMS = {INDEX_SYSTEM: "trend", "HA IDX PURE": "pure", ha_break.INDEX_SYSTEM: "break"}
 # The held HA strategies of 2H, 4H and Daily candles: HA PURE (30-minute trail, doji exit), HA BRK.
 HELD_MODULES = (ha_pure, ha_break)
-OPTION_SYSTEMS = (opt_atm.SYSTEM, rsi_opt.SYSTEM)  # bought options: premium as margin, option charges, Dhan bars
+OPTION_SYSTEMS = (opt_atm.SYSTEM, rsi_opt.SYSTEM, rsi_cross.SYSTEM)  # bought options: premium as margin, option charges, Dhan bars
 # Retired on 18 Nov 2026 for their losses: no new trades. Their open positions still close on their own
 # exits, and their trades are kept; the page hides them (auto_trader_page.RETIRED_SYSTEMS).
 RETIRED = {"HA PURE 2H", "HA PURE Daily", "HA BRK 2H", "HA BRK 4H", "HA BRK Daily", "HA VP", "HA VP TRAIL",
@@ -623,16 +625,38 @@ def settle_option(files: Files, account: dict, position: dict, bars: list, now: 
         position.update(stop=tick(result["stop"]), high=result["high"], low=result["low"], ltp=result["ltp"])
 
 
+def settle_cross(files: Files, account: dict, position: dict, bars: list, bars15: list | None, now: datetime,
+                 note) -> None:
+    """Close an OPT RSI X position (rsi_cross.step) at its 3:15 PM square-off (2H) or its option's HA trail
+    or last day (4H / Daily), else move its SL on."""
+    result = rsi_cross.step(position, bars, bars15, now)
+    if result["status"] == "closed":
+        close(files, account, position, tick(result["exit"]), result["exit_time"], result["reason"],
+              result["high"], result["low"])
+        note(f"{position['symbol']}: {result['reason']} at {tick(result['exit'])} ({position['system']})")
+    else:
+        position.update(stop=tick(result["stop"]) if result["stop"] else None, high=result["high"],
+                        low=result["low"], ltp=result["ltp"], checked=result["checked"])
+
+
 def settle_options(files: Files, account: dict, now: datetime, note) -> None:
-    """The option positions (OPT ATM HA, OPT RSI), on their option's 1-minute bars from Dhan."""
+    """The option positions (OPT ATM HA, OPT RSI, OPT RSI X), on their option's 1-minute bars from Dhan
+    (and an OPT RSI X 4H / Daily one on its 15-minute bars for the HA trail)."""
     for position in [p for p in account["positions"] if p.get("system") in OPTION_SYSTEMS]:
+        cross = position.get("system") == rsi_cross.SYSTEM
+        held = cross and position.get("frame") in rsi_cross.HELD
         try:
             bars = opt_atm.bars_of(position["security_id"], position.get("instrument", "OPTIDX"))
+            bars15 = rsi_cross.dd.candles(position["security_id"], minutes=15, days=rsi_cross.HA_DAYS[position["frame"]],
+                                          instrument=position.get("instrument", "OPTSTK")) if held else None
         except opt_atm.dd.DhanError as exc:
             note(f"{position['symbol']}: no Dhan bars ({exc})")
             alert_problem(account, "dhan", f"Dhan: {exc} (open {position['symbol']} not checked)", now)
             continue
-        settle_option(files, account, position, bars, now, note)
+        if cross:
+            settle_cross(files, account, position, bars, bars15, now, note)
+        else:
+            settle_option(files, account, position, bars, now, note)
 
 
 def enter_option_signals(files: Files, account: dict, now: datetime, trading: bool, note) -> None:
@@ -749,7 +773,8 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
             continue
         try:
             if u["instrument"] == "OPTSTK":
-                stock_expiry = stock_expiry or opt_ha_alert.nearest_expiry(opt_ha_alert.expiries(u), now.date())
+                # the next month once 5 days or fewer are left (rsi_cross.pick_expiry)
+                stock_expiry = stock_expiry or rsi_cross.pick_expiry(opt_ha_alert.expiries(u), now.date(), "OPTSTK")
                 expiry = stock_expiry
             else:
                 expiry = opt_ha_alert.nearest_expiry(opt_ha_alert.expiries(u), now.date())
@@ -811,6 +836,127 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
                            for p in entered])
     waiting = sum(w["status"] == "watching" for w in watch.values())
     note(f"{rsi_opt.SYSTEM}: {len(entered)} entered, {waiting} triggers still watched")
+
+
+def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, note) -> None:
+    """OPT RSI X (rsi_cross.py): the stocks' and indices' own RSI 60 / price SMA 14 crosses on 2H, 4H and
+    Daily, with the SMA of the RSI above 40 (below 60 for a PE), bought straight through the ATM CE / PE at
+    the moment of the trigger (the candle's open, else its close), not on a gap day. Each trigger once
+    (account["rsi_cross"]["done"]); today's with what became of them (["seen"]) for the page."""
+    today = now.date().isoformat()
+    state = account.setdefault("rsi_cross", {})
+    if state.get("day") != today:
+        state.update(day=today, seen=[])
+    done = state.setdefault("done", {})
+    week_ago = (now.date() - timedelta(days=7)).isoformat()
+    for key in [k for k, d in done.items() if d < week_ago]:
+        del done[key]
+    if not trading or rsi_cross.SYSTEM in RETIRED or not time(9, 15) <= now.time() <= time(15, 15):
+        return
+    if not rsi_cross.dd.secret("DHAN_CLIENT_ID"):
+        note(f"{rsi_cross.SYSTEM}: Dhan is not set up for the runs (DHAN_* secrets), no option trades")
+        return
+    try:
+        candles = rsi_cross.fetch_candles()
+    except Exception as exc:  # Chartink down: the next run looks again (LOOKBACK)
+        note(f"{rsi_cross.SYSTEM}: no Chartink candles ({exc})")
+        return
+    until = now.timestamp()
+    since = until - rsi_cross.LOOKBACK.total_seconds()
+    atr = rsi_opt.atrs()
+    found = []
+    for frame, rows in candles.items():
+        for symbol, series in rows.items():
+            if symbol not in rsi_cross.dd.INDICES and atr.get(symbol, 0) <= rsi_cross.MIN_ATR:
+                continue
+            for t in rsi_cross.triggers(frame, series, since, until):
+                leg = rsi_opt.leg_of(t["bias"])
+                key = f"{symbol}|{leg}|{frame}|{t['moment']}"
+                if key not in done:
+                    found.append((key, symbol, leg, t))
+    lots = {i["symbol"]: i["lot"] for i in fs.load_instruments()} | opt_atm.LOT_SIZE
+    expiries: dict[str, list[str]] = {}  # "OPTSTK" (every stock shares the monthly) or the index -> its expiries
+    entered = []
+    for key, symbol, leg, t in sorted(found, key=lambda f: f[3]["moment"]):
+        row = {"symbol": symbol, "leg": leg, "frame": t["frame"], "bias": t["bias"], "when": t["when"],
+               "rule": t["rule"], "moment": t["moment"], "rsi": t["rsi"], "sma_rsi": t["sma_rsi"]}
+
+        def finish(status):
+            row["status"] = status
+            done[key] = today
+            state["seen"].append(row)
+
+        day = datetime.fromtimestamp(t["moment"], fs.IST).date()
+        gap = rsi_cross.gapped(candles.get("Daily", {}).get(symbol, []), day, t["bias"] == "Bullish")
+        if gap:
+            finish("gap " + ("up" if t["bias"] == "Bullish" else "down") + ": skipped")
+            continue
+        if any(p.get("system") == rsi_cross.SYSTEM and p.get("leg") == f"{symbol}|{leg}" for p in account["positions"]):
+            finish("already holding this side")
+            continue
+        u = rsi_opt.underlying(symbol)
+        lot = lots.get(symbol)
+        if u is None or not lot:
+            finish("no strike data" if u is None else "no lot size")
+            continue
+        held = t["frame"] in rsi_cross.HELD
+        try:
+            group = "OPTSTK" if u["instrument"] == "OPTSTK" else symbol
+            if group not in expiries:
+                expiries[group] = opt_ha_alert.expiries(u)
+            expiry = rsi_cross.pick_expiry(expiries[group], now.date(), u["instrument"])
+            spot, strike, legs = opt_ha_alert.atm_options(u, expiry)
+            option = legs.get(leg)
+            if not option:
+                finish(f"no ATM {strike:g} {leg} in Dhan's chain")
+                continue
+            bars = opt_atm.bars_of(option["id"], u["instrument"])
+            bars15 = rsi_cross.dd.candles(option["id"], minutes=15, days=rsi_cross.HA_DAYS[t["frame"]],
+                                          instrument=u["instrument"]) if held else None
+        except (rsi_cross.dd.DhanError, IndexError, ValueError, KeyError) as exc:
+            note(f"{rsi_cross.SYSTEM} {symbol} {leg}: {exc}")  # tried again next run while in LOOKBACK
+            if "renewed somewhere else" in str(exc) or "token" in str(exc).lower():
+                break
+            continue
+        at = rsi_cross.price_at(bars, t["moment"])
+        if at is None:
+            finish("no option price at the trigger")
+            continue
+        entry = tick(at[0])
+        sl = rsi_cross.initial_sl(bars15, t["frame"], t["moment"]) if held else None
+        if held and not (sl and 0 < tick(sl) < entry):
+            finish(f"option's previous {t['frame']} HA low {sl} not below the entry {entry}: skipped")
+            continue
+        sl = tick(sl) if sl else None
+        symbol_text = opt_ha_alert.label(symbol, expiry, strike, leg)
+        why = (f"{t['frame']} {t['rule']} cross {t['bias'].lower()} at the candle's {t['when']} "
+               f"(RSI {t['rsi']:.1f}, SMA RSI {t['sma_rsi']:.1f}) → {leg}")
+        account["seq"] += 1
+        position = {
+            "id": f"{t['moment'] * 1000}-{account['seq']}", "symbol": symbol_text, "side": "BUY", "lots": LOTS,
+            "qty": LOTS * lot, "entry": entry, "sl": sl, "tp": None, "tsl": {"on": False}, "run": None,
+            "style": "opt_ha", "system": rsi_cross.SYSTEM, "stop": sl, "time": t["moment"] * 1000,
+            "status": "open", "passed": False, "high": entry, "low": entry, "ltp": entry, "nifty": fs.nifty_change(),
+            "source": f"Auto {rsi_cross.SYSTEM} {t['frame']}", "timeframes": [t["frame"]], "frame": t["frame"],
+            "strategies": [why], "agrees": "—", "sma_rsi": t["sma_rsi"], "first_seen": None,
+            "leg": f"{symbol}|{leg}", "underlying": symbol, "instrument": u["instrument"],
+            "security_id": int(option["id"]), "expiry": expiry, "strike": strike, "spot": spot, "why": why,
+            "checked": at[1],
+        }
+        account["positions"].append(position)
+        finish("entered")
+        entered.append(position)
+        telegram_alerts.entry(position)
+        note(f"{symbol_text}: {rsi_cross.SYSTEM} BUY {position['qty']} at {entry} "
+             f"({datetime.fromtimestamp(t['moment'], fs.IST):%H:%M}, {why}), "
+             + (f"SL {sl}" if sl else "out at 3:15 PM"))
+        settle_cross(files, account, position, bars, bars15, now, note)  # it may be out since
+    if entered:
+        log_alerts(files, [{"time": p["time"], "sent": int(now.timestamp() * 1000), "type": rsi_cross.SYSTEM,
+                            "timeframe": p["frame"], "symbol": p["underlying"], "side": p["leg"].split("|")[1],
+                            "option": p["symbol"], "strike": p["strike"], "rule": p["why"], "price": p["entry"],
+                            "spot": p["spot"], "lot": p["qty"]} for p in entered])
+    note(f"{rsi_cross.SYSTEM}: {len(found)} new triggers, {len(entered)} entered")
 
 
 def log_alerts(files: Files, rows: list[dict]) -> None:
@@ -1568,6 +1714,7 @@ def main() -> None:
             enter_rsi_opt(files, account, rsi_opt_signals(dashboard, signals, note), seen, now, trading, note)
         else:
             note(f"No signals: {error}")
+        enter_rsi_cross(files, account, now, trading, note)  # its own Chartink candles, not the dashboard
 
     # After the close, once a day: the day's trades on Telegram (nothing on a holiday).
     today = now.date().isoformat()

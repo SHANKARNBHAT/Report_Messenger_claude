@@ -17,7 +17,7 @@ option once the option agrees. Paper-traded by the Auto trader (auto_trader.ente
   * One entry per underlying and side (CE / PE) a day.
 
 The ATM strike is the one nearest the price at the run that checks it (nearest expiry; stock options
-the monthly). Dhan: one option chain request every 3 seconds (opt_ha_alert.chain).
+the monthly, the next month once 5 days or fewer are left: rsi_cross.pick_expiry, since 29 Nov 2026). Dhan: one option chain request every 3 seconds (opt_ha_alert.chain).
 """
 
 from __future__ import annotations

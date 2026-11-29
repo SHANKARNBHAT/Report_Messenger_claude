@@ -11,6 +11,7 @@ so the 15-minute signals are checked on time.
 from __future__ import annotations
 
 import importlib
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +20,7 @@ import streamlit as st
 import auto_trader_page as atp
 import dhan_data as dd
 import opt_atm
+import rsi_cross
 import rsi_opt
 import option_charts as oc
 
@@ -52,6 +54,39 @@ def option_charts(name: str) -> None:
         return
     st.caption(f"{name} {price:,.2f} · nearest expiry {expiry} (the one the strategy trades) · Dhan, {at} IST")
     oc.atm_section(name, underlying, df, price, prefix="ix")
+
+
+# Days from the entry to the option's expiry, in buckets: are the early, dear days of a monthly series worse?
+DTE_BUCKETS = [(7, "≤ 7 days"), (14, "8–14 days"), (21, "15–21 days"), (999, "22+ days")]
+
+
+def expiry_of(row) -> str | None:
+    """A trade's expiry: saved with it since 29 Nov 2026, else read from its symbol ("KAYNES 29DEC 6000 CE")."""
+    if isinstance(row.get("expiry"), str):
+        return row["expiry"]
+    try:
+        entered = datetime.fromtimestamp(row["entry_time"] / 1000, fs.IST).date()
+        day = datetime.strptime(f"{str(row['symbol']).split()[1]}{entered.year}", "%d%b%Y").date()
+        return (day if day >= entered else day.replace(year=day.year + 1)).isoformat()
+    except (ValueError, IndexError, KeyError, TypeError):
+        return None
+
+
+def dte_split(trades: pd.DataFrame) -> None:
+    """Trades, win rate and net P&L by days to expiry at entry."""
+    if trades.empty:
+        return
+    days = pd.Series([rsi_cross.days_left(expiry_of(r), r["entry_time"]) for _, r in trades.iterrows()],
+                     index=trades.index, dtype="float")
+    bucket = pd.cut(days, [-1] + [d for d, _ in DTE_BUCKETS], labels=[label for _, label in DTE_BUCKETS])
+    table = trades.assign(DTE=bucket).groupby("DTE", observed=True)["net"].agg(
+        Trades="count", Won=lambda n: int((n > 0).sum()), Net="sum").reset_index()
+    if table.empty:
+        return
+    table["Win %"] = (100 * table["Won"] / table["Trades"]).round(1)
+    table["Net ₹"] = table.pop("Net").round(0)
+    st.markdown("**By days to expiry at entry**")
+    st.dataframe(table.rename(columns={"DTE": "Days to expiry"}), hide_index=True, width="content")
 
 
 def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
@@ -89,6 +124,60 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
                                    Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
                      [["Exited", "symbol", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
                      hide_index=True, width="stretch")
+        dte_split(trades)
+
+
+def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
+    """OPT RSI X (rsi_cross.py): the stock's own RSI 60 / SMA 14 cross on 2H, 4H, Daily, bought straight through
+    the ATM CE / PE. Totals, open positions, today's triggers, trades, by timeframe and days to expiry."""
+    st.divider()
+    st.subheader(f"{rsi_cross.SYSTEM} · stock RSI / SMA 14 cross, straight into the ATM option")
+    st.caption(f"NIFTY, BANKNIFTY and F&O stocks with a daily ATR above ₹{rsi_cross.MIN_ATR}, on their own 2H, 4H or Daily candle. "
+               "CE: SMA 14 of the RSI 14 above 40, and the previous candle closed at or below the price's SMA 14 (or RSI 60) "
+               "while this one is above it. PE: the mirror (SMA of RSI below 60; below the SMA 14, or RSI under 40). "
+               "Bought (1 lot) at the candle's open if it opens past the level, else at its close (a close after 3 PM: "
+               "the next 9:15 AM open). No CE on a day it opens above the previous day's high, no PE below its low. "
+               "2H: out at 3:15 PM. 4H / Daily: held, SL the option's previous 4H / Daily HA candle low, trailed; out by "
+               f"3:15 PM of the day before expiry. Stock options roll to the next month with {rsi_cross.ROLL_DAYS} days or fewer left. "
+               "Run beside OPT RSI to compare.")
+    trades = history[history["System"] == rsi_cross.SYSTEM]
+    positions = [p for p in account["positions"] if p.get("system") == rsi_cross.SYSTEM]
+    open_pnl = sum((p["ltp"] - p["entry"]) * p["qty"] for p in positions if p.get("ltp"))
+    m = st.columns(4)
+    m[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}")
+    m[1].metric("Open P&L", f"₹{open_pnl:,.0f}")
+    m[2].metric("Trades closed", len(trades))
+    m[3].metric("Win rate", f"{100 * (trades['net'] > 0).mean():.1f}%" if len(trades) else "—")
+    if positions:
+        st.markdown(f"**Open ({len(positions)})**")
+        st.dataframe(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "TF": p.get("frame"),
+                                    "Why": p.get("why"), "Qty": p["qty"], "Entry": p["entry"], "SL now": p.get("stop"),
+                                    "LTP": p.get("ltp"),
+                                    "P&L ₹": round((p["ltp"] - p["entry"]) * p["qty"]) if p.get("ltp") else None,
+                                    "Days to expiry": rsi_cross.days_left(p.get("expiry"), p["time"])}
+                                   for p in positions]), hide_index=True, width="stretch")
+    state = account.get("rsi_cross") or {}
+    seen = state.get("seen") or []
+    if seen:
+        with st.expander(f"Triggers of {state.get('day')}: {len(seen)}"):
+            st.dataframe(pd.DataFrame([{"At": atp.when(r["moment"] * 1000), "Underlying": r["symbol"], "Option": r["leg"],
+                                        "TF": r["frame"], "Cross": r["rule"], "At the candle's": r["when"],
+                                        "RSI": r.get("rsi"), "SMA RSI": r.get("sma_rsi"), "Status": r["status"]}
+                                       for r in seen]), hide_index=True, width="stretch")
+    if not trades.empty:
+        st.markdown(f"**Closed ({len(trades)})**")
+        frames = trades.get("frame", pd.Series(index=trades.index, dtype="object"))
+        st.dataframe(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
+                                   TF=frames, Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
+                     [["Exited", "symbol", "TF", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
+                     hide_index=True, width="stretch")
+        by = trades.assign(TF=frames).groupby("TF")["net"].agg(Trades="count", Won=lambda n: int((n > 0).sum()),
+                                                              Net="sum").reset_index()
+        by["Win %"] = (100 * by["Won"] / by["Trades"]).round(1)
+        by["Net ₹"] = by.pop("Net").round(0)
+        st.markdown("**By timeframe**")
+        st.dataframe(by, hide_index=True, width="content")
+        dte_split(trades)
 
 
 def main() -> None:
@@ -131,6 +220,7 @@ def main() -> None:
     atp.show_index(trades, positions, unrealized, quotes, symbol=name)
     option_charts(name)
     show_rsi_opt(history, account)
+    show_rsi_cross(history, account)
 
     # The retired HA IDX strategies (24 Nov 2026): their trades, and any position until its exit.
     retired = history[history["System"].isin(list(atp.INDEX_SYSTEMS))]
