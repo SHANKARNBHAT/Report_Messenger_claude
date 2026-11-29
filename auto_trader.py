@@ -923,11 +923,14 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
             finish("no option price at the trigger")
             continue
         entry = tick(at[0])
-        sl = rsi_cross.initial_sl(bars15, t["frame"], t["moment"]) if held else None
-        if held and not (sl and 0 < tick(sl) < entry):
+        futures_like = t["frame"] in rsi_cross.HELD  # 4H / Daily: the futures Hold · trail exit on the option
+        sl = (rsi_cross.held_sl(bars15, t["moment"], entry) if futures_like
+              else rsi_cross.initial_sl(bars15, t["frame"], t["moment"]))
+        if not (sl and 0 < tick(sl) < entry):
             finish(f"option's previous {t['frame']} HA low {sl} not below the entry {entry}: skipped")
             continue
-        sl = tick(sl) if sl else None
+        sl = tick(sl)
+        exits = rsi_cross.held_exits(entry, LOTS * lot, sl, bars15, t["moment"]) if futures_like else {}
         symbol_text = opt_ha_alert.label(symbol, expiry, strike, leg)
         why = (f"{t['frame']} {t['rule']} cross {t['bias'].lower()} at the candle's {t['when']} "
                f"(RSI {t['rsi']:.1f}, SMA RSI {t['sma_rsi']:.1f}) → {leg}")
@@ -935,13 +938,13 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
         position = {
             "id": f"{t['moment'] * 1000}-{account['seq']}", "symbol": symbol_text, "side": "BUY", "lots": LOTS,
             "qty": LOTS * lot, "entry": entry, "sl": sl, "tp": None, "tsl": {"on": False}, "run": None,
-            "style": "opt_ha", "system": rsi_cross.SYSTEM, "stop": sl, "time": t["moment"] * 1000,
+            "style": "opt_ha", "system": rsi_cross.SYSTEM, "stop": sl, "time": t["moment"] * 1000,  # exits: tp, run, protect
             "status": "open", "passed": False, "high": entry, "low": entry, "ltp": entry, "nifty": fs.nifty_change(),
             "source": f"Auto {rsi_cross.SYSTEM} {t['frame']}", "timeframes": [t["frame"]], "frame": t["frame"],
             "strategies": [why], "agrees": "—", "sma_rsi": t["sma_rsi"], "first_seen": None,
             "leg": f"{symbol}|{leg}", "underlying": symbol, "instrument": u["instrument"],
             "security_id": int(option["id"]), "expiry": expiry, "strike": strike, "spot": spot, "why": why,
-            "checked": at[1],
+            "checked": at[1], **exits,
         }
         account["positions"].append(position)
         finish("entered")
