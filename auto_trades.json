@@ -46,50 +46,6 @@
    }
   },
   {
-   "id": "1795582244158-4813",
-   "symbol": "GLENMARK",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 375,
-   "entry": 2724.3,
-   "sl": 2650.3,
-   "tp": 2806.05,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 40.85,
-    "step": 13.6
-   },
-   "style": "trail",
-   "system": "RSI",
-   "stop": 2792.4,
-   "time": 1795582244158,
-   "status": "open",
-   "passed": true,
-   "high": 2846.5,
-   "low": 2707.0,
-   "nifty": 1.77,
-   "source": "Auto 2H",
-   "timeframes": [
-    "2 HOUR"
-   ],
-   "strategies": [
-    "2H RSI Bullish Strategy"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1795582244158,
-    "price": 2724.3
-   },
-   "protect": {
-    "atr": 89.11,
-    "cost": 1.71,
-    "since": 1795582244158
-   }
-  },
-  {
    "id": "1795584651629-4815",
    "symbol": "GRASIM",
    "side": "BUY",
@@ -532,6 +488,7 @@
  ],
  "seq": 4887,
  "log": [
+  "30 Nov 15:55  GLENMARK: TSL after target at 2779.0 (Hold \u00b7 trail)",
   "30 Nov 15:30  LICHSGFIN: 2H close past SMA 8 at 597.95 (Hold \u00b7 2H SMA 8 exit)",
   "30 Nov 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 40 of 40 checked): NIFTY 01DEC 25950 CE 3H, FORCEMOT 29DEC 21250 PE 15m, SOLARINDS 29DEC 20000 PE 15m, DIVISLAB 29DEC 11800 CE 3H, PERSISTENT 29DEC 6300 CE 1H, CUMMINSIND 29DEC 4200 PE 15m, GVT&D 29DEC 4300 PE 1H, LTM 29DEC 4400 CE 3H, LTM 29DEC 4400 PE 15m, SIEMENS 29DEC 3650 PE 15m, TATAELXSI 29DEC 3900 CE 3H",
   "30 Nov 15:15  CUMMINSIND 29DEC 4250 CE: 3:15 PM square-off at 136.9 (OPT RSI X)",
@@ -830,11 +787,10 @@
   "30 Nov 10:45  SHREECEM 29DEC 25500 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
   "30 Nov 10:45  BANKNIFTY 29DEC 63900 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
   "30 Nov 10:45  INDIGO 29DEC 5550 PE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
-  "30 Nov 10:45  KEI 29DEC 3800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
-  "30 Nov 10:45  CUMMINSIND 29DEC 4200 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)"
+  "30 Nov 10:45  KEI 29DEC 3800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)"
  ],
- "page_run": 1796034044991,
- "updated": 1796034044991,
+ "page_run": 1796034332716,
+ "updated": 1796034332716,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
