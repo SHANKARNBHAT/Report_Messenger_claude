@@ -1,218 +1,194 @@
 """
-Pre open: F&O stocks whose opening price (set at 9:08 in NSE's pre-open) jumps across a daily SMA.
+Pre open page: the F&O stocks whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and
+whether it lifts the RSI (14) above 60 (or drops it below 40) on 2H, 4H and Daily (pre_open.py).
 
-  1. Before 9:08, "Load daily history" gets about a year of daily closes for every F&O stock
-     (Dhan historical data, ids from strike_steps.json). Kept for the day in .pre_open_cache.json.
-  2. From 9:08, "Get open prices" asks Dhan's quote API once for all stocks (one request).
-     If Dhan's open is still empty, the pre-open price isn't on Dhan: try again at 9:15.
-  3. For each SMA (5, 14, 20, 50, 200):
-       CROSS UP    yesterday's close was below yesterday's SMA, and the open is above the
-                   "live" SMA = (last N-1 closes + open) / N  (what the daily chart will show)
-       CROSS DOWN  the opposite.
-  4. RSI (14) on 2H, 4H and Daily: the last finished candle's RSI vs the RSI with the open as
-     the new candle's price. ▲ = crossed above 60, ▼ = crossed below 40. The 2H / 4H / Daily
-     candles come from Chartink (rsi_cross.fetch_candles: all F&O stocks in a few requests).
-Hits (any SMA or RSI cross) are listed first; every stock is in the full table below.
+The GitHub workflow (pre_open.yml) works it out by itself every trading morning and saves it on the
+auto-trader-data branch (pre-open/<date>.json); this page shows the latest. "Run it here" does the same
+from the page, for a morning the workflow missed.
 """
 
 from __future__ import annotations
 
 import json
 import os
-import time
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 import pandas as pd
+import requests
 import streamlit as st
 
 import dhan_data
-import rsi_cross
-from rsi_cross import rsi  # Wilder's RSI (14), matching Chartink's
+import futures_simulator as fs
+import pre_open as po
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-IDS_FILE = os.path.join(HERE, "strike_steps.json")
-CACHE = os.path.join(HERE, ".pre_open_cache.json")
-SMAS = [5, 14, 20, 50, 200]
-HISTORY_DAYS = 320  # calendar days: a little over 200 trading days
+CACHE = os.path.join(po.HERE, ".pre_open_cache.json")
+DAYS_BACK = 7
 
 
-def stock_ids() -> dict[str, int]:
-    with open(IDS_FILE, encoding="utf-8") as f:
-        return {k: int(v) for k, v in json.load(f)["ids"].items()}
+@st.cache_data(ttl=120, show_spinner=False)
+def saved(day: str) -> dict | None:
+    """The workflow's result for `day`, or None."""
+    try:
+        response = fs.data_file(f"{po.FOLDER}/{day}.json")
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        return response.json()
+    except (requests.RequestException, ValueError):
+        return None
 
 
-def today() -> str:
-    return datetime.now(dhan_data.IST).date().isoformat()
+def latest() -> dict | None:
+    day = datetime.now(dhan_data.IST).date()
+    for back in range(DAYS_BACK):
+        found = saved((day - timedelta(days=back)).isoformat())
+        if found:
+            return found
+    return None
 
 
 def load_cache() -> dict:
     try:
         with open(CACHE, encoding="utf-8") as f:
             data = json.load(f)
-        return data if data.get("date") == today() else {}
+        return data if data.get("date") == po.today() else {}
     except (OSError, ValueError):
         return {}
 
 
-def load_history(ids: dict[str, int]) -> tuple[dict, list[str]]:
-    """{symbol: {"D": Dhan daily closes (for the SMAs), "rsi": {"2H"|"4H"|"D": Chartink closes}}},
-    all up to yesterday, and the symbols that failed."""
-    closes, failed = {}, []
-    t = today()
-    before_today = lambda start: datetime.fromtimestamp(start, dhan_data.IST).date().isoformat() < t
-    with st.spinner("Loading 2H / 4H / Daily candles from Chartink (for the RSI)..."):
-        try:
-            frames = rsi_cross.fetch_candles()  # frame -> symbol -> (start, o, h, l, c)
-        except Exception as e:
-            frames = {}
-            st.warning(f"Chartink candles failed, so no RSI columns: {e}")
-    bar = st.progress(0.0, text="Loading daily history from Dhan...")
-    for i, (sym, sid) in enumerate(ids.items()):
-        try:
-            daily = [float(b[4]) for b in dhan_data.daily_candles(sid, days=HISTORY_DAYS) if before_today(b[0])]
-            closes[sym] = {"D": daily, "rsi": {
-                ("D" if frame == "Daily" else frame): [float(r[4]) for r in rows.get(sym, []) if before_today(r[0])]
-                for frame, rows in frames.items()}}
-        except Exception:
-            failed.append(sym)
-        bar.progress((i + 1) / len(ids), text=f"Loading daily history from Dhan... {sym} ({i + 1}/{len(ids)})")
-        time.sleep(0.22)  # under Dhan's 5 data requests a second
-    bar.empty()
-    with open(CACHE, "w", encoding="utf-8") as f:
-        json.dump({"date": t, "closes": closes}, f)
-    return closes, failed
+def colour(v):
+    if isinstance(v, str) and ("UP" in v or "▲" in v):
+        return "background-color: #d9f2e3; color: #0b6b3a; font-weight: 600"
+    if isinstance(v, str) and ("DOWN" in v or "▼" in v):
+        return "background-color: #fbe0e0; color: #9b1c1c; font-weight: 600"
+    return ""
 
 
-def open_prices(ids: dict[str, int]) -> dict[str, float]:
-    """{symbol: today's open} from one quote request (0 when Dhan has no open yet)."""
-    data = dhan_data.post("/marketfeed/quote", {"NSE_EQ": list(ids.values())})
-    quotes = (data.get("data") or {}).get("NSE_EQ") or {}
-    out = {}
-    for sym, sid in ids.items():
-        q = quotes.get(str(sid)) or {}
-        out[sym] = float((q.get("ohlc") or {}).get("open") or 0)
-    return out
+TABS = {"2H": "2H", "4H": "4H", "D": "Daily"}
+RSI_MARK = {"▲": "▲60", "▼": "▼40"}
 
 
-def rsi_flag(closes: list[float], op: float) -> tuple[str, str]:
-    """(cell text, cross mark) for the RSI (14) of a timeframe: the last finished candle's RSI vs
-    the live RSI with the open as the new candle's price. ▲ = crossed above 60, ▼ = below 40."""
-    if len(closes) < 30:
-        return "n/a", ""
-    before, live = rsi(closes)[-1], rsi(closes + [op])[-1]
-    if before is None or live is None:
-        return "n/a", ""
-    if before <= 60 < live:
-        return f"▲60  {before:.0f}→{live:.0f}", "▲"
-    if before >= 40 > live:
-        return f"▼40  {before:.0f}→{live:.0f}", "▼"
-    return f"{live:.0f}", ""
+def crosses(row: pd.Series, tf: str) -> str:
+    """What the open crossed on one timeframe: "SMA ▲14 ▲20 · RSI ▲60" ("" for nothing)."""
+    rsi = next((RSI_MARK[x[0]] for x in row["RSI cross"].split() if x[1:] == tf), "")
+    return " · ".join(x for x in (f"SMA {row[f'SMA cross {tf}']}" if row[f"SMA cross {tf}"] else "",
+                                  f"RSI {rsi}" if rsi else "") if x)
 
 
-def check(series: dict, op: float) -> dict:
-    closes = series["D"]
-    prev = closes[-1]
-    row = {"Prev close": prev, "Open": op, "Gap %": round((op / prev - 1) * 100, 2)}
-    crosses, rsi_hits = [], []
-    for tf in ("2H", "4H", "D"):
-        text, mark = rsi_flag((series.get("rsi") or {}).get(tf) or [], op)
-        row[f"RSI {tf}"] = text
-        if mark:
-            rsi_hits.append(f"{mark}{tf}")
-    row["RSI cross"] = " ".join(rsi_hits)
-    for n in SMAS:
-        if len(closes) < n:
-            row[f"SMA{n}"] = "n/a"
-            continue
-        sma_y = sum(closes[-n:]) / n
-        live = (sum(closes[-(n - 1):]) + op) / n if n > 1 else op
-        if prev < sma_y and op > live:
-            flag = "▲ CROSS UP"
-            crosses.append(f"▲{n}")
-        elif prev > sma_y and op < live:
-            flag = "▼ CROSS DOWN"
-            crosses.append(f"▼{n}")
+def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> None:
+    st.dataframe(frame[cols].style.map(colour, subset=marked)
+                 .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}"}),
+                 hide_index=True, width="stretch", height=min(600, 40 + 35 * len(frame)), key=key)
+
+
+def show(rows: list[dict], heading: str, key: str = "saved") -> None:
+    df = pd.DataFrame(rows)
+    st.write(heading)
+    if df.empty:
+        st.info("No stock had an open price.")
+        return
+    for tf in TABS:
+        df[f"On {tf}"] = df.apply(lambda r: crosses(r, tf), axis=1)
+    df["On"] = sum((df[f"On {tf}"] != "").astype(int) for tf in TABS)
+    f1, f2 = st.columns(2)
+    rsi_only = f1.toggle("Only stocks with an RSI cross", key=f"pre-open-rsi-only-{key}")
+    no_sma5 = f2.toggle("Hide SMA 5-only crosses", key=f"pre-open-no-sma5-{key}")
+
+    def keep(frame: pd.DataFrame, tf: str) -> pd.Series:
+        on = frame[f"On {tf}"]
+        mask = on != ""
+        if rsi_only:
+            mask &= on.str.contains("RSI")
+        if no_sma5:
+            mask &= on.str.strip() != "SMA ▲5"
+            mask &= on.str.strip() != "SMA ▼5"
+        return mask
+
+    common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
+    tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"])
+    for tab, (tf, name) in zip(tabs, TABS.items()):
+        with tab:
+            hits = df[keep(df, tf)].copy()
+            if hits.empty:
+                st.info(f"No stock's open crossed a {name} SMA or the {name} RSI 60/40.")
+                continue
+            # Most confirmation first: an RSI cross, then the most SMA crosses, then the gap.
+            hits["r"] = hits[f"On {tf}"].str.contains("RSI").astype(int)
+            hits["n"] = hits[f"SMA cross {tf}"].str.count(r"[▲▼]")
+            hits = hits.sort_values(["r", "n", "Gap %"], ascending=False).rename(
+                columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
+                        {f"{tf} SMA{n}": f"SMA{n}" for n in po.SMAS})
+            sma_cols = [f"SMA{n}" for n in po.SMAS]
+            table(hits, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
+                  ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}")
+            st.caption(f"{name} candles: ▲20 = the open crossed above the {name} SMA 20 (the last {name} close was "
+                       f"below it), ▼ = below. RSI: the last {name} candle's RSI (14) → the RSI at the open; ▲60 = "
+                       "crossed above 60, ▼40 = below 40." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
+                       "Chartink's candles." if tf == "D" else ""))
+    with tabs[-1]:
+        if common.empty:
+            st.info("No stock's open crossed on two or more timeframes.")
         else:
-            flag = "above" if op > live else "below"
-        row[f"SMA{n}"] = flag
-        row[f"SMA{n} live"] = round(live, 2)
-    row["SMA cross"] = " ".join(crosses)
-    return row
+            common = common.assign(On=common["On"].map(lambda n: f"{n} of 3")).rename(
+                columns={f"On {tf}": name for tf, name in TABS.items()})
+            table(common, ["Stock", "On", "2H", "4H", "Daily", "Open", "Gap %"], ["2H", "4H", "Daily"],
+                  f"pre-open-{key}-common")
+            st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, all three first. "
+                       "Big gaps crossing many levels at once can be news-driven: check before trading.")
+    with st.expander(f"All {len(df)} stocks"):
+        st.dataframe(df.drop(columns=[c for c in df.columns if c.startswith("On")]).sort_values("Gap %", ascending=False)
+                     .style.map(colour).format(precision=2), hide_index=True, width="stretch")
+
+
+def run_here() -> None:
+    """The old manual way: load the history (about 3 minutes), then get the open prices."""
+    ids = po.stock_ids()
+    cache = load_cache()
+    closes = cache.get("closes", {})
+    c1, c2, c3 = st.columns([1, 1, 2])
+    if c1.button("1. Load daily history", disabled=bool(closes), width="stretch"):
+        bar = st.progress(0.0, text="Loading 2H / 4H / Daily candles from Chartink, then Dhan's daily history...")
+        try:
+            closes, failed = po.load_history(ids, progress=lambda i, s: bar.progress(
+                (i + 1) / len(ids), text=f"Loading daily history from Dhan... {s} ({i + 1}/{len(ids)})"), warn=st.warning)
+            with open(CACHE, "w", encoding="utf-8") as f:
+                json.dump({"date": po.today(), "closes": closes}, f)
+            if failed:
+                st.warning(f"No history for {len(failed)}: {', '.join(failed)}")
+        except dhan_data.DhanError as e:
+            st.error(str(e))
+        bar.empty()
+    get_open = c2.button("2. Get open prices", type="primary", disabled=not closes, width="stretch")
+    c3.write(f"History: **{len(closes)} / {len(ids)}** stocks loaded for {po.today()}" if closes
+             else "History: not loaded yet (about 3 minutes).")
+    if get_open:
+        try:
+            st.session_state["pre_open"] = {"at": datetime.now(dhan_data.IST).strftime("%H:%M:%S"),
+                                            "opens": po.open_prices(ids)}
+        except dhan_data.DhanError as e:
+            st.error(str(e))
+    snap = st.session_state.get("pre_open")
+    if snap and closes:
+        if not snap["opens"]:
+            st.warning("Dhan has no open price from today yet: before 9:08 (or on a holiday) that's expected.")
+        else:
+            show(po.rows_of(closes, snap["opens"]), f"Open prices fetched here at **{snap['at']}**.", key="here")
 
 
 st.title("Pre open")
-st.caption("F&O stocks whose 9:08 opening price jumps across a daily SMA (5, 14, 20, 50, 200), "
-           "and whether the RSI (14) crosses 60 (or 40) on 2H, 4H and Daily. "
-           "Load history before 9:08, then get open prices from 9:08.")
+st.caption("F&O stocks whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and whether the "
+           "RSI (14) crosses 60 (or 40) on 2H, 4H and Daily. Worked out by itself every trading morning "
+           "from 9:01 (open prices from 9:08); refresh the page to see it.")
 
-ids = stock_ids()
-cache = load_cache()
-closes: dict[str, list[float]] = cache.get("closes", {})
+result = latest()
+today = po.today()
+if result:
+    when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
+    note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
+    show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
+                         f"{result['stocks']} stocks{note}.")
+else:
+    st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on trading days.")
 
-c1, c2, c3 = st.columns([1, 1, 2])
-if c1.button("1. Load daily history", disabled=bool(closes), use_container_width=True):
-    try:
-        closes, failed = load_history(ids)
-        if failed:
-            st.warning(f"No history for {len(failed)}: {', '.join(failed)}")
-    except dhan_data.DhanError as e:
-        st.error(str(e))
-get_open = c2.button("2. Get open prices", type="primary", disabled=not closes, use_container_width=True)
-c3.write(f"History: **{len(closes)} / {len(ids)}** stocks loaded for {today()}" if closes
-         else "History: not loaded yet (takes about 3 minutes: do it before 9:05).")
-
-if get_open:
-    try:
-        st.session_state["pre_open"] = {"at": datetime.now(dhan_data.IST).strftime("%H:%M:%S"),
-                                        "opens": open_prices(ids)}
-    except dhan_data.DhanError as e:
-        st.error(str(e))
-
-snap = st.session_state.get("pre_open")
-if snap and closes:
-    opens = snap["opens"]
-    have = {s: o for s, o in opens.items() if o and (closes.get(s) or {}).get("D")}
-    st.write(f"Open prices fetched at **{snap['at']}**: {len(have)} of {len(opens)} stocks have an open.")
-    if not have:
-        st.warning("Dhan has no open price yet. Before 9:08 that's expected; if it's after 9:08, "
-                   "Dhan doesn't give the pre-open price, so try again just after 9:15.")
-    else:
-        df = pd.DataFrame([{"Stock": s, **check(closes[s], o)} for s, o in have.items()])
-        flag_cols = [f"SMA{n}" for n in SMAS] + ["RSI 2H", "RSI 4H", "RSI D"]
-        any_cross = (df["SMA cross"] != "") | (df["RSI cross"] != "")
-        f1, f2 = st.columns(2)
-        if f1.toggle("Only stocks with an RSI cross", key="pre-open-rsi-only"):
-            any_cross &= df["RSI cross"] != ""
-        if f2.toggle("Hide SMA 5-only crosses", key="pre-open-no-sma5"):
-            any_cross &= ~((df["SMA cross"].isin(["▲5", "▼5"])) & (df["RSI cross"] == ""))
-        hits = df[any_cross].copy()
-        # Most confirmation first: RSI crosses, then SMA crosses, then the gap.
-        hits["r"] = hits["RSI cross"].str.count(r"[▲▼]")
-        hits["n"] = hits["SMA cross"].str.count(r"[▲▼]")
-        hits = hits.sort_values(["r", "n", "Gap %"], ascending=[False, False, False]).drop(columns=["r", "n"])
-
-        def colour(v):
-            if isinstance(v, str) and ("UP" in v or "▲" in v):
-                return "background-color: #d9f2e3; color: #0b6b3a; font-weight: 600"
-            if isinstance(v, str) and ("DOWN" in v or "▼" in v):
-                return "background-color: #fbe0e0; color: #9b1c1c; font-weight: 600"
-            return ""
-
-        show = ["Stock", "SMA cross", "RSI cross", "Prev close", "Open", "Gap %"] + flag_cols
-        up = (hits["SMA cross"] + hits["RSI cross"]).str.contains("▲").sum()
-        down = (hits["SMA cross"] + hits["RSI cross"]).str.contains("▼").sum()
-        st.subheader(f"Hits: {len(hits)}  (▲ {up} up, ▼ {down} down)")
-        if hits.empty:
-            st.info("No stock's open crossed a daily SMA or RSI 60/40 today.")
-        else:
-            st.dataframe(hits[show].style.map(colour, subset=flag_cols + ["SMA cross", "RSI cross"])
-                         .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}"}),
-                         hide_index=True, use_container_width=True, height=min(600, 40 + 35 * len(hits)))
-            st.caption("SMA cross: ▲20 = the open crossed above the 20-day SMA, ▼50 = below the 50-day. "
-                       "RSI cross: ▲2H = the 2H RSI (14) crossed above 60 at the open, ▼ = below 40; "
-                       "the RSI cells show last candle's RSI → RSI at the open. Big gaps crossing many "
-                       "levels at once can be news-driven: check before trading.")
-        with st.expander(f"All {len(df)} stocks"):
-            st.dataframe(df.sort_values("Gap %", ascending=False).style.map(colour, subset=flag_cols)
-                         .format(precision=2),
-                         hide_index=True, use_container_width=True)
+with st.expander("Run it here instead (if the morning run was missed)"):
+    run_here()

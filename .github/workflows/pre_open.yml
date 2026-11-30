@@ -1,0 +1,83 @@
+name: Pre open
+
+on:
+  # Starts at 9:01 AM IST (UTC + 5:30) so the history (about 3 minutes) is in before the 9:08 open;
+  # pre_open.py then waits for 9:08. The backup at 9:16 does the work only if the first run was
+  # dropped or delayed past it (a run that finds today's file stops). Odd minutes: GitHub delays
+  # or drops scheduled runs most around :00 and :30.
+  schedule:
+    - cron: '31 3 * * 1-5'  # 9:01 AM IST
+    - cron: '46 3 * * 1-5'  # 9:16 AM IST (backup)
+  workflow_dispatch:
+
+permissions:
+  contents: write  # saves pre-open/<date>.json on the auto-trader-data branch
+
+concurrency:
+  group: pre-open
+  cancel-in-progress: false
+
+jobs:
+  pre-open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check out the data branch
+        run: |
+          git fetch --depth 1 origin auto-trader-data
+          git worktree add data FETCH_HEAD
+          git -C data switch -c auto-trader-data
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas requests streamlit beautifulsoup4
+
+      - name: Pre open
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_PIN: ${{ secrets.DHAN_PIN }}
+          DHAN_TOTP_SECRET: ${{ secrets.DHAN_TOTP_SECRET }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          # Shares the Dhan token with the app and the Auto trader (dhan/token.json, see dhan_data.py).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python pre_open.py data
+
+      - name: Save the result
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pre-open
+          git commit -q -m "Pre open $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
+          # The Auto trader may have pushed meanwhile: put this on top and retry.
+          for i in 1 2 3 4 5; do
+            git push origin auto-trader-data && exit 0
+            git fetch origin auto-trader-data
+            git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Pre open: save"; }
+            sleep 3
+          done
+          echo "Could not save the result"
+          exit 1
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Pre open run failed: ${RUN_URL}"
