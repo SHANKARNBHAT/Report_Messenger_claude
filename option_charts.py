@@ -7,6 +7,8 @@ page (index_trader_page.py).
 
 from __future__ import annotations
 
+import hashlib
+import pickle
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
@@ -73,7 +75,7 @@ def lot_costs(index: str, underlying: dict, row: pd.Series) -> None:
         need = None
         if sid:
             try:
-                reply = load_margin(int(sid), lot, float(ltp))
+                reply = fetch(load_margin, int(sid), lot, float(ltp))
                 need = reply.get("totalMargin") or reply.get("total_margin")
                 need = float(need) if need is not None else None
             except (dd.DhanError, TypeError, ValueError) as e:
@@ -115,6 +117,68 @@ def resample(bars: list[tuple], minutes: int) -> list[tuple]:
             c = out[-1]
             c[2], c[3], c[4], c[5] = max(c[2], high), min(c[3], low), close, c[5] + volume
     return [tuple(c) for c in out]
+
+
+# The last data each loader got from Dhan: when Dhan does not answer (token being renewed, "Too many
+# attempts"...), the charts and tables show it, however old, with its time instead of an error. Kept in
+# memory and in files (LAST_DIR), so it is there after the app restarts too.
+_LAST: dict = {}
+LAST_DIR = Path(__file__).with_name(".dhan_last")
+SAVE_EVERY = 60  # seconds between saving one loader's data to its file
+
+
+def _last_file(key: tuple) -> Path:
+    return LAST_DIR / (hashlib.sha1(repr(key).encode()).hexdigest() + ".pkl")
+
+
+def _remember(key: tuple, value) -> None:
+    now = datetime.now(dd.IST)
+    saved = _LAST.get(key, (None, None, None))[2]
+    _LAST[key] = (value, now, saved)
+    if saved is None or (now - saved).total_seconds() >= SAVE_EVERY:
+        try:
+            LAST_DIR.mkdir(exist_ok=True)
+            _last_file(key).write_bytes(pickle.dumps((value, now)))
+            _LAST[key] = (value, now, now)
+        except (OSError, pickle.PicklingError):
+            pass
+
+
+def _recall(key: tuple):
+    """(value, time) last got for `key`: from memory, else its file; None if never."""
+    if key in _LAST:
+        return _LAST[key][:2]
+    try:
+        value, at = pickle.loads(_last_file(key).read_bytes())
+    except (OSError, pickle.UnpicklingError, EOFError, ValueError, TypeError):
+        return None
+    _LAST[key] = (value, at, at)
+    return value, at
+
+
+def fetch(loader, *args):
+    """loader(*args), remembered; if Dhan fails, the last answer for the same arguments with a note saying
+    how old it is. Raises only if there never was one."""
+    key = (getattr(loader, "__qualname__", repr(loader)), repr(args))
+    try:
+        value = loader(*args)
+    except dd.DhanError as e:
+        last = _recall(key)
+        if last is None:
+            raise
+        value, at = last
+        age = max(0, int((datetime.now(dd.IST) - at).total_seconds() // 60))
+        old = "under a minute" if age < 1 else f"{age} min" if age < 120 else f"{age // 60} h"
+        reason = str(e).split(":")[0].split(" (")[0][:90]
+        when = f"{at:%H:%M:%S}" if at.date() == datetime.now(dd.IST).date() else f"{at:%d %b %H:%M}"
+        wait = dd.renew_wait()
+        st.caption(f"⏳ Data as of {when} ({old} old): "
+                   f"Dhan is not answering right now ({reason.rstrip(')')}). "
+                   + (f"Please wait about {wait // 60 + 1} min for the data to refresh." if wait
+                      else "It updates by itself when Dhan is back."))
+        return value
+    _remember(key, value)
+    return value
 
 
 def connected() -> bool:
@@ -227,7 +291,7 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
                 continue
             try:
                 ask, days_shown = LEG_TIMEFRAMES[minutes]
-                raw = resample(load_candles(int(sid), underlying["instrument"], ask), minutes)
+                raw = resample(fetch(load_candles, int(sid), underlying["instrument"], ask), minutes)
                 ha = dd.heikin_ashi(raw)
             except dd.DhanError as e:
                 st.error(str(e))
@@ -272,7 +336,7 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
     # First the day's opening (BOD) ATM strike: where the ATM was at the first candle, e.g. 25350
     # when the day ended at 25800; shown only when it differs from the ATM now. Then the ATM now.
     try:
-        opened = load_day_open(underlying)
+        opened = fetch(load_day_open, underlying)
     except dd.DhanError as e:
         opened = None
         st.caption(f"Opening ATM not available: {e}")

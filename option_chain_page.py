@@ -104,7 +104,7 @@ st.markdown(f"📈 **{index}** chart on Chartink: [my indicators]({_chartink}&lo
             f" · [plain]({_chartink})")
 
 try:
-    expiries = load_expiries(index)
+    expiries = oc.fetch(load_expiries, index)
 except dd.DhanError as e:
     if "813" in str(e) or "Invalid SecurityId" in str(e):  # a stock NSE dropped from F&O since strike_steps.json
         st.warning(f"Dhan lists no {index} options: NSE seems to have dropped it from F&O. It leaves this list "
@@ -122,8 +122,13 @@ top = st.columns([3, 1, 1])
 expiry = top[0].selectbox("Expiry", expiries, index=0, key=f"oc-expiry-{index}")
 auto = top[1].toggle("Auto refresh", value=False, key="oc-auto", help="Every 15 seconds")
 if top[2].button("↻ Refresh", width="stretch"):
-    load_chain.clear()
-    oc.load_candles.clear()
+    wait = dd.renew_wait()
+    if wait:  # Dhan is refusing tokens: asking again would only keep its lock on
+        st.info(f"⏳ Dhan is busy right now: the page keeps showing the last data (see the \"Data as of\" "
+                f"times). Please wait about {wait // 60 + 1} min for the data to refresh.")
+    else:
+        load_chain.clear()
+        oc.load_candles.clear()
 
 
 def fmt_lakh(v):
@@ -165,7 +170,7 @@ def day_chart(resistance: float | None, support: float | None) -> None:
     minutes = head[1].segmented_control("Candles", list(DAY_TIMEFRAMES), default=5, format_func=oc.tf_label,
                                         key="oc-day-minutes") or 5
     try:
-        bars = load_underlying_bars(index, minutes)
+        bars = oc.fetch(load_underlying_bars, index, minutes)
     except dd.DhanError as e:
         st.caption(f"No {index} candles from Dhan: {e}")
         return
@@ -211,7 +216,7 @@ def day_chart(resistance: float | None, support: float | None) -> None:
 @st.fragment(run_every=15 if auto else None)
 def chain_view() -> None:
     try:
-        price, rows, at = load_chain(index, expiry)
+        price, rows, at = oc.fetch(load_chain, index, expiry)
     except dd.DhanError as e:
         st.error(str(e))
         return
