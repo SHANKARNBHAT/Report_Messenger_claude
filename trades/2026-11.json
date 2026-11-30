@@ -162748,5 +162748,46 @@
   "expiry": "2026-12-29",
   "strike": 25500.0,
   "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+ },
+ {
+  "id": "1796013000000-4870",
+  "symbol": "BOSCHLTD 29DEC 51000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1606.75,
+  "exit": 3229.45,
+  "entry_time": 1796013000000,
+  "exit_time": 1796022480000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 910.8,
+  "tp": null,
+  "high": 3506.6,
+  "low": 1420.1,
+  "nifty": 0.7,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796012147627,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 40567.5,
+  "charges": 219.63,
+  "net": 40347.87,
+  "underlying": "BOSCHLTD",
+  "expiry": "2026-12-29",
+  "strike": 51000.0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high"
  }
 ]
