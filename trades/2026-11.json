@@ -162830,5 +162830,46 @@
   "expiry": "2026-12-29",
   "strike": 4400.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796015700000-4873",
+  "symbol": "POWERINDIA 29DEC 31500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1367.65,
+  "exit": 1483.6,
+  "entry_time": 1796015700000,
+  "exit_time": 1796024100000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1285.15,
+  "tp": null,
+  "high": 1539.2,
+  "low": 1367.65,
+  "nifty": 0.93,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796012445296,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2898.75,
+  "charges": 133.41,
+  "net": 2765.34,
+  "underlying": "POWERINDIA",
+  "expiry": "2026-12-29",
+  "strike": 31500.0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
  }
 ]
