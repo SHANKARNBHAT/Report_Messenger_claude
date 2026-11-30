@@ -200,7 +200,7 @@
    "status": "open",
    "passed": false,
    "high": 573.45,
-   "low": 558.45,
+   "low": 557.15,
    "nifty": 0.08,
    "source": "Auto 2H",
    "timeframes": [
@@ -244,7 +244,7 @@
    "status": "open",
    "passed": false,
    "high": 573.45,
-   "low": 558.45,
+   "low": 557.15,
    "nifty": 0.37,
    "source": "Auto 4H",
    "timeframes": [
@@ -527,7 +527,7 @@
    "strike": 20750.0,
    "spot": 20724.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 59.1, SMA RSI 58.4) \u2192 CE",
-   "checked": 1796016600
+   "checked": 1796016900
   },
   {
    "id": "1796010300000-4839",
@@ -550,7 +550,7 @@
    "passed": false,
    "high": 143.45,
    "low": 118.45,
-   "ltp": 136.5,
+   "ltp": 133.35,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +571,7 @@
    "strike": 3650.0,
    "spot": 3634.4,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 55.6, SMA RSI 52.0) \u2192 CE",
-   "checked": 1796016600
+   "checked": 1796016900
   },
   {
    "id": "1796010300000-4840",
@@ -594,7 +594,7 @@
    "passed": false,
    "high": 165.8,
    "low": 85.0,
-   "ltp": 136.05,
+   "ltp": 140.5,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -615,7 +615,7 @@
    "strike": 25800.0,
    "spot": 25819.35,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 57.5, SMA RSI 61.4) \u2192 CE",
-   "checked": 1796016600
+   "checked": 1796016900
   },
   {
    "id": "1796010300000-4841",
@@ -638,7 +638,7 @@
    "passed": false,
    "high": 180.0,
    "low": 153.45,
-   "ltp": 163.4,
+   "ltp": 162.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -659,7 +659,7 @@
    "strike": 4200.0,
    "spot": 4220.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 48.7) \u2192 CE",
-   "checked": 1796016600
+   "checked": 1796016900
   },
   {
    "id": "1796010300000-4844",
@@ -682,7 +682,7 @@
    "passed": false,
    "high": 190.45,
    "low": 152.05,
-   "ltp": 172.35,
+   "ltp": 173.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -703,7 +703,7 @@
    "strike": 5550.0,
    "spot": 5568.6,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 50.9, SMA RSI 58.4) \u2192 PE",
-   "checked": 1796016600
+   "checked": 1796016900
   },
   {
    "id": "1796011200000-4863",
@@ -724,9 +724,9 @@
    "time": 1796011200000,
    "status": "open",
    "passed": false,
-   "high": 881.0,
+   "high": 899.95,
    "low": 716.1,
-   "ltp": 875.0,
+   "ltp": 882.0,
    "nifty": 0.98,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -877,51 +877,6 @@
    }
   },
   {
-   "id": "1796013000000-4869",
-   "symbol": "FORCEMOT 29DEC 21500 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 25,
-   "entry": 1035.1,
-   "sl": 533.45,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 941.2,
-   "time": 1796013000000,
-   "status": "open",
-   "passed": false,
-   "high": 1086.75,
-   "low": 875.75,
-   "ltp": 963.5,
-   "nifty": 0.7,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI 2H/4H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796011258253,
-    "price": null
-   },
-   "leg": "FORCEMOT|CE",
-   "underlying": "FORCEMOT",
-   "instrument": "OPTSTK",
-   "security_id": 107888,
-   "expiry": "2026-12-29",
-   "strike": 21500.0,
-   "spot": 21384.0,
-   "why": "RSI 2H/4H bullish \u2192 CE 15m Higher high"
-  },
-  {
    "id": "1796013000000-4870",
    "symbol": "BOSCHLTD 29DEC 51000 CE",
    "side": "BUY",
@@ -940,9 +895,9 @@
    "time": 1796013000000,
    "status": "open",
    "passed": false,
-   "high": 2350.05,
+   "high": 2391.95,
    "low": 1420.1,
-   "ltp": 2326.15,
+   "ltp": 2354.3,
    "nifty": 0.7,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -987,7 +942,7 @@
    "passed": false,
    "high": 1472.05,
    "low": 1367.65,
-   "ltp": 1464.0,
+   "ltp": 1411.8,
    "nifty": 0.93,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1031,8 +986,8 @@
    "status": "open",
    "passed": false,
    "high": 188.0,
-   "low": 188.0,
-   "ltp": 188.0,
+   "low": 184.2,
+   "ltp": 186.1,
    "nifty": 0.93,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1059,6 +1014,9 @@
  ],
  "seq": 4874,
  "log": [
+  "30 Nov 11:05  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 11:05  OPT RSI: 0 entered, 1 triggers still watched",
+  "30 Nov 11:05  FORCEMOT 29DEC 21500 CE: Trailing SL at 941.2 (OPT RSI)",
   "30 Nov 11:00  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 11:00  OPT RSI: 1 entered, 1 triggers still watched",
   "30 Nov 11:00  GVT&D 29DEC 4400 CE: OPT RSI BUY 125 at 188.0 (11:00, RSI 2H bullish \u2192 CE 15m Higher high), SL 179.05",
@@ -1355,13 +1313,10 @@
   "26 Nov 11:51  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "26 Nov 11:50  NIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "26 Nov 11:41  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:41  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:31  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:31  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:21  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
+  "26 Nov 11:41  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
  ],
- "page_run": 1796016649839,
- "updated": 1796016649839,
+ "page_run": 1796016936050,
+ "updated": 1796016936050,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1382,10 +1337,10 @@
  },
  "summary_day": "2026-11-27",
  "opt_checked": {
-  "NIFTY CE": 1796016649,
-  "NIFTY PE": 1796016649,
-  "BANKNIFTY CE": 1796016649,
-  "BANKNIFTY PE": 1796016649
+  "NIFTY CE": 1796016936,
+  "NIFTY PE": 1796016936,
+  "BANKNIFTY CE": 1796016936,
+  "BANKNIFTY PE": 1796016936
  },
  "alerted": {
   "dhan": "2026-11-30"
@@ -1578,7 +1533,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796012738.538,
     "checked": 0,
@@ -1612,7 +1568,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796013049.663,
     "checked": 0,
@@ -1661,7 +1618,7 @@
      "4H"
     ],
     "since": 1796013941.403,
-    "checked": 1796016649,
+    "checked": 1796016936,
     "status": "watching"
    },
    "MANAPPURAM|PE": {
@@ -1830,6 +1787,28 @@
     "since": 1796016649.839,
     "checked": 0,
     "status": "ATR 10 \u2264 100"
+   },
+   "CDSL|CE": {
+    "symbol": "CDSL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796016936.05,
+    "checked": 0,
+    "status": "ATR 42 \u2264 100"
+   },
+   "PIDILITIND|CE": {
+    "symbol": "PIDILITIND",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796016936.05,
+    "checked": 0,
+    "status": "ATR 39 \u2264 100"
    }
   }
  },

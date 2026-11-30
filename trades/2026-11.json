@@ -162512,5 +162512,46 @@
   "underlying": "BANKNIFTY",
   "expiry": "2026-12-29",
   "strike": 63900.0
+ },
+ {
+  "id": "1796013000000-4869",
+  "symbol": "FORCEMOT 29DEC 21500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1035.1,
+  "exit": 941.2,
+  "entry_time": 1796013000000,
+  "exit_time": 1796016720000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 533.45,
+  "tp": null,
+  "high": 1086.75,
+  "low": 875.75,
+  "nifty": 0.7,
+  "strategies": [
+   "RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796011258253,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2347.5,
+  "charges": 103.75,
+  "net": -2451.25,
+  "underlying": "FORCEMOT",
+  "expiry": "2026-12-29",
+  "strike": 21500.0,
+  "why": "RSI 2H/4H bullish \u2192 CE 15m Higher high"
  }
 ]
