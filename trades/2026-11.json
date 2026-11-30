@@ -163532,5 +163532,42 @@
   "gross": 20512.5,
   "charges": 633.26,
   "net": 19879.24
+ },
+ {
+  "id": "1795679439065-4826",
+  "symbol": "WAAREEENER",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 175,
+  "entry": 2385.0,
+  "exit": 2432.2,
+  "entry_time": 1795679439065,
+  "exit_time": 1796032500000,
+  "reason": "Stop loss",
+  "source": "Auto 2H",
+  "timeframes": [
+   "2 HOUR"
+  ],
+  "system": "RSI",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 2420.9,
+  "tp": 2313.45,
+  "high": 2432.2,
+  "low": 2359.3,
+  "nifty": 0.23,
+  "strategies": [
+   "2H RSI Bearish Strategy"
+  ],
+  "first_seen": {
+   "time": 1795679439065,
+   "price": 2385.0
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -8260.0,
+  "charges": 282.6,
+  "net": -8542.6
  }
 ]
