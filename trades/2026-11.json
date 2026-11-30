@@ -162707,5 +162707,46 @@
   "expiry": "2026-12-29",
   "strike": 3950.0,
   "why": "RSI 2H/4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796011200000-4863",
+  "symbol": "SHREECEM 29DEC 25500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 840.85,
+  "exit": 955.85,
+  "entry_time": 1796011200000,
+  "exit_time": 1796021160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 530.0,
+  "tp": null,
+  "high": 1013.15,
+  "low": 716.1,
+  "nifty": 0.98,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796010649629,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2875.0,
+  "charges": 102.29,
+  "net": 2772.71,
+  "underlying": "SHREECEM",
+  "expiry": "2026-12-29",
+  "strike": 25500.0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
  }
 ]
