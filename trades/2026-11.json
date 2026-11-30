@@ -162046,5 +162046,44 @@
   "gross": 100725.0,
   "charges": 1234.61,
   "net": 99490.39
+ },
+ {
+  "id": "1796010300000-4848",
+  "symbol": "TVSMOTOR 29DEC 4550 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 165.0,
+  "exit": 168.25,
+  "entry_time": 1796010300000,
+  "exit_time": 1796011500000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 132.0,
+  "tp": 169.95,
+  "high": 171.0,
+  "low": 158.0,
+  "nifty": 0.78,
+  "strategies": [
+   "4H SMA 14 cross bullish at the candle's open (RSI 56.2, SMA RSI 59.2) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 59.19,
+  "gross": 568.75,
+  "charges": 116.41,
+  "net": 452.34,
+  "underlying": "TVSMOTOR",
+  "expiry": "2026-12-29",
+  "strike": 4550.0,
+  "frame": "4H",
+  "why": "4H SMA 14 cross bullish at the candle's open (RSI 56.2, SMA RSI 59.2) \u2192 CE"
  }
 ]
