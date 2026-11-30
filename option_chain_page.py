@@ -20,6 +20,7 @@ import streamlit as st
 import dhan_data as dd
 import opt_ha_alert
 import option_charts as oc
+import option_paper as op
 import signal_options
 import strike_steps
 
@@ -285,7 +286,9 @@ def chain_view() -> None:
     st.dataframe(styled, hide_index=True, width="stretch", height=min(35 * (len(table) + 1) + 3, 900))
     st.caption(f"Dhan, {at} IST · expiry {expiry} · shaded: in the money · highlighted: ATM · OI and volume in lakh.")
 
-    oc.atm_section(index, underlying, df, price, prefix="oc")
+    oc.atm_section(index, underlying, df, price, prefix="oc", paper=True)
+    st.divider()
+    op.positions_section()
 
 
 chain_view()
