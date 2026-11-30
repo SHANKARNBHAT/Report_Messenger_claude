@@ -163458,5 +163458,42 @@
   "strike": 4250.0,
   "frame": "2H",
   "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.8, SMA RSI 49.8) \u2192 CE"
+ },
+ {
+  "id": "1796011843452-4867",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 609.9,
+  "exit": 597.95,
+  "entry_time": 1796011843452,
+  "exit_time": 1796032800000,
+  "reason": "2H close past SMA 8",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma8",
+  "passed": false,
+  "carried": false,
+  "sl": 591.0,
+  "tp": null,
+  "high": 610.75,
+  "low": 596.5,
+  "nifty": 0.98,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796011843452,
+   "price": 609.9
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -11950.0,
+  "charges": 384.46,
+  "net": -12334.46
  }
 ]
