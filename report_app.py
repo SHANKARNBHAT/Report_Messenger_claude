@@ -115,5 +115,6 @@ pages = [
     st.Page("index_trader_page.py", title="Autotrader INDEX\\FUTURES", icon="📈", url_path="auto-index"),
     st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
     st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
+    st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
 ]
 st.navigation(pages, position="top").run()
