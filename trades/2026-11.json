@@ -162871,5 +162871,42 @@
   "expiry": "2026-12-29",
   "strike": 31500.0,
   "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+ },
+ {
+  "id": "1796011843452-4868",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 609.9,
+  "exit": 604.4,
+  "entry_time": 1796011843452,
+  "exit_time": 1796024700000,
+  "reason": "2H close past SMA 20",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma20",
+  "passed": false,
+  "carried": false,
+  "sl": 591.0,
+  "tp": null,
+  "high": 610.75,
+  "low": 599.75,
+  "nifty": 0.98,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796011843452,
+   "price": 609.9
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -5500.0,
+  "charges": 387.82,
+  "net": -5887.82
  }
 ]
