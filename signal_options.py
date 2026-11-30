@@ -13,11 +13,19 @@ import pandas as pd
 import requests
 import streamlit as st
 
+import chartink_dashboard as cd
 import dhan_data as dd
 import futures_simulator as fs
 
 SYSTEMS = {"RSI": "2H", "RSI 4H": "4H", "RSI Daily": "Daily"}  # the signal log's strategies, and their timeframe
 DAYS_BACK = 10  # calendar days searched for logged signals
+
+
+def chartink_link(symbol: str) -> str:
+    """The stock's Chartink chart with the dashboard's indicator snapshot (as "my indicators" above the
+    option chain). The symbol is added after a # (Chartink ignores it) so the table can show it as is."""
+    snapshot = cd.DEFAULT_SNAPSHOT.split("load-snapshot=")[1]
+    return cd.CHART_SITES[cd.MY_LAYOUT](symbol, snapshot) + "#" + symbol
 
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -74,7 +82,7 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
                 continue
             table = pd.DataFrame({
                 "Price": [s["price"] for s in signals],
-                "Symbol": [s["symbol"] for s in signals],
+                "Symbol": [chartink_link(s["symbol"]) for s in signals],
                 "Bias": [("🟢 " if s["bias"] == "Bullish" else "🔴 ") + s["bias"] for s in signals],
                 "Time": [datetime.fromtimestamp(s["time"] / 1000, dd.IST).strftime("%H:%M") for s in signals],
                 "Status": [s.get("status") or "seen" for s in signals],
@@ -89,8 +97,11 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
 
             st.dataframe(table, key=key, on_select=apply, selection_mode="single-row", hide_index=True,
                          width="stretch", height=min(35 * (len(table) + 1) + 3, 360),
-                         column_config={"Price": st.column_config.NumberColumn("Price", format="%.2f")})
-    st.caption("The Auto trader's signal log. Tap a column heading to sort by it. Tick a row to show its stock "
+                         column_config={"Price": st.column_config.NumberColumn("Price", format="%.2f"),
+                                        "Symbol": st.column_config.LinkColumn(
+                                            "Symbol", display_text=r"#(.+)$",
+                                            help="Opens the stock's Chartink chart with your indicators")})
+    st.caption("The Auto trader's signal log. Tap a stock name for its Chartink chart; tap a column heading to sort by it. Tick a row to show its stock "
                "below: CE for a bullish signal, PE for a bearish one.")
     picked = st.session_state.get(picked_key)
     return picked[1] if picked and picked[0] == day else None
