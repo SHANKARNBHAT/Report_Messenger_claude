@@ -17,6 +17,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import dhan_data as dd
+import option_paper as op
 
 CANDLE_UP, CANDLE_DOWN, SIGNAL_COLOR = "#1a9e6f", "#d64545", "#eda100"  # as the Auto trader chart
 CHART_DAYS = 2  # trading days of 15-minute candles on the small charts
@@ -234,11 +235,12 @@ def sma(closes: list[float], length: int) -> list[float | None]:
 
 
 def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_shown: int = CHART_DAYS,
-             closes: list[float] | None = None) -> None:
+             closes: list[float] | None = None, levels: list[tuple] | None = None, on_pick=None) -> None:
     """A small candle chart (HA, or the `normal` candles) of the last `days_shown` trading days, the
     column's width, with an amber star under each HA entry candle and the SMAS of `closes` (the normal
     candles' closes, one per HA candle, worked out over all of them so the lines start at the left edge).
-    Times are categories, so nights leave no gap."""
+    Times are categories, so nights leave no gap. `levels`: (price, label, colour, dash) lines (the paper
+    trades'); `on_pick`: called when a candle is tapped (its high, low or close: the dots, invisible)."""
     shown = normal or ha
     days = sorted({datetime.fromtimestamp(c["start"], dd.IST).date() for c in ha})[-days_shown:]
     keep = [k for k, c in enumerate(ha) if datetime.fromtimestamp(c["start"], dd.IST).date() in days]
@@ -265,6 +267,15 @@ def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_sh
             name="Entry", marker=dict(symbol="star-triangle-up", size=10, color=SIGNAL_COLOR,
                                       line=dict(width=1, color="white")),
             hovertemplate="Entry candle<br>%{x}<extra></extra>"))
+    if on_pick:  # tap targets: each candle's high, low and close, so a tap gives a price
+        for part in ("high", "low", "close"):
+            figure.add_trace(go.Scatter(
+                x=label, y=[shown[k][part] for k in keep], mode="markers", name=part.title(),
+                marker=dict(size=14, opacity=0.01, color="#888"),
+                hovertemplate=f"{part.title()} %{{y:,.2f}}<br>%{{x}}<extra>tap to set</extra>"))
+    for value, text, color, dash in levels or []:
+        figure.add_hline(y=value, line=dict(color=color, width=1.3, dash=dash),
+                         annotation_text=text, annotation_position="top left", annotation_font_size=10)
     day_starts = [n for n in range(len(keep)) if n == 0 or label[n][:6] != label[n - 1][:6]]
     every = max(1, len(keep) // 6)
     figure.update_layout(
@@ -276,11 +287,18 @@ def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_sh
         yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)", side="right"))
     for n in (day_starts[1:] if len(days) <= 5 else []):  # day lines only while they stay readable
         figure.add_vline(x=n - 0.5, line=dict(color="rgba(128,128,128,0.45)", width=1, dash="dot"))
-    st.plotly_chart(figure, width="stretch", key=key, config={"displayModeBar": False})
+    if on_pick:
+        figure.update_layout(hovermode="closest", clickmode="event+select")  # a tap picks one point
+        st.plotly_chart(figure, width="stretch", key=key, config={"displayModeBar": False},
+                        on_select=on_pick, selection_mode="points")
+    else:
+        st.plotly_chart(figure, width="stretch", key=key, config={"displayModeBar": False})
 
 
-def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: bool, minutes: int = 15) -> None:
-    """The CE and PE of one strike side by side: the chart and the last 12 HA candles."""
+def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: bool, minutes: int = 15,
+               paper: bool = False) -> None:
+    """The CE and PE of one strike side by side: the chart and the last 12 HA candles; with `paper`, the
+    paper trade form under each chart (option_paper.py), its levels and trades drawn on it."""
     cols = st.columns(2)
     for col, side in zip(cols, ("ce", "pe")):
         sid = row.get(f"{side}_id")
@@ -299,9 +317,16 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
             if not ha:
                 st.caption("No candles yet.")
                 continue
-            ha_chart(ha, key=f"{key}-{index}-{side}-{minutes}",
+            chart_key = f"{key}-{index}-{side}-{minutes}"
+            form_key = f"paper-{index}-{int(row['strike'])}-{side}"
+            ha_chart(ha, key=chart_key,
                      normal=[{"start": b[0], "open": b[1], "high": b[2], "low": b[3], "close": b[4]} for b in raw]
-                     if normal else None, days_shown=days_shown, closes=[b[4] for b in raw])
+                     if normal else None, days_shown=days_shown, closes=[b[4] for b in raw],
+                     levels=op.levels_on_chart(form_key, sid) if paper else None,
+                     on_pick=(lambda c=chart_key, f=form_key: op.pick_into(c, f)) if paper else None)
+            if paper:
+                op.order_form(index, underlying, row["strike"], side, sid, row.get(f"{side}_ltp"), ha,
+                              lot_size(index, underlying), form_key)
             last = ha[-12:]
             frame = pd.DataFrame({
                 "Time": [datetime.fromtimestamp(c["start"], dd.IST).strftime("%d %b %H:%M") for c in last],
@@ -315,7 +340,8 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
             st.caption("The newest candle (top) may still be forming.")
 
 
-def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, prefix: str) -> None:
+def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, prefix: str,
+                paper: bool = False) -> None:
     """The heading with the Heikin Ashi / normal switch, then the CE and PE charts at the day's opening
     ATM strike (when it differs from the ATM now) and at the ATM now. `df`: regular_strikes of the chain;
     `prefix` keeps the widget keys of each page apart."""
@@ -351,9 +377,10 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
         else:
             st.markdown(f"[⬇ Jump to Now: ATM {atm:,.0f}](#{prefix}-now)")
             st.markdown(f"##### At the open ({open_day}, {index} {open_price:,.2f}): ATM {open_atm:,.0f}")
-            leg_charts(index, underlying, df.loc[j], key=f"{prefix}-open", normal=normal, minutes=minutes)
+            leg_charts(index, underlying, df.loc[j], key=f"{prefix}-open", normal=normal, minutes=minutes,
+                       paper=paper)
 
     st.markdown(f'<div id="{prefix}-now"></div>', unsafe_allow_html=True)  # the jump link's target
     st.markdown(f"##### Now: ATM {atm:,.0f}")
     lot_costs(index, underlying, df.loc[i])
-    leg_charts(index, underlying, df.loc[i], key=f"{prefix}-now", normal=normal, minutes=minutes)
+    leg_charts(index, underlying, df.loc[i], key=f"{prefix}-now", normal=normal, minutes=minutes, paper=paper)
