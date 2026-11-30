@@ -420,7 +420,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 596.85,
+   "low": 596.5,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -461,7 +461,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 596.85,
+   "low": 596.5,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -548,7 +548,7 @@
    "time": 1796029847567,
    "status": "open",
    "passed": false,
-   "high": 2268.1,
+   "high": 2271.1,
    "low": 2256,
    "nifty": 1.21,
    "source": "Auto Daily",
@@ -874,8 +874,8 @@
   "30 Nov 10:45  CUMMINSIND 29DEC 4200 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
   "30 Nov 10:45  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)"
  ],
- "page_run": 1796031942764,
- "updated": 1796031942764,
+ "page_run": 1796032246246,
+ "updated": 1796032246246,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -896,10 +896,10 @@
  },
  "summary_day": "2026-11-27",
  "opt_checked": {
-  "NIFTY CE": 1796031942,
-  "NIFTY PE": 1796031942,
-  "BANKNIFTY CE": 1796031942,
-  "BANKNIFTY PE": 1796031942
+  "NIFTY CE": 1796032246,
+  "NIFTY PE": 1796032246,
+  "BANKNIFTY CE": 1796032246,
+  "BANKNIFTY PE": 1796032246
  },
  "alerted": {
   "dhan": "2026-11-30"
@@ -1083,7 +1083,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "Daily"
     ],
     "since": 1796012445.296,
     "checked": 1796016337,
@@ -1579,6 +1580,7 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
+     "4H",
      "Daily"
     ],
     "since": 1796024137.229,
@@ -1667,7 +1669,8 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796030737.257,
     "checked": 0,
@@ -1817,6 +1820,50 @@
     "since": 1796031942.764,
     "checked": 0,
     "status": "ATR 6 \u2264 100"
+   },
+   "INFY|CE": {
+    "symbol": "INFY",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796032246.246,
+    "checked": 0,
+    "status": "ATR 33 \u2264 100"
+   },
+   "GRASIM|CE": {
+    "symbol": "GRASIM",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796032246.246,
+    "checked": 0,
+    "status": "ATR 72 \u2264 100"
+   },
+   "MUTHOOTFIN|PE": {
+    "symbol": "MUTHOOTFIN",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796032246.246,
+    "checked": 0,
+    "status": "ATR 93 \u2264 100"
+   },
+   "WAAREEENER|PE": {
+    "symbol": "WAAREEENER",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796032246.246,
+    "checked": 0,
+    "status": "ATR 85 \u2264 100"
    }
   }
  },
