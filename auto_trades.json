@@ -23,7 +23,7 @@
    "time": 1795580440392,
    "status": "open",
    "passed": false,
-   "high": 1572,
+   "high": 1575,
    "low": 1416.3,
    "nifty": 1.66,
    "source": "Auto Daily",
@@ -823,7 +823,7 @@
    "time": 1796010937614,
    "status": "open",
    "passed": false,
-   "high": 1403.4,
+   "high": 1407.3,
    "low": 1397.7,
    "nifty": 0.78,
    "source": "Auto Weekly",
@@ -864,7 +864,7 @@
    "time": 1796010937614,
    "status": "open",
    "passed": false,
-   "high": 1403.4,
+   "high": 1407.3,
    "low": 1397.7,
    "nifty": 0.78,
    "source": "Auto Weekly",
@@ -905,7 +905,7 @@
    "time": 1796010937614,
    "status": "open",
    "passed": false,
-   "high": 1403.4,
+   "high": 1407.3,
    "low": 1397.7,
    "nifty": 0.78,
    "source": "Auto Weekly",
@@ -1139,10 +1139,154 @@
    "strike": 25850.0,
    "spot": 25857.4,
    "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+  },
+  {
+   "id": "1796011843452-4866",
+   "symbol": "LICHSGFIN",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 1000,
+   "entry": 609.9,
+   "sl": 591.0,
+   "tp": 628.2,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 9.15,
+    "step": 3.05
+   },
+   "style": "trail",
+   "system": "RSI Weekly",
+   "stop": 591.0,
+   "time": 1796011843452,
+   "status": "open",
+   "passed": false,
+   "high": 609.9,
+   "low": 609.9,
+   "nifty": 0.98,
+   "source": "Auto Weekly",
+   "timeframes": [
+    "WEEKLY"
+   ],
+   "strategies": [
+    "WEEKLY RSI BULLISH"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796011843452,
+    "price": 609.9
+   },
+   "protect": {
+    "atr": 19.56,
+    "cost": 0.44,
+    "since": 1796011843452
+   }
+  },
+  {
+   "id": "1796011843452-4867",
+   "symbol": "LICHSGFIN",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 1000,
+   "entry": 609.9,
+   "sl": 591.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "sma8",
+   "system": "RSI Weekly",
+   "stop": 591.0,
+   "time": 1796011843452,
+   "status": "open",
+   "passed": false,
+   "high": 609.9,
+   "low": 609.9,
+   "nifty": 0.98,
+   "source": "Auto Weekly",
+   "timeframes": [
+    "WEEKLY"
+   ],
+   "strategies": [
+    "WEEKLY RSI BULLISH"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796011843452,
+    "price": 609.9
+   },
+   "protect": {
+    "atr": 19.56,
+    "cost": 0.44,
+    "since": 1796011843452
+   }
+  },
+  {
+   "id": "1796011843452-4868",
+   "symbol": "LICHSGFIN",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 1000,
+   "entry": 609.9,
+   "sl": 591.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "sma20",
+   "system": "RSI Weekly",
+   "stop": 591.0,
+   "time": 1796011843452,
+   "status": "open",
+   "passed": false,
+   "high": 609.9,
+   "low": 609.9,
+   "nifty": 0.98,
+   "source": "Auto Weekly",
+   "timeframes": [
+    "WEEKLY"
+   ],
+   "strategies": [
+    "WEEKLY RSI BULLISH"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796011843452,
+    "price": 609.9
+   },
+   "protect": {
+    "atr": 19.56,
+    "cost": 0.44,
+    "since": 1796011843452
+   }
   }
  ],
- "seq": 4865,
+ "seq": 4868,
  "log": [
+  "30 Nov 09:40  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 09:40  OPT RSI: 0 entered, 2 triggers still watched",
+  "30 Nov 09:40  OPT RSI ALKEM|PE: Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.",
+  "30 Nov 09:40  LICHSGFIN: RSI Weekly BUY 1000 at 609.9, SL 591.0 (WEEKLY; trail, sma8, sma20)",
+  "30 Nov 09:40  BANKNIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:40  NIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:40  NIFTY 01DEC 25850 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:40  BANKNIFTY 29DEC 64000 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:40  SHREECEM 29DEC 25500 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  BANKNIFTY 29DEC 63900 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  NIFTY 01DEC 25850 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  AMBER 29DEC 6800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  INDIGO 29DEC 5550 PE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  KEI 29DEC 3800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  CUMMINSIND 29DEC 4200 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  SIEMENS 29DEC 3650 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
+  "30 Nov 09:40  FORCEMOT 29DEC 20750 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "30 Nov 09:36  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 09:36  OPT RSI: 0 entered, 2 triggers still watched",
   "30 Nov 09:36  HA CE/PE alert (15m candles ending 09:30, 40 of 40 checked): none",
@@ -1424,28 +1568,10 @@
   "24 Nov 15:15  NMDC: Expiry 3:15 PM at 67.4 (Hold \u00b7 trail)",
   "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 2H SMA 20 exit)",
   "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 trail)",
-  "24 Nov 15:15  JINDALSTEL: Expiry 3:15 PM at 1131.3 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  JINDALSTEL: Expiry 3:15 PM at 1131.3 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  JINDALSTEL: Expiry 3:15 PM at 1131.3 (Hold \u00b7 trail)",
-  "24 Nov 15:15  TORNTPHARM: Expiry 3:15 PM at 4763.7 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  TORNTPHARM: Expiry 3:15 PM at 4763.7 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  TORNTPHARM: Expiry 3:15 PM at 4763.7 (Hold \u00b7 trail)",
-  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 trail)",
-  "24 Nov 15:15  TORNTPHARM: Expiry 3:15 PM at 4763.7 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  TORNTPHARM: Expiry 3:15 PM at 4763.7 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  TORNTPHARM: Expiry 3:15 PM at 4763.7 (Hold \u00b7 trail)",
-  "24 Nov 15:15  TECHM: Expiry 3:15 PM at 1777.5 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  TECHM: Expiry 3:15 PM at 1777.5 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  TECHM: Expiry 3:15 PM at 1777.5 (Hold \u00b7 trail)",
-  "24 Nov 15:15  AUROPHARMA: Expiry 3:15 PM at 1796.5 (Hold \u00b7 trail)",
-  "24 Nov 15:15  ZYDUSLIFE: Expiry 3:15 PM at 1199.5 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  ZYDUSLIFE: Expiry 3:15 PM at 1199.5 (Hold \u00b7 2H SMA 8 exit)"
+  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 trail)"
  ],
- "page_run": 1796011588551,
- "updated": 1796011588551,
+ "page_run": 1796011843452,
+ "updated": 1796011843452,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1472,7 +1598,7 @@
   "BANKNIFTY PE": 1796011588
  },
  "alerted": {
-  "dhan": "2026-11-27"
+  "dhan": "2026-11-30"
  },
  "rsi_opt": {
   "day": "2026-11-30",
@@ -1621,6 +1747,17 @@
     "since": 1796011588.551,
     "checked": 0,
     "status": "ATR 7 \u2264 100"
+   },
+   "GODFRYPHLP|CE": {
+    "symbol": "GODFRYPHLP",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796011843.452,
+    "checked": 0,
+    "status": "ATR 53 \u2264 100"
    }
   }
  },
