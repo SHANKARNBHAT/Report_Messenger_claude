@@ -265,9 +265,10 @@ def order_form(index: str, underlying: dict, strike: float, side: str, security_
             error = save(rows, f"buy {contract} {kind.lower()} @ {price:.2f}")
             if error:
                 st.error(error)
-            else:
-                st.success(f"Paper {'bought' if kind == 'Market' else 'limit order placed:'} {contract} "
-                           f"{qty} qty @ {price:,.2f}.")
+            else:  # draw again so the chart shows the trade's lines; the note shows above the trades
+                st.session_state["paper-flash"] = (f"Paper {'bought' if kind == 'Market' else 'limit order placed:'} "
+                                                   f"{contract} {qty} qty @ {price:,.2f}.")
+                _rerun()
         def reset():
             for field, value in default_levels(ha, float(ltp)).items():
                 st.session_state[f"{form_key}-{field}"] = value
@@ -291,6 +292,8 @@ def when(ms) -> str:
 def positions_section() -> None:
     """Pending and open paper trades (checked now, with exit / cancel), then the closed ones and totals."""
     st.subheader("📝 Option paper trades")
+    if st.session_state.get("paper-flash"):
+        st.success(st.session_state.pop("paper-flash"))
     rows = trades()
     if not rows:
         st.caption("No paper trades yet: open the 📝 Paper trade box under a CE / PE chart above.")
