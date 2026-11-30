@@ -162436,5 +162436,81 @@
   "expiry": "2026-12-29",
   "strike": 5100.0,
   "why": "RSI 4H bearish \u2192 PE 15m HA solid green"
+ },
+ {
+  "id": "1796010300000-4843",
+  "symbol": "KEI 29DEC 3800 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 151.95,
+  "exit": 137.4,
+  "entry_time": 1796010300000,
+  "exit_time": 1796015940000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 137.4,
+  "tp": null,
+  "high": 158.7,
+  "low": 137.4,
+  "nifty": 0.83,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's open (RSI 47.5, SMA RSI 40.1) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 40.07,
+  "gross": -2546.25,
+  "charges": 105.06,
+  "net": -2651.31,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3800.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's open (RSI 47.5, SMA RSI 40.1) \u2192 CE"
+ },
+ {
+  "id": "1796011200000-4862",
+  "symbol": "BANKNIFTY 29DEC 63900 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1321.4,
+  "exit": 1287.1,
+  "entry_time": 1796011200000,
+  "exit_time": 1796015940000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 952.1,
+  "tp": null,
+  "high": 1406.4,
+  "low": 1230.0,
+  "nifty": 0.89,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1029.0,
+  "charges": 138.75,
+  "net": -1167.75,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63900.0
  }
 ]

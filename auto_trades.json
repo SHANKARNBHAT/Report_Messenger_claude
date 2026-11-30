@@ -506,7 +506,7 @@
    "passed": false,
    "high": 1462.65,
    "low": 860.25,
-   "ltp": 1379.9,
+   "ltp": 1385.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -527,7 +527,7 @@
    "strike": 20750.0,
    "spot": 20724.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 59.1, SMA RSI 58.4) \u2192 CE",
-   "checked": 1796015100
+   "checked": 1796016300
   },
   {
    "id": "1796010300000-4839",
@@ -550,7 +550,7 @@
    "passed": false,
    "high": 143.45,
    "low": 118.45,
-   "ltp": 130.0,
+   "ltp": 132.95,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +571,7 @@
    "strike": 3650.0,
    "spot": 3634.4,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 55.6, SMA RSI 52.0) \u2192 CE",
-   "checked": 1796015100
+   "checked": 1796016300
   },
   {
    "id": "1796010300000-4840",
@@ -594,7 +594,7 @@
    "passed": false,
    "high": 165.8,
    "low": 85.0,
-   "ltp": 131.7,
+   "ltp": 133.35,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -615,7 +615,7 @@
    "strike": 25800.0,
    "spot": 25819.35,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 57.5, SMA RSI 61.4) \u2192 CE",
-   "checked": 1796015100
+   "checked": 1796016300
   },
   {
    "id": "1796010300000-4841",
@@ -638,7 +638,7 @@
    "passed": false,
    "high": 180.0,
    "low": 153.45,
-   "ltp": 158.9,
+   "ltp": 163.5,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -659,51 +659,7 @@
    "strike": 4200.0,
    "spot": 4220.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 48.7) \u2192 CE",
-   "checked": 1796015100
-  },
-  {
-   "id": "1796010300000-4843",
-   "symbol": "KEI 29DEC 3800 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 175,
-   "entry": 151.95,
-   "sl": 137.4,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI X",
-   "stop": 137.4,
-   "time": 1796010300000,
-   "status": "open",
-   "passed": false,
-   "high": 158.7,
-   "low": 137.75,
-   "ltp": 138.45,
-   "nifty": 0.83,
-   "source": "Auto OPT RSI X 2H",
-   "timeframes": [
-    "2H"
-   ],
-   "frame": "2H",
-   "strategies": [
-    "2H SMA 14 cross bullish at the candle's open (RSI 47.5, SMA RSI 40.1) \u2192 CE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": 40.07,
-   "first_seen": null,
-   "leg": "KEI|CE",
-   "underlying": "KEI",
-   "instrument": "OPTSTK",
-   "security_id": 134673,
-   "expiry": "2026-12-29",
-   "strike": 3800.0,
-   "spot": 3773.9,
-   "why": "2H SMA 14 cross bullish at the candle's open (RSI 47.5, SMA RSI 40.1) \u2192 CE",
-   "checked": 1796015100
+   "checked": 1796016300
   },
   {
    "id": "1796010300000-4844",
@@ -726,7 +682,7 @@
    "passed": false,
    "high": 190.45,
    "low": 152.05,
-   "ltp": 177.6,
+   "ltp": 175.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -747,46 +703,7 @@
    "strike": 5550.0,
    "spot": 5568.6,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 50.9, SMA RSI 58.4) \u2192 PE",
-   "checked": 1796015100
-  },
-  {
-   "id": "1796011200000-4862",
-   "symbol": "BANKNIFTY 29DEC 63900 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 1321.4,
-   "sl": 952.1,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 1280.0,
-   "time": 1796011200000,
-   "status": "open",
-   "passed": false,
-   "high": 1406.4,
-   "low": 1230.0,
-   "ltp": 1311.5,
-   "nifty": 0.89,
-   "source": "Auto OPT ATM HA 15m",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE",
-   "underlying": "BANKNIFTY",
-   "security_id": 59953,
-   "expiry": "2026-12-29",
-   "strike": 63900.0
+   "checked": 1796016300
   },
   {
    "id": "1796011200000-4863",
@@ -803,13 +720,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 744.35,
+   "stop": 762.05,
    "time": 1796011200000,
    "status": "open",
    "passed": false,
-   "high": 850.0,
+   "high": 881.0,
    "low": 716.1,
-   "ltp": 848.8,
+   "ltp": 859.95,
    "nifty": 0.98,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -974,13 +891,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 875.75,
+   "stop": 921.5,
    "time": 1796013000000,
    "status": "open",
    "passed": false,
    "high": 1086.75,
    "low": 875.75,
-   "ltp": 990.0,
+   "ltp": 954.0,
    "nifty": 0.7,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1019,13 +936,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 1435.45,
+   "stop": 1559.3,
    "time": 1796013000000,
    "status": "open",
    "passed": false,
-   "high": 1969.95,
+   "high": 2348.15,
    "low": 1420.1,
-   "ltp": 1955.0,
+   "ltp": 2230.0,
    "nifty": 0.7,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1048,10 +965,61 @@
    "strike": 51000.0,
    "spot": 50780.0,
    "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+  },
+  {
+   "id": "1796015700000-4873",
+   "symbol": "POWERINDIA 29DEC 31500 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 25,
+   "entry": 1367.65,
+   "sl": 1285.15,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI",
+   "stop": 1285.15,
+   "time": 1796015700000,
+   "status": "open",
+   "passed": false,
+   "high": 1472.05,
+   "low": 1367.65,
+   "ltp": 1460.35,
+   "nifty": 0.93,
+   "source": "Auto OPT RSI 15m",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "RSI 2H bullish \u2192 CE 15m HA solid green"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796012445296,
+    "price": null
+   },
+   "leg": "POWERINDIA|CE",
+   "underlying": "POWERINDIA",
+   "instrument": "OPTSTK",
+   "security_id": 130059,
+   "expiry": "2026-12-29",
+   "strike": 31500.0,
+   "spot": 31615.0,
+   "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
   }
  ],
- "seq": 4872,
+ "seq": 4873,
  "log": [
+  "30 Nov 10:55  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 10:55  OPT RSI: 1 entered, 2 triggers still watched",
+  "30 Nov 10:55  POWERINDIA 29DEC 31500 CE: OPT RSI BUY 25 at 1367.65 (10:45, RSI 2H bullish \u2192 CE 15m HA solid green), SL 1285.15",
+  "30 Nov 10:55  HA CE/PE alert (15m/30m candles ending 10:45, 40 of 40 checked): POWERINDIA 29DEC 31500 CE 15m, PAGEIND 29DEC 31000 PE 30m, DIVISLAB 29DEC 11600 CE 15m, ALKEM 29DEC 5150 CE 15m, ALKEM 29DEC 5150 CE 30m",
+  "30 Nov 10:55  BANKNIFTY 29DEC 63900 CE: Trailing SL at 1287.1 (OPT ATM HA)",
+  "30 Nov 10:55  KEI 29DEC 3800 CE: SL at 137.4 (OPT RSI X)",
   "30 Nov 10:50  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 10:50  OPT RSI: 0 entered, 3 triggers still watched",
   "30 Nov 10:50  OPT RSI POWERINDIA|CE: Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP",
@@ -1345,16 +1313,10 @@
   "26 Nov 11:21  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "26 Nov 11:20  HDFCAMC: RSI BUY 300 at 2714.4, SL 2657.4 (2 HOUR; trail)",
   "26 Nov 11:11  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:11  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:01  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:01  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 10:51  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 10:51  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 10:45  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 10:45  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
+  "26 Nov 11:11  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
  ],
- "page_run": 1796016041511,
- "updated": 1796016041511,
+ "page_run": 1796016337569,
+ "updated": 1796016337569,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1375,10 +1337,10 @@
  },
  "summary_day": "2026-11-27",
  "opt_checked": {
-  "NIFTY CE": 1796015148,
-  "NIFTY PE": 1796015148,
-  "BANKNIFTY CE": 1796015148,
-  "BANKNIFTY PE": 1796015148
+  "NIFTY CE": 1796016337,
+  "NIFTY PE": 1796016337,
+  "BANKNIFTY CE": 1796016337,
+  "BANKNIFTY PE": 1796016337
  },
  "alerted": {
   "dhan": "2026-11-30"
@@ -1563,8 +1525,8 @@
      "2H"
     ],
     "since": 1796012445.296,
-    "checked": 1796015148,
-    "status": "watching"
+    "checked": 1796016337,
+    "status": "entered"
    },
    "LICI|CE": {
     "symbol": "LICI",
@@ -1653,7 +1615,7 @@
      "4H"
     ],
     "since": 1796013941.403,
-    "checked": 1796015148,
+    "checked": 1796016337,
     "status": "watching"
    },
    "MANAPPURAM|PE": {
@@ -1721,7 +1683,7 @@
      "2H"
     ],
     "since": 1796015148.992,
-    "checked": 1796015148,
+    "checked": 1796016337,
     "status": "watching"
    },
    "MAHABANK|CE": {
@@ -1756,6 +1718,17 @@
     "since": 1796016041.511,
     "checked": 0,
     "status": "ATR 9 \u2264 100"
+   },
+   "NYKAA|CE": {
+    "symbol": "NYKAA",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796016337.569,
+    "checked": 0,
+    "status": "ATR 10 \u2264 100"
    }
   }
  },
@@ -2214,7 +2187,48 @@
    "15m",
    "30m"
   ],
-  "checked": [],
-  "complete": false
+  "checked": [
+   "NIFTY",
+   "BANKNIFTY",
+   "POWERINDIA",
+   "PAGEIND",
+   "BOSCHLTD",
+   "FORCEMOT",
+   "SHREECEM",
+   "SOLARINDS",
+   "DIXON",
+   "MARUTI",
+   "DIVISLAB",
+   "AMBER",
+   "ULTRACEMCO",
+   "OFSS",
+   "POLYCAB",
+   "EICHERMOT",
+   "BAJAJ-AUTO",
+   "ABB",
+   "APOLLOHOSP",
+   "PERSISTENT",
+   "CUMMINSIND",
+   "GVT&D",
+   "INDIGO",
+   "KEI",
+   "KAYNES",
+   "MCX",
+   "LTM",
+   "BRITANNIA",
+   "HEROMOTOCO",
+   "ALKEM",
+   "TITAN",
+   "BSE",
+   "HAL",
+   "SIEMENS",
+   "ENRIN",
+   "TVSMOTOR",
+   "RADICO",
+   "TATAELXSI",
+   "M&M",
+   "APLAPOLLO"
+  ],
+  "complete": true
  }
 }
