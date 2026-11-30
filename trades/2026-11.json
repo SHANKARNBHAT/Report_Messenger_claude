@@ -162789,5 +162789,46 @@
   "expiry": "2026-12-29",
   "strike": 51000.0,
   "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796016600000-4874",
+  "symbol": "GVT&D 29DEC 4400 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 188.0,
+  "exit": 200.55,
+  "entry_time": 1796016600000,
+  "exit_time": 1796023320000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 179.05,
+  "tp": null,
+  "high": 212.65,
+  "low": 183.0,
+  "nifty": 0.93,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796015148992,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1568.75,
+  "charges": 105.64,
+  "net": 1463.11,
+  "underlying": "GVT&D",
+  "expiry": "2026-12-29",
+  "strike": 4400.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
