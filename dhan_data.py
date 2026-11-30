@@ -82,6 +82,10 @@ SHARED_REPO = os.environ.get("GITHUB_REPOSITORY") or "SHANKARNBHAT/Report_Messen
 SHARED_FILE = "dhan/token.json"
 SHARED_BRANCH = "auto-trader-data"
 ON_GITHUB = os.environ.get("GITHUB_ACTIONS") == "true"
+# After Dhan refuses to make a token ("Too many attempts", "2 minutes"), no new try for this long:
+# every page part (chain, charts) asking again only keeps Dhan's lock going.
+RENEW_PAUSE = 180
+_renew_failed: dict = {}  # {"at": epoch seconds, "message": str} of the last refused try
 
 
 def secret(name: str) -> str:
@@ -124,6 +128,13 @@ def new_token() -> str:
     client, pin, key = secret("DHAN_CLIENT_ID"), secret("DHAN_PIN"), secret("DHAN_TOTP_SECRET")
     if not (client and pin and key):
         raise DhanError("DHAN_CLIENT_ID, DHAN_PIN and DHAN_TOTP_SECRET are needed to make a token.")
+    wait = _renew_failed.get("at", 0) + RENEW_PAUSE - time.time()
+    if wait > 0:
+        shared = _shared_token()  # made elsewhere in the meantime?
+        if shared:
+            return shared
+        raise DhanError(f"{_renew_failed['message']} Next try in about {int(wait // 60) + 1} min "
+                        f"(the page waits, so as not to keep Dhan's lock on).")
     try:
         code = totp(key)
     except (ValueError, binascii.Error) as e:
@@ -142,18 +153,23 @@ def new_token() -> str:
     if reply.status_code != 200 or not token:
         detail = (data.get("message") or data.get("errorMessage") or data.get("remarks") or data) \
             if isinstance(data, dict) and data else reply.text[:200]
-        if "2 minutes" in str(detail):
+        _renew_failed.update(at=time.time(), message=f"Dhan refused a new token: {str(detail).rstrip('.')}.")
+        if "2 minutes" in str(detail) or "too many attempts" in str(detail).lower():
             # Made a moment ago somewhere else: that one is shared within a few seconds.
             for _ in range(4):
                 shared = _shared_token()
                 if shared:
                     return shared
                 time.sleep(3)
+            if "too many attempts" in str(detail).lower():
+                raise DhanError("Dhan is refusing new tokens for a while (Too many attempts: tokens were "
+                                "asked for too often). The page tries again in 3 minutes.")
             raise DhanError("The Dhan token was just renewed somewhere else (another copy of this app, "
                             "e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and "
                             "makes at most one every 2 minutes: refresh in 2 minutes.")
         raise DhanError(f"Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one "
                         f"token every 2 minutes): HTTP {reply.status_code} {detail}")
+    _renew_failed.clear()
     _token.clear()
     _token.update(token=token, expires=_expiry_epoch(data.get("expiryTime")))
     try:
