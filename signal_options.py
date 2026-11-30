@@ -58,6 +58,58 @@ def label(signal: dict) -> str:
             f"{SYSTEMS[signal['system']]} · {signal['bias']} @ {signal['price']:g}")
 
 
+def common_signals(shown: list[dict]) -> list[dict]:
+    """The stocks with a signal on two or more of 2H, 4H and Daily that day, those on all three first, then
+    the highest price: {symbol, frames: {tf: its first signal}, signal: the one of its highest timeframe}."""
+    by: dict[str, dict[str, dict]] = {}
+    for s in shown:  # by first seen time, so each timeframe keeps its first signal
+        by.setdefault(s["symbol"], {}).setdefault(SYSTEMS[s["system"]], s)
+    rows = []
+    for symbol, frames in by.items():
+        if len(frames) >= 2:
+            top = [frames[tf] for tf in SYSTEMS.values() if tf in frames][-1]
+            rows.append({"symbol": symbol, "frames": frames, "signal": top})
+    return sorted(rows, key=lambda r: (-len(r["frames"]), -r["signal"]["price"]))
+
+
+def show_common(common: list[dict], day: str, target_key: str, picked_key: str) -> None:
+    """The Common tab: a column per timeframe with the signal's bias and time; ticking a row shows its stock."""
+    if not common:
+        st.caption("No stock had a signal on two or more of 2H, 4H and Daily that day.")
+        return
+
+    def cell(signal: dict | None) -> str:
+        if not signal:
+            return ""
+        return (("🟢 " if signal["bias"] == "Bullish" else "🔴 ")
+                + datetime.fromtimestamp(signal["time"] / 1000, dd.IST).strftime("%H:%M"))
+
+    table = pd.DataFrame({
+        "Price": [r["signal"]["price"] for r in common],
+        "Symbol": [chartink_link(r["symbol"]) for r in common],
+        "On": [f"{len(r['frames'])} of {len(SYSTEMS)}" for r in common],
+        "Bias": [next(iter(b)) if len(b := {s["bias"] for s in r["frames"].values()}) == 1 else "Mixed"
+                 for r in common],
+        **{tf: [cell(r["frames"].get(tf)) for r in common] for tf in SYSTEMS.values()},
+    })
+    key = f"oc-signal-table-{day}-common"
+
+    def apply():
+        rows = st.session_state[key].selection.rows
+        if rows:
+            st.session_state[target_key] = common[rows[0]]["symbol"]
+            st.session_state[picked_key] = (day, common[rows[0]]["signal"])
+
+    st.dataframe(table, key=key, on_select=apply, selection_mode="single-row", hide_index=True,
+                 width="stretch", height=min(35 * (len(table) + 1) + 3, 360),
+                 column_config={"Price": st.column_config.NumberColumn("Price", format="%.2f"),
+                                "Symbol": st.column_config.LinkColumn(
+                                    "Symbol", display_text=r"#(.+)$",
+                                    help="Opens the stock's Chartink chart with your indicators")})
+    st.caption("Stocks with a signal on two or more timeframes, those on all three first. Each timeframe shows "
+               "its first signal's bias and time. Ticking a row shows the stock with its highest timeframe's signal.")
+
+
 def picker(listed: dict[str, dict], target_key: str) -> dict | None:
     """A day picker and that day's signals in a tab per timeframe (2H, 4H, Daily), each a table with the
     highest price first; ticking a row puts its stock in the selectbox of `target_key`. The signal last
@@ -73,7 +125,11 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
     shown = [s for s in days[day] if s["symbol"] in listed]
     st.markdown(f"**RSI signals ({len(shown)} on the high-ATR stocks)**, highest price first")
     picked_key = "oc-signal-picked"
-    tabs = st.tabs([f"{tf} ({sum(SYSTEMS[s['system']] == tf for s in shown)})" for tf in SYSTEMS.values()])
+    common = common_signals(shown)
+    tabs = st.tabs([f"{tf} ({sum(SYSTEMS[s['system']] == tf for s in shown)})" for tf in SYSTEMS.values()]
+                   + [f"Common ({len(common)})"])
+    with tabs[-1]:
+        show_common(common, day, target_key, picked_key)
     for tab, (system, tf) in zip(tabs, SYSTEMS.items()):
         signals = sorted((s for s in shown if s["system"] == system), key=lambda s: s["price"], reverse=True)
         with tab:
