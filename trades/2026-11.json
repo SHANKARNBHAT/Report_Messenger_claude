@@ -162395,5 +162395,46 @@
   "expiry": "2026-12-29",
   "strike": 4750.0,
   "why": "RSI 2H bullish \u2192 CE 30m Higher high"
+ },
+ {
+  "id": "1796013900000-4871",
+  "symbol": "ALKEM 29DEC 5100 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 121.25,
+  "exit": 105.5,
+  "entry_time": 1796013900000,
+  "exit_time": 1796015040000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 103.85,
+  "tp": null,
+  "high": 121.25,
+  "low": 105.5,
+  "nifty": 0.78,
+  "strategies": [
+   "RSI 4H bearish \u2192 PE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796010649629,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1968.75,
+  "charges": 79.19,
+  "net": -2047.94,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5100.0,
+  "why": "RSI 4H bearish \u2192 PE 15m HA solid green"
  }
 ]
