@@ -162590,5 +162590,42 @@
   "gross": -17100.0,
   "charges": 496.9,
   "net": -17596.9
+ },
+ {
+  "id": "1795677645751-4825",
+  "symbol": "HDFCAMC",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 300,
+  "entry": 2726.3,
+  "exit": 2657.4,
+  "entry_time": 1795677645751,
+  "exit_time": 1796019600000,
+  "reason": "Stop loss",
+  "source": "Auto 4H",
+  "timeframes": [
+   "4 HOUR"
+  ],
+  "system": "RSI 4H",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 2657.4,
+  "tp": 2808.1,
+  "high": 2753.2,
+  "low": 2657.4,
+  "nifty": 0.32,
+  "strategies": [
+   "4h RSI BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1795677645751,
+   "price": 2726.3
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -20670.0,
+  "charges": 497.04,
+  "net": -21167.04
  }
 ]
