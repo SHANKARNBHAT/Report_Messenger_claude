@@ -162553,5 +162553,42 @@
   "expiry": "2026-12-29",
   "strike": 21500.0,
   "why": "RSI 2H/4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1795672236308-4823",
+  "symbol": "HDFCAMC",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 300,
+  "entry": 2714.4,
+  "exit": 2657.4,
+  "entry_time": 1795672236308,
+  "exit_time": 1796019600000,
+  "reason": "Stop loss",
+  "source": "Auto 2H",
+  "timeframes": [
+   "2 HOUR"
+  ],
+  "system": "RSI",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 2657.4,
+  "tp": 2795.85,
+  "high": 2752.9,
+  "low": 2657.4,
+  "nifty": 0.38,
+  "strategies": [
+   "2H RSI Bullish Strategy"
+  ],
+  "first_seen": {
+   "time": 1795672236308,
+   "price": 2714.4
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -17100.0,
+  "charges": 496.9,
+  "net": -17596.9
  }
 ]
