@@ -2,7 +2,7 @@
 Option chain page: the NIFTY, BANKNIFTY or an F&O stock (daily ATR above ₹100, opt_ha_alert.MIN_ATR)'s option chain from Dhan (dhan_data.py), the ATM strike and
 5 strikes each side of it, with OI, volume, IV and premium changes; and below it the ATM call and put
 on 15-minute to 4-hour candles, flagging the planned strategy's entry candle (the first
-solid green HA candle, no lower wick, after a red one). At the top, a picker of the recent RSI 2H / 4H
+solid green HA candle, no lower wick, after a red one). At the top, a table of the recent RSI 2H / 4H / Daily
 signals (signal_options.py) switches the index / stock to the signal's.
 
 Needs DHAN_CLIENT_ID and DHAN_PIN + DHAN_TOTP_SECRET (or DHAN_ACCESS_TOKEN) in the Streamlit secrets.
@@ -96,7 +96,7 @@ if signal and signal["symbol"] == index:
     st.info(f"**{index}**: RSI {signal_options.SYSTEMS[signal['system']]} {signal['bias'].lower()} signal at "
             f"{datetime.fromtimestamp(signal['time'] / 1000, dd.IST):%d %b %H:%M} @ {signal['price']:g} "
             f"({signal.get('status') or 'seen'}): its side is the **{'CE' if bullish else 'PE'}**. Set the CE / PE "
-            "charts below to 2 hour or 4 hour to see the signal's timeframe.")
+            "charts below to 2 hour or 4 hour to see the signal's timeframe (4 hour is the longest).")
 # The chosen index / stock's chart on Chartink, with the dashboard's indicator snapshot or plain.
 _chartink = "https://chartink.com/stocks-new?symbol=" + quote(index, safe="")
 st.markdown(f"📈 **{index}** chart on Chartink: [my indicators]({_chartink}&load-snapshot={CHARTINK_SNAPSHOT})"
