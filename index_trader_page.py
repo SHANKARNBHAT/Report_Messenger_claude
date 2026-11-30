@@ -43,8 +43,8 @@ def option_charts(name: str) -> None:
         return
     underlying = dd.INDICES[name]
     try:
-        expiry = oc.load_expiries(underlying)[0]
-        price, rows, at = oc.load_chain(underlying, expiry)
+        expiry = oc.fetch(oc.load_expiries, underlying)[0]
+        price, rows, at = oc.fetch(oc.load_chain, underlying, expiry)
     except (dd.DhanError, IndexError) as e:
         st.caption(f"No {name} option chain from Dhan: {e}")
         return

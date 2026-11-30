@@ -73,7 +73,7 @@ def lot_costs(index: str, underlying: dict, row: pd.Series) -> None:
         need = None
         if sid:
             try:
-                reply = load_margin(int(sid), lot, float(ltp))
+                reply = fetch(load_margin, int(sid), lot, float(ltp))
                 need = reply.get("totalMargin") or reply.get("total_margin")
                 need = float(need) if need is not None else None
             except (dd.DhanError, TypeError, ValueError) as e:
@@ -115,6 +115,30 @@ def resample(bars: list[tuple], minutes: int) -> list[tuple]:
             c = out[-1]
             c[2], c[3], c[4], c[5] = max(c[2], high), min(c[3], low), close, c[5] + volume
     return [tuple(c) for c in out]
+
+
+# The last data each loader got from Dhan, kept while the app runs: when Dhan does not answer (token being
+# renewed, "Too many attempts"...), the charts and tables show it with its time instead of an error.
+_LAST: dict = {}
+
+
+def fetch(loader, *args):
+    """loader(*args), remembered; if Dhan fails, the last answer for the same arguments with a note saying
+    how old it is. Raises only if there never was one."""
+    key = (getattr(loader, "__qualname__", repr(loader)), repr(args))
+    try:
+        value = loader(*args)
+    except dd.DhanError as e:
+        if key not in _LAST:
+            raise
+        value, at = _LAST[key]
+        age = max(0, int((datetime.now(dd.IST) - at).total_seconds() // 60))
+        reason = str(e).split(":")[0].split(" (")[0][:90]
+        st.caption(f"⏳ Data as of {at:%H:%M:%S} ({'under a minute' if age < 1 else f'{age} min'} old): "
+                   f"Dhan is not answering right now ({reason.rstrip(')')}). It updates by itself when Dhan is back.")
+        return value
+    _LAST[key] = (value, datetime.now(dd.IST))
+    return value
 
 
 def connected() -> bool:
@@ -227,7 +251,7 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
                 continue
             try:
                 ask, days_shown = LEG_TIMEFRAMES[minutes]
-                raw = resample(load_candles(int(sid), underlying["instrument"], ask), minutes)
+                raw = resample(fetch(load_candles, int(sid), underlying["instrument"], ask), minutes)
                 ha = dd.heikin_ashi(raw)
             except dd.DhanError as e:
                 st.error(str(e))
@@ -272,7 +296,7 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
     # First the day's opening (BOD) ATM strike: where the ATM was at the first candle, e.g. 25350
     # when the day ended at 25800; shown only when it differs from the ATM now. Then the ATM now.
     try:
-        opened = load_day_open(underlying)
+        opened = fetch(load_day_open, underlying)
     except dd.DhanError as e:
         opened = None
         st.caption(f"Opening ATM not available: {e}")
