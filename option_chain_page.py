@@ -60,7 +60,8 @@ def load_underlyings(min_atr: float) -> tuple[dict[str, dict], str | None]:
     picked = frame[frame["atr_14"] > min_atr].dropna(subset=["dhan_id"]).sort_values("atr_14", ascending=False)
     for row in picked.itertuples():
         out[row.symbol] = {**dd.stock(row.symbol, row.dhan_id, row.step),
-                           "label": f"{row.symbol} · ATR ₹{row.atr_14:,.0f}"}
+                           "label": f"{row.symbol} · ATR ₹{row.atr_14:,.0f}",
+                           "lot": int(row.lot_size) if pd.notna(row.lot_size) and row.lot_size else None}
     return out, None
 
 
@@ -134,11 +135,24 @@ CANDLE_UP, CANDLE_DOWN = oc.CANDLE_UP, oc.CANDLE_DOWN
 
 # The day chart's candles: minutes -> calendar days of bars; 2 and 4 hours are made from 15-minute ones and
 # show several days (the shorter ones only the latest day). Enough days for the SMA 50 to cover the chart.
-DAY_TIMEFRAMES = {1: 5, 5: 5, 15: 5, 120: 35, 240: 70}
+# 1440: daily candles (Dhan's historical data, with today's made from its 15-minute ones).
+DAY_TIMEFRAMES = {1: 5, 5: 5, 15: 5, 120: 35, 240: 70, 1440: 200}
 
 
 @st.cache_data(ttl=60, show_spinner=False)
 def load_underlying_bars(name: str, minutes: int) -> list[tuple]:
+    u = UNDERLYINGS[name]
+    if minutes == 1440:
+        bars = dd.daily_candles(u["id"], days=DAY_TIMEFRAMES[1440],
+                                instrument="INDEX" if u["segment"] == "IDX_I" else "EQUITY", segment=u["segment"])
+        today = datetime.now(dd.IST).date()
+        if not bars or datetime.fromtimestamp(bars[-1][0], dd.IST).date() < today:
+            intraday = [b for b in dd.underlying_candles(u, minutes=15, days=1)
+                        if datetime.fromtimestamp(b[0], dd.IST).date() == today]
+            if intraday:  # today's candle so far
+                bars = bars + [(intraday[0][0], intraday[0][1], max(b[2] for b in intraday),
+                                min(b[3] for b in intraday), intraday[-1][4], sum(b[5] or 0 for b in intraday))]
+        return bars
     if minutes > 15:
         return oc.resample(dd.underlying_candles(UNDERLYINGS[name], minutes=15, days=DAY_TIMEFRAMES[minutes]), minutes)
     return dd.underlying_candles(UNDERLYINGS[name], minutes=minutes, days=5)
@@ -169,7 +183,7 @@ def day_chart(resistance: float | None, support: float | None) -> None:
     span = f"{first:%d %b} to " if many else ""
     head[0].markdown(f"**{index} · {span}{day:%a %d %b}** · open {bars[0][1]:,.2f}"
                      f" · high {max(b[2] for b in bars):,.2f} · low {min(b[3] for b in bars):,.2f}")
-    times = [datetime.fromtimestamp(b[0], dd.IST).strftime("%d %b %H:%M") if many
+    times = [datetime.fromtimestamp(b[0], dd.IST).strftime("%d %b" if minutes == 1440 else "%d %b %H:%M") if many
              else datetime.fromtimestamp(b[0], dd.IST).replace(tzinfo=None) for b in bars]
     figure = go.Figure(go.Candlestick(
         x=times, open=[b[1] for b in bars], high=[b[2] for b in bars], low=[b[3] for b in bars],
