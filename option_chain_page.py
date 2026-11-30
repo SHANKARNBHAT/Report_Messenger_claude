@@ -133,8 +133,8 @@ CANDLE_UP, CANDLE_DOWN = oc.CANDLE_UP, oc.CANDLE_DOWN
 
 
 # The day chart's candles: minutes -> calendar days of bars; 2 and 4 hours are made from 15-minute ones and
-# show several days (the shorter ones only the latest day).
-DAY_TIMEFRAMES = {1: 5, 5: 5, 15: 5, 120: 25, 240: 45}
+# show several days (the shorter ones only the latest day). Enough days for the SMA 50 to cover the chart.
+DAY_TIMEFRAMES = {1: 5, 5: 5, 15: 5, 120: 35, 240: 70}
 
 
 @st.cache_data(ttl=60, show_spinner=False)
@@ -146,7 +146,7 @@ def load_underlying_bars(name: str, minutes: int) -> list[tuple]:
 
 def day_chart(resistance: float | None, support: float | None) -> None:
     """The index or stock's latest trading day in normal candles (Dhan), with the max call OI
-    (resistance) and max put OI (support) strikes as lines."""
+    (resistance) and max put OI (support) strikes as lines, and the SMA 8, 14 and 50 of the close."""
     head = st.columns([3, 2])
     minutes = head[1].segmented_control("Candles", list(DAY_TIMEFRAMES), default=5, format_func=oc.tf_label,
                                         key="oc-day-minutes") or 5
@@ -160,7 +160,11 @@ def day_chart(resistance: float | None, support: float | None) -> None:
         return
     day = datetime.fromtimestamp(bars[-1][0], dd.IST).date()
     many = minutes > 15  # 2 and 4 hours: the last 40 candles, over several days
-    bars = bars[-40:] if many else [b for b in bars if datetime.fromtimestamp(b[0], dd.IST).date() == day]
+    # The SMAs are worked out over all the bars loaded, so the lines start at the chart's left edge.
+    smas = {length: oc.sma([b[4] for b in bars], length) for length in oc.SMAS}
+    keep = (list(range(len(bars)))[-40:] if many
+            else [k for k, b in enumerate(bars) if datetime.fromtimestamp(b[0], dd.IST).date() == day])
+    bars = [bars[k] for k in keep]
     first = datetime.fromtimestamp(bars[0][0], dd.IST).date()
     span = f"{first:%d %b} to " if many else ""
     head[0].markdown(f"**{index} · {span}{day:%a %d %b}** · open {bars[0][1]:,.2f}"
@@ -172,6 +176,10 @@ def day_chart(resistance: float | None, support: float | None) -> None:
         close=[b[4] for b in bars], name=index,
         increasing=dict(line=dict(color=CANDLE_UP, width=1), fillcolor=CANDLE_UP),
         decreasing=dict(line=dict(color=CANDLE_DOWN, width=1), fillcolor=CANDLE_DOWN)))
+    for length, color in oc.SMAS.items():
+        figure.add_trace(go.Scatter(
+            x=times, y=[smas[length][k] for k in keep], mode="lines", name=f"SMA {length}",
+            line=dict(color=color, width=1.3), hovertemplate=f"SMA {length} %{{y:,.2f}}<extra></extra>"))
     low, high = min(b[3] for b in bars), max(b[2] for b in bars)
     for level, label, color in ((resistance, "Max call OI", CANDLE_DOWN), (support, "Max put OI", CANDLE_UP)):
         # Only a level near the day's range: a far one would squash the candles.
@@ -183,6 +191,7 @@ def day_chart(resistance: float | None, support: float | None) -> None:
                                     **({"type": "category", "nticks": 8} if many else {"tickformat": "%H:%M"})),
                          yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)", side="right"))
     st.plotly_chart(figure, width="stretch", key=f"oc-day-{index}-{minutes}", config={"displayModeBar": False})
+    st.caption("Lines: SMA 8 (blue), SMA 14 (pink) and SMA 50 (brown) of the close.")
 
 
 @st.fragment(run_every=15 if auto else None)
