@@ -162354,5 +162354,46 @@
   "expiry": "2026-12-29",
   "strike": 64000.0,
   "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+ },
+ {
+  "id": "1796013900000-4872",
+  "symbol": "RADICO 29DEC 4750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 168.0,
+  "exit": 159.75,
+  "entry_time": 1796013900000,
+  "exit_time": 1796014860000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 30m",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 132.3,
+  "tp": null,
+  "high": 171.25,
+  "low": 159.75,
+  "nifty": 0.78,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 30m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796013049663,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1237.5,
+  "charges": 104.28,
+  "net": -1341.78,
+  "underlying": "RADICO",
+  "expiry": "2026-12-29",
+  "strike": 4750.0,
+  "why": "RSI 2H bullish \u2192 CE 30m Higher high"
  }
 ]
