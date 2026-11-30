@@ -120,7 +120,8 @@ AROUND = 5  # strikes shown each side of the ATM one
 
 top = st.columns([3, 1, 1])
 expiry = top[0].selectbox("Expiry", expiries, index=0, key=f"oc-expiry-{index}")
-auto = top[1].toggle("Auto refresh", value=False, key="oc-auto", help="Every 15 seconds")
+auto = top[1].toggle("Auto refresh", value=True, key="oc-auto",
+                     help="Every 15 seconds: the chain, the stock chart and the CE / PE charts")
 if top[2].button("↻ Refresh", width="stretch"):
     wait = dd.renew_wait()
     if wait:  # Dhan is refusing tokens: asking again would only keep its lock on
