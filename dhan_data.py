@@ -123,6 +123,11 @@ def _expiry_epoch(text: str | None) -> float:
         return time.time() + 23 * 3600
 
 
+def renew_wait() -> int:
+    """Seconds until a new token may be asked for again after Dhan refused one (0: no wait)."""
+    return max(0, int(_renew_failed.get("at", 0) + RENEW_PAUSE - time.time())) if _renew_failed else 0
+
+
 def new_token() -> str:
     """Make a fresh access token with the client id, PIN and the current TOTP code, and cache it."""
     client, pin, key = secret("DHAN_CLIENT_ID"), secret("DHAN_PIN"), secret("DHAN_TOTP_SECRET")

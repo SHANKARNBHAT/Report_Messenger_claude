@@ -122,8 +122,13 @@ top = st.columns([3, 1, 1])
 expiry = top[0].selectbox("Expiry", expiries, index=0, key=f"oc-expiry-{index}")
 auto = top[1].toggle("Auto refresh", value=False, key="oc-auto", help="Every 15 seconds")
 if top[2].button("↻ Refresh", width="stretch"):
-    load_chain.clear()
-    oc.load_candles.clear()
+    wait = dd.renew_wait()
+    if wait:  # Dhan is refusing tokens: asking again would only keep its lock on
+        st.info(f"⏳ Dhan is busy right now: the page keeps showing the last data (see the \"Data as of\" "
+                f"times). Please wait about {wait // 60 + 1} min for the data to refresh.")
+    else:
+        load_chain.clear()
+        oc.load_candles.clear()
 
 
 def fmt_lakh(v):

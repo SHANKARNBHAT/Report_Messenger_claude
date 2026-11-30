@@ -171,8 +171,11 @@ def fetch(loader, *args):
         old = "under a minute" if age < 1 else f"{age} min" if age < 120 else f"{age // 60} h"
         reason = str(e).split(":")[0].split(" (")[0][:90]
         when = f"{at:%H:%M:%S}" if at.date() == datetime.now(dd.IST).date() else f"{at:%d %b %H:%M}"
+        wait = dd.renew_wait()
         st.caption(f"⏳ Data as of {when} ({old} old): "
-                   f"Dhan is not answering right now ({reason.rstrip(')')}). It updates by itself when Dhan is back.")
+                   f"Dhan is not answering right now ({reason.rstrip(')')}). "
+                   + (f"Please wait about {wait // 60 + 1} min for the data to refresh." if wait
+                      else "It updates by itself when Dhan is back."))
         return value
     _remember(key, value)
     return value
