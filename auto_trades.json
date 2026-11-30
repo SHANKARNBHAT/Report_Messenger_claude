@@ -596,7 +596,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 599.95,
+   "low": 599.8,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -637,7 +637,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 599.95,
+   "low": 599.8,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -678,7 +678,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 599.95,
+   "low": 599.8,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -942,7 +942,7 @@
    "passed": false,
    "high": 364.3,
    "low": 337.85,
-   "ltp": 346.4,
+   "ltp": 354.45,
    "nifty": 0.99,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -963,7 +963,7 @@
    "strike": 12700.0,
    "spot": 12750.0,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 58.6, SMA RSI 60.9) \u2192 CE",
-   "checked": 1796022600
+   "checked": 1796022900
   },
   {
    "id": "1796017500000-4879",
@@ -986,7 +986,7 @@
    "passed": false,
    "high": 104.75,
    "low": 93.95,
-   "ltp": 101.0,
+   "ltp": 100.6,
    "nifty": 0.98,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -1007,7 +1007,7 @@
    "strike": 3500.0,
    "spot": 3487.2,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 57.2, SMA RSI 59.7) \u2192 CE",
-   "checked": 1796022600
+   "checked": 1796022900
   },
   {
    "id": "1796022000000-4881",
@@ -1024,13 +1024,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 235.55,
+   "stop": 256.75,
    "time": 1796022000000,
    "status": "open",
    "passed": false,
    "high": 298.55,
    "low": 272.6,
-   "ltp": 293.7,
+   "ltp": 292.3,
    "nifty": 1.09,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1053,10 +1053,69 @@
    "strike": 7200.0,
    "spot": 7230.5,
    "why": "RSI Daily bullish \u2192 CE 15m Higher high"
+  },
+  {
+   "id": "1796022941333-4882",
+   "symbol": "ASIANPAINT",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 250,
+   "entry": 2598.5,
+   "sl": 2540.5,
+   "tp": 2676.45,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 39.0,
+    "step": 13.0
+   },
+   "style": "trail",
+   "system": "RSI Daily",
+   "stop": 2540.5,
+   "time": 1796022941333,
+   "status": "open",
+   "passed": false,
+   "high": 2598.5,
+   "low": 2598.5,
+   "nifty": 1.22,
+   "source": "Auto Daily",
+   "timeframes": [
+    "DAILY"
+   ],
+   "strategies": [
+    "DAILY RSI  BULLISH STRATEGY"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796022941333,
+    "price": 2598.5
+   },
+   "protect": {
+    "atr": 71.77,
+    "cost": 1.7,
+    "since": 1796022941333
+   }
   }
  ],
- "seq": 4881,
+ "seq": 4882,
  "log": [
+  "30 Nov 12:45  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 12:45  OPT RSI: 0 entered, 1 triggers still watched",
+  "30 Nov 12:45  OPT RSI PAGEIND|PE: Dhan refused the access token (expired? it lasts 24 hours): Invalid Token",
+  "30 Nov 12:45  ASIANPAINT: RSI Daily BUY 250 at 2598.5, SL 2540.5 (DAILY; trail)",
+  "30 Nov 12:45  HA CE/PE alert (15m/30m candles ending 12:45, 21 of 40 checked): PAGEIND 29DEC 31000 CE 30m, DIVISLAB 29DEC 11700 CE 15m, APOLLOHOSP 29DEC 9100 PE 15m, PERSISTENT 29DEC 6200 PE 15m, PERSISTENT 29DEC 6200 PE 30m",
+  "30 Nov 12:45  HA CE/PE alert: GVT&D: Dhan refused the access token (expired? it lasts 24 hours): Invalid Token",
+  "30 Nov 12:45  SHREECEM 29DEC 26000 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  RADICO 29DEC 4700 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  BANKNIFTY 29DEC 63900 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  GVT&D 29DEC 4400 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  POWERINDIA 29DEC 31500 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  INDIGO 29DEC 5550 PE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  SIEMENS 29DEC 3650 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
+  "30 Nov 12:45  FORCEMOT 29DEC 20750 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
   "30 Nov 12:40  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 12:40  OPT RSI: 0 entered, 1 triggers still watched",
   "30 Nov 12:40  BOSCHLTD 29DEC 51000 CE: Trailing SL at 3229.45 (OPT RSI)",
@@ -1341,25 +1400,10 @@
   "30 Nov 09:40  SHREECEM 29DEC 25500 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "30 Nov 09:40  BANKNIFTY 29DEC 63900 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "30 Nov 09:40  NIFTY 01DEC 25850 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:40  AMBER 29DEC 6800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:40  INDIGO 29DEC 5550 PE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:40  KEI 29DEC 3800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:40  CUMMINSIND 29DEC 4200 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:40  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:40  SIEMENS 29DEC 3650 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:40  FORCEMOT 29DEC 20750 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 09:36  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 09:36  OPT RSI: 0 entered, 2 triggers still watched",
-  "30 Nov 09:36  HA CE/PE alert (15m candles ending 09:30, 40 of 40 checked): none",
-  "30 Nov 09:36  TVSMOTOR 29DEC 4550 CE: TSL after target at 168.25 (OPT RSI X)",
-  "30 Nov 09:30  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 09:30  OPT RSI: 3 entered, 2 triggers still watched",
-  "30 Nov 09:30  NIFTY 01DEC 25850 CE: OPT RSI BUY 65 at 113.55 (09:30, RSI 2H bullish \u2192 CE 15m HA solid green), SL 55.95",
-  "30 Nov 09:30  BANKNIFTY 29DEC 64000 CE: OPT RSI BUY 30 at 1267.55 (09:30, RSI 2H bullish \u2192 CE 15m HA solid green), SL 910.0",
-  "30 Nov 09:30  SHREECEM 29DEC 25500 CE: OPT RSI BUY 25 at 840.85 (09:30, RSI 2H bullish \u2192 CE 15m HA solid green), SL 530.0"
+  "30 Nov 09:40  AMBER 29DEC 6800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)"
  ],
- "page_run": 1796022644640,
- "updated": 1796022644640,
+ "page_run": 1796022941333,
+ "updated": 1796022941333,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1380,10 +1424,10 @@
  },
  "summary_day": "2026-11-27",
  "opt_checked": {
-  "NIFTY CE": 1796022644,
-  "NIFTY PE": 1796022644,
-  "BANKNIFTY CE": 1796022644,
-  "BANKNIFTY PE": 1796022644
+  "NIFTY CE": 1796022941,
+  "NIFTY PE": 1796022941,
+  "BANKNIFTY CE": 1796022941,
+  "BANKNIFTY PE": 1796022941
  },
  "alerted": {
   "dhan": "2026-11-30"
@@ -1591,7 +1635,8 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796013049.663,
     "checked": 0,
@@ -1940,6 +1985,7 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
+     "2H",
      "4H"
     ],
     "since": 1796020840.101,
@@ -2566,9 +2612,10 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796022000,
+  "end": 1796022900,
   "frames": [
-   "15m"
+   "15m",
+   "30m"
   ],
   "checked": [
    "NIFTY",
@@ -2591,27 +2638,8 @@
    "ABB",
    "APOLLOHOSP",
    "PERSISTENT",
-   "CUMMINSIND",
-   "GVT&D",
-   "INDIGO",
-   "KEI",
-   "KAYNES",
-   "MCX",
-   "LTM",
-   "BRITANNIA",
-   "HEROMOTOCO",
-   "ALKEM",
-   "TITAN",
-   "BSE",
-   "HAL",
-   "SIEMENS",
-   "ENRIN",
-   "TVSMOTOR",
-   "RADICO",
-   "TATAELXSI",
-   "M&M",
-   "APLAPOLLO"
+   "CUMMINSIND"
   ],
-  "complete": true
+  "complete": false
  }
 }
