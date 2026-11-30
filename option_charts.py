@@ -7,6 +7,8 @@ page (index_trader_page.py).
 
 from __future__ import annotations
 
+import hashlib
+import pickle
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
@@ -117,9 +119,41 @@ def resample(bars: list[tuple], minutes: int) -> list[tuple]:
     return [tuple(c) for c in out]
 
 
-# The last data each loader got from Dhan, kept while the app runs: when Dhan does not answer (token being
-# renewed, "Too many attempts"...), the charts and tables show it with its time instead of an error.
+# The last data each loader got from Dhan: when Dhan does not answer (token being renewed, "Too many
+# attempts"...), the charts and tables show it, however old, with its time instead of an error. Kept in
+# memory and in files (LAST_DIR), so it is there after the app restarts too.
 _LAST: dict = {}
+LAST_DIR = Path(__file__).with_name(".dhan_last")
+SAVE_EVERY = 60  # seconds between saving one loader's data to its file
+
+
+def _last_file(key: tuple) -> Path:
+    return LAST_DIR / (hashlib.sha1(repr(key).encode()).hexdigest() + ".pkl")
+
+
+def _remember(key: tuple, value) -> None:
+    now = datetime.now(dd.IST)
+    saved = _LAST.get(key, (None, None, None))[2]
+    _LAST[key] = (value, now, saved)
+    if saved is None or (now - saved).total_seconds() >= SAVE_EVERY:
+        try:
+            LAST_DIR.mkdir(exist_ok=True)
+            _last_file(key).write_bytes(pickle.dumps((value, now)))
+            _LAST[key] = (value, now, now)
+        except (OSError, pickle.PicklingError):
+            pass
+
+
+def _recall(key: tuple):
+    """(value, time) last got for `key`: from memory, else its file; None if never."""
+    if key in _LAST:
+        return _LAST[key][:2]
+    try:
+        value, at = pickle.loads(_last_file(key).read_bytes())
+    except (OSError, pickle.UnpicklingError, EOFError, ValueError, TypeError):
+        return None
+    _LAST[key] = (value, at, at)
+    return value, at
 
 
 def fetch(loader, *args):
@@ -129,15 +163,18 @@ def fetch(loader, *args):
     try:
         value = loader(*args)
     except dd.DhanError as e:
-        if key not in _LAST:
+        last = _recall(key)
+        if last is None:
             raise
-        value, at = _LAST[key]
+        value, at = last
         age = max(0, int((datetime.now(dd.IST) - at).total_seconds() // 60))
+        old = "under a minute" if age < 1 else f"{age} min" if age < 120 else f"{age // 60} h"
         reason = str(e).split(":")[0].split(" (")[0][:90]
-        st.caption(f"⏳ Data as of {at:%H:%M:%S} ({'under a minute' if age < 1 else f'{age} min'} old): "
+        when = f"{at:%H:%M:%S}" if at.date() == datetime.now(dd.IST).date() else f"{at:%d %b %H:%M}"
+        st.caption(f"⏳ Data as of {when} ({old} old): "
                    f"Dhan is not answering right now ({reason.rstrip(')')}). It updates by itself when Dhan is back.")
         return value
-    _LAST[key] = (value, datetime.now(dd.IST))
+    _remember(key, value)
     return value
 
 
