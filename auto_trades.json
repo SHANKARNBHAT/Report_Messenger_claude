@@ -802,132 +802,6 @@
    }
   },
   {
-   "id": "1796010937614-4858",
-   "symbol": "AXISBANK",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 625,
-   "entry": 1397.7,
-   "sl": 1376.75,
-   "tp": 1439.65,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 20.95,
-    "step": 7.0
-   },
-   "style": "trail",
-   "system": "RSI Weekly",
-   "stop": 1376.75,
-   "time": 1796010937614,
-   "status": "open",
-   "passed": false,
-   "high": 1407.3,
-   "low": 1397.7,
-   "nifty": 0.78,
-   "source": "Auto Weekly",
-   "timeframes": [
-    "WEEKLY"
-   ],
-   "strategies": [
-    "WEEKLY RSI BULLISH"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796010937614,
-    "price": 1397.7
-   },
-   "protect": {
-    "atr": 40.71,
-    "cost": 0.91,
-    "since": 1796010937614
-   }
-  },
-  {
-   "id": "1796010937614-4859",
-   "symbol": "AXISBANK",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 625,
-   "entry": 1397.7,
-   "sl": 1376.75,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "sma8",
-   "system": "RSI Weekly",
-   "stop": 1376.75,
-   "time": 1796010937614,
-   "status": "open",
-   "passed": false,
-   "high": 1407.3,
-   "low": 1397.7,
-   "nifty": 0.78,
-   "source": "Auto Weekly",
-   "timeframes": [
-    "WEEKLY"
-   ],
-   "strategies": [
-    "WEEKLY RSI BULLISH"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796010937614,
-    "price": 1397.7
-   },
-   "protect": {
-    "atr": 40.71,
-    "cost": 0.91,
-    "since": 1796010937614
-   }
-  },
-  {
-   "id": "1796010937614-4860",
-   "symbol": "AXISBANK",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 625,
-   "entry": 1397.7,
-   "sl": 1376.75,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "sma20",
-   "system": "RSI Weekly",
-   "stop": 1376.75,
-   "time": 1796010937614,
-   "status": "open",
-   "passed": false,
-   "high": 1407.3,
-   "low": 1397.7,
-   "nifty": 0.78,
-   "source": "Auto Weekly",
-   "timeframes": [
-    "WEEKLY"
-   ],
-   "strategies": [
-    "WEEKLY RSI BULLISH"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796010937614,
-    "price": 1397.7
-   },
-   "protect": {
-    "atr": 40.71,
-    "cost": 0.91,
-    "since": 1796010937614
-   }
-  },
-  {
    "id": "1796011200000-4861",
    "symbol": "NIFTY 01DEC 25850 CE",
    "side": "BUY",
@@ -1269,6 +1143,28 @@
  ],
  "seq": 4868,
  "log": [
+  "30 Nov 09:45  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 09:45  OPT RSI: 0 entered, 3 triggers still watched",
+  "30 Nov 09:45  OPT RSI ALKEM|PE: Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.",
+  "30 Nov 09:45  HA CE/PE alert (15m/30m candles ending 09:45, 0 of 40 checked): none",
+  "30 Nov 09:45  HA CE/PE alert: NIFTY: Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.",
+  "30 Nov 09:45  BANKNIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  NIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  AXISBANK: 30m RSI SMA 36.3 < 40 at 1402.8 (Hold \u00b7 2H SMA 20 exit)",
+  "30 Nov 09:45  AXISBANK: 30m RSI SMA 36.3 < 40 at 1402.8 (Hold \u00b7 2H SMA 8 exit)",
+  "30 Nov 09:45  AXISBANK: 30m RSI SMA 36.3 < 40 at 1402.8 (Hold \u00b7 trail)",
+  "30 Nov 09:45  NIFTY 01DEC 25850 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  BANKNIFTY 29DEC 64000 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  SHREECEM 29DEC 25500 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  BANKNIFTY 29DEC 63900 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  NIFTY 01DEC 25850 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  AMBER 29DEC 6800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  INDIGO 29DEC 5550 PE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  KEI 29DEC 3800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  CUMMINSIND 29DEC 4200 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  SIEMENS 29DEC 3650 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
+  "30 Nov 09:45  FORCEMOT 29DEC 20750 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
   "30 Nov 09:40  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 09:40  OPT RSI: 0 entered, 2 triggers still watched",
   "30 Nov 09:40  OPT RSI ALKEM|PE: Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.",
@@ -1546,32 +1442,10 @@
   "25 Nov 09:15  LICHSGFIN: RSI Weekly BUY 1000 at 606.0, SL 596.9 (WEEKLY; sma8, sma20)",
   "25 Nov 09:15  LAURUSLABS: RSI 4H BUY 850 at 2370.7, SL 2335.15 (4 HOUR; trail)",
   "25 Nov 09:15  LAURUSLABS: RSI BUY 850 at 2370.7, SL 2335.15 (2 HOUR; trail)",
-  "24 Nov 15:15  AUROPHARMA: Expiry 3:15 PM at 1796.5 (Hold \u00b7 trail)",
-  "24 Nov 15:15  KALYANKJIL: Expiry 3:15 PM at 652.9 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  KALYANKJIL: Expiry 3:15 PM at 652.9 (Hold \u00b7 trail)",
-  "24 Nov 15:15  MAZDOCK: Expiry 3:15 PM at 1801.0 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  MAZDOCK: Expiry 3:15 PM at 1801.0 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  MAZDOCK: Expiry 3:15 PM at 1801.0 (Hold \u00b7 trail)",
-  "24 Nov 15:15  MOTILALOFS: Expiry 3:15 PM at 1235.0 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  MOTILALOFS: Expiry 3:15 PM at 1235.0 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  MOTILALOFS: Expiry 3:15 PM at 1235.0 (Hold \u00b7 trail)",
-  "24 Nov 15:15  COALINDIA: Expiry 3:15 PM at 382.0 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  COALINDIA: Expiry 3:15 PM at 382.0 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  COALINDIA: Expiry 3:15 PM at 382.0 (Hold \u00b7 trail)",
-  "24 Nov 15:15  NAUKRI: Expiry 3:15 PM at 1187.5 (Hold \u00b7 trail)",
-  "24 Nov 15:15  TIINDIA: Expiry 3:15 PM at 2210.0 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  TIINDIA: Expiry 3:15 PM at 2210.0 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  TIINDIA: Expiry 3:15 PM at 2210.0 (Hold \u00b7 trail)",
-  "24 Nov 15:15  TCS: Expiry 3:15 PM at 2460.0 (Hold \u00b7 trail)",
-  "24 Nov 15:15  NMDC: Expiry 3:15 PM at 67.4 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  NMDC: Expiry 3:15 PM at 67.4 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  NMDC: Expiry 3:15 PM at 67.4 (Hold \u00b7 trail)",
-  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  LAURUSLABS: Expiry 3:15 PM at 2370.7 (Hold \u00b7 trail)"
+  "24 Nov 15:15  AUROPHARMA: Expiry 3:15 PM at 1796.5 (Hold \u00b7 trail)"
  ],
- "page_run": 1796011843452,
- "updated": 1796011843452,
+ "page_run": 1796012147627,
+ "updated": 1796012147627,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1758,6 +1632,17 @@
     "since": 1796011843.452,
     "checked": 0,
     "status": "ATR 53 \u2264 100"
+   },
+   "BOSCHLTD|CE": {
+    "symbol": "BOSCHLTD",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796012147.627,
+    "checked": 0,
+    "status": "watching"
    }
   }
  },
@@ -2211,52 +2096,12 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796011200,
+  "end": 1796012100,
   "frames": [
-   "15m"
+   "15m",
+   "30m"
   ],
-  "checked": [
-   "NIFTY",
-   "BANKNIFTY",
-   "POWERINDIA",
-   "PAGEIND",
-   "BOSCHLTD",
-   "FORCEMOT",
-   "SHREECEM",
-   "SOLARINDS",
-   "DIXON",
-   "MARUTI",
-   "DIVISLAB",
-   "AMBER",
-   "ULTRACEMCO",
-   "POLYCAB",
-   "EICHERMOT",
-   "BAJAJ-AUTO",
-   "ABB",
-   "APOLLOHOSP",
-   "PERSISTENT",
-   "CUMMINSIND",
-   "GVT&D",
-   "INDIGO",
-   "KEI",
-   "KAYNES",
-   "MCX",
-   "LTM",
-   "BRITANNIA",
-   "HEROMOTOCO",
-   "ALKEM",
-   "TITAN",
-   "BSE",
-   "HAL",
-   "SIEMENS",
-   "ENRIN",
-   "TVSMOTOR",
-   "RADICO",
-   "TATAELXSI",
-   "M&M",
-   "APLAPOLLO",
-   "OFSS"
-  ],
-  "complete": true
+  "checked": [],
+  "complete": false
  }
 }
