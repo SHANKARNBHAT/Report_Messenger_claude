@@ -162908,5 +162908,46 @@
   "gross": -5500.0,
   "charges": 387.82,
   "net": -5887.82
+ },
+ {
+  "id": "1796025600000-4886",
+  "symbol": "PAGEIND 29DEC 31000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 20,
+  "entry": 918.9,
+  "exit": 916.65,
+  "entry_time": 1796025600000,
+  "exit_time": 1796027100000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 910.85,
+  "tp": null,
+  "high": 918.9,
+  "low": 916.65,
+  "nifty": 1.34,
+  "strategies": [
+   "RSI 4H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796020253676,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -45.0,
+  "charges": 90.47,
+  "net": -135.47,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 31000.0,
+  "why": "RSI 4H bearish \u2192 PE 15m Higher high"
  }
 ]
