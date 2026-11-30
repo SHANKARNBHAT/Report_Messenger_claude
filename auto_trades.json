@@ -23,7 +23,7 @@
    "time": 1795580440392,
    "status": "open",
    "passed": false,
-   "high": 1587,
+   "high": 1588.6,
    "low": 1416.3,
    "nifty": 1.66,
    "source": "Auto Daily",
@@ -527,7 +527,7 @@
    "strike": 20750.0,
    "spot": 20724.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 59.1, SMA RSI 58.4) \u2192 CE",
-   "checked": 1796013300
+   "checked": 1796013600
   },
   {
    "id": "1796010300000-4839",
@@ -549,8 +549,8 @@
    "status": "open",
    "passed": false,
    "high": 143.45,
-   "low": 120.85,
-   "ltp": 122.15,
+   "low": 120.0,
+   "ltp": 122.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +571,7 @@
    "strike": 3650.0,
    "spot": 3634.4,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 55.6, SMA RSI 52.0) \u2192 CE",
-   "checked": 1796013300
+   "checked": 1796013600
   },
   {
    "id": "1796010300000-4840",
@@ -594,7 +594,7 @@
    "passed": false,
    "high": 165.8,
    "low": 85.0,
-   "ltp": 112.3,
+   "ltp": 107.7,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -615,7 +615,7 @@
    "strike": 25800.0,
    "spot": 25819.35,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 57.5, SMA RSI 61.4) \u2192 CE",
-   "checked": 1796013300
+   "checked": 1796013600
   },
   {
    "id": "1796010300000-4841",
@@ -638,7 +638,7 @@
    "passed": false,
    "high": 180.0,
    "low": 155.05,
-   "ltp": 156.0,
+   "ltp": 165.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -659,7 +659,7 @@
    "strike": 4200.0,
    "spot": 4220.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 48.7) \u2192 CE",
-   "checked": 1796013300
+   "checked": 1796013600
   },
   {
    "id": "1796010300000-4843",
@@ -682,7 +682,7 @@
    "passed": false,
    "high": 158.7,
    "low": 137.75,
-   "ltp": 139.95,
+   "ltp": 140.9,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -703,7 +703,7 @@
    "strike": 3800.0,
    "spot": 3773.9,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 47.5, SMA RSI 40.1) \u2192 CE",
-   "checked": 1796013300
+   "checked": 1796013600
   },
   {
    "id": "1796010300000-4844",
@@ -726,7 +726,7 @@
    "passed": false,
    "high": 190.45,
    "low": 152.05,
-   "ltp": 179.8,
+   "ltp": 181.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -747,7 +747,7 @@
    "strike": 5550.0,
    "spot": 5568.6,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 50.9, SMA RSI 58.4) \u2192 PE",
-   "checked": 1796013300
+   "checked": 1796013600
   },
   {
    "id": "1796011200000-4862",
@@ -769,8 +769,8 @@
    "status": "open",
    "passed": false,
    "high": 1406.4,
-   "low": 1263.9,
-   "ltp": 1306.05,
+   "low": 1230.0,
+   "ltp": 1261.8,
    "nifty": 0.89,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -809,7 +809,7 @@
    "passed": false,
    "high": 840.85,
    "low": 716.1,
-   "ltp": 731.6,
+   "ltp": 740.65,
    "nifty": 0.98,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -831,51 +831,6 @@
    "expiry": "2026-12-29",
    "strike": 25500.0,
    "spot": 25585.0,
-   "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
-  },
-  {
-   "id": "1796011200000-4864",
-   "symbol": "BANKNIFTY 29DEC 64000 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 1267.55,
-   "sl": 910.0,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 1181.05,
-   "time": 1796011200000,
-   "status": "open",
-   "passed": false,
-   "high": 1350.4,
-   "low": 1215.6,
-   "ltp": 1253.05,
-   "nifty": 0.98,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI 2H bullish \u2192 CE 15m HA solid green"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796010649000,
-    "price": null
-   },
-   "leg": "BANKNIFTY|CE",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59955,
-   "expiry": "2026-12-29",
-   "strike": 64000.0,
-   "spot": 64005.05,
    "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
   },
   {
@@ -901,7 +856,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 606.25,
+   "low": 605.55,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -942,7 +897,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 606.25,
+   "low": 605.55,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -983,7 +938,7 @@
    "status": "open",
    "passed": false,
    "high": 610.75,
-   "low": 606.25,
+   "low": 605.55,
    "nifty": 0.98,
    "source": "Auto Weekly",
    "timeframes": [
@@ -1024,8 +979,8 @@
    "status": "open",
    "passed": false,
    "high": 1086.75,
-   "low": 959.2,
-   "ltp": 970.0,
+   "low": 930.4,
+   "ltp": 946.1,
    "nifty": 0.7,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1069,8 +1024,8 @@
    "status": "open",
    "passed": false,
    "high": 1677.85,
-   "low": 1459.15,
-   "ltp": 1494.75,
+   "low": 1420.1,
+   "ltp": 1471.9,
    "nifty": 0.7,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1097,6 +1052,9 @@
  ],
  "seq": 4870,
  "log": [
+  "30 Nov 10:10  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 10:10  OPT RSI: 0 entered, 3 triggers still watched",
+  "30 Nov 10:10  BANKNIFTY 29DEC 64000 CE: Trailing SL at 1181.05 (OPT RSI)",
   "30 Nov 10:05  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 10:05  OPT RSI: 0 entered, 3 triggers still watched",
   "30 Nov 10:05  NIFTY 01DEC 25850 CE: Trailing SL at 94.35 (OPT RSI)",
@@ -1393,13 +1351,10 @@
   "25 Nov 11:20  NIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "25 Nov 11:20  BANKNIFTY 29DEC 63900 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "25 Nov 11:20  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "25 Nov 11:00  ICICIBANK: RSI BUY 700 at 1645.0, SL 1586.8 (2 HOUR; trail)",
-  "25 Nov 11:00  GRASIM: RSI BUY 250 at 3154.6, SL 3072.4 (2 HOUR; trail)",
-  "25 Nov 10:45  ASIANPAINT: RSI 4H BUY 250 at 2616.9, SL 2565.1 (4 HOUR; trail)",
-  "25 Nov 10:35  BANKNIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)"
+  "25 Nov 11:00  ICICIBANK: RSI BUY 700 at 1645.0, SL 1586.8 (2 HOUR; trail)"
  ],
- "page_run": 1796013342490,
- "updated": 1796013342490,
+ "page_run": 1796013651136,
+ "updated": 1796013651136,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1420,10 +1375,10 @@
  },
  "summary_day": "2026-11-27",
  "opt_checked": {
-  "NIFTY CE": 1796013342,
-  "NIFTY PE": 1796013342,
-  "BANKNIFTY CE": 1796013342,
-  "BANKNIFTY PE": 1796013342
+  "NIFTY CE": 1796013651,
+  "NIFTY PE": 1796013651,
+  "BANKNIFTY CE": 1796013651,
+  "BANKNIFTY PE": 1796013651
  },
  "alerted": {
   "dhan": "2026-11-30"
@@ -1528,7 +1483,7 @@
      "4H"
     ],
     "since": 1796010649.629,
-    "checked": 1796013342,
+    "checked": 1796013651,
     "status": "watching"
    },
    "BANKNIFTY|CE": {
@@ -1607,7 +1562,7 @@
      "2H"
     ],
     "since": 1796012445.296,
-    "checked": 1796013342,
+    "checked": 1796013651,
     "status": "watching"
    },
    "LICI|CE": {
@@ -1662,7 +1617,7 @@
      "2H"
     ],
     "since": 1796013049.663,
-    "checked": 1796013342,
+    "checked": 1796013651,
     "status": "watching"
    },
    "DMART|CE": {
@@ -1675,6 +1630,17 @@
     "since": 1796013342.49,
     "checked": 0,
     "status": "ATR 66 \u2264 100"
+   },
+   "ATHERENERG|CE": {
+    "symbol": "ATHERENERG",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796013651.136,
+    "checked": 0,
+    "status": "ATR 69 \u2264 100"
    }
   }
  },

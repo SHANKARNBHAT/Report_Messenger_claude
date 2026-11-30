@@ -162313,5 +162313,46 @@
   "expiry": "2026-12-01",
   "strike": 25850.0,
   "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+ },
+ {
+  "id": "1796011200000-4864",
+  "symbol": "BANKNIFTY 29DEC 64000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1267.55,
+  "exit": 1181.05,
+  "entry_time": 1796011200000,
+  "exit_time": 1796013480000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 910.0,
+  "tp": null,
+  "high": 1350.4,
+  "low": 1181.03,
+  "nifty": 0.98,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796010649000,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2595.0,
+  "charges": 131.94,
+  "net": -2726.94,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 64000.0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
  }
 ]
