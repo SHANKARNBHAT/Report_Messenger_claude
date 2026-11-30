@@ -18,7 +18,11 @@ import dhan_data as dd
 CANDLE_UP, CANDLE_DOWN, SIGNAL_COLOR = "#1a9e6f", "#d64545", "#eda100"  # as the Auto trader chart
 CHART_DAYS = 2  # trading days of 15-minute candles on the small charts
 # The CE / PE chart timeframes: minutes -> (calendar days of Dhan's 15-minute bars to ask, trading days shown).
-LEG_TIMEFRAMES = {15: (5, 2), 30: (8, 3), 60: (12, 5), 120: (25, 10), 240: (45, 20)}
+# Enough days are asked for the SMA 50 to run across the whole chart (when the contract is that old).
+LEG_TIMEFRAMES = {15: (8, 2), 30: (12, 3), 60: (20, 5), 120: (35, 10), 240: (70, 20)}
+# Simple moving averages of the close drawn on the CE / PE charts: length -> line colour.
+SMAS = {8: "#2f6fde", 14: "#c2185b", 50: "#8a6d3b"}
+SMA_NOTE = "Lines: SMA 8 (blue), SMA 14 (pink) and SMA 50 (brown) of the normal candles' close."
 SESSION_OPEN, SESSION_CLOSE = time(9, 15), time(15, 30)
 
 
@@ -95,9 +99,17 @@ def is_entry(ha: list[dict], k: int) -> bool:
     return k > 0 and ha[k]["solid"] and not ha[k - 1]["green"]
 
 
-def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_shown: int = CHART_DAYS) -> None:
+def sma(closes: list[float], length: int) -> list[float | None]:
+    """The simple moving average of `closes` over `length` candles; None until there are that many."""
+    return [None if pd.isna(v) else float(v) for v in pd.Series(closes, dtype=float).rolling(length).mean()]
+
+
+def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_shown: int = CHART_DAYS,
+             closes: list[float] | None = None) -> None:
     """A small candle chart (HA, or the `normal` candles) of the last `days_shown` trading days, the
-    column's width, with an amber star under each HA entry candle. Times are categories, so nights leave no gap."""
+    column's width, with an amber star under each HA entry candle and the SMAS of `closes` (the normal
+    candles' closes, one per HA candle, worked out over all of them so the lines start at the left edge).
+    Times are categories, so nights leave no gap."""
     shown = normal or ha
     days = sorted({datetime.fromtimestamp(c["start"], dd.IST).date() for c in ha})[-days_shown:]
     keep = [k for k, c in enumerate(ha) if datetime.fromtimestamp(c["start"], dd.IST).date() in days]
@@ -109,6 +121,13 @@ def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_sh
         low=[shown[k]["low"] for k in keep], close=[shown[k]["close"] for k in keep], name="Normal" if normal else "HA",
         increasing=dict(line=dict(color=CANDLE_UP, width=1), fillcolor=CANDLE_UP),
         decreasing=dict(line=dict(color=CANDLE_DOWN, width=1), fillcolor=CANDLE_DOWN)))
+    if closes and len(closes) == len(ha):
+        for length, color in SMAS.items():
+            line = sma(closes, length)
+            figure.add_trace(go.Scatter(
+                x=label, y=[line[k] for k in keep], mode="lines", name=f"SMA {length}",
+                line=dict(color=color, width=1.3), connectgaps=False,
+                hovertemplate=f"SMA {length} %{{y:,.2f}}<extra></extra>"))
     entries = [n for n, k in enumerate(keep) if is_entry(ha, k)]
     if entries:
         gap = 0.04 * (max(shown[k]["high"] for k in keep) - min(shown[k]["low"] for k in keep))
@@ -153,7 +172,7 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
                 continue
             ha_chart(ha, key=f"{key}-{index}-{side}-{minutes}",
                      normal=[{"start": b[0], "open": b[1], "high": b[2], "low": b[3], "close": b[4]} for b in raw]
-                     if normal else None, days_shown=days_shown)
+                     if normal else None, days_shown=days_shown, closes=[b[4] for b in raw])
             last = ha[-12:]
             frame = pd.DataFrame({
                 "Time": [datetime.fromtimestamp(c["start"], dd.IST).strftime("%d %b %H:%M") for c in last],
@@ -184,7 +203,7 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
     st.caption("Strategy entry (amber star): the first solid green HA candle (no lower wick) after a red one "
                "(the auto trader trades it on 15 minutes). SL: that candle's previous HA candle's low. Charts: the "
                f"last {LEG_TIMEFRAMES[minutes][1]} trading days; 30 minutes and up are made from Dhan's 15-minute "
-               "candles from 9:15 AM, as Chartink's.")
+               "candles from 9:15 AM, as Chartink's. " + SMA_NOTE)
     # First the day's opening (BOD) ATM strike: where the ATM was at the first candle, e.g. 25350
     # when the day ended at 25800; shown only when it differs from the ATM now. Then the ATM now.
     try:
