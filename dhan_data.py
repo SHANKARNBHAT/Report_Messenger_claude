@@ -11,8 +11,13 @@ Credentials, read from the environment (GitHub Actions secrets) or else st.secre
   DHAN_ACCESS_TOKEN   optional: a token made by hand on web.dhan.co (Profile -> Trading & Data
                       APIs), used until it stops working. Needed only without PIN + TOTP secret.
 Dhan keeps one token active at a time and makes at most one every 2 minutes, so a new token
-from one place (the dashboard, a GitHub run, this PC) ends the others; each makes a fresh one
-when its own is refused.
+from one place (the dashboard, a GitHub run, this PC) ends the others. So the token is shared: whoever
+makes one also saves it, encrypted, to dhan/token.json on the auto-trader-data branch (SHARED_FILE),
+and the others use that one instead of making their own. A token is made only when the shared one is
+refused or expiring; the app (the Option chain page first) makes it at once, while a GitHub run first
+waits a moment for a token the app may be making. The encryption key comes from DHAN_CLIENT_ID +
+DHAN_PIN + DHAN_TOTP_SECRET, which only you, the app and the Actions secrets have. Saving needs
+GITHUB_TOKEN (Streamlit secret, or the workflow's own token) with Contents: write.
 
   * expiries()            the index's option expiries Dhan lists (YYYY-MM-DD)
   * option_chain(expiry)  every strike's CE and PE: LTP, OI, volume, IV, greeks, security id
@@ -72,6 +77,11 @@ TOKEN_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".dhan_to
 AUTH_ERRORS = re.compile(r"\b(dh-901|807|808|809)\b|invalid token|token expired|token invalid|"
                          r"access token|authentication failed")
 _token: dict = {}  # this process's token: {"token": str, "expires": epoch seconds}
+# The token shared by the app, the PC and the GitHub runs (see the module notes).
+SHARED_REPO = os.environ.get("GITHUB_REPOSITORY") or "SHANKARNBHAT/Report_Messenger_Claude"
+SHARED_FILE = "dhan/token.json"
+SHARED_BRANCH = "auto-trader-data"
+ON_GITHUB = os.environ.get("GITHUB_ACTIONS") == "true"
 
 
 def secret(name: str) -> str:
@@ -133,6 +143,12 @@ def new_token() -> str:
         detail = (data.get("message") or data.get("errorMessage") or data.get("remarks") or data) \
             if isinstance(data, dict) and data else reply.text[:200]
         if "2 minutes" in str(detail):
+            # Made a moment ago somewhere else: that one is shared within a few seconds.
+            for _ in range(4):
+                shared = _shared_token()
+                if shared:
+                    return shared
+                time.sleep(3)
             raise DhanError("The Dhan token was just renewed somewhere else (another copy of this app, "
                             "e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and "
                             "makes at most one every 2 minutes: refresh in 2 minutes.")
@@ -145,7 +161,103 @@ def new_token() -> str:
             json.dump(_token, f)
     except OSError:  # read-only disk: the token still lives in this process
         pass
+    _save_shared(_token)
     return token
+
+
+# --- The shared token ------------------------------------------------------------------------
+# Encrypted with a key only the Dhan credentials give: an HMAC-SHA256 keystream (counter mode) and an
+# HMAC-SHA256 tag, from the standard library only.
+
+def _key() -> bytes:
+    material = "|".join(secret(n) for n in ("DHAN_CLIENT_ID", "DHAN_PIN", "DHAN_TOTP_SECRET"))
+    return hashlib.sha256(b"dhan-shared-token-v1|" + material.encode()).digest()
+
+
+def _stream(key: bytes, nonce: bytes, n: int) -> bytes:
+    out = b""
+    counter = 0
+    while len(out) < n:
+        out += hmac.new(key, b"enc" + nonce + struct.pack(">Q", counter), hashlib.sha256).digest()
+        counter += 1
+    return out[:n]
+
+
+def seal(data: dict) -> dict:
+    key, nonce = _key(), os.urandom(16)
+    plain = json.dumps(data).encode()
+    cipher = bytes(a ^ b for a, b in zip(plain, _stream(key, nonce, len(plain))))
+    tag = hmac.new(key, b"mac" + nonce + cipher, hashlib.sha256).digest()
+    b64 = lambda b: base64.b64encode(b).decode()
+    return {"v": 1, "nonce": b64(nonce), "data": b64(cipher), "tag": b64(tag)}
+
+
+def unseal(box: dict) -> dict | None:
+    """The token a sealed box holds, or None if it was not sealed with these credentials."""
+    try:
+        key = _key()
+        nonce, cipher, tag = (base64.b64decode(box[k]) for k in ("nonce", "data", "tag"))
+        if not hmac.compare_digest(tag, hmac.new(key, b"mac" + nonce + cipher, hashlib.sha256).digest()):
+            return None
+        return json.loads(bytes(a ^ b for a, b in zip(cipher, _stream(key, nonce, len(cipher)))))
+    except (KeyError, TypeError, ValueError, binascii.Error):
+        return None
+
+
+def _github_headers() -> dict:
+    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    token = secret("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def _shared_url() -> str:
+    return f"https://api.github.com/repos/{SHARED_REPO}/contents/{SHARED_FILE}"
+
+
+def _read_shared() -> tuple[dict | None, str | None]:
+    """(the shared token, its file's sha), (None, sha) when it cannot be used, (None, None) when absent."""
+    try:
+        reply = requests.get(_shared_url(), params={"ref": SHARED_BRANCH}, headers=_github_headers(),
+                             timeout=TIMEOUT)
+        if reply.status_code != 200:
+            return None, None
+        meta = reply.json()
+        box = json.loads(base64.b64decode(meta.get("content") or ""))
+        return unseal(box), meta.get("sha")
+    except (requests.RequestException, ValueError, binascii.Error):
+        return None, None
+
+
+def _shared_token() -> str:
+    """The shared token if it is still good for 5 minutes (it is then this process's token too), else ""."""
+    data, _ = _read_shared()
+    if data and data.get("token") and data.get("expires", 0) > time.time() + 300:
+        _token.clear()
+        _token.update(token=data["token"], expires=data["expires"])
+        return data["token"]
+    return ""
+
+
+def _save_shared(token: dict) -> None:
+    """Share a newly made token; quietly skipped without a GITHUB_TOKEN that can write."""
+    if not secret("GITHUB_TOKEN"):
+        return
+    made_by = "github" if ON_GITHUB else "app"
+    for _ in range(2):  # a second try if the file changed under us
+        _, sha = _read_shared()
+        body = {"message": f"Dhan token renewed ({made_by})", "branch": SHARED_BRANCH,
+                "content": base64.b64encode(json.dumps({**seal(dict(token)), "by": made_by,
+                                                         "made": int(time.time())}).encode()).decode()}
+        if sha:
+            body["sha"] = sha
+        try:
+            reply = requests.put(_shared_url(), json=body, headers=_github_headers(), timeout=TIMEOUT)
+        except requests.RequestException:
+            return
+        if reply.status_code in (200, 201) or reply.status_code not in (409, 422):
+            return
 
 
 def _cached_token() -> str:
@@ -168,7 +280,7 @@ def credentials(fresh: bool = False) -> tuple[str, str]:
         raise DhanError("DHAN_CLIENT_ID is not set.")
     if fresh:
         return client, new_token()
-    token = _cached_token() or secret("DHAN_ACCESS_TOKEN")
+    token = _cached_token() or _shared_token() or secret("DHAN_ACCESS_TOKEN")
     if token:
         return client, token
     if can_make_token():
@@ -195,9 +307,19 @@ def post(path: str, body: dict, _retry: bool = True) -> dict:
             raise DhanError(f"Dhan says the Data APIs plan is not active on this account (web.dhan.co -> "
                             f"Trading & Data APIs; then make a new access token): {detail}")
         if reply.status_code == 401 or AUTH_ERRORS.search(text):
-            if _retry and can_make_token():
-                credentials(fresh=True)
-                return post(path, body, _retry=False)
+            if _retry:
+                # Renewed somewhere else? Then the shared token is the new one. A GitHub run gives the
+                # app (the Option chain page) a moment to finish renewing first, rather than racing it.
+                shared = _shared_token()
+                if not shared or shared == token:
+                    if ON_GITHUB:
+                        time.sleep(5)
+                        shared = _shared_token()
+                if shared and shared != token:
+                    return post(path, body, _retry=False)
+                if can_make_token():
+                    credentials(fresh=True)
+                    return post(path, body, _retry=False)
             raise DhanError(f"Dhan refused the access token (expired? it lasts 24 hours): {detail or reply.text[:200]}")
         raise DhanError(f"Dhan {path}: HTTP {reply.status_code} {detail or reply.text[:200]}")
     return data
