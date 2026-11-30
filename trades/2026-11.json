@@ -162196,5 +162196,122 @@
   "gross": 3187.5,
   "charges": 540.84,
   "net": 2646.66
+ },
+ {
+  "id": "1796010300000-4851",
+  "symbol": "AMBER 29DEC 6800 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 311.95,
+  "exit": 266.65,
+  "entry_time": 1796010300000,
+  "exit_time": 1796013180000,
+  "reason": "Stop loss",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 266.65,
+  "tp": 321.3,
+  "high": 311.95,
+  "low": 266.65,
+  "nifty": 0.78,
+  "strategies": [
+   "4H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 61.0) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 60.98,
+  "gross": -4530.0,
+  "charges": 112.12,
+  "net": -4642.12,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6800.0,
+  "frame": "4H",
+  "why": "4H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 61.0) \u2192 CE"
+ },
+ {
+  "id": "1796011200000-4861",
+  "symbol": "NIFTY 01DEC 25850 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 113.55,
+  "exit": 94.35,
+  "entry_time": 1796011200000,
+  "exit_time": 1796013060000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 55.95,
+  "tp": null,
+  "high": 136.9,
+  "low": 94.35,
+  "nifty": 0.89,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1248.0,
+  "charges": 62.22,
+  "net": -1310.22,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-01",
+  "strike": 25850.0
+ },
+ {
+  "id": "1796011200000-4865",
+  "symbol": "NIFTY 01DEC 25850 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 113.55,
+  "exit": 94.35,
+  "entry_time": 1796011200000,
+  "exit_time": 1796013060000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 55.95,
+  "tp": null,
+  "high": 136.9,
+  "low": 94.35,
+  "nifty": 0.98,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796010649000,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1248.0,
+  "charges": 62.22,
+  "net": -1310.22,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-01",
+  "strike": 25850.0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
  }
 ]
