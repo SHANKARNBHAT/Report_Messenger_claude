@@ -111,7 +111,7 @@
    "time": 1795580440392,
    "status": "open",
    "passed": false,
-   "high": 1549,
+   "high": 1565,
    "low": 1416.3,
    "nifty": 1.66,
    "source": "Auto Daily",
@@ -239,11 +239,11 @@
    },
    "style": "trail",
    "system": "RSI Daily",
-   "stop": 2461.49,
+   "stop": 2496.9,
    "time": 1795664739629,
    "status": "open",
-   "passed": false,
-   "high": 2532,
+   "passed": true,
+   "high": 2538.1,
    "low": 2460.0,
    "nifty": -0.09,
    "source": "Auto Daily",
@@ -464,7 +464,7 @@
    "status": "open",
    "passed": false,
    "high": 2420,
-   "low": 2372.2,
+   "low": 2367.6,
    "nifty": 0.23,
    "source": "Auto 2H",
    "timeframes": [
@@ -507,7 +507,7 @@
    "time": 1795752335990,
    "status": "open",
    "passed": false,
-   "high": 661.8,
+   "high": 664.8,
    "low": 646.9,
    "nifty": -0.14,
    "source": "Auto 2H",
@@ -551,7 +551,7 @@
    "time": 1795753855419,
    "status": "open",
    "passed": false,
-   "high": 661.8,
+   "high": 664.8,
    "low": 646.9,
    "nifty": -0.19,
    "source": "Auto 4H",
@@ -574,50 +574,6 @@
    }
   },
   {
-   "id": "1795763446005-4836",
-   "symbol": "COFORGE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 475,
-   "entry": 2082.0,
-   "sl": 2032.0,
-   "tp": 2144.45,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 31.25,
-    "step": 10.4
-   },
-   "style": "trail",
-   "system": "RSI 4H",
-   "stop": 2032.0,
-   "time": 1795763446005,
-   "status": "open",
-   "passed": false,
-   "high": 2091,
-   "low": 2060.6,
-   "nifty": -0.71,
-   "source": "Auto 4H",
-   "timeframes": [
-    "4 HOUR"
-   ],
-   "strategies": [
-    "4h RSI BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1795763446005,
-    "price": 2082.0
-   },
-   "protect": {
-    "atr": 72.81,
-    "cost": 1.32,
-    "since": 1795763446005
-   }
-  },
-  {
    "id": "1796010300000-4838",
    "symbol": "FORCEMOT 29DEC 20750 CE",
    "side": "BUY",
@@ -636,9 +592,9 @@
    "time": 1796010300000,
    "status": "open",
    "passed": false,
-   "high": 880.0,
-   "low": 880.0,
-   "ltp": 880.0,
+   "high": 1065.45,
+   "low": 860.25,
+   "ltp": 1065.45,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -659,7 +615,7 @@
    "strike": 20750.0,
    "spot": 20724.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 59.1, SMA RSI 58.4) \u2192 CE",
-   "checked": 1796010600
+   "checked": 1796010900
   },
   {
    "id": "1796010300000-4839",
@@ -680,9 +636,9 @@
    "time": 1796010300000,
    "status": "open",
    "passed": false,
-   "high": 137.95,
+   "high": 138.0,
    "low": 120.85,
-   "ltp": 129.75,
+   "ltp": 135.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -703,7 +659,7 @@
    "strike": 3650.0,
    "spot": 3634.4,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 55.6, SMA RSI 52.0) \u2192 CE",
-   "checked": 1796010600
+   "checked": 1796010900
   },
   {
    "id": "1796010300000-4840",
@@ -724,9 +680,9 @@
    "time": 1796010300000,
    "status": "open",
    "passed": false,
-   "high": 140.0,
+   "high": 142.7,
    "low": 85.0,
-   "ltp": 127.75,
+   "ltp": 131.1,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -747,7 +703,7 @@
    "strike": 25800.0,
    "spot": 25819.35,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 57.5, SMA RSI 61.4) \u2192 CE",
-   "checked": 1796010600
+   "checked": 1796010900
   },
   {
    "id": "1796010300000-4841",
@@ -769,8 +725,8 @@
    "status": "open",
    "passed": false,
    "high": 180.0,
-   "low": 157.2,
-   "ltp": 160.0,
+   "low": 155.05,
+   "ltp": 165.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -791,7 +747,7 @@
    "strike": 4200.0,
    "spot": 4220.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 48.7) \u2192 CE",
-   "checked": 1796010600
+   "checked": 1796010900
   },
   {
    "id": "1796010300000-4843",
@@ -814,7 +770,7 @@
    "passed": false,
    "high": 158.7,
    "low": 145.2,
-   "ltp": 151.1,
+   "ltp": 149.8,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -835,7 +791,7 @@
    "strike": 3800.0,
    "spot": 3773.9,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 47.5, SMA RSI 40.1) \u2192 CE",
-   "checked": 1796010600
+   "checked": 1796010900
   },
   {
    "id": "1796010300000-4844",
@@ -856,9 +812,9 @@
    "time": 1796010300000,
    "status": "open",
    "passed": false,
-   "high": 169.7,
+   "high": 179.85,
    "low": 152.05,
-   "ltp": 155.8,
+   "ltp": 179.0,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -879,7 +835,7 @@
    "strike": 5550.0,
    "spot": 5568.6,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 50.9, SMA RSI 58.4) \u2192 PE",
-   "checked": 1796010600
+   "checked": 1796010900
   },
   {
    "id": "1796010300000-4848",
@@ -904,8 +860,8 @@
    "status": "open",
    "passed": false,
    "high": 166.0,
-   "low": 159.1,
-   "ltp": 159.1,
+   "low": 159.0,
+   "ltp": 161.6,
    "nifty": 0.78,
    "source": "Auto OPT RSI X 4H",
    "timeframes": [
@@ -926,7 +882,7 @@
    "strike": 4550.0,
    "spot": 4568.2,
    "why": "4H SMA 14 cross bullish at the candle's open (RSI 56.2, SMA RSI 59.2) \u2192 CE",
-   "checked": 1796010649,
+   "checked": 1796010937,
    "protect": {
     "atr": 51.24,
     "cost": 0.71,
@@ -956,8 +912,8 @@
    "status": "open",
    "passed": false,
    "high": 311.95,
-   "low": 295.0,
-   "ltp": 300.0,
+   "low": 285.25,
+   "ltp": 291.8,
    "nifty": 0.78,
    "source": "Auto OPT RSI X 4H",
    "timeframes": [
@@ -978,16 +934,146 @@
    "strike": 6800.0,
    "spot": 6830.0,
    "why": "4H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 61.0) \u2192 CE",
-   "checked": 1796010649,
+   "checked": 1796010937,
    "protect": {
     "atr": 109.12,
     "cost": 1.26,
     "since": 1796010300000
    }
+  },
+  {
+   "id": "1796010937614-4858",
+   "symbol": "AXISBANK",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 625,
+   "entry": 1397.7,
+   "sl": 1376.75,
+   "tp": 1439.65,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 20.95,
+    "step": 7.0
+   },
+   "style": "trail",
+   "system": "RSI Weekly",
+   "stop": 1376.75,
+   "time": 1796010937614,
+   "status": "open",
+   "passed": false,
+   "high": 1397.7,
+   "low": 1397.7,
+   "nifty": 0.78,
+   "source": "Auto Weekly",
+   "timeframes": [
+    "WEEKLY"
+   ],
+   "strategies": [
+    "WEEKLY RSI BULLISH"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796010937614,
+    "price": 1397.7
+   },
+   "protect": {
+    "atr": 40.71,
+    "cost": 0.91,
+    "since": 1796010937614
+   }
+  },
+  {
+   "id": "1796010937614-4859",
+   "symbol": "AXISBANK",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 625,
+   "entry": 1397.7,
+   "sl": 1376.75,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "sma8",
+   "system": "RSI Weekly",
+   "stop": 1376.75,
+   "time": 1796010937614,
+   "status": "open",
+   "passed": false,
+   "high": 1397.7,
+   "low": 1397.7,
+   "nifty": 0.78,
+   "source": "Auto Weekly",
+   "timeframes": [
+    "WEEKLY"
+   ],
+   "strategies": [
+    "WEEKLY RSI BULLISH"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796010937614,
+    "price": 1397.7
+   },
+   "protect": {
+    "atr": 40.71,
+    "cost": 0.91,
+    "since": 1796010937614
+   }
+  },
+  {
+   "id": "1796010937614-4860",
+   "symbol": "AXISBANK",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 625,
+   "entry": 1397.7,
+   "sl": 1376.75,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "sma20",
+   "system": "RSI Weekly",
+   "stop": 1376.75,
+   "time": 1796010937614,
+   "status": "open",
+   "passed": false,
+   "high": 1397.7,
+   "low": 1397.7,
+   "nifty": 0.78,
+   "source": "Auto Weekly",
+   "timeframes": [
+    "WEEKLY"
+   ],
+   "strategies": [
+    "WEEKLY RSI BULLISH"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796010937614,
+    "price": 1397.7
+   },
+   "protect": {
+    "atr": 40.71,
+    "cost": 0.91,
+    "since": 1796010937614
+   }
   }
  ],
- "seq": 4857,
+ "seq": 4860,
  "log": [
+  "30 Nov 09:25  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 09:25  OPT RSI: 0 entered, 4 triggers still watched",
+  "30 Nov 09:25  AXISBANK: RSI Weekly BUY 625 at 1397.7, SL 1376.75 (WEEKLY; trail, sma8, sma20)",
+  "30 Nov 09:25  COFORGE: Stop loss at 2032.0 (Hold \u00b7 trail)",
   "30 Nov 09:20  OPT RSI X: 34 new triggers, 20 entered",
   "30 Nov 09:20  BAJAJ-AUTO 29DEC 10600 PE: Stop loss at 303.3 (OPT RSI X)",
   "30 Nov 09:20  BAJAJ-AUTO 29DEC 10600 PE: OPT RSI X BUY 75 at 307.9 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 44.2, SMA RSI 54.8) \u2192 PE), SL 303.3",
@@ -1283,14 +1369,10 @@
   "24 Nov 15:15  NMDC: Expiry 3:15 PM at 67.4 (Hold \u00b7 2H SMA 8 exit)",
   "24 Nov 15:15  NMDC: Expiry 3:15 PM at 67.4 (Hold \u00b7 trail)",
   "24 Nov 15:15  DMART: Expiry 3:15 PM at 3405.4 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  DMART: Expiry 3:15 PM at 3405.4 (Hold \u00b7 2H SMA 8 exit)",
-  "24 Nov 15:15  DMART: Expiry 3:15 PM at 3405.4 (Hold \u00b7 trail)",
-  "24 Nov 15:15  RECLTD: Expiry 3:15 PM at 292.95 (Hold \u00b7 2H SMA 20 exit)",
-  "24 Nov 15:15  RECLTD: Expiry 3:15 PM at 292.95 (Hold \u00b7 trail)",
-  "24 Nov 15:15  PREMIERENE: Expiry 3:15 PM at 809.85 (Hold \u00b7 2H SMA 20 exit)"
+  "24 Nov 15:15  DMART: Expiry 3:15 PM at 3405.4 (Hold \u00b7 2H SMA 8 exit)"
  ],
- "page_run": 1796010649629,
- "updated": 1796010649629,
+ "page_run": 1796010937614,
+ "updated": 1796010937614,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1311,10 +1393,10 @@
  },
  "summary_day": "2026-11-27",
  "opt_checked": {
-  "NIFTY CE": 1796010649,
-  "NIFTY PE": 1796010649,
-  "BANKNIFTY CE": 1796010649,
-  "BANKNIFTY PE": 1796010649
+  "NIFTY CE": 1796010937,
+  "NIFTY PE": 1796010937,
+  "BANKNIFTY CE": 1796010937,
+  "BANKNIFTY PE": 1796010937
  },
  "alerted": {
   "dhan": "2026-11-27"
@@ -1341,7 +1423,7 @@
      "2H"
     ],
     "since": 1796010649.629,
-    "checked": 1796010649,
+    "checked": 1796010937,
     "status": "watching"
    },
    "ICICIGI|CE": {
@@ -1419,7 +1501,7 @@
      "4H"
     ],
     "since": 1796010649.629,
-    "checked": 1796010649,
+    "checked": 1796010937,
     "status": "watching"
    },
    "BANKNIFTY|CE": {
@@ -1430,7 +1512,7 @@
      "2H"
     ],
     "since": 1796010649,
-    "checked": 1796010649,
+    "checked": 1796010937,
     "status": "watching"
    },
    "NIFTY|CE": {
@@ -1441,7 +1523,7 @@
      "2H"
     ],
     "since": 1796010649,
-    "checked": 1796010649,
+    "checked": 1796010937,
     "status": "watching"
    }
   }

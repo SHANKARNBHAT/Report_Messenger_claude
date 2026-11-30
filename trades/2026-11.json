@@ -161935,5 +161935,42 @@
   "strike": 10600.0,
   "frame": "Daily",
   "why": "Daily SMA 14 cross bearish at the candle's close (RSI 44.2, SMA RSI 54.8) \u2192 PE"
+ },
+ {
+  "id": "1795763446005-4836",
+  "symbol": "COFORGE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 475,
+  "entry": 2082.0,
+  "exit": 2032.0,
+  "entry_time": 1795763446005,
+  "exit_time": 1796010300000,
+  "reason": "Stop loss",
+  "source": "Auto 4H",
+  "timeframes": [
+   "4 HOUR"
+  ],
+  "system": "RSI 4H",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 2032.0,
+  "tp": 2144.45,
+  "high": 2091,
+  "low": 2032.0,
+  "nifty": -0.71,
+  "strategies": [
+   "4h RSI BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1795763446005,
+   "price": 2082.0
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -23750.0,
+  "charges": 591.78,
+  "net": -24341.78
  }
 ]
