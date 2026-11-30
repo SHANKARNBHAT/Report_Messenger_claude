@@ -8,6 +8,7 @@ page (index_trader_page.py).
 from __future__ import annotations
 
 from datetime import datetime, time, timedelta
+from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -27,7 +28,71 @@ SESSION_OPEN, SESSION_CLOSE = time(9, 15), time(15, 30)
 
 
 def tf_label(minutes: int) -> str:
-    return f"{minutes} min" if minutes < 60 else f"{minutes // 60} hour"
+    return "1 day" if minutes >= 1440 else f"{minutes} min" if minutes < 60 else f"{minutes // 60} hour"
+
+
+# Lot sizes: the F&O stocks' from the ATR data (the page's underlying["lot"]), else these (opt_atm's),
+# else 'futures stocks.csv'.
+INDEX_LOTS = {"NIFTY": 65, "BANKNIFTY": 30}
+LOTS_CSV = Path(__file__).with_name("futures stocks.csv")
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def csv_lots() -> dict[str, int]:
+    try:
+        frame = pd.read_csv(LOTS_CSV)
+        return {str(s).strip(): int(n) for s, n in zip(frame["Symbol"], frame["Lot size"]) if pd.notna(n)}
+    except (OSError, KeyError, ValueError):
+        return {}
+
+
+def lot_size(name: str, underlying: dict) -> int | None:
+    lot = underlying.get("lot") or INDEX_LOTS.get(name) or csv_lots().get(name)
+    return int(lot) if lot else None
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def load_margin(security_id: int, quantity: int, _price: float) -> dict:
+    """Kept 5 minutes per contract (not per price: a selling margin hardly moves with the premium)."""
+    return dd.margin(security_id, quantity, _price, side="SELL")
+
+
+def lot_costs(index: str, underlying: dict, row: pd.Series) -> None:
+    """One lot of the ATM CE and PE: lot size, the premium paid to buy it, and to sell it the premium
+    received and Dhan's margin blocked (its margin calculator; carry forward)."""
+    lot = lot_size(index, underlying)
+    if not lot:
+        st.caption(f"No lot size known for {index}.")
+        return
+    rows, notes = [], []
+    for side in ("ce", "pe"):
+        ltp, sid = row.get(f"{side}_ltp"), row.get(f"{side}_id")
+        if ltp is None or pd.isna(ltp):
+            continue
+        premium = float(ltp) * lot
+        need = None
+        if sid:
+            try:
+                reply = load_margin(int(sid), lot, float(ltp))
+                need = reply.get("totalMargin") or reply.get("total_margin")
+                need = float(need) if need is not None else None
+            except (dd.DhanError, TypeError, ValueError) as e:
+                notes.append(f"{side.upper()} margin: {e}")
+        rows.append({"Option": f"{int(row['strike'])} {side.upper()}", "LTP": float(ltp), "Lot size": lot,
+                     "Buy: premium paid ₹": round(premium), "Sell: premium received ₹": round(premium),
+                     "Sell: margin needed ₹": round(need) if need is not None else None})
+    if not rows:
+        return
+    st.markdown(f"**1 lot of the ATM options** ({index}, lot {lot})")
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", column_config={
+        "LTP": st.column_config.NumberColumn(format="%.2f"),
+        "Buy: premium paid ₹": st.column_config.NumberColumn(format="localized"),
+        "Sell: premium received ₹": st.column_config.NumberColumn(format="localized"),
+        "Sell: margin needed ₹": st.column_config.NumberColumn(format="localized"),
+    })
+    st.caption("Buying: the most you can lose is the premium paid (plus charges). Selling: the premium is "
+               "received, and Dhan blocks the margin (its margin calculator, carry forward, before any "
+               "hedge benefit); the loss is not capped." + (" " + " · ".join(notes) if notes else ""))
 
 
 def resample(bars: list[tuple], minutes: int) -> list[tuple]:
@@ -226,4 +291,5 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
 
     st.markdown(f'<div id="{prefix}-now"></div>', unsafe_allow_html=True)  # the jump link's target
     st.markdown(f"##### Now: ATM {atm:,.0f}")
+    lot_costs(index, underlying, df.loc[i])
     leg_charts(index, underlying, df.loc[i], key=f"{prefix}-now", normal=normal, minutes=minutes)

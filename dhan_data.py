@@ -388,6 +388,31 @@ def candles(security_id: int | str, minutes: int = 15, days: int = 5, instrument
     return _bars(data)
 
 
+def daily_candles(security_id: int | str, days: int = 200, instrument: str = "EQUITY",
+                  segment: str = "NSE_EQ") -> list[tuple]:
+    """Daily candles (Dhan's historical data) from `days` ago, oldest first. Today's candle, while the
+    market is open, may be missing: daily_with_today adds it."""
+    now = datetime.now(IST)
+    data = post("/charts/historical", {
+        "securityId": str(security_id), "exchangeSegment": segment, "instrument": instrument,
+        "expiryCode": 0, "oi": False,
+        "fromDate": (now - timedelta(days=days)).strftime("%Y-%m-%d"),
+        "toDate": (now + timedelta(days=1)).strftime("%Y-%m-%d"),  # Dhan's toDate is not included
+    })
+    return _bars(data)
+
+
+def margin(security_id: int | str, quantity: int, price: float, side: str = "SELL") -> dict:
+    """Dhan's margin calculator for an NSE F&O order (product MARGIN, i.e. carry forward): its reply,
+    with totalMargin, spanMargin, exposureMargin ... in rupees."""
+    data = post("/margincalculator", {
+        "dhanClientId": secret("DHAN_CLIENT_ID"), "exchangeSegment": "NSE_FNO", "transactionType": side,
+        "quantity": int(quantity), "productType": "MARGIN", "securityId": str(security_id),
+        "price": float(price), "triggerPrice": 0,
+    })
+    return data.get("data", data) if isinstance(data, dict) else {}
+
+
 def underlying_candles(underlying: dict = NIFTY, minutes: int = 15, days: int = 5) -> list[tuple]:
     """Intraday candles of the index or stock itself (not an option), oldest first."""
     instrument = "INDEX" if underlying["segment"] == "IDX_I" else "EQUITY"
