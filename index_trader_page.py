@@ -34,9 +34,13 @@ fs = atp.fs
 
 
 
+CHARTS_EVERY = 60  # seconds between redraws of the CE / PE charts (the rest of the page: on each run)
+
+
+@st.fragment(run_every=CHARTS_EVERY)
 def option_charts(name: str) -> None:
     """The index's ATM CE / PE charts the strategy trades (nearest expiry), at the day's opening ATM
-    and the ATM now, as on the Option chain page (option_charts.py)."""
+    and the ATM now, as on the Option chain page (option_charts.py); redrawn every CHARTS_EVERY seconds."""
     st.divider()
     if not oc.connected():
         st.caption("ATM CE / PE charts: Dhan is not set up in the app's secrets (see the Option chain page).")
@@ -52,7 +56,8 @@ def option_charts(name: str) -> None:
     if df.empty:
         st.caption(f"Empty {name} option chain from Dhan.")
         return
-    st.caption(f"{name} {price:,.2f} · nearest expiry {expiry} (the one the strategy trades) · Dhan, {at} IST")
+    st.caption(f"{name} {price:,.2f} · nearest expiry {expiry} (the one the strategy trades) · Dhan, {at} IST"
+               f" · the charts update every {CHARTS_EVERY} seconds")
     oc.atm_section(name, underlying, df, price, prefix="ix")
 
 
