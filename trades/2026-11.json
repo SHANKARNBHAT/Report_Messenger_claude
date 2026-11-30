@@ -162627,5 +162627,85 @@
   "gross": -20670.0,
   "charges": 497.04,
   "net": -21167.04
+ },
+ {
+  "id": "1796010300000-4841",
+  "symbol": "CUMMINSIND 29DEC 4200 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 159.95,
+  "exit": 148.6,
+  "entry_time": 1796010300000,
+  "exit_time": 1796020260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 146.0,
+  "tp": null,
+  "high": 180.0,
+  "low": 148.6,
+  "nifty": 0.83,
+  "strategies": [
+   "2H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 48.7) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 48.68,
+  "gross": -2270.0,
+  "charges": 118.32,
+  "net": -2388.32,
+  "underlying": "CUMMINSIND",
+  "expiry": "2026-12-29",
+  "strike": 4200.0,
+  "frame": "2H",
+  "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 48.7) \u2192 CE"
+ },
+ {
+  "id": "1796018400000-4880",
+  "symbol": "TATAELXSI 29DEC 3950 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 154.3,
+  "exit": 149.05,
+  "entry_time": 1796018400000,
+  "exit_time": 1796020260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 143.3,
+  "tp": null,
+  "high": 161.5,
+  "low": 149.05,
+  "nifty": 0.96,
+  "strategies": [
+   "RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796013941403,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -656.25,
+  "charges": 91.44,
+  "net": -747.69,
+  "underlying": "TATAELXSI",
+  "expiry": "2026-12-29",
+  "strike": 3950.0,
+  "why": "RSI 2H/4H bullish \u2192 CE 15m Higher high"
  }
 ]
