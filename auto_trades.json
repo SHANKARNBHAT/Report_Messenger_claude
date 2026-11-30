@@ -200,7 +200,7 @@
    "status": "open",
    "passed": false,
    "high": 573.45,
-   "low": 559.25,
+   "low": 558.45,
    "nifty": 0.08,
    "source": "Auto 2H",
    "timeframes": [
@@ -244,7 +244,7 @@
    "status": "open",
    "passed": false,
    "high": 573.45,
-   "low": 559.25,
+   "low": 558.45,
    "nifty": 0.37,
    "source": "Auto 4H",
    "timeframes": [
@@ -527,7 +527,7 @@
    "strike": 20750.0,
    "spot": 20724.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 59.1, SMA RSI 58.4) \u2192 CE",
-   "checked": 1796016300
+   "checked": 1796016600
   },
   {
    "id": "1796010300000-4839",
@@ -550,7 +550,7 @@
    "passed": false,
    "high": 143.45,
    "low": 118.45,
-   "ltp": 132.95,
+   "ltp": 136.5,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +571,7 @@
    "strike": 3650.0,
    "spot": 3634.4,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 55.6, SMA RSI 52.0) \u2192 CE",
-   "checked": 1796016300
+   "checked": 1796016600
   },
   {
    "id": "1796010300000-4840",
@@ -594,7 +594,7 @@
    "passed": false,
    "high": 165.8,
    "low": 85.0,
-   "ltp": 133.35,
+   "ltp": 136.05,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -615,7 +615,7 @@
    "strike": 25800.0,
    "spot": 25819.35,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 57.5, SMA RSI 61.4) \u2192 CE",
-   "checked": 1796016300
+   "checked": 1796016600
   },
   {
    "id": "1796010300000-4841",
@@ -638,7 +638,7 @@
    "passed": false,
    "high": 180.0,
    "low": 153.45,
-   "ltp": 163.5,
+   "ltp": 163.4,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -659,7 +659,7 @@
    "strike": 4200.0,
    "spot": 4220.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.8, SMA RSI 48.7) \u2192 CE",
-   "checked": 1796016300
+   "checked": 1796016600
   },
   {
    "id": "1796010300000-4844",
@@ -682,7 +682,7 @@
    "passed": false,
    "high": 190.45,
    "low": 152.05,
-   "ltp": 175.0,
+   "ltp": 172.35,
    "nifty": 0.83,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -703,7 +703,7 @@
    "strike": 5550.0,
    "spot": 5568.6,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 50.9, SMA RSI 58.4) \u2192 PE",
-   "checked": 1796016300
+   "checked": 1796016600
   },
   {
    "id": "1796011200000-4863",
@@ -720,13 +720,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 762.05,
+   "stop": 797.3,
    "time": 1796011200000,
    "status": "open",
    "passed": false,
    "high": 881.0,
    "low": 716.1,
-   "ltp": 859.95,
+   "ltp": 875.0,
    "nifty": 0.98,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -891,13 +891,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 921.5,
+   "stop": 941.2,
    "time": 1796013000000,
    "status": "open",
    "passed": false,
    "high": 1086.75,
    "low": 875.75,
-   "ltp": 954.0,
+   "ltp": 963.5,
    "nifty": 0.7,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -936,13 +936,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 1559.3,
+   "stop": 1751.75,
    "time": 1796013000000,
    "status": "open",
    "passed": false,
-   "high": 2348.15,
+   "high": 2350.05,
    "low": 1420.1,
-   "ltp": 2230.0,
+   "ltp": 2326.15,
    "nifty": 0.7,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -981,13 +981,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 1285.15,
+   "stop": 1351.65,
    "time": 1796015700000,
    "status": "open",
    "passed": false,
    "high": 1472.05,
    "low": 1367.65,
-   "ltp": 1460.35,
+   "ltp": 1464.0,
    "nifty": 0.93,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -1010,10 +1010,59 @@
    "strike": 31500.0,
    "spot": 31615.0,
    "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+  },
+  {
+   "id": "1796016600000-4874",
+   "symbol": "GVT&D 29DEC 4400 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 188.0,
+   "sl": 179.05,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI",
+   "stop": 179.05,
+   "time": 1796016600000,
+   "status": "open",
+   "passed": false,
+   "high": 188.0,
+   "low": 188.0,
+   "ltp": 188.0,
+   "nifty": 0.93,
+   "source": "Auto OPT RSI 15m",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "RSI 2H bullish \u2192 CE 15m Higher high"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796015148992,
+    "price": null
+   },
+   "leg": "GVT&D|CE",
+   "underlying": "GVT&D",
+   "instrument": "OPTSTK",
+   "security_id": 113578,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "spot": 4363.5,
+   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
   }
  ],
- "seq": 4873,
+ "seq": 4874,
  "log": [
+  "30 Nov 11:00  OPT RSI X: 0 new triggers, 0 entered",
+  "30 Nov 11:00  OPT RSI: 1 entered, 1 triggers still watched",
+  "30 Nov 11:00  GVT&D 29DEC 4400 CE: OPT RSI BUY 125 at 188.0 (11:00, RSI 2H bullish \u2192 CE 15m Higher high), SL 179.05",
+  "30 Nov 11:00  HA CE/PE alert (15m candles ending 11:00, 40 of 40 checked): ENRIN 29DEC 3300 CE 15m",
   "30 Nov 10:55  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 10:55  OPT RSI: 1 entered, 2 triggers still watched",
   "30 Nov 10:55  POWERINDIA 29DEC 31500 CE: OPT RSI BUY 25 at 1367.65 (10:45, RSI 2H bullish \u2192 CE 15m HA solid green), SL 1285.15",
@@ -1309,14 +1358,10 @@
   "26 Nov 11:41  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "26 Nov 11:31  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "26 Nov 11:31  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:21  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:21  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:20  HDFCAMC: RSI BUY 300 at 2714.4, SL 2657.4 (2 HOUR; trail)",
-  "26 Nov 11:11  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "26 Nov 11:11  NIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
+  "26 Nov 11:21  BANKNIFTY: no ATM option from Dhan (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
  ],
- "page_run": 1796016337569,
- "updated": 1796016337569,
+ "page_run": 1796016649839,
+ "updated": 1796016649839,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1337,10 +1382,10 @@
  },
  "summary_day": "2026-11-27",
  "opt_checked": {
-  "NIFTY CE": 1796016337,
-  "NIFTY PE": 1796016337,
-  "BANKNIFTY CE": 1796016337,
-  "BANKNIFTY PE": 1796016337
+  "NIFTY CE": 1796016649,
+  "NIFTY PE": 1796016649,
+  "BANKNIFTY CE": 1796016649,
+  "BANKNIFTY PE": 1796016649
  },
  "alerted": {
   "dhan": "2026-11-30"
@@ -1600,7 +1645,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796013651.136,
     "checked": 0,
@@ -1615,7 +1661,7 @@
      "4H"
     ],
     "since": 1796013941.403,
-    "checked": 1796016337,
+    "checked": 1796016649,
     "status": "watching"
    },
    "MANAPPURAM|PE": {
@@ -1683,8 +1729,8 @@
      "2H"
     ],
     "since": 1796015148.992,
-    "checked": 1796016337,
-    "status": "watching"
+    "checked": 1796016649,
+    "status": "entered"
    },
    "MAHABANK|CE": {
     "symbol": "MAHABANK",
@@ -1727,6 +1773,61 @@
      "2H"
     ],
     "since": 1796016337.569,
+    "checked": 0,
+    "status": "ATR 10 \u2264 100"
+   },
+   "SONACOMS|CE": {
+    "symbol": "SONACOMS",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796016649.839,
+    "checked": 0,
+    "status": "ATR 24 \u2264 100"
+   },
+   "MOTILALOFS|CE": {
+    "symbol": "MOTILALOFS",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796016649.839,
+    "checked": 0,
+    "status": "ATR 50 \u2264 100"
+   },
+   "BHEL|CE": {
+    "symbol": "BHEL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796016649.839,
+    "checked": 0,
+    "status": "ATR 14 \u2264 100"
+   },
+   "KOTAKBANK|CE": {
+    "symbol": "KOTAKBANK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796016649.839,
+    "checked": 0,
+    "status": "ATR 12 \u2264 100"
+   },
+   "AMBUJACEM|CE": {
+    "symbol": "AMBUJACEM",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796016649.839,
     "checked": 0,
     "status": "ATR 10 \u2264 100"
    }
@@ -2182,10 +2283,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796015700,
+  "end": 1796016600,
   "frames": [
-   "15m",
-   "30m"
+   "15m"
   ],
   "checked": [
    "NIFTY",
