@@ -1217,5 +1217,42 @@
   "strike": 4400.0,
   "frame": "2H",
   "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE"
+ },
+ {
+  "id": "1796113800000-4923",
+  "symbol": "BANKNIFTY 29DEC 64300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1079.9,
+  "exit": 1065.0,
+  "entry_time": 1796113800000,
+  "exit_time": 1796115660000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1023.5,
+  "tp": null,
+  "high": 1138.45,
+  "low": 1055.0,
+  "nifty": -0.95,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -447.0,
+  "charges": 122.77,
+  "net": -569.77,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 64300.0
  }
 ]
