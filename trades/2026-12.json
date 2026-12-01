@@ -464,5 +464,44 @@
   "expiry": "2026-12-29",
   "strike": 13500.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796096700000-4891",
+  "symbol": "APOLLOHOSP 29DEC 9100 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 292.05,
+  "exit": 269.5,
+  "entry_time": 1796096700000,
+  "exit_time": 1796101140000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 269.5,
+  "tp": null,
+  "high": 322.75,
+  "low": 269.5,
+  "nifty": -0.73,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 66.24,
+  "gross": -2818.75,
+  "charges": 127.92,
+  "net": -2946.67,
+  "underlying": "APOLLOHOSP",
+  "expiry": "2026-12-29",
+  "strike": 9100.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE"
  }
 ]

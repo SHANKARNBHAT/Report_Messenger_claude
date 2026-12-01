@@ -151,11 +151,11 @@
    },
    "style": "trail",
    "system": "RSI",
-   "stop": 681.0,
+   "stop": 687.6,
    "time": 1795752335990,
    "status": "open",
    "passed": true,
-   "high": 693.9,
+   "high": 697.45,
    "low": 646.9,
    "nifty": -0.14,
    "source": "Auto 2H",
@@ -195,11 +195,11 @@
    },
    "style": "trail",
    "system": "RSI 4H",
-   "stop": 682.55,
+   "stop": 685.8,
    "time": 1795753855419,
    "status": "open",
    "passed": true,
-   "high": 693.9,
+   "high": 697.45,
    "low": 646.9,
    "nifty": -0.19,
    "source": "Auto 4H",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 265.45,
    "low": 192.5,
-   "ltp": 257.25,
+   "ltp": 258.0,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796100900
+   "checked": 1796101260
   },
   {
    "id": "1796096700000-4889",
@@ -374,7 +374,7 @@
    "passed": false,
    "high": 380.0,
    "low": 348.45,
-   "ltp": 372.4,
+   "ltp": 361.0,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -395,51 +395,7 @@
    "strike": 12700.0,
    "spot": 12747.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE",
-   "checked": 1796100900
-  },
-  {
-   "id": "1796096700000-4891",
-   "symbol": "APOLLOHOSP 29DEC 9100 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 125,
-   "entry": 292.05,
-   "sl": 269.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI X",
-   "stop": 269.5,
-   "time": 1796096700000,
-   "status": "open",
-   "passed": false,
-   "high": 322.75,
-   "low": 270.95,
-   "ltp": 276.0,
-   "nifty": -0.73,
-   "source": "Auto OPT RSI X 2H",
-   "timeframes": [
-    "2H"
-   ],
-   "frame": "2H",
-   "strategies": [
-    "2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": 66.24,
-   "first_seen": null,
-   "leg": "APOLLOHOSP|CE",
-   "underlying": "APOLLOHOSP",
-   "instrument": "OPTSTK",
-   "security_id": 71883,
-   "expiry": "2026-12-29",
-   "strike": 9100.0,
-   "spot": 9143.5,
-   "why": "2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE",
-   "checked": 1796100900
+   "checked": 1796101260
   },
   {
    "id": "1796096700000-4892",
@@ -465,7 +421,7 @@
    "passed": false,
    "high": 306.75,
    "low": 285.0,
-   "ltp": 292.55,
+   "ltp": 298.0,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 4H",
    "timeframes": [
@@ -486,7 +442,7 @@
    "strike": 6800.0,
    "spot": 6831.0,
    "why": "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE",
-   "checked": 1796100941,
+   "checked": 1796101265,
    "protect": {
     "atr": 105.41,
     "cost": 1.23,
@@ -517,7 +473,7 @@
    "passed": false,
    "high": 142.45,
    "low": 114.9,
-   "ltp": 123.6,
+   "ltp": 122.25,
    "nifty": -0.73,
    "source": "Auto OPT RSI X Daily",
    "timeframes": [
@@ -538,7 +494,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796100941,
+   "checked": 1796101265,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -560,13 +516,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 53.1,
+   "stop": 68.6,
    "time": 1796100300000,
    "status": "open",
    "passed": false,
-   "high": 112.75,
+   "high": 123.9,
    "low": 68.6,
-   "ltp": 106.65,
+   "ltp": 123.35,
    "nifty": -0.6,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -587,6 +543,10 @@
  ],
  "seq": 4902,
  "log": [
+  "01 Dec 10:31  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 10:31  OPT RSI: 0 entered, 2 triggers still watched",
+  "01 Dec 10:31  HA CE/PE alert (15m candles ending 10:30, 39 of 39 checked): TVSMOTOR 29DEC 4550 CE 15m",
+  "01 Dec 10:31  APOLLOHOSP 29DEC 9100 CE: SL at 269.5 (OPT RSI X)",
   "01 Dec 10:25  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 10:25  OPT RSI: 0 entered, 2 triggers still watched",
   "01 Dec 10:25  DIXON 29DEC 13500 CE: Trailing SL at 467.3 (OPT RSI)",
@@ -882,14 +842,10 @@
   "30 Nov 11:35  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 11:35  OPT RSI: 0 entered, 0 triggers still watched",
   "30 Nov 11:30  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 11:30  OPT RSI: 1 entered, 0 triggers still watched",
-  "30 Nov 11:30  TATAELXSI 29DEC 3950 CE: OPT RSI BUY 125 at 154.3 (11:30, RSI 2H/4H bullish \u2192 CE 15m Higher high), SL 143.3",
-  "30 Nov 11:30  HA CE/PE alert (15m candles ending 11:30, 40 of 40 checked): DIVISLAB 29DEC 11700 CE 15m, AMBER 29DEC 6700 CE 15m",
-  "30 Nov 11:25  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 11:25  OPT RSI: 0 entered, 1 triggers still watched"
+  "30 Nov 11:30  OPT RSI: 1 entered, 0 triggers still watched"
  ],
- "page_run": 1796100941498,
- "updated": 1796100941498,
+ "page_run": 1796101265544,
+ "updated": 1796101265544,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -910,10 +866,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796100941,
-  "NIFTY PE": 1796100941,
-  "BANKNIFTY CE": 1796100941,
-  "BANKNIFTY PE": 1796100941
+  "NIFTY CE": 1796101265,
+  "NIFTY PE": 1796101265,
+  "BANKNIFTY CE": 1796101265,
+  "BANKNIFTY PE": 1796101265
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1223,7 +1179,7 @@
      "2H"
     ],
     "since": 1796099450.917,
-    "checked": 1796100941,
+    "checked": 1796101265,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1267,7 +1223,7 @@
      "2H"
     ],
     "since": 1796100340.19,
-    "checked": 1796100941,
+    "checked": 1796101265,
     "status": "watching"
    },
    "BHEL|CE": {
@@ -1280,6 +1236,50 @@
     "since": 1796100941.498,
     "checked": 0,
     "status": "ATR 13 \u2264 100"
+   },
+   "MARICO|CE": {
+    "symbol": "MARICO",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796101265.544,
+    "checked": 0,
+    "status": "ATR 17 \u2264 100"
+   },
+   "PNB|CE": {
+    "symbol": "PNB",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796101265.544,
+    "checked": 0,
+    "status": "ATR 5 \u2264 100"
+   },
+   "ICICIBANK|CE": {
+    "symbol": "ICICIBANK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796101265.544,
+    "checked": 0,
+    "status": "ATR 38 \u2264 100"
+   },
+   "TATASTEEL|PE": {
+    "symbol": "TATASTEEL",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796101265.544,
+    "checked": 0,
+    "status": "ATR 6 \u2264 100"
    }
   }
  },
@@ -1573,11 +1573,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796100300,
+  "end": 1796101200,
   "frames": [
-   "15m",
-   "30m",
-   "1H"
+   "15m"
   ],
   "checked": [
    "NIFTY",
