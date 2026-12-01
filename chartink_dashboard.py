@@ -9,7 +9,7 @@ comes from Chartink, but for the VOLUME PROFILE tab, which shows a file the repo
 pipeline writes. The COMMON tab also compares the futures stocks with the lists of the
 Fundamentals dashboard (FUNDAMENTALS_DASHBOARD).
 
-Shown as the "Chartink dashboard" page of report_app.py.
+Shown as the "Chartink Triggers" page of report_app.py.
 """
 
 from __future__ import annotations
@@ -50,6 +50,14 @@ FUNDAMENTALS_DASHBOARD = "https://chartink.com/dashboard/503131"
 FUNDAMENTALS_ROWS = 300
 BREAKOUT_WIDGET = "All cash RSI scan"
 BREAKOUT_MARK = "🚀"
+# The institutional lists of the Fundamentals dashboard by weight, strongest first (widget name, table
+# title): "Common between Chartink Triggers and Fundamentals" puts a stock under the strongest it is on.
+FUNDAMENTALS_LEVELS = (
+    ("FII DII Mutual Insurance All have new interest", "⭐ 1. All institutions new interest"),
+    ("FII DII growing interest", "2. FII DII growing"),
+    ("Mutual Funds growing Interest", "3. Mutual funds growing"),
+    ("FII DII new interest", "4. FII DII new"),
+)
 REFRESH_CHOICES = {
     "1 min": 60, "3 min": 180, "5 min": 300, "10 min": 600,
     "15 min": 900, "30 min": 1800, "1 hr": 3600, "2 hr": 7200,
@@ -752,25 +760,26 @@ def watchlist_matches(widgets: list[dict], watchlists: dict[str, pd.DataFrame]) 
 
 
 def fundamentals_matches(widgets: list[dict], fundamentals: list[dict]) -> pd.DataFrame:
-    """Futures stocks (the dashboard's price widgets) on a list of the Fundamentals dashboard:
-    a ✅ under each list it is on, and its Chartink signals. Stocks with a signal come first."""
+    """Futures stocks (the dashboard's price widgets) with a Chartink signal now that are also on an
+    institutional list of the Fundamentals dashboard (the breakout scan alone is not enough): a ✅
+    under each list it is on, then its signals. Most institutional lists first."""
     futures = set().union(*(set(w["table"]["Symbol"]) for w in widgets if w["prices"] and w["table"] is not None))
     # The institutional lists, then the breakout scan.
     lists = sorted((w for w in fundamentals if w["table"] is not None), key=lambda w: w["name"] == BREAKOUT_WIDGET)
     found = chartink_sides(widgets)
     rows = []
-    for symbol in sorted(futures):
+    for symbol in sorted(futures & set(found)):
         on = {(f"{BREAKOUT_MARK} Breakout" if w["name"] == BREAKOUT_WIDGET else w["name"]):
               "✅" if symbol in set(w["table"]["Symbol"]) else "" for w in lists}
-        if any(on.values()):
-            rows.append({"Symbol": symbol, **on, **timeframe_columns(found.get(symbol, {}))})
+        if any(mark for w, mark in zip(lists, on.values()) if w["name"] != BREAKOUT_WIDGET):
+            rows.append({"Symbol": symbol, **on, **timeframe_columns(found[symbol])})
     table = pd.DataFrame(rows)
     if table.empty:
         return table
-    signalled = table[list(TIMEFRAMES)].ne("").any(axis=1)
-    count = table[[c for c in table.columns if c not in ("Symbol", *TIMEFRAMES)]].eq("✅").sum(axis=1)
-    order = pd.DataFrame({"signalled": signalled, "count": count, "Symbol": table["Symbol"]})
-    return table.loc[order.sort_values(["signalled", "count", "Symbol"], ascending=[False, False, True]).index]
+    institutional = [w["name"] for w in lists if w["name"] != BREAKOUT_WIDGET]
+    count = table[institutional].eq("✅").sum(axis=1)
+    order = pd.DataFrame({"count": count, "Symbol": table["Symbol"]})
+    return table.loc[order.sort_values(["count", "Symbol"], ascending=[False, True]).index]
 
 
 def common_stocks(widgets: list[dict]) -> pd.DataFrame:
@@ -850,19 +859,29 @@ def live_dashboard(link: str, refresh: str) -> None:
 def show_common(widgets: list[dict]) -> None:
     """COMMON tab: futures stocks on the Fundamentals lists, stocks on the Cash Active Watchlist,
     then stocks across timeframes per strategy."""
-    st.subheader("🔗 Common between Chartink and Fundamentals")
+    st.subheader("🔗 Common between Chartink Triggers and Fundamentals")
     try:
         fundamentals = fetch_dashboard(FUNDAMENTALS_DASHBOARD, FUNDAMENTALS_ROWS)["widgets"]
     except ChartinkError as exc:
         st.error(f"Chartink (Fundamentals dashboard): {exc}")
     else:
         matches = fundamentals_matches(widgets, fundamentals)
-        st.caption(f"{len(matches)} futures stock(s) on a list of the Fundamentals page: a ✅ under each list, "
-                   "then the stock's signals on this dashboard. Stocks with a signal first.")
-        if matches.empty:
-            st.info("No futures stock is on a Fundamentals list right now.")
-        else:
-            show_table(matches)
+        st.caption(f"{len(matches)} futures stock(s) with a Chartink trigger now that are also on an institutional "
+                   "list of the Fundamentals page (the breakout scan alone does not count), in one table per list, "
+                   "strongest first: each stock under the strongest list it is on, with a ✅ under every list it is on.")
+        placed = pd.Series(False, index=matches.index)
+        for name, title in FUNDAMENTALS_LEVELS:
+            here = ~placed & (matches[name].eq("✅") if name in matches else False)
+            placed |= here
+            st.markdown(f"**{title}** · {int(here.sum())} stock(s)")
+            if here.any():
+                show_table(matches[here])
+            else:
+                st.info("None right now.")
+        # A list renamed on Chartink (not in FUNDAMENTALS_LEVELS) still shows, last.
+        if (~placed).any():
+            st.markdown(f"**Other lists** · {int((~placed).sum())} stock(s)")
+            show_table(matches[~placed])
 
     st.subheader("🔗 Common between Chartink and CASH")
     watchlists, errors = fetch_watchlists(cash=True)
@@ -1006,7 +1025,7 @@ def show_widget(icon: str | None, widget: dict) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Chartink Dashboard", page_icon="📊", layout="wide",
+    st.set_page_config(page_title="Chartink Triggers", page_icon="📊", layout="wide",
                        initial_sidebar_state="collapsed")
     st.session_state.setdefault("snapshot", DEFAULT_SNAPSHOT)
     st.sidebar.text_input(f'Chart snapshot link (for "{MY_LAYOUT}")', key="snapshot",
