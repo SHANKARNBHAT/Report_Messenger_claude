@@ -72,8 +72,8 @@ def today() -> str:
 
 def load_history(ids: dict[str, int], progress: Callable[[int, str], None] | None = None,
                  warn: Callable[[str], None] = print) -> tuple[dict, list[str]]:
-    """{symbol: {"D": Dhan daily closes (for the SMAs), "rsi": {"2H"|"4H"|"D": Chartink closes}}},
-    all up to yesterday, and the symbols that failed. `progress(i, symbol)` after each stock."""
+    """{symbol: {"D": Dhan daily closes (for the SMAs), "rsi": {"2H"|"4H"|"D": Chartink closes, "15m": Dhan's
+    15-minute closes}}}, all up to yesterday, and the symbols that failed. `progress(i, symbol)` after each stock."""
     closes, failed = {}, []
     t = today()
     before_today = lambda start: datetime.fromtimestamp(start, dhan_data.IST).date().isoformat() < t
@@ -88,6 +88,9 @@ def load_history(ids: dict[str, int], progress: Callable[[int, str], None] | Non
             closes[sym] = {"D": daily, "rsi": {
                 ("D" if frame == "Daily" else frame): [float(r[4]) for r in rows.get(sym, []) if before_today(r[0])]
                 for frame, rows in frames.items()}}
+            time.sleep(0.22)
+            closes[sym]["rsi"]["15m"] = [float(b[4]) for b in dhan_data.candles(
+                sid, minutes=15, days=INTRADAY_DAYS, instrument="EQUITY", segment="NSE_EQ") if before_today(b[0])]
         except dhan_data.DhanError as e:
             if "token" in str(e).lower() or "plan" in str(e).lower():
                 raise
@@ -146,7 +149,8 @@ def rsi_level(closes: list[float], target: float) -> float | None:
     return round((lo + hi) / 2, 2)
 
 
-TIMEFRAMES = ("2H", "4H", "D")  # D: the SMAs on Dhan's daily closes (more history), the RSI on Chartink's
+TIMEFRAMES = ("15m", "2H", "4H", "D")  # 15m: Dhan's 15-minute candles for both the RSI and the SMAs
+INTRADAY_DAYS = 20  # calendar days of 15-minute candles: about 14 sessions, 350 candles, for the SMA 200  # D: the SMAs on Dhan's daily closes (more history), the RSI on Chartink's
 
 
 def sma_cross(closes: list[float], op: float, n: int) -> tuple[str, str, float | None]:
@@ -193,9 +197,15 @@ def check(series: dict, op: float) -> dict:
                 levels.append([mark, round(lives[n], 2)])
         row[f"SMA cross {tf}"] = " ".join(crosses)
         row[f"Levels {tf}"] = levels
-        # The trend at the open: the live SMA 20 above the SMA 50 is bullish, below bearish.
-        row[f"Trend {tf}"] = ("" if lives[20] is None or lives[50] is None else
-                              "Bullish" if lives[20] > lives[50] else "Bearish" if lives[20] < lives[50] else "")
+        # The trend at the open: the live SMA 20 above the SMA 50 is bullish, below bearish. On 15m the SMA 200
+        # too: SMA 20 >= SMA 50 >= SMA 200 bullish, <= <= bearish, else none.
+        if tf == "15m":
+            s20, s50, s200 = lives[20], lives[50], lives[200]
+            row[f"Trend {tf}"] = ("" if None in (s20, s50, s200) else "Bullish" if s20 >= s50 >= s200
+                                  else "Bearish" if s20 <= s50 <= s200 else "")
+        else:
+            row[f"Trend {tf}"] = ("" if lives[20] is None or lives[50] is None else
+                                  "Bullish" if lives[20] > lives[50] else "Bearish" if lives[20] < lives[50] else "")
     row["RSI cross"] = " ".join(rsi_hits)
     return row
 
@@ -261,21 +271,23 @@ def alert(rows: list[dict]) -> None:
     import telegram_alerts as tg
     from html import escape
     def sma14(r):  # the timeframes whose SMA 14 the open crossed: "▲D ▲2H"
-        return " ".join(f"{r[f'SMA cross {tf}'][r[f'SMA cross {tf}'].index('14') - 1]}{tf}" for tf in TIMEFRAMES
+        return " ".join(f"{r[f'SMA cross {tf}'][r[f'SMA cross {tf}'].index('14') - 1]}{tf}" for tf in ("2H", "4H", "D")
                         if "14" in r[f"SMA cross {tf}"].replace("▲", " ").replace("▼", " ").split())
+    def rsi_x(r):  # the RSI crosses but the 15m ones (on the page only)
+        return " ".join(x for x in r["RSI cross"].split() if x[1:] != "15m")
     # The RSI crosses, and the Daily SMA 14 crosses (the best Daily RSI signals in the 16-27 Nov 2026 trades);
     # 2H / 4H SMA crosses at the open are too many for a message: they are on the page.
-    picked = [r for r in rows if r["RSI cross"] or "D" in sma14(r)]
-    picked.sort(key=lambda r: (-r["RSI cross"].count("▲") - r["RSI cross"].count("▼"), -abs(r["Gap %"])))
+    picked = [r for r in rows if rsi_x(r) or "D" in sma14(r)]
+    picked.sort(key=lambda r: (-rsi_x(r).count("▲") - rsi_x(r).count("▼"), -abs(r["Gap %"])))
     head = (f"🌅 <b>Pre open {now():%d %b}</b> · {len(picked)} stocks whose open crossed the RSI 60/40 or the "
             f"Daily SMA 14 (2H / 4H / Daily tabs: {tg.APP.rsplit('/', 1)[0]}/pre-open)")
     lines = []
     for r in picked:
-        both = r["RSI cross"] + " " + sma14(r)
+        both = rsi_x(r) + " " + sma14(r)
         mark = "🟢" if "▲" in both and "▼" not in both else "🔴" if "▼" in both and "▲" not in both else "⚪"
         smas = " · ".join(f"{'Daily' if tf == 'D' else tf} SMA {r[f'SMA cross {tf}']}"
                           for tf in ("D", "4H", "2H") if r[f"SMA cross {tf}"])
-        what = " · ".join(x for x in (f"RSI {r['RSI cross'].replace('D', 'Daily')}" if r["RSI cross"] else "",
+        what = " · ".join(x for x in (f"RSI {rsi_x(r).replace('D', 'Daily')}" if rsi_x(r) else "",
                                        smas) if x)
         lines.append(f"{mark} <b>{tg.chart(r['Stock'])}</b> {r['Open']:g} ({r['Gap %']:+.2f}%) · {escape(what)}")
     if lines:

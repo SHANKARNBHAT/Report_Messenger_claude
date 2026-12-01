@@ -68,12 +68,14 @@ def colour(v):
     return ""
 
 
-TABS = {"2H": "2H", "4H": "4H", "D": "Daily"}
+TABS = {"15m": "15m", "2H": "2H", "4H": "4H", "D": "Daily"}
 RSI_MARK = {"▲": "▲60", "▼": "▼40"}
 
 
 def crosses(row: pd.Series, tf: str) -> str:
     """What the open crossed on one timeframe: "SMA ▲14 ▲20 · RSI ▲60" ("" for nothing)."""
+    if f"SMA cross {tf}" not in row or pd.isna(row[f"SMA cross {tf}"]):
+        return ""  # a result saved before this timeframe was added
     rsi = next((RSI_MARK[x[0]] for x in row["RSI cross"].split() if x[1:] == tf), "")
     return " · ".join(x for x in (f"SMA {row[f'SMA cross {tf}']}" if row[f"SMA cross {tf}"] else "",
                                   f"RSI {rsi}" if rsi else "") if x)
@@ -217,6 +219,9 @@ def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw, only_checked: 
             if only_checked:
                 part = part[part[check] == "✅"]
             note += f" · {int(part[check].eq('✅').sum())} with {check.lower()} on the 9:15 candle"
+        if tf == "15m":
+            note = note.replace("SMA 20 above SMA 50", "SMA 20 ≥ SMA 50 ≥ SMA 200").replace(
+                "SMA 20 below SMA 50", "SMA 20 ≤ SMA 50 ≤ SMA 200")
         st.markdown(f"**{label}** · {len(part)} stock(s) · {name} {note}")
         if part.empty:
             st.info("None.")
@@ -224,7 +229,8 @@ def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw, only_checked: 
             draw(part, value.lower())
     rest = frame[~frame[column].isin([t for t, _, _ in TRENDS])]
     if not rest.empty:
-        st.markdown(f"**No trend** · {len(rest)} stock(s) · not enough {name} history for the SMA 50")
+        st.markdown(f"**No trend** · {len(rest)} stock(s) · " + ("SMAs 20 / 50 / 200 not in order, or not enough "
+                    "15m history" if tf == "15m" else f"not enough {name} history for the SMA 50"))
         draw(rest.drop(columns=list(CHECKS.values()), errors="ignore"), "none")
 
 
@@ -292,12 +298,12 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             st.info("No stock's open crossed on two or more timeframes.")
         else:
             common = with_holds(common, list(TABS))
-            common = common.assign(On=common["On"].map(lambda n: f"{n} of 3")).rename(
+            common = common.assign(On=common["On"].map(lambda n: f"{n} of {len(TABS)}")).rename(
                 columns={f"On {tf}": name for tf, name in TABS.items()})
             split_by_trend(common, "D", "Daily", lambda part, s: table(
-                part, ["Stock", "On", "2H", "4H", "Daily", "Open", "Gap %"], ["2H", "4H", "Daily"],
+                part, ["Stock", "On", *TABS.values(), "Open", "Gap %"], list(TABS.values()),
                 f"pre-open-{key}-common-{s}"), only_checked)
-            st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, all three first; "
+            st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, the most first; "
                        "Bullish / Bearish by the Daily SMA 20 vs SMA 50. "
                        "Big gaps crossing many levels at once can be news-driven: check before trading.")
     with st.expander(f"All {len(df)} stocks"):
@@ -310,7 +316,8 @@ def run_here() -> None:
     """The old manual way: load the history (about 3 minutes), then get the open prices."""
     ids = po.stock_ids()
     cache = load_cache()
-    closes = {s: c for s, c in cache.get("closes", {}).items() if s in ids}  # history loaded for a longer list: its part
+    # History loaded for a longer list: its part; loaded before the 15m tab (1 Dec 2026): load it again.
+    closes = {s: c for s, c in cache.get("closes", {}).items() if s in ids and "15m" in (c.get("rsi") or {})}
     c1, c2, c3 = st.columns([1, 1, 2])
     if c1.button("1. Load daily history", disabled=bool(closes), width="stretch"):
         bar = st.progress(0.0, text="Loading 2H / 4H / Daily candles from Chartink, then Dhan's daily history...")
@@ -347,7 +354,7 @@ def run_here() -> None:
 
 st.title("Pre open")
 st.caption("The Option chain page's F&O stocks (daily ATR above ₹100) whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and whether the "
-           "RSI (14) crosses 60 (or 40) on 2H, 4H and Daily. Worked out by itself every trading morning "
+           "RSI (14) crosses 60 (or 40) on 15m, 2H, 4H and Daily. Worked out by itself every trading morning "
            "from 9:01 (open prices from 9:08); refresh the page to see it.")
 
 result = latest()
