@@ -51,12 +51,13 @@ FUNDAMENTALS_ROWS = 300
 BREAKOUT_WIDGET = "All cash RSI scan"
 BREAKOUT_MARK = "🚀"
 # The institutional lists of the Fundamentals dashboard by weight, strongest first (widget name, table
-# title): "Common between Chartink Triggers and Fundamentals" puts a stock under the strongest it is on.
+# title, short column label): "Common between Chartink Triggers and Fundamentals" puts a stock under the
+# strongest it is on. The tables' headers cannot wrap, so the ✅ columns go by the short label.
 FUNDAMENTALS_LEVELS = (
-    ("FII DII Mutual Insurance All have new interest", "FII-DII-MF-INSURANCE Growing Investments"),
-    ("FII DII growing interest", "FII DII Growing Investments"),
-    ("Mutual Funds growing Interest", "Mutual Funds Growing Investments"),
-    ("FII DII new interest", "FII DII New Investments"),
+    ("FII DII Mutual Insurance All have new interest", "FII-DII-MF-INSURANCE Growing Investments", "FII-DII-MF-INS new"),
+    ("FII DII growing interest", "FII DII Growing Investments", "FII DII grow"),
+    ("Mutual Funds growing Interest", "Mutual Funds Growing Investments", "MF grow"),
+    ("FII DII new interest", "FII DII New Investments", "FII DII new"),
 )
 REFRESH_CHOICES = {
     "1 min": 60, "3 min": 180, "5 min": 300, "10 min": 600,
@@ -688,7 +689,9 @@ def fetch_volume_profile() -> dict:
 # ---------------------------------------------------------------------------
 # Page
 # ---------------------------------------------------------------------------
-def show_table(table: pd.DataFrame) -> None:
+def show_table(table: pd.DataFrame, columns: dict | None = None) -> None:
+    """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
+    replaces the default one."""
     site = st.session_state.get("charts") or MY_LAYOUT
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or "")
     if site == MY_LAYOUT and not snapshot:
@@ -704,6 +707,7 @@ def show_table(table: pd.DataFrame) -> None:
             config[column] = st.column_config.NumberColumn(column, format="localized")
         elif pd.api.types.is_float_dtype(table[column]):
             config[column] = st.column_config.NumberColumn(column, format="%.2f")
+    config |= columns or {}
     link = CHART_SITES[site]
     shown = table.assign(Symbol=table["Symbol"].map(lambda s: link(s, snapshot and snapshot.group(1))))
     st.dataframe(shown, column_config=config, hide_index=True, width="stretch",
@@ -870,18 +874,23 @@ def show_common(widgets: list[dict]) -> None:
                    "list of the Fundamentals page (the breakout scan alone does not count), in one table per list, "
                    "strongest first: each stock under the strongest list it is on, with a ✅ under every list it is on.")
         placed = pd.Series(False, index=matches.index)
-        for name, title in FUNDAMENTALS_LEVELS:
+        # Short, narrow ✅ columns, the full list name on hover, so that the whole table fits.
+        ticks = {name: st.column_config.TextColumn(short, help=name, width="small")
+                 for name, _, short in FUNDAMENTALS_LEVELS}
+        ticks[f"{BREAKOUT_MARK} Breakout"] = st.column_config.TextColumn(
+            f"{BREAKOUT_MARK} Brk", help=f"{BREAKOUT_WIDGET} (weekly breakout scan)", width="small")
+        for name, title, _ in FUNDAMENTALS_LEVELS:
             here = ~placed & (matches[name].eq("✅") if name in matches else False)
             placed |= here
             st.markdown(f"**{title}** · {int(here.sum())} stock(s)")
             if here.any():
-                show_table(matches[here])
+                show_table(matches[here], ticks)
             else:
                 st.info("None right now.")
         # A list renamed on Chartink (not in FUNDAMENTALS_LEVELS) still shows, last.
         if (~placed).any():
             st.markdown(f"**Other lists** · {int((~placed).sum())} stock(s)")
-            show_table(matches[~placed])
+            show_table(matches[~placed], ticks)
 
     st.subheader("🔗 Common between Chartink and CASH")
     watchlists, errors = fetch_watchlists(cash=True)
