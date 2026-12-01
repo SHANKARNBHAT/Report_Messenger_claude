@@ -330,7 +330,7 @@
    "passed": false,
    "high": 269.15,
    "low": 192.5,
-   "ltp": 229.95,
+   "ltp": 229.9,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796103000
+   "checked": 1796103300
   },
   {
    "id": "1796096700000-4896",
@@ -398,7 +398,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796103050,
+   "checked": 1796103334,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -424,9 +424,9 @@
    "time": 1796100300000,
    "status": "open",
    "passed": false,
-   "high": 130.0,
+   "high": 137.0,
    "low": 68.6,
-   "ltp": 128.0,
+   "ltp": 122.8,
    "nifty": -0.6,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -465,7 +465,7 @@
    "passed": false,
    "high": 259.5,
    "low": 242.9,
-   "ltp": 252.75,
+   "ltp": 250.8,
    "nifty": -0.91,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -536,6 +536,8 @@
  ],
  "seq": 4904,
  "log": [
+  "01 Dec 11:05  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 11:05  OPT RSI: 0 entered, 4 triggers still watched",
   "01 Dec 11:00  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 11:00  OPT RSI: 0 entered, 4 triggers still watched",
   "01 Dec 11:00  HA CE/PE alert (15m candles ending 11:00, 39 of 39 checked): BAJAJ-AUTO 29DEC 10400 PE 15m, ENRIN 29DEC 3300 PE 15m",
@@ -833,12 +835,10 @@
   "30 Nov 11:49  M&M 29DEC 3500 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "30 Nov 11:49  ULTRACEMCO 29DEC 12700 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "30 Nov 11:49  SHREECEM 29DEC 26000 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  RADICO 29DEC 4700 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  BANKNIFTY 29DEC 63900 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  GVT&D 29DEC 4400 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
+  "30 Nov 11:49  RADICO 29DEC 4700 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
  ],
- "page_run": 1796103050029,
- "updated": 1796103050029,
+ "page_run": 1796103334525,
+ "updated": 1796103334525,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -859,10 +859,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796103050,
-  "NIFTY PE": 1796103050,
-  "BANKNIFTY CE": 1796103050,
-  "BANKNIFTY PE": 1796103050
+  "NIFTY CE": 1796103334,
+  "NIFTY PE": 1796103334,
+  "BANKNIFTY CE": 1796103334,
+  "BANKNIFTY PE": 1796103334
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1173,7 +1173,7 @@
      "2H"
     ],
     "since": 1796099450.917,
-    "checked": 1796103050,
+    "checked": 1796103334,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1217,7 +1217,7 @@
      "2H"
     ],
     "since": 1796100340.19,
-    "checked": 1796103050,
+    "checked": 1796103334,
     "status": "watching"
    },
    "BHEL|CE": {
@@ -1294,7 +1294,7 @@
      "2H"
     ],
     "since": 1796101543.035,
-    "checked": 1796103050,
+    "checked": 1796103334,
     "status": "watching"
    },
    "ATHERENERG|CE": {
@@ -1327,7 +1327,7 @@
      "2H"
     ],
     "since": 1796102743.459,
-    "checked": 1796103050,
+    "checked": 1796103334,
     "status": "watching"
    },
    "CANBK|CE": {
