@@ -345,5 +345,42 @@
   "gross": 39550.0,
   "charges": 513.31,
   "net": 39036.69
+ },
+ {
+  "id": "1795580440392-4811",
+  "symbol": "APLAPOLLO",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 350,
+  "entry": 1416.3,
+  "exit": 1570.7,
+  "entry_time": 1795580440392,
+  "exit_time": 1796098945838,
+  "reason": "Manual exit",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 1714.9,
+  "tp": 1373.8,
+  "high": 1607,
+  "low": 1416.3,
+  "nifty": 1.66,
+  "strategies": [
+   "DAILY RSI BEARISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1795580440392,
+   "price": 1416.3
+  },
+  "agrees": "Yes",
+  "sma_rsi": null,
+  "gross": -54040.0,
+  "charges": 328.62,
+  "net": -54368.62
  }
 ]
