@@ -659,5 +659,44 @@
   "expiry": "2026-12-29",
   "strike": 8200.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796103900000-4907",
+  "symbol": "AMBER 29DEC 6900 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 250.75,
+  "exit": 223.75,
+  "entry_time": 1796103900000,
+  "exit_time": 1796106000000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 223.75,
+  "tp": null,
+  "high": 256.1,
+  "low": 223.75,
+  "nifty": -0.9,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's close (RSI 60.1, SMA RSI 61.3) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 61.29,
+  "gross": -2700.0,
+  "charges": 101.18,
+  "net": -2801.18,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6900.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's close (RSI 60.1, SMA RSI 61.3) \u2192 CE"
  }
 ]
