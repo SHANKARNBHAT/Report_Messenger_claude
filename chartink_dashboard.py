@@ -53,10 +53,10 @@ BREAKOUT_MARK = "🚀"
 # The institutional lists of the Fundamentals dashboard by weight, strongest first (widget name, table
 # title): "Common between Chartink Triggers and Fundamentals" puts a stock under the strongest it is on.
 FUNDAMENTALS_LEVELS = (
-    ("FII DII Mutual Insurance All have new interest", "⭐ 1. All institutions new interest"),
-    ("FII DII growing interest", "2. FII DII growing"),
-    ("Mutual Funds growing Interest", "3. Mutual funds growing"),
-    ("FII DII new interest", "4. FII DII new"),
+    ("FII DII Mutual Insurance All have new interest", "FII-DII-MF-INSURANCE Growing Investments"),
+    ("FII DII growing interest", "FII DII Growing Investments"),
+    ("Mutual Funds growing Interest", "Mutual Funds Growing Investments"),
+    ("FII DII new interest", "FII DII New Investments"),
 )
 REFRESH_CHOICES = {
     "1 min": 60, "3 min": 180, "5 min": 300, "10 min": 600,
