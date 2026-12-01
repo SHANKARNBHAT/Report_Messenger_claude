@@ -373,8 +373,8 @@
    "status": "open",
    "passed": false,
    "high": 176.0,
-   "low": 160.15,
-   "ltp": 161.9,
+   "low": 158.4,
+   "ltp": 158.6,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -395,7 +395,7 @@
    "strike": 4600.0,
    "spot": 4590.2,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 44.5, SMA RSI 56.3) \u2192 PE",
-   "checked": 1796117760
+   "checked": 1796118000
   },
   {
    "id": "1796103900000-4909",
@@ -418,7 +418,7 @@
    "passed": false,
    "high": 309.8,
    "low": 269.0,
-   "ltp": 292.7,
+   "ltp": 296.05,
    "nifty": -1.01,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -439,7 +439,7 @@
    "strike": 12700.0,
    "spot": 12691.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 56.4, SMA RSI 58.3) \u2192 PE",
-   "checked": 1796117760
+   "checked": 1796118000
   },
   {
    "id": "1796111100000-4919",
@@ -462,7 +462,7 @@
    "passed": false,
    "high": 282.0,
    "low": 225.0,
-   "ltp": 277.55,
+   "ltp": 276.7,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -483,7 +483,7 @@
    "strike": 25900.0,
    "spot": 25909.9,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.1, SMA RSI 60.6) \u2192 CE",
-   "checked": 1796117760
+   "checked": 1796118000
   },
   {
    "id": "1796111100000-4920",
@@ -506,7 +506,7 @@
    "passed": false,
    "high": 148.0,
    "low": 105.0,
-   "ltp": 139.25,
+   "ltp": 144.2,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -527,7 +527,7 @@
    "strike": 4400.0,
    "spot": 4380.0,
    "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.2, SMA RSI 52.7) \u2192 PE",
-   "checked": 1796117760
+   "checked": 1796118000
   },
   {
    "id": "1796111100000-4921",
@@ -550,7 +550,7 @@
    "passed": false,
    "high": 268.0,
    "low": 243.05,
-   "ltp": 253.4,
+   "ltp": 255.0,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +571,7 @@
    "strike": 9200.0,
    "spot": 9163.0,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.8, SMA RSI 64.5) \u2192 CE",
-   "checked": 1796117760
+   "checked": 1796118000
   },
   {
    "id": "1796111100000-4922",
@@ -615,7 +615,7 @@
    "strike": 3850.0,
    "spot": 3872.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 52.7, SMA RSI 56.1) \u2192 PE",
-   "checked": 1796117760
+   "checked": 1796118000
   },
   {
    "id": "1796116500000-4924",
@@ -638,7 +638,7 @@
    "passed": false,
    "high": 69.3,
    "low": 28.85,
-   "ltp": 51.25,
+   "ltp": 49.05,
    "nifty": -0.78,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -703,6 +703,7 @@
  ],
  "seq": 4925,
  "log": [
+  "01 Dec 15:10  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 15:06  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 15:05  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 15:00  OPT RSI X: 0 new triggers, 0 entered",
@@ -1001,11 +1002,10 @@
   "30 Nov 13:55  OPT RSI: 0 entered, 0 triggers still watched",
   "30 Nov 13:55  PAGEIND 29DEC 31000 PE: Trailing SL at 916.65 (OPT RSI)",
   "30 Nov 13:54  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 13:54  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 13:50  OPT RSI X: 0 new triggers, 0 entered"
+  "30 Nov 13:54  OPT RSI: 0 entered, 0 triggers still watched"
  ],
- "page_run": 1796117784081,
- "updated": 1796117784081,
+ "page_run": 1796118039069,
+ "updated": 1796118039069,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1026,10 +1026,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796117784,
-  "NIFTY PE": 1796117784,
-  "BANKNIFTY CE": 1796117784,
-  "BANKNIFTY PE": 1796117784
+  "NIFTY CE": 1796118039,
+  "NIFTY PE": 1796118039,
+  "BANKNIFTY CE": 1796118039,
+  "BANKNIFTY PE": 1796118039
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1372,7 +1372,8 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796100340.19,
     "checked": 0,
@@ -1746,6 +1747,17 @@
     "since": 1796117733.217,
     "checked": 0,
     "status": "ATR 31 \u2264 100"
+   },
+   "BIOCON|CE": {
+    "symbol": "BIOCON",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796118039.069,
+    "checked": 0,
+    "status": "ATR 8 \u2264 100"
    }
   }
  },
