@@ -503,5 +503,44 @@
   "strike": 9100.0,
   "frame": "2H",
   "why": "2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE"
+ },
+ {
+  "id": "1796096700000-4889",
+  "symbol": "ULTRACEMCO 29DEC 12700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 350.7,
+  "exit": 339.1,
+  "entry_time": 1796096700000,
+  "exit_time": 1796102520000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 346.5,
+  "tp": null,
+  "high": 380.0,
+  "low": 339.1,
+  "nifty": -0.73,
+  "strategies": [
+   "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 58.98,
+  "gross": -580.0,
+  "charges": 87.46,
+  "net": -667.46,
+  "underlying": "ULTRACEMCO",
+  "expiry": "2026-12-29",
+  "strike": 12700.0,
+  "frame": "2H",
+  "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE"
  }
 ]

@@ -330,7 +330,7 @@
    "passed": false,
    "high": 269.15,
    "low": 192.5,
-   "ltp": 236.35,
+   "ltp": 234.05,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,51 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796102400
-  },
-  {
-   "id": "1796096700000-4889",
-   "symbol": "ULTRACEMCO 29DEC 12700 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 50,
-   "entry": 350.7,
-   "sl": 346.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI X",
-   "stop": 346.5,
-   "time": 1796096700000,
-   "status": "open",
-   "passed": false,
-   "high": 380.0,
-   "low": 348.45,
-   "ltp": 361.0,
-   "nifty": -0.73,
-   "source": "Auto OPT RSI X 2H",
-   "timeframes": [
-    "2H"
-   ],
-   "frame": "2H",
-   "strategies": [
-    "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": 58.98,
-   "first_seen": null,
-   "leg": "ULTRACEMCO|CE",
-   "underlying": "ULTRACEMCO",
-   "instrument": "OPTSTK",
-   "security_id": 152381,
-   "expiry": "2026-12-29",
-   "strike": 12700.0,
-   "spot": 12747.0,
-   "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE",
-   "checked": 1796102400
+   "checked": 1796102700
   },
   {
    "id": "1796096700000-4892",
@@ -421,7 +377,7 @@
    "passed": false,
    "high": 310.0,
    "low": 285.0,
-   "ltp": 306.65,
+   "ltp": 310.0,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 4H",
    "timeframes": [
@@ -442,7 +398,7 @@
    "strike": 6800.0,
    "spot": 6831.0,
    "why": "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE",
-   "checked": 1796102445,
+   "checked": 1796102743,
    "protect": {
     "atr": 105.41,
     "cost": 1.23,
@@ -472,8 +428,8 @@
    "status": "open",
    "passed": false,
    "high": 142.45,
-   "low": 113.6,
-   "ltp": 113.6,
+   "low": 109.55,
+   "ltp": 112.9,
    "nifty": -0.73,
    "source": "Auto OPT RSI X Daily",
    "timeframes": [
@@ -494,7 +450,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796102445,
+   "checked": 1796102743,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -522,7 +478,7 @@
    "passed": false,
    "high": 130.0,
    "low": 68.6,
-   "ltp": 118.15,
+   "ltp": 117.65,
    "nifty": -0.6,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -560,8 +516,8 @@
    "status": "open",
    "passed": false,
    "high": 259.5,
-   "low": 247.35,
-   "ltp": 249.05,
+   "low": 242.9,
+   "ltp": 256.0,
    "nifty": -0.91,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -584,10 +540,58 @@
    "strike": 8200.0,
    "spot": 8220.5,
    "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+  },
+  {
+   "id": "1796102743459-4904",
+   "symbol": "KALYANKJIL",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 1350,
+   "entry": 693.95,
+   "sl": 659.35,
+   "tp": 714.75,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 10.4,
+    "step": 3.45
+   },
+   "style": "trail",
+   "system": "RSI Daily",
+   "stop": 659.35,
+   "time": 1796102743459,
+   "status": "open",
+   "passed": false,
+   "high": 693.95,
+   "low": 693.95,
+   "nifty": -0.89,
+   "source": "Auto Daily",
+   "timeframes": [
+    "DAILY"
+   ],
+   "strategies": [
+    "DAILY RSI  BULLISH STRATEGY"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796102743459,
+    "price": 693.95
+   },
+   "protect": {
+    "atr": 38.11,
+    "cost": 0.48,
+    "since": 1796102743459
+   }
   }
  ],
- "seq": 4903,
+ "seq": 4904,
  "log": [
+  "01 Dec 10:55  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 10:55  OPT RSI: 0 entered, 4 triggers still watched",
+  "01 Dec 10:55  KALYANKJIL: RSI Daily BUY 1350 at 693.95, SL 659.35 (DAILY; trail)",
+  "01 Dec 10:55  ULTRACEMCO 29DEC 12700 CE: SL at 339.1 (OPT RSI X)",
   "01 Dec 10:50  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 10:50  OPT RSI: 0 entered, 3 triggers still watched",
   "01 Dec 10:45  OPT RSI X: 0 new triggers, 0 entered",
@@ -883,14 +887,10 @@
   "30 Nov 11:49  POWERINDIA 29DEC 31500 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "30 Nov 11:49  BOSCHLTD 29DEC 51000 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "30 Nov 11:49  SHREECEM 29DEC 25500 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  INDIGO 29DEC 5550 PE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  CUMMINSIND 29DEC 4200 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  NIFTY 01DEC 25800 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  SIEMENS 29DEC 3650 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  FORCEMOT 29DEC 20750 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
+  "30 Nov 11:49  INDIGO 29DEC 5550 PE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
  ],
- "page_run": 1796102445837,
- "updated": 1796102445837,
+ "page_run": 1796102743459,
+ "updated": 1796102743459,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -911,10 +911,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796102445,
-  "NIFTY PE": 1796102445,
-  "BANKNIFTY CE": 1796102445,
-  "BANKNIFTY PE": 1796102445
+  "NIFTY CE": 1796102743,
+  "NIFTY PE": 1796102743,
+  "BANKNIFTY CE": 1796102743,
+  "BANKNIFTY PE": 1796102743
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1176,7 +1176,8 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796098243.382,
     "checked": 0,
@@ -1224,7 +1225,7 @@
      "2H"
     ],
     "since": 1796099450.917,
-    "checked": 1796102445,
+    "checked": 1796102743,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1268,7 +1269,7 @@
      "2H"
     ],
     "since": 1796100340.19,
-    "checked": 1796102445,
+    "checked": 1796102743,
     "status": "watching"
    },
    "BHEL|CE": {
@@ -1345,7 +1346,7 @@
      "2H"
     ],
     "since": 1796101543.035,
-    "checked": 1796102445,
+    "checked": 1796102743,
     "status": "watching"
    },
    "ATHERENERG|CE": {
@@ -1358,6 +1359,39 @@
     "since": 1796101849.443,
     "checked": 0,
     "status": "ATR 64 \u2264 100"
+   },
+   "AUROPHARMA|CE": {
+    "symbol": "AUROPHARMA",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796102743.459,
+    "checked": 0,
+    "status": "ATR 40 \u2264 100"
+   },
+   "GVT&D|CE": {
+    "symbol": "GVT&D",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796102743.459,
+    "checked": 1796102743,
+    "status": "watching"
+   },
+   "CANBK|CE": {
+    "symbol": "CANBK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796102743.459,
+    "checked": 0,
+    "status": "ATR 4 \u2264 100"
    }
   }
  },
