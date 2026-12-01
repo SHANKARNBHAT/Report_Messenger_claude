@@ -330,7 +330,7 @@
    "passed": false,
    "high": 269.15,
    "low": 192.5,
-   "ltp": 225.5,
+   "ltp": 226.8,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796106000
+   "checked": 1796106300
   },
   {
    "id": "1796096700000-4896",
@@ -377,7 +377,7 @@
    "passed": false,
    "high": 142.45,
    "low": 104.0,
-   "ltp": 106.8,
+   "ltp": 105.8,
    "nifty": -0.73,
    "source": "Auto OPT RSI X Daily",
    "timeframes": [
@@ -398,7 +398,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796106043,
+   "checked": 1796106336,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -470,7 +470,7 @@
    "passed": false,
    "high": 170.0,
    "low": 161.3,
-   "ltp": 164.8,
+   "ltp": 168.0,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -491,7 +491,7 @@
    "strike": 4600.0,
    "spot": 4590.2,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 44.5, SMA RSI 56.3) \u2192 PE",
-   "checked": 1796106000
+   "checked": 1796106300
   },
   {
    "id": "1796103900000-4906",
@@ -514,7 +514,7 @@
    "passed": false,
    "high": 261.85,
    "low": 227.0,
-   "ltp": 239.0,
+   "ltp": 238.0,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -535,7 +535,7 @@
    "strike": 8200.0,
    "spot": 8217.5,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 63.4, SMA RSI 63.0) \u2192 CE",
-   "checked": 1796106000
+   "checked": 1796106300
   },
   {
    "id": "1796103900000-4908",
@@ -558,7 +558,7 @@
    "passed": false,
    "high": 154.0,
    "low": 136.75,
-   "ltp": 150.95,
+   "ltp": 150.7,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -579,7 +579,7 @@
    "strike": 3700.0,
    "spot": 3693.9,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 40.6, SMA RSI 40.2) \u2192 PE",
-   "checked": 1796106000
+   "checked": 1796106300
   },
   {
    "id": "1796103900000-4909",
@@ -602,7 +602,7 @@
    "passed": false,
    "high": 305.0,
    "low": 269.0,
-   "ltp": 305.0,
+   "ltp": 304.0,
    "nifty": -1.01,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -623,7 +623,7 @@
    "strike": 12700.0,
    "spot": 12691.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 56.4, SMA RSI 58.3) \u2192 PE",
-   "checked": 1796106000
+   "checked": 1796106300
   },
   {
    "id": "1796103900000-4910",
@@ -645,8 +645,8 @@
    "status": "open",
    "passed": false,
    "high": 148.95,
-   "low": 141.4,
-   "ltp": 141.6,
+   "low": 141.35,
+   "ltp": 141.35,
    "nifty": -1.01,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -667,7 +667,7 @@
    "strike": 4250.0,
    "spot": 4251.5,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.4, SMA RSI 52.1) \u2192 CE",
-   "checked": 1796106000
+   "checked": 1796106300
   },
   {
    "id": "1796104800000-4911",
@@ -690,7 +690,7 @@
    "passed": false,
    "high": 153.85,
    "low": 148.7,
-   "ltp": 150.95,
+   "ltp": 150.7,
    "nifty": -1.01,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -717,6 +717,8 @@
  ],
  "seq": 4911,
  "log": [
+  "01 Dec 11:55  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 11:55  OPT RSI: 0 entered, 4 triggers still watched",
   "01 Dec 11:50  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 11:50  OPT RSI: 0 entered, 4 triggers still watched",
   "01 Dec 11:50  AMBER 29DEC 6900 CE: SL at 223.75 (OPT RSI X)",
@@ -1014,12 +1016,10 @@
   "30 Nov 12:10  BANKNIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
   "30 Nov 12:10  NIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
   "30 Nov 12:10  M&M 29DEC 3500 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
-  "30 Nov 12:10  ULTRACEMCO 29DEC 12700 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
-  "30 Nov 12:10  SHREECEM 29DEC 26000 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)",
-  "30 Nov 12:10  RADICO 29DEC 4700 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)"
+  "30 Nov 12:10  ULTRACEMCO 29DEC 12700 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)"
  ],
- "page_run": 1796106043694,
- "updated": 1796106043694,
+ "page_run": 1796106336298,
+ "updated": 1796106336298,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1040,10 +1040,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796106043,
-  "NIFTY PE": 1796106043,
-  "BANKNIFTY CE": 1796106043,
-  "BANKNIFTY PE": 1796106043
+  "NIFTY CE": 1796106336,
+  "NIFTY PE": 1796106336,
+  "BANKNIFTY CE": 1796106336,
+  "BANKNIFTY PE": 1796106336
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1355,7 +1355,7 @@
      "2H"
     ],
     "since": 1796099450.917,
-    "checked": 1796106043,
+    "checked": 1796106336,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1400,7 +1400,7 @@
      "2H"
     ],
     "since": 1796100340.19,
-    "checked": 1796106043,
+    "checked": 1796106336,
     "status": "watching"
    },
    "BHEL|CE": {
@@ -1480,7 +1480,7 @@
      "2H"
     ],
     "since": 1796101543.035,
-    "checked": 1796106043,
+    "checked": 1796106336,
     "status": "watching"
    },
    "ATHERENERG|CE": {
@@ -1513,7 +1513,7 @@
      "2H"
     ],
     "since": 1796102743.459,
-    "checked": 1796106043,
+    "checked": 1796106336,
     "status": "watching"
    },
    "CANBK|CE": {
@@ -1582,6 +1582,17 @@
     "since": 1796104242.384,
     "checked": 1796104854,
     "status": "entered"
+   },
+   "AXISBANK|CE": {
+    "symbol": "AXISBANK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796106336.298,
+    "checked": 0,
+    "status": "ATR 39 \u2264 100"
    }
   }
  },
