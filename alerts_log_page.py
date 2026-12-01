@@ -14,7 +14,7 @@ import requests
 import streamlit as st
 
 import futures_simulator as fs
-import telegram_alerts
+from chartink_dashboard import OPTIONS_SNAPSHOT
 
 TABS = {"15m": "15 min", "30m": "30 min", "1H": "1 hour", "2H": "2 hour", "3H": "3 hour", "4H": "4 hour"}  # the timeframe tabs
 MONTHS_BACK = 24  # months of logs looked for (the bot keeps the log under 1 MB: auto_trader.ALERTS_MAX_BYTES)
@@ -53,8 +53,8 @@ def table(rows: list[dict]) -> pd.DataFrame:
             df[column] = None
     df["when"] = pd.to_datetime(df["time"], unit="ms", utc=True).dt.tz_convert(fs.IST).dt.tz_localize(None)
     df["day"] = df["when"].dt.date
-    # The stock's Chartink chart with the dashboard's indicators; the name after "#" is the link's text.
-    df["chart"] = df["symbol"].map(lambda s: telegram_alerts.CHARTINK.format(quote(s, safe="")) + f"#{s}")
+    # The stock's Chartink chart with the OPTIONS pages' snapshot; the name after "#" is the link's text.
+    df["chart"] = df["symbol"].map(lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}#{s}")
     df["direction"] = df["side"].map({"CE": "🟢 Up", "BUY": "🟢 Up", "PE": "🔴 Down", "SELL": "🔴 Down"})
     df["replay"] = df["replay"].map(lambda v: v is True)
     df["rule"] = df["rule"].replace({"HA doji": "HA doji, candle solid green",

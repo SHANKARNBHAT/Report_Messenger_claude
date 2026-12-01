@@ -132,6 +132,20 @@ def rsi_flag(closes: list[float], op: float) -> tuple[str, str]:
     return f"{live:.0f}", ""
 
 
+def rsi_level(closes: list[float], target: float) -> float | None:
+    """The price of the next candle at which the RSI (14) of `closes` would be `target` (the RSI rises
+    with that price, so above it the RSI is above `target`); None if it is not within ±50%."""
+    def at(price):
+        return rsi(closes + [price])[-1]
+    lo, hi = closes[-1] * 0.5, closes[-1] * 1.5
+    if at(lo) is None or not at(lo) <= target <= at(hi):
+        return None
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if at(mid) < target else (lo, mid)
+    return round((lo + hi) / 2, 2)
+
+
 TIMEFRAMES = ("2H", "4H", "D")  # D: the SMAs on Dhan's daily closes (more history), the RSI on Chartink's
 
 
@@ -161,8 +175,14 @@ def check(series: dict, op: float) -> dict:
             chartink = []  # Chartink's history not yet adjusted for a split / bonus (TECHM 30 Nov 2026): no values
         text, mark = rsi_flag(chartink, op)
         row[f"RSI {tf}"] = text
+        # The levels the open crossed, [mark, price]: the SMAs' and the price where the RSI is 60 (40), for
+        # the page's "still holding" checks.
+        levels = []
         if mark:
             rsi_hits.append(f"{mark}{tf}")
+            level = rsi_level(chartink, 60 if mark == "▲" else 40)
+            if level:
+                levels.append([mark, level])
         closes = series["D"] if tf == "D" else chartink
         crosses, lives = [], {}
         for n in SMAS:
@@ -170,7 +190,9 @@ def check(series: dict, op: float) -> dict:
             row[f"{tf} SMA{n}"] = cell
             if mark:
                 crosses.append(f"{mark}{n}")
+                levels.append([mark, round(lives[n], 2)])
         row[f"SMA cross {tf}"] = " ".join(crosses)
+        row[f"Levels {tf}"] = levels
         # The trend at the open: the live SMA 20 above the SMA 50 is bullish, below bearish.
         row[f"Trend {tf}"] = ("" if lives[20] is None or lives[50] is None else
                               "Bullish" if lives[20] > lives[50] else "Bearish" if lives[20] < lives[50] else "")

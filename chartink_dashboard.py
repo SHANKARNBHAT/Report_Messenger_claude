@@ -156,6 +156,9 @@ DEFAULT_SNAPSHOT = (
     "moving-averag-chart-snapshot"
 )
 MY_LAYOUT = "My indicators"
+# The chart snapshot every stock link on the OPTIONS pages opens (Pre open, Option chain, Autotrader
+# INDEX\FUTURES, Alerts log), whatever "Open charts on" says.
+OPTIONS_SNAPSHOT = DEFAULT_SNAPSHOT + "-2"
 # Active Watchlist of the Market reports: segment -> the report file in that segment's GitHub
 # repository. The Futures one sets whether a signal agrees with the reports (in the simulator
 # and Auto trader); the Cash one is compared with the dashboard on the COMMON tab.

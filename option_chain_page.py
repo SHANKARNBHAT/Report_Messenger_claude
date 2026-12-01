@@ -44,9 +44,9 @@ SETUP = """
 """
 
 
-# The Chartink chart snapshot the dashboard's "My indicators" links use (chartink_dashboard.DEFAULT_SNAPSHOT).
+# The Chartink chart snapshot of the OPTIONS pages (chartink_dashboard.OPTIONS_SNAPSHOT).
 CHARTINK_SNAPSHOT = ("simple-moving-average-simple-moving-average-simple-moving-average-pivot-s2-pivot-copy-pivot-"
-                     "simple-moving-average-volume-weighted-moving-averag-chart-snapshot")
+                     "simple-moving-average-volume-weighted-moving-averag-chart-snapshot-2")
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_underlyings(min_atr: float) -> tuple[dict[str, dict], str | None]:

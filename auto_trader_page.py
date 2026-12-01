@@ -903,9 +903,11 @@ def show_index_chart(trades: pd.DataFrame, positions: list[dict], symbol: str = 
 
 
 def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: dict | None = None,
-               symbol: str = "NIFTY") -> None:
+               symbol: str = "NIFTY", link=None, link_column=None) -> None:
     """The NIFTY and BANKNIFTY trades of the index strategies (INDEX_SYSTEMS, all retired on 24 Nov 2026):
-    totals, open positions, the 15-minute chart and the closed trades, apart from the stock strategies."""
+    totals, open positions, the 15-minute chart and the closed trades, apart from the stock strategies.
+    `link` / `link_column`: the Symbol links and their column (chart_link and SYMBOL_LINK by default)."""
+    link, link_column = link or chart_link, link_column or SYMBOL_LINK
     def strategy(system):
         return INDEX_SYSTEMS.get(system, (system, ""))[0]
 
@@ -921,7 +923,7 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
     st.markdown(f"**Open ({len(positions)})**")
     if positions:
         table = pd.DataFrame([{
-            "Symbol": chart_link(p["symbol"]), "Strategy": strategy(p.get("system")),
+            "Symbol": link(p["symbol"]), "Strategy": strategy(p.get("system")),
             "Side": "LONG" if p["side"] == "BUY" else "SHORT", "Qty": p["qty"],
             "Entry": p["entry"], "LTP": ((quotes or {}).get(p["symbol"]) or {}).get("price"),
             "Prev close": ((quotes or {}).get(p["symbol"]) or {}).get("prev"),
@@ -930,7 +932,7 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
         } for p in positions])
         picked = st.dataframe(table, hide_index=True, width="stretch", on_select="rerun",
                               selection_mode="single-row", key="index-open",
-                              column_config={"Symbol": SYMBOL_LINK,
+                              column_config={"Symbol": link_column,
                                              "Unrealized ₹": st.column_config.NumberColumn(format="%.2f")})
         if picked.selection.rows:
             position = positions[picked.selection.rows[0]]
@@ -951,11 +953,11 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
     tabs = st.tabs(["Trades", "By day", "By index"])
     with tabs[0]:
         shown = trades.assign(Exited=trades["exit_time"].map(when), Entered=trades["entry_time"].map(when),
-                              Symbol=trades["symbol"].map(chart_link), Strategy=trades["system"].map(strategy),
+                              Symbol=trades["symbol"].map(link), Strategy=trades["system"].map(strategy),
                               Side=trades["side"].map({"BUY": "LONG", "SELL": "SHORT"}))
         st.dataframe(shown[["Exited", "Symbol", "Strategy", "Side", "qty", "entry", "exit", "sl", "reason", "Held", "gross",
                             "charges", "net", "Entered"]], hide_index=True, width="stretch",
-                     column_config={"Symbol": SYMBOL_LINK})
+                     column_config={"Symbol": link_column})
         st.download_button("⬇ Index trades (CSV)", csv(trades), file_name="index_trades.csv", mime="text/csv",
                            on_click="ignore")
     with tabs[1]:

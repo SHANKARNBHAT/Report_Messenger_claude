@@ -24,7 +24,7 @@ import opt_atm
 import rsi_cross
 import rsi_opt
 import option_charts as oc
-from chartink_dashboard import DEFAULT_SNAPSHOT
+from chartink_dashboard import OPTIONS_SNAPSHOT
 
 # Streamlit Cloud keeps imported modules in memory when it pulls new code, so an
 # auto_trader_page.py changed since the server started is reloaded here.
@@ -96,9 +96,9 @@ def dte_split(trades: pd.DataFrame) -> None:
     st.dataframe(table.rename(columns={"DTE": "Days to expiry"}), hide_index=True, width="content")
 
 def chartink(symbol) -> str:
-    """The underlying's Chartink chart with the "My indicators" snapshot; the symbol after "#" is the link's text
+    """The underlying's Chartink chart with the OPTIONS pages' snapshot; the symbol after "#" is the link's text
     ("KAYNES 29DEC 6000 CE" opens KAYNES)."""
-    return f"{DEFAULT_SNAPSHOT}&symbol={quote(str(symbol).split()[0], safe='')}#{symbol}"
+    return f"{OPTIONS_SNAPSHOT}&symbol={quote(str(symbol).split()[0], safe='')}#{symbol}"
 
 
 def linked(frame: pd.DataFrame, *columns: str) -> dict:
@@ -215,7 +215,6 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
 def main() -> None:
     st.set_page_config(page_title="Autotrader INDEX\\FUTURES", page_icon="📈", layout="wide")
     st.title("📈 Autotrader INDEX\\FUTURES")
-    atp.chart_site_picker()
     account, error = atp.load_account()
     top = st.columns([1, 1, 4])
     if top[0].button("↻ Reload", width="stretch", key="index-reload"):
@@ -249,7 +248,8 @@ def main() -> None:
         q = quotes.get(p["symbol"])
         return None if not q else round((q["price"] - p["entry"]) * p["qty"], 2)
 
-    atp.show_index(trades, positions, unrealized, quotes, symbol=name)
+    atp.show_index(trades, positions, unrealized, quotes, symbol=name, link=chartink,
+                   link_column=linked(pd.DataFrame(columns=["Symbol"]), "Symbol")["Symbol"])
     option_charts(name)
     show_rsi_opt(history, account)
     show_rsi_cross(history, account)
