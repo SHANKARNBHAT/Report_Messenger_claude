@@ -374,7 +374,7 @@
    "passed": false,
    "high": 176.0,
    "low": 160.15,
-   "ltp": 166.1,
+   "ltp": 163.0,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -395,7 +395,7 @@
    "strike": 4600.0,
    "spot": 4590.2,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 44.5, SMA RSI 56.3) \u2192 PE",
-   "checked": 1796117400
+   "checked": 1796117700
   },
   {
    "id": "1796103900000-4909",
@@ -418,7 +418,7 @@
    "passed": false,
    "high": 309.8,
    "low": 269.0,
-   "ltp": 292.25,
+   "ltp": 291.8,
    "nifty": -1.01,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -439,7 +439,7 @@
    "strike": 12700.0,
    "spot": 12691.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 56.4, SMA RSI 58.3) \u2192 PE",
-   "checked": 1796117400
+   "checked": 1796117700
   },
   {
    "id": "1796111100000-4919",
@@ -460,9 +460,9 @@
    "time": 1796111100000,
    "status": "open",
    "passed": false,
-   "high": 278.05,
+   "high": 282.0,
    "low": 225.0,
-   "ltp": 262.3,
+   "ltp": 274.9,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -483,7 +483,7 @@
    "strike": 25900.0,
    "spot": 25909.9,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.1, SMA RSI 60.6) \u2192 CE",
-   "checked": 1796117400
+   "checked": 1796117700
   },
   {
    "id": "1796111100000-4920",
@@ -506,7 +506,7 @@
    "passed": false,
    "high": 148.0,
    "low": 105.0,
-   "ltp": 129.75,
+   "ltp": 136.85,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -527,7 +527,7 @@
    "strike": 4400.0,
    "spot": 4380.0,
    "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.2, SMA RSI 52.7) \u2192 PE",
-   "checked": 1796117400
+   "checked": 1796117700
   },
   {
    "id": "1796111100000-4921",
@@ -550,7 +550,7 @@
    "passed": false,
    "high": 268.0,
    "low": 243.05,
-   "ltp": 256.5,
+   "ltp": 254.75,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +571,7 @@
    "strike": 9200.0,
    "spot": 9163.0,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.8, SMA RSI 64.5) \u2192 CE",
-   "checked": 1796117400
+   "checked": 1796117700
   },
   {
    "id": "1796111100000-4922",
@@ -594,7 +594,7 @@
    "passed": false,
    "high": 141.75,
    "low": 124.55,
-   "ltp": 125.45,
+   "ltp": 125.15,
    "nifty": -0.93,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -615,7 +615,7 @@
    "strike": 3850.0,
    "spot": 3872.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 52.7, SMA RSI 56.1) \u2192 PE",
-   "checked": 1796117400
+   "checked": 1796117700
   },
   {
    "id": "1796116500000-4924",
@@ -636,9 +636,9 @@
    "time": 1796116500000,
    "status": "open",
    "passed": false,
-   "high": 48.5,
+   "high": 69.3,
    "low": 28.85,
-   "ltp": 34.45,
+   "ltp": 46.4,
    "nifty": -0.78,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -679,7 +679,7 @@
    "status": "open",
    "passed": false,
    "high": 145.85,
-   "low": 145.85,
+   "low": 145.44,
    "nifty": -0.73,
    "source": "Auto Daily",
    "timeframes": [
@@ -703,6 +703,7 @@
  ],
  "seq": 4925,
  "log": [
+  "01 Dec 15:05  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 15:00  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 15:00  HA CE/PE alert (15m candles ending 15:00, 39 of 39 checked): BAJAJ-AUTO 29DEC 10300 CE 15m, EICHERMOT 29DEC 8100 PE 15m, RADICO 29DEC 4600 PE 15m",
   "01 Dec 14:55  OPT RSI X: 0 new triggers, 0 entered",
@@ -1001,11 +1002,10 @@
   "30 Nov 13:54  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 13:54  OPT RSI: 0 entered, 0 triggers still watched",
   "30 Nov 13:50  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 13:50  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 13:45  OPT RSI X: 0 new triggers, 0 entered"
+  "30 Nov 13:50  OPT RSI: 0 entered, 0 triggers still watched"
  ],
- "page_run": 1796117447305,
- "updated": 1796117447305,
+ "page_run": 1796117733217,
+ "updated": 1796117733217,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1026,10 +1026,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796117447,
-  "NIFTY PE": 1796117447,
-  "BANKNIFTY CE": 1796117447,
-  "BANKNIFTY PE": 1796117447
+  "NIFTY CE": 1796117733,
+  "NIFTY PE": 1796117733,
+  "BANKNIFTY CE": 1796117733,
+  "BANKNIFTY PE": 1796117733
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1395,7 +1395,8 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796100941.498,
     "checked": 0,
@@ -1487,7 +1488,8 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796102743.459,
     "checked": 0,
@@ -1733,6 +1735,17 @@
     "since": 1796116535.523,
     "checked": 0,
     "status": "ATR 4 \u2264 100"
+   },
+   "KFINTECH|CE": {
+    "symbol": "KFINTECH",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796117733.217,
+    "checked": 0,
+    "status": "ATR 31 \u2264 100"
    }
   }
  },
