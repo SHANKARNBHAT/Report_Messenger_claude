@@ -90,50 +90,6 @@
    }
   },
   {
-   "id": "1795664739629-4820",
-   "symbol": "LAURUSLABS",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 850,
-   "entry": 2460.0,
-   "sl": 2423.1,
-   "tp": 2533.8,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 36.9,
-    "step": 12.3
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 2536.8,
-   "time": 1795664739629,
-   "status": "open",
-   "passed": true,
-   "high": 2579.5,
-   "low": 2460.0,
-   "nifty": -0.09,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1795664739629,
-    "price": 2460.0
-   },
-   "protect": {
-    "atr": 83.77,
-    "cost": 1.49,
-    "since": 1795664739629
-   }
-  },
-  {
    "id": "1795667137066-4821",
    "symbol": "UPL",
    "side": "BUY",
@@ -243,7 +199,7 @@
    "time": 1795752335990,
    "status": "open",
    "passed": false,
-   "high": 668.8,
+   "high": 671.8,
    "low": 646.9,
    "nifty": -0.14,
    "source": "Auto 2H",
@@ -287,7 +243,7 @@
    "time": 1795753855419,
    "status": "open",
    "passed": false,
-   "high": 668.8,
+   "high": 671.8,
    "low": 646.9,
    "nifty": -0.19,
    "source": "Auto 4H",
@@ -331,7 +287,7 @@
    "time": 1796011843452,
    "status": "open",
    "passed": false,
-   "high": 610.75,
+   "high": 611.1,
    "low": 596,
    "nifty": 0.98,
    "source": "Auto Weekly",
@@ -398,50 +354,6 @@
    }
   },
   {
-   "id": "1796029847567-4887",
-   "symbol": "PHOENIXLTD",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 350,
-   "entry": 2260.0,
-   "sl": 2226.1,
-   "tp": 2327.8,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 33.9,
-    "step": 11.3
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 2454.1,
-   "time": 1796029847567,
-   "status": "open",
-   "passed": true,
-   "high": 2488,
-   "low": 2256,
-   "nifty": 1.21,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796029847567,
-    "price": 2260.0
-   },
-   "protect": {
-    "atr": 72.42,
-    "cost": 1.46,
-    "since": 1796029847567
-   }
-  },
-  {
    "id": "1796096700000-4888",
    "symbol": "GVT&D 29DEC 4400 CE",
    "side": "BUY",
@@ -460,9 +372,9 @@
    "time": 1796096700000,
    "status": "open",
    "passed": false,
-   "high": 214.0,
+   "high": 225.65,
    "low": 192.5,
-   "ltp": 214.0,
+   "ltp": 225.0,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -483,7 +395,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796097300
+   "checked": 1796097600
   },
   {
    "id": "1796096700000-4889",
@@ -506,7 +418,7 @@
    "passed": false,
    "high": 365.25,
    "low": 348.45,
-   "ltp": 352.15,
+   "ltp": 354.4,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -527,7 +439,7 @@
    "strike": 12700.0,
    "spot": 12747.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE",
-   "checked": 1796097300
+   "checked": 1796097600
   },
   {
    "id": "1796096700000-4891",
@@ -550,7 +462,7 @@
    "passed": false,
    "high": 322.75,
    "low": 270.95,
-   "ltp": 301.45,
+   "ltp": 296.6,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +483,7 @@
    "strike": 9100.0,
    "spot": 9143.5,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE",
-   "checked": 1796097300
+   "checked": 1796097600
   },
   {
    "id": "1796096700000-4892",
@@ -648,8 +560,8 @@
    "status": "open",
    "passed": false,
    "high": 142.45,
-   "low": 134.4,
-   "ltp": 134.4,
+   "low": 123.95,
+   "ltp": 126.0,
    "nifty": -0.73,
    "source": "Auto OPT RSI X Daily",
    "timeframes": [
@@ -670,7 +582,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796097339,
+   "checked": 1796097653,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -680,6 +592,12 @@
  ],
  "seq": 4899,
  "log": [
+  "01 Dec 09:30  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 09:30  OPT RSI: 0 entered, 1 triggers still watched",
+  "01 Dec 09:30  HA CE/PE alert (15m candles ending 09:30, 39 of 39 checked): FORCEMOT 29DEC 21750 CE 15m, SOLARINDS 29DEC 20250 PE 15m, DIXON 29DEC 13250 CE 15m, OFSS 29DEC 9750 CE 15m, LTM 29DEC 4400 PE 15m",
+  "01 Dec 09:30  PHOENIXLTD: TSL after target at 2373.0 (Hold \u00b7 trail)",
+  "01 Dec 09:30  LAURUSLABS: TSL after target at 2536.8 (Hold \u00b7 trail)",
+  "01 Dec 09:30  AMBER 29DEC 6800 CE: no Dhan bars (Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "01 Dec 09:25  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 09:25  OPT RSI: 0 entered, 1 triggers still watched",
   "01 Dec 09:25  KEI 29DEC 3800 PE: TSL after target at 154.5 (OPT RSI X)",
@@ -973,16 +891,10 @@
   "30 Nov 10:55  POWERINDIA 29DEC 31500 CE: OPT RSI BUY 25 at 1367.65 (10:45, RSI 2H bullish \u2192 CE 15m HA solid green), SL 1285.15",
   "30 Nov 10:55  HA CE/PE alert (15m/30m candles ending 10:45, 40 of 40 checked): POWERINDIA 29DEC 31500 CE 15m, PAGEIND 29DEC 31000 PE 30m, DIVISLAB 29DEC 11600 CE 15m, ALKEM 29DEC 5150 CE 15m, ALKEM 29DEC 5150 CE 30m",
   "30 Nov 10:55  BANKNIFTY 29DEC 63900 CE: Trailing SL at 1287.1 (OPT ATM HA)",
-  "30 Nov 10:55  KEI 29DEC 3800 CE: SL at 137.4 (OPT RSI X)",
-  "30 Nov 10:50  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 10:50  OPT RSI: 0 entered, 3 triggers still watched",
-  "30 Nov 10:50  OPT RSI POWERINDIA|CE: Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP",
-  "30 Nov 10:50  HA CE/PE alert (15m/30m candles ending 10:45, 0 of 40 checked): none",
-  "30 Nov 10:50  HA CE/PE alert: NIFTY: Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP",
-  "30 Nov 10:50  BANKNIFTY: no ATM option from Dhan (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)"
+  "30 Nov 10:55  KEI 29DEC 3800 CE: SL at 137.4 (OPT RSI X)"
  ],
- "page_run": 1796097339049,
- "updated": 1796097339049,
+ "page_run": 1796097653328,
+ "updated": 1796097653328,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1003,13 +915,13 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796097339,
-  "NIFTY PE": 1796097339,
-  "BANKNIFTY CE": 1796097339,
-  "BANKNIFTY PE": 1796097339
+  "NIFTY CE": 1796097653,
+  "NIFTY PE": 1796097653,
+  "BANKNIFTY CE": 1796097653,
+  "BANKNIFTY PE": 1796097653
  },
  "alerted": {
-  "dhan": "2026-11-30"
+  "dhan": "2026-12-01"
  },
  "rsi_opt": {
   "day": "2026-12-01",
@@ -1158,7 +1070,7 @@
      "2H"
     ],
     "since": 1796097044.591,
-    "checked": 1796097339,
+    "checked": 1796097653,
     "status": "watching"
    },
    "NAM-INDIA|PE": {
@@ -1542,13 +1454,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796031900,
+  "end": 1796097600,
   "frames": [
-   "15m",
-   "30m",
-   "1H",
-   "2H",
-   "3H"
+   "15m"
   ],
   "checked": [
    "NIFTY",
@@ -1557,39 +1465,38 @@
    "PAGEIND",
    "BOSCHLTD",
    "FORCEMOT",
-   "SHREECEM",
    "SOLARINDS",
+   "SHREECEM",
    "DIXON",
-   "MARUTI",
    "DIVISLAB",
+   "MARUTI",
    "AMBER",
    "ULTRACEMCO",
    "OFSS",
    "POLYCAB",
-   "EICHERMOT",
    "BAJAJ-AUTO",
+   "EICHERMOT",
    "ABB",
    "APOLLOHOSP",
    "PERSISTENT",
-   "CUMMINSIND",
    "GVT&D",
-   "INDIGO",
    "KEI",
+   "INDIGO",
    "KAYNES",
    "MCX",
-   "LTM",
    "BRITANNIA",
    "HEROMOTOCO",
-   "ALKEM",
-   "TITAN",
-   "BSE",
    "HAL",
-   "SIEMENS",
+   "LTM",
+   "TITAN",
+   "ALKEM",
+   "CUMMINSIND",
    "ENRIN",
-   "TVSMOTOR",
+   "SIEMENS",
+   "BSE",
    "RADICO",
+   "TVSMOTOR",
    "TATAELXSI",
-   "M&M",
    "APLAPOLLO"
   ],
   "complete": true

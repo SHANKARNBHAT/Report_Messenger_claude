@@ -271,5 +271,79 @@
   "strike": 3800.0,
   "frame": "Daily",
   "why": "Daily RSI 40 cross bearish at the candle's open (RSI 39.6, SMA RSI 38.9) \u2192 PE"
+ },
+ {
+  "id": "1795664739629-4820",
+  "symbol": "LAURUSLABS",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 850,
+  "entry": 2460.0,
+  "exit": 2536.8,
+  "entry_time": 1795664739629,
+  "exit_time": 1796097300000,
+  "reason": "TSL after target",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": true,
+  "carried": true,
+  "sl": 2423.1,
+  "tp": 2533.8,
+  "high": 2579.5,
+  "low": 2460.0,
+  "nifty": -0.09,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1795664739629,
+   "price": 2460.0
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": 65280.0,
+  "charges": 1258.88,
+  "net": 64021.12
+ },
+ {
+  "id": "1796029847567-4887",
+  "symbol": "PHOENIXLTD",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 350,
+  "entry": 2260.0,
+  "exit": 2373.0,
+  "entry_time": 1796029847567,
+  "exit_time": 1796097000000,
+  "reason": "TSL after target",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": true,
+  "carried": true,
+  "sl": 2226.1,
+  "tp": 2327.8,
+  "high": 2488,
+  "low": 2256,
+  "nifty": 1.21,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796029847567,
+   "price": 2260.0
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": 39550.0,
+  "charges": 513.31,
+  "net": 39036.69
  }
 ]
