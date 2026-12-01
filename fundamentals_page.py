@@ -8,10 +8,20 @@ quarter, so the page does not refresh by itself. Shown as the "Fundamentals" pag
 report_app.py.
 """
 
+import importlib
 import re
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+import chartink_dashboard
+
+# Streamlit Cloud keeps imported modules in memory when it pulls new code, so a
+# chartink_dashboard.py changed since the server started is reloaded here.
+if Path(chartink_dashboard.__file__).stat().st_mtime > getattr(chartink_dashboard, "_loaded_at", 0):
+    chartink_dashboard = importlib.reload(chartink_dashboard)
+    chartink_dashboard._loaded_at = Path(chartink_dashboard.__file__).stat().st_mtime
 
 from chartink_dashboard import (BREAKOUT_MARK, BREAKOUT_WIDGET, CHART_SITES, DEFAULT_SNAPSHOT, FUNDAMENTALS_DASHBOARD,
                                 FUNDAMENTALS_LEVELS, FUNDAMENTALS_ROWS, ChartinkError, fetch_dashboard, show_table,
@@ -132,13 +142,16 @@ def show_groups(widget: dict, fii: str, dii: str) -> None:
 
 
 def breakouts_table() -> pd.DataFrame:
-    """Stocks breaking out that institutions are buying, with the lists each one is in."""
+    """Stocks breaking out that institutions are buying, with the lists each one is in; the strongest
+    lists first (FUNDAMENTALS_LEVELS weighs them 8, 4, 2, 1, so one stronger list beats all weaker ones)."""
     found = [w for w in holdings if w["table"] is not None]
     listed = set().union(*(set(w["table"]["Symbol"]) for w in found)) if found else set()
     table = breakout["table"][breakout["table"]["Symbol"].isin(listed)].reset_index(drop=True)
     for w in found:
         table[w["name"]] = table["Symbol"].map(lambda s, names=set(w["table"]["Symbol"]): "✅" if s in names else "")
-    return table
+    weights = {name: 2 ** (len(FUNDAMENTALS_LEVELS) - 1 - i) for i, (name, _, _) in enumerate(FUNDAMENTALS_LEVELS)}
+    score = sum(table[name].eq("✅") * weight for name, weight in weights.items() if name in table)
+    return table.loc[pd.Series(score, index=table.index).sort_values(ascending=False, kind="stable").index]
 
 
 phone = bool(re.search(r"Mobi|Android|iPhone", st.context.headers.get("User-Agent", "")))
