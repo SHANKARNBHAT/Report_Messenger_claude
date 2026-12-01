@@ -101,8 +101,8 @@ STOCK_LINK = {"Stock": st.column_config.LinkColumn("Stock", display_text=r"[?&]s
 
 
 def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> None:
-    # The 9:15 check and the "still holding" ones after the Stock.
-    cols = cols[:1] + [c for c in (*CHECKS.values(), *HOLDS) if c in frame] + cols[1:]
+    # The first-candle check and the "still holding" ones after the Stock.
+    cols = cols[:1] + [c for c in frame if c in CHECKS.values() or c.startswith("Held ") or c == "Holding now"] + cols[1:]
     st.dataframe(chart_links(frame[cols]).style.map(colour, subset=marked)
                  .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}"}),
                  hide_index=True, width="stretch", height=min(600, 40 + 35 * len(frame)), key=key,
@@ -110,38 +110,34 @@ def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> 
 
 
 TRENDS = (("Bullish", "🟢 Bullish", "SMA 20 above SMA 50"), ("Bearish", "🔴 Bearish", "SMA 20 below SMA 50"))
-# The check on the first 15-minute candle (9:15 to 9:30): Bullish stocks that opened at the candle's low,
-# Bearish ones at its high.
-FIRST_CANDLE = 15
+# Each tab checks its own timeframe's first candle of the day: Bullish stocks that opened at the candle's low,
+# Bearish ones at its high, and whether the candle closed past the levels crossed. Built from Dhan's 15-minute
+# bars: (the candle's close time, its number of 15-minute bars from 9:15).
+FRAMES = {"15m": ("9:30", 1), "2H": ("11:15", 8), "4H": ("13:15", 16), "D": ("15:30", 25)}
 CHECKS = {"Bullish": "Open = Low", "Bearish": "Open = High"}
-CANDLE_DONE = (9, 15 + FIRST_CANDLE)
 MATCH_PCT = 0.1  # open = low / high: the low (high) within this % of the open
 
 
 @st.cache_data(ttl=6 * 3600, show_spinner=False)
-def first_candles(stocks: tuple[tuple[str, int], ...], day: str) -> tuple[dict[str, tuple], list[str]]:
-    """{symbol: (open, high, low, close)} of each stock's 9:15 candle of FIRST_CANDLE minutes on `day`
-    (Dhan), and the stocks Dhan gave none for."""
+def day_bars(stocks: tuple[tuple[str, int], ...], day: str, done: int) -> tuple[dict[str, list], list[str]]:
+    """{symbol: its 15-minute bars of `day` from 9:15} (Dhan), and the stocks Dhan gave none for. `done`: the
+    bars finished so far, so today's are fetched again as each one finishes."""
     out, missing = {}, []
     for symbol, sid in stocks:
         try:
             data = dhan_data.post("/charts/intraday", {
                 "securityId": str(sid), "exchangeSegment": "NSE_EQ", "instrument": "EQUITY",
-                "interval": str(FIRST_CANDLE), "oi": False,
-                "fromDate": f"{day} 09:15:00", "toDate": f"{day} 09:{15 + FIRST_CANDLE}:00"})
+                "interval": "15", "oi": False, "fromDate": f"{day} 09:15:00", "toDate": f"{day} 15:30:00"})
             bars = [b for b in dhan_data._bars(data)
-                    if datetime.fromtimestamp(b[0], dhan_data.IST).strftime("%H:%M") == "09:15"]
+                    if datetime.fromtimestamp(b[0], dhan_data.IST).date().isoformat() == day]
         except dhan_data.DhanError:
             bars = []
         if bars:
-            out[symbol] = bars[0][1:5]
+            out[symbol] = bars
         else:
             missing.append(symbol)
         time.sleep(0.25)  # Dhan's data API: a few requests a second
     return out, missing
-
-
-HOLDS = ("Held 9:30", "Holding now")
 
 
 @st.cache_data(ttl=60, show_spinner=False)
@@ -157,26 +153,33 @@ def last_prices(stocks: tuple[tuple[str, int], ...]) -> dict[str, float]:
 
 
 def add_checks(df: pd.DataFrame, day: str) -> str:
-    """Adds "Open = Low" / "Open = High" (✅ or "") from the 9:15 candle, and the prices the "still holding"
-    checks use: the 9:15 candle's close ("_close") and, on today's results, the last price ("_now").
-    Returns a note for the page."""
+    """Adds the prices the checks use: each stock's 15-minute bars of `day` ("_bars") and, on today's results,
+    the last price ("_now"). Returns a note for the page."""
     now = datetime.now(dhan_data.IST)
+    today = day == now.date().isoformat()
     ids = po.stock_ids()
     stocks = tuple(sorted((s, ids[s]) for s in df["Stock"] if s in ids))
-    if day == now.date().isoformat() and (now.hour, now.minute) >= (9, 15):
-        prices = last_prices(stocks)
-        df["_now"] = df["Stock"].map(prices)
-    if day == now.date().isoformat() and (now.hour, now.minute) < CANDLE_DONE:
-        for column in CHECKS.values():
-            df[column] = "⏳"
-        return f"Open = Low / High and Held 9:30: the 9:15 candle finishes at 9:{15 + FIRST_CANDLE}; refresh then."
-    with st.spinner("Checking the 9:15 candles on Dhan..."):
-        bars, missing = first_candles(stocks, day)
-    df["_close"] = df["Stock"].map(lambda s: bars[s][3] if s in bars else None)
-    same = lambda a, b: abs(a - b) <= a * MATCH_PCT / 100 + 0.005  # within MATCH_PCT % of the open
-    df["Open = Low"] = df["Stock"].map(lambda s: "?" if s not in bars else "✅" if same(bars[s][0], bars[s][2]) else "")
-    df["Open = High"] = df["Stock"].map(lambda s: "?" if s not in bars else "✅" if same(bars[s][0], bars[s][1]) else "")
-    return f"No 9:15 candle from Dhan for {len(missing)}: {', '.join(missing)} (?)." if missing else ""
+    if today and (now.hour, now.minute) >= (9, 15):
+        df["_now"] = df["Stock"].map(last_prices(stocks))
+    if today and (now.hour, now.minute) < (9, 30):
+        df["_bars"] = None
+        return "Open = Low / High and Held: the first candle (9:15 to 9:30 on 15m) isn't finished; refresh after 9:30."
+    done = (now.hour * 60 + now.minute - 9 * 60 - 15) // 15 if today else 99
+    with st.spinner("Checking the day's candles on Dhan..."):
+        bars, missing = day_bars(stocks, day, done)
+    df["_bars"] = df["Stock"].map(bars)
+    df["_day_done"] = not today or (now.hour, now.minute) >= (15, 30)
+    return f"No candles from Dhan for {len(missing)}: {', '.join(missing)} (?)." if missing else ""
+
+
+def first_candle(bars, tf: str, day_done: bool) -> tuple | None:
+    """(open, high, low, close, finished) of the first `tf` candle of the day from its 15-minute bars."""
+    if not isinstance(bars, list) or not bars:
+        return None
+    n = FRAMES[tf][1]
+    part = bars[:n]
+    finished = len(bars) >= n or (tf == "D" and day_done)
+    return part[0][1], max(b[2] for b in part), min(b[3] for b in part), part[-1][4], finished
 
 
 def holding(price, levels: list, op: float) -> str:
@@ -193,25 +196,41 @@ def holding(price, levels: list, op: float) -> str:
     return "✅" if ok else "❌"
 
 
-def with_holds(frame: pd.DataFrame, tfs: list[str]) -> pd.DataFrame:
-    """The frame with "Held 9:30" (the 9:15 candle closed past the levels crossed on `tfs`) and "Holding now"
-    (the last price is), for results that kept the levels (since 1 Dec 2026)."""
-    columns = [f"Levels {tf}" for tf in tfs if f"Levels {tf}" in frame]
-    if not columns:
-        return frame
-    levels = frame[columns].apply(lambda r: [x for c in columns if isinstance(r[c], list) for x in r[c]], axis=1)
+def with_checks(frame: pd.DataFrame, tf: str, level_tfs: list[str]) -> pd.DataFrame:
+    """The frame with, on the first `tf` candle of the day: "Open = Low" / "Open = High" (✅, "✅ so far" while
+    the candle runs, "" or "?"), "Held <close time>" (the candle closed past the levels crossed on
+    `level_tfs`; ⏳ till then), and "Holding now" (the last price still is). The levels are in results since
+    1 Dec 2026."""
     frame = frame.copy()
-    frame["Held 9:30"] = ([holding(p, l, o) for p, l, o in zip(frame["_close"], levels, frame["Open"])]
-                          if "_close" in frame else "⏳")
-    if "_now" in frame:
-        frame["Holding now"] = [holding(p, l, o) for p, l, o in zip(frame["_now"], levels, frame["Open"])]
+    if "_bars" not in frame:
+        return frame
+    close_at = FRAMES[tf][0]
+    day_done = bool(frame["_day_done"].iloc[0]) if "_day_done" in frame and len(frame) else True
+    candles = [first_candle(b, tf, day_done) for b in frame["_bars"]]
+    same = lambda a, b: abs(a - b) <= a * MATCH_PCT / 100 + 0.005  # within MATCH_PCT % of the open
+
+    def check(c, i):  # i: 2 the low, 1 the high
+        if c is None:
+            return "⏳" if frame["_bars"].isna().all() else "?"
+        return ("✅" if c[4] else "✅ so far") if same(c[0], c[i]) else ""
+    frame["Open = Low"] = [check(c, 2) for c in candles]
+    frame["Open = High"] = [check(c, 1) for c in candles]
+    columns = [f"Levels {t}" for t in level_tfs if f"Levels {t}" in frame]
+    if columns:
+        levels = frame[columns].apply(lambda r: [x for c in columns if isinstance(r[c], list) for x in r[c]], axis=1)
+        frame[f"Held {close_at}"] = [("⏳" if c is None or not c[4] else holding(c[3], l, o))
+                                     for c, l, o in zip(candles, levels, frame["Open"])]
+        if "_now" in frame:
+            frame["Holding now"] = [holding(p, l, o) for p, l, o in zip(frame["_now"], levels, frame["Open"])]
     return frame
 
 
-def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw, only_checked: bool = False) -> None:
+def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw, only_checked: bool = False,
+                   candle: str = "") -> None:
     """The stocks under a Bullish and a Bearish heading by the `tf` SMA 20 vs SMA 50 (at the open), each
     drawn with draw(part, suffix), Bullish with its "Open = Low" check, Bearish "Open = High" (only the ✅
-    ones with `only_checked`). Results saved before the trend was kept show in one table."""
+    ones with `only_checked`); `candle` names the checked candle. Results saved before the trend was kept
+    show in one table."""
     column = f"Trend {tf}"
     if column not in frame or not frame[column].isin([t for t, _, _ in TRENDS]).any():
         draw(frame.drop(columns=list(CHECKS.values()), errors="ignore"), "all")
@@ -223,10 +242,11 @@ def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw, only_checked: 
             # Bullish: open = low first (Bearish: open = high), the rest after in their order; only those
             # with the toggle on. The other trend's check is left out.
             part = part.drop(columns=[c for c in CHECKS.values() if c != check])
-            part = part.loc[part[check].eq("✅").sort_values(ascending=False, kind="stable").index]
+            ticked = part[check].astype(str).str.startswith("✅")
+            part = part.loc[ticked.sort_values(ascending=False, kind="stable").index]
             if only_checked:
-                part = part[part[check] == "✅"]
-            note += f" · {int(part[check].eq('✅').sum())} with {check.lower()} on the 9:15 candle"
+                part = part[part[check].astype(str).str.startswith("✅")]
+            note += f" · {int(ticked.sum())} with {check.lower()} on {candle}"
         if tf == "15m":
             note = note.replace("SMA 20 above SMA 50", "SMA 20 ≥ SMA 50 ≥ SMA 200").replace(
                 "SMA 20 below SMA 50", "SMA 20 ≤ SMA 50 ≤ SMA 200")
@@ -259,7 +279,8 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
     f1, f2 = st.columns(2)
     rsi_only = f1.toggle("Only stocks with an RSI cross", key=f"pre-open-rsi-only-{key}")
     no_sma5 = f2.toggle("Hide SMA 5-only crosses", key=f"pre-open-no-sma5-{key}")
-    only_checked = st.toggle(f"Only Bullish with open = low and Bearish with open = high (9:15 candle, 15 min, within {MATCH_PCT:g}%)",
+    only_checked = st.toggle(f"Only Bullish with open = low and Bearish with open = high (each tab's first candle, "
+                             f"within {MATCH_PCT:g}%)",
                              key=f"pre-open-checked-{key}")
 
     def keep(frame: pd.DataFrame, tf: str) -> pd.Series:
@@ -285,19 +306,21 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             # Most confirmation first: an RSI cross, then the most SMA crosses, then the gap.
             hits["r"] = hits[f"On {tf}"].str.contains("RSI").astype(int)
             hits["n"] = hits[f"SMA cross {tf}"].str.count(r"[▲▼]")
-            hits = with_holds(hits, [tf])
+            hits = with_checks(hits, tf, [tf])
             hits = hits.sort_values(["r", "n", "Gap %"], ascending=False).rename(
                 columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
                         {f"{tf} SMA{n}": f"SMA{n}" for n in po.smas(tf)})
             sma_cols = [f"SMA{n}" for n in po.smas(tf)]
             split_by_trend(hits, tf, name, lambda part, s: table(
                 part, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
-                ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}-{s}"), only_checked)
+                ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}-{s}"), only_checked,
+                f"the first {name} candle (9:15 to {FRAMES[tf][0]})")
             st.caption(f"{name} candles: ▲20 = the open crossed above the {name} SMA 20 (the last {name} close was "
                        f"below it), ▼ = below. RSI: the last {name} candle's RSI (14) → the RSI at the open; ▲60 = "
-                       "crossed above 60, ▼40 = below 40. Held 9:30: the 9:15 candle (15 min) closed past every "
-                       "level the open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of "
-                       "the open; Holding now: the last price still is (refresh to update)." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
+                       f"crossed above 60, ▼40 = below 40. Open = Low / High and Held {FRAMES[tf][0]}: the day's first {name} "
+                       f"candle (9:15 to {FRAMES[tf][0]}) opened at its low / high, and closed past every level the "
+                       "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
+                       "Holding now: the last price still is (refresh to update)." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
     with tabs[-1]:
         if stamp:
@@ -305,12 +328,12 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         if common.empty:
             st.info("No stock's open crossed on two or more timeframes.")
         else:
-            common = with_holds(common, list(TABS))
+            common = with_checks(common, "15m", list(TABS))
             common = common.assign(On=common["On"].map(lambda n: f"{n} of {len(TABS)}")).rename(
                 columns={f"On {tf}": name for tf, name in TABS.items()})
             split_by_trend(common, "D", "Daily", lambda part, s: table(
                 part, ["Stock", "On", *TABS.values(), "Open", "Gap %"], list(TABS.values()),
-                f"pre-open-{key}-common-{s}"), only_checked)
+                f"pre-open-{key}-common-{s}"), only_checked, "the first 15m candle (9:15 to 9:30)")
             st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, the most first; "
                        "Bullish / Bearish by the Daily SMA 20 vs SMA 50. "
                        "Big gaps crossing many levels at once can be news-driven: check before trading.")
