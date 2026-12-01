@@ -1100,5 +1100,44 @@
   "underlying": "BANKNIFTY",
   "expiry": "2026-12-29",
   "strike": 64300.0
+ },
+ {
+  "id": "1796103900000-4908",
+  "symbol": "KEI 29DEC 3700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 136.75,
+  "exit": 118.5,
+  "entry_time": 1796103900000,
+  "exit_time": 1796112720000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 105.25,
+  "tp": null,
+  "high": 154.0,
+  "low": 118.5,
+  "nifty": -0.9,
+  "strategies": [
+   "2H SMA 14 cross bearish at the candle's close (RSI 40.6, SMA RSI 40.2) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 40.22,
+  "gross": -3193.75,
+  "charges": 97.54,
+  "net": -3291.29,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bearish at the candle's close (RSI 40.6, SMA RSI 40.2) \u2192 PE"
  }
 ]
