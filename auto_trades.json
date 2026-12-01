@@ -330,7 +330,7 @@
    "passed": false,
    "high": 269.15,
    "low": 192.5,
-   "ltp": 234.05,
+   "ltp": 229.95,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,59 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796102700
-  },
-  {
-   "id": "1796096700000-4892",
-   "symbol": "AMBER 29DEC 6800 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 100,
-   "entry": 299.95,
-   "sl": 270.75,
-   "tp": 308.95,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 4.5,
-    "step": 1.5
-   },
-   "style": "opt_ha",
-   "system": "OPT RSI X",
-   "stop": 305.5,
-   "time": 1796096700000,
-   "status": "open",
-   "passed": false,
-   "high": 310.0,
-   "low": 285.0,
-   "ltp": 310.0,
-   "nifty": -0.73,
-   "source": "Auto OPT RSI X 4H",
-   "timeframes": [
-    "4H"
-   ],
-   "frame": "4H",
-   "strategies": [
-    "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": 61.26,
-   "first_seen": null,
-   "leg": "AMBER|CE",
-   "underlying": "AMBER",
-   "instrument": "OPTSTK",
-   "security_id": 74232,
-   "expiry": "2026-12-29",
-   "strike": 6800.0,
-   "spot": 6831.0,
-   "why": "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE",
-   "checked": 1796102743,
-   "protect": {
-    "atr": 105.41,
-    "cost": 1.23,
-    "since": 1796096700000
-   }
+   "checked": 1796103000
   },
   {
    "id": "1796096700000-4896",
@@ -428,8 +376,8 @@
    "status": "open",
    "passed": false,
    "high": 142.45,
-   "low": 109.55,
-   "ltp": 112.9,
+   "low": 108.15,
+   "ltp": 108.45,
    "nifty": -0.73,
    "source": "Auto OPT RSI X Daily",
    "timeframes": [
@@ -450,7 +398,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796102743,
+   "checked": 1796103050,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -472,13 +420,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 85.45,
+   "stop": 98.55,
    "time": 1796100300000,
    "status": "open",
    "passed": false,
    "high": 130.0,
    "low": 68.6,
-   "ltp": 117.65,
+   "ltp": 128.0,
    "nifty": -0.6,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -511,13 +459,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 238.75,
+   "stop": 242.9,
    "time": 1796102100000,
    "status": "open",
    "passed": false,
    "high": 259.5,
    "low": 242.9,
-   "ltp": 256.0,
+   "ltp": 252.75,
    "nifty": -0.91,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -588,6 +536,10 @@
  ],
  "seq": 4904,
  "log": [
+  "01 Dec 11:00  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 11:00  OPT RSI: 0 entered, 4 triggers still watched",
+  "01 Dec 11:00  HA CE/PE alert (15m candles ending 11:00, 39 of 39 checked): BAJAJ-AUTO 29DEC 10400 PE 15m, ENRIN 29DEC 3300 PE 15m",
+  "01 Dec 11:00  AMBER 29DEC 6800 CE: TSL after target at 305.5 (OPT RSI X)",
   "01 Dec 10:55  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 10:55  OPT RSI: 0 entered, 4 triggers still watched",
   "01 Dec 10:55  KALYANKJIL: RSI Daily BUY 1350 at 693.95, SL 659.35 (DAILY; trail)",
@@ -883,14 +835,10 @@
   "30 Nov 11:49  SHREECEM 29DEC 26000 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "30 Nov 11:49  RADICO 29DEC 4700 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
   "30 Nov 11:49  BANKNIFTY 29DEC 63900 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  GVT&D 29DEC 4400 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  POWERINDIA 29DEC 31500 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  BOSCHLTD 29DEC 51000 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  SHREECEM 29DEC 25500 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)",
-  "30 Nov 11:49  INDIGO 29DEC 5550 PE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
+  "30 Nov 11:49  GVT&D 29DEC 4400 CE: no Dhan bars (The Dhan token was just renewed somewhere else (another copy of this app, e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and makes at most one every 2 minutes: refresh in 2 minutes.)"
  ],
- "page_run": 1796102743459,
- "updated": 1796102743459,
+ "page_run": 1796103050029,
+ "updated": 1796103050029,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -911,10 +859,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796102743,
-  "NIFTY PE": 1796102743,
-  "BANKNIFTY CE": 1796102743,
-  "BANKNIFTY PE": 1796102743
+  "NIFTY CE": 1796103050,
+  "NIFTY PE": 1796103050,
+  "BANKNIFTY CE": 1796103050,
+  "BANKNIFTY PE": 1796103050
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1225,7 +1173,7 @@
      "2H"
     ],
     "since": 1796099450.917,
-    "checked": 1796102743,
+    "checked": 1796103050,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1269,7 +1217,7 @@
      "2H"
     ],
     "since": 1796100340.19,
-    "checked": 1796102743,
+    "checked": 1796103050,
     "status": "watching"
    },
    "BHEL|CE": {
@@ -1346,7 +1294,7 @@
      "2H"
     ],
     "since": 1796101543.035,
-    "checked": 1796102743,
+    "checked": 1796103050,
     "status": "watching"
    },
    "ATHERENERG|CE": {
@@ -1379,7 +1327,7 @@
      "2H"
     ],
     "since": 1796102743.459,
-    "checked": 1796102743,
+    "checked": 1796103050,
     "status": "watching"
    },
    "CANBK|CE": {
@@ -1685,10 +1633,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796102100,
+  "end": 1796103000,
   "frames": [
-   "15m",
-   "30m"
+   "15m"
   ],
   "checked": [
    "NIFTY",

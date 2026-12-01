@@ -542,5 +542,44 @@
   "strike": 12700.0,
   "frame": "2H",
   "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE"
+ },
+ {
+  "id": "1796096700000-4892",
+  "symbol": "AMBER 29DEC 6800 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 299.95,
+  "exit": 305.5,
+  "entry_time": 1796096700000,
+  "exit_time": 1796102880000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 270.75,
+  "tp": 308.95,
+  "high": 310.0,
+  "low": 285.0,
+  "nifty": -0.73,
+  "strategies": [
+   "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 61.26,
+  "gross": 555.0,
+  "charges": 119.02,
+  "net": 435.98,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6800.0,
+  "frame": "4H",
+  "why": "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE"
  }
 ]
