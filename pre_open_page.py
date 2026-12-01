@@ -120,7 +120,8 @@ def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw) -> None:
         draw(rest, "none")
 
 
-def show(rows: list[dict], heading: str, key: str = "saved") -> None:
+def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "") -> None:
+    """The results; `stamp` (when the stocks were fetched) goes again at the top of each tab, above its tables."""
     df = pd.DataFrame(rows)
     st.write(heading)
     if df.empty:
@@ -147,6 +148,8 @@ def show(rows: list[dict], heading: str, key: str = "saved") -> None:
     tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"])
     for tab, (tf, name) in zip(tabs, TABS.items()):
         with tab:
+            if stamp:
+                st.caption(stamp)
             hits = df[keep(df, tf)].copy()
             if hits.empty:
                 st.info(f"No stock's open crossed a {name} SMA or the {name} RSI 60/40.")
@@ -166,6 +169,8 @@ def show(rows: list[dict], heading: str, key: str = "saved") -> None:
                        "crossed above 60, ▼40 = below 40." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
     with tabs[-1]:
+        if stamp:
+            st.caption(stamp)
         if common.empty:
             st.info("No stock's open crossed on two or more timeframes.")
         else:
@@ -187,7 +192,7 @@ def run_here() -> None:
     """The old manual way: load the history (about 3 minutes), then get the open prices."""
     ids = po.stock_ids()
     cache = load_cache()
-    closes = cache.get("closes", {})
+    closes = {s: c for s, c in cache.get("closes", {}).items() if s in ids}  # history loaded for a longer list: its part
     c1, c2, c3 = st.columns([1, 1, 2])
     if c1.button("1. Load daily history", disabled=bool(closes), width="stretch"):
         bar = st.progress(0.0, text="Loading 2H / 4H / Daily candles from Chartink, then Dhan's daily history...")
@@ -195,14 +200,16 @@ def run_here() -> None:
             closes, failed = po.load_history(ids, progress=lambda i, s: bar.progress(
                 (i + 1) / len(ids), text=f"Loading daily history from Dhan... {s} ({i + 1}/{len(ids)})"), warn=st.warning)
             with open(CACHE, "w", encoding="utf-8") as f:
-                json.dump({"date": po.today(), "closes": closes}, f)
+                json.dump({"date": po.today(), "at": datetime.now(dhan_data.IST).strftime("%H:%M:%S"), "closes": closes}, f)
+            cache = load_cache()
             if failed:
                 st.warning(f"No history for {len(failed)}: {', '.join(failed)}")
         except dhan_data.DhanError as e:
             st.error(str(e))
         bar.empty()
     get_open = c2.button("2. Get open prices", type="primary", disabled=not closes, width="stretch")
-    c3.write(f"History: **{len(closes)} / {len(ids)}** stocks loaded for {po.today()}" if closes
+    loaded_at = f" at **{cache['at']}**" if cache.get("at") else ""
+    c3.write(f"History: **{len(closes)} / {len(ids)}** stocks loaded{loaded_at} for {po.today()}" if closes
              else "History: not loaded yet (about 3 minutes).")
     if get_open:
         try:
@@ -215,11 +222,13 @@ def run_here() -> None:
         if not snap["opens"]:
             st.warning("Dhan has no open price from today yet: before 9:08 (or on a holiday) that's expected.")
         else:
-            show(po.rows_of(closes, snap["opens"]), f"Open prices fetched here at **{snap['at']}**.", key="here")
+            show(po.rows_of(closes, snap["opens"]), f"Stocks fetched here: open prices at **{snap['at']}**"
+                 f"{' · daily history at **' + cache['at'] + '**' if cache.get('at') else ''}.", key="here",
+                 stamp=f"🕒 Fetched at {snap['at']} IST")
 
 
 st.title("Pre open")
-st.caption("F&O stocks whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and whether the "
+st.caption("The Option chain page's F&O stocks (daily ATR above ₹100) whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and whether the "
            "RSI (14) crosses 60 (or 40) on 2H, 4H and Daily. Worked out by itself every trading morning "
            "from 9:01 (open prices from 9:08); refresh the page to see it.")
 
@@ -229,7 +238,7 @@ if result:
     when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
     note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
     show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
-                         f"{result['stocks']} stocks{note}.")
+                         f"{result['stocks']} stocks{note}.", stamp=f"🕒 Fetched {when} at {result['at']} IST")
 else:
     st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on trading days.")
 

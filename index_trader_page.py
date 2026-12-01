@@ -13,6 +13,7 @@ from __future__ import annotations
 import importlib
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 
 import pandas as pd
 import streamlit as st
@@ -23,6 +24,7 @@ import opt_atm
 import rsi_cross
 import rsi_opt
 import option_charts as oc
+from chartink_dashboard import DEFAULT_SNAPSHOT
 
 # Streamlit Cloud keeps imported modules in memory when it pulls new code, so an
 # auto_trader_page.py changed since the server started is reloaded here.
@@ -93,6 +95,29 @@ def dte_split(trades: pd.DataFrame) -> None:
     st.markdown("**By days to expiry at entry**")
     st.dataframe(table.rename(columns={"DTE": "Days to expiry"}), hide_index=True, width="content")
 
+def chartink(symbol) -> str:
+    """The underlying's Chartink chart with the "My indicators" snapshot; the symbol after "#" is the link's text
+    ("KAYNES 29DEC 6000 CE" opens KAYNES)."""
+    return f"{DEFAULT_SNAPSHOT}&symbol={quote(str(symbol).split()[0], safe='')}#{symbol}"
+
+
+def linked(frame: pd.DataFrame, *columns: str) -> dict:
+    """Turns `columns` of the frame into Chartink links (in place) and returns their column_config."""
+    config = {}
+    for column in columns:
+        if column in frame:
+            frame[column] = frame[column].map(chartink)
+            config[column] = st.column_config.LinkColumn(column, display_text=r"#(.+)$",
+                                                         help="Opens the underlying's chart on Chartink, with your indicators")
+    return config
+
+
+def table(frame: pd.DataFrame, *columns: str, **kwargs) -> None:
+    """st.dataframe with `columns` as Chartink links."""
+    frame = frame.copy()
+    st.dataframe(frame, column_config=linked(frame, *columns), hide_index=True, **kwargs)
+
+
 
 def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
     """OPT RSI (rsi_opt.py): the RSI 2H / 4H / Daily triggers of the stocks and indices, bought through the
@@ -113,22 +138,22 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
     m[3].metric("Win rate", f"{100 * (trades['net'] > 0).mean():.1f}%" if len(trades) else "—")
     if positions:
         st.markdown(f"**Open ({len(positions)})**")
-        st.dataframe(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "Why": p.get("why"),
+        table(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "Why": p.get("why"),
                                     "Qty": p["qty"], "Entry": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
                                     "P&L ₹": round((p["ltp"] - p["entry"]) * p["qty"]) if p.get("ltp") else None}
-                                   for p in positions]), hide_index=True, width="stretch")
+                                   for p in positions]), "Option", width="stretch")
     watch = (account.get("rsi_opt") or {}).get("watch") or {}
     if watch:
         with st.expander(f"Triggers of {account['rsi_opt']['day']}: {len(watch)}"):
-            st.dataframe(pd.DataFrame([{"Underlying": w["symbol"], "Option": w["leg"], "RSI": "/".join(w["timeframes"]),
+            table(pd.DataFrame([{"Underlying": w["symbol"], "Option": w["leg"], "RSI": "/".join(w["timeframes"]),
                                         "Seen": atp.when(w["since"] * 1000), "Status": w["status"]}
-                                       for w in watch.values()]), hide_index=True, width="stretch")
+                                       for w in watch.values()]), "Underlying", width="stretch")
     if not trades.empty:
         st.markdown(f"**Closed ({len(trades)})**")
-        st.dataframe(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
+        table(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
                                    Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
                      [["Exited", "symbol", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
-                     hide_index=True, width="stretch")
+                     "symbol", width="stretch")
         dte_split(trades)
 
 
@@ -157,27 +182,27 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
     m[3].metric("Win rate", f"{100 * (trades['net'] > 0).mean():.1f}%" if len(trades) else "—")
     if positions:
         st.markdown(f"**Open ({len(positions)})**")
-        st.dataframe(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "TF": p.get("frame"),
+        table(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "TF": p.get("frame"),
                                     "Why": p.get("why"), "Qty": p["qty"], "Entry": p["entry"], "SL now": p.get("stop"),
                                     "LTP": p.get("ltp"),
                                     "P&L ₹": round((p["ltp"] - p["entry"]) * p["qty"]) if p.get("ltp") else None,
                                     "Days to expiry": rsi_cross.days_left(p.get("expiry"), p["time"])}
-                                   for p in positions]), hide_index=True, width="stretch")
+                                   for p in positions]), "Option", width="stretch")
     state = account.get("rsi_cross") or {}
     seen = state.get("seen") or []
     if seen:
         with st.expander(f"Triggers of {state.get('day')}: {len(seen)}"):
-            st.dataframe(pd.DataFrame([{"At": atp.when(r["moment"] * 1000), "Underlying": r["symbol"], "Option": r["leg"],
+            table(pd.DataFrame([{"At": atp.when(r["moment"] * 1000), "Underlying": r["symbol"], "Option": r["leg"],
                                         "TF": r["frame"], "Cross": r["rule"], "At the candle's": r["when"],
                                         "RSI": r.get("rsi"), "SMA RSI": r.get("sma_rsi"), "Status": r["status"]}
-                                       for r in seen]), hide_index=True, width="stretch")
+                                       for r in seen]), "Underlying", width="stretch")
     if not trades.empty:
         st.markdown(f"**Closed ({len(trades)})**")
         frames = trades.get("frame", pd.Series(index=trades.index, dtype="object"))
-        st.dataframe(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
+        table(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
                                    TF=frames, Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
                      [["Exited", "symbol", "TF", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
-                     hide_index=True, width="stretch")
+                     "symbol", width="stretch")
         by = trades.assign(TF=frames).groupby("TF")["net"].agg(Trades="count", Won=lambda n: int((n > 0).sum()),
                                                               Net="sum").reset_index()
         by["Win %"] = (100 * by["Won"] / by["Trades"]).round(1)
