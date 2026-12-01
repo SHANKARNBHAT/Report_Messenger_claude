@@ -120,6 +120,32 @@ def index_pairs(symbols: set[str]) -> tuple[tuple[str, str], ...]:
                         if s in instruments and fs.is_index(instruments[s])))
 
 
+def big_gaps(symbols: set[str], now: datetime) -> dict[str, tuple[float, float]]:
+    """symbol -> (gap, daily ATR) of the stocks that opened today further from the previous close than
+    their daily ATR, up or down (Yahoo's 5-minute bars, fs.daily_atrs): not traded that day."""
+    instruments = {i["symbol"]: i for i in fs.load_instruments()}
+    wanted = {s: (instruments[s]["yahoo"], "5d") for s in symbols if s in instruments}
+    if not wanted:
+        return {}
+    atrs = fs.daily_atrs(index_pairs(set(wanted)))
+    found = fs.fetch_bars(tuple(sorted(set(wanted.values()))))
+    gaps = {}
+    for symbol, request in wanted.items():
+        bars, atr = found.get(request), atrs.get(symbol)
+        if not isinstance(bars, list) or not atr:
+            continue
+        day = lambda bar: datetime.fromtimestamp(bar[0], fs.IST).date()
+        today = [bar for bar in bars if day(bar) == now.date()]
+        before = [bar for bar in bars if day(bar) < now.date()]
+        if today and before and abs(today[0][1] - before[-1][4]) > atr:
+            gaps[symbol] = (round(today[0][1] - before[-1][4], 2), round(atr, 2))
+    return gaps
+
+
+def gap_note(gap: tuple[float, float]) -> str:
+    return f"Gap {gap[0]:+.2f} bigger than the daily ATR {gap[1]:.2f}"
+
+
 def charges(buy_value: float, sell_value: float) -> float:
     """Brokerage and taxes of a round trip (as charges() in futures_simulator.js)."""
     rates = fs.CHARGES
@@ -1288,6 +1314,7 @@ def enter_pure_signals(files: Files, account: dict, seen: dict, now: datetime, t
                 found.append((system, timeframe, symbol, rows, side, current))
     # HA PURE's SL is from the 30-minute candles of the 5-minute bars; HA BRK's from the HA candle.
     bars = entry_bars({f[2] for f in found}, now) if found and trading and module is ha_pure else {}
+    gaps = big_gaps({f[2] for f in found}, now) if found and trading else {}
     nifty = None
     for system, timeframe, symbol, rows, side, current in found:
         bias = "Bullish" if side == "BUY" else "Bearish"
@@ -1296,6 +1323,9 @@ def enter_pure_signals(files: Files, account: dict, seen: dict, now: datetime, t
         record_seen(seen, [signal], None, now)
         if not trading:
             mark(seen, [signal], "Not traded: switch off, page closed")
+            continue
+        if symbol in gaps:
+            mark(seen, [signal], gap_note(gaps[symbol]))
             continue
         held = next((p for p in account["positions"] if p.get("system") == system and p["symbol"] == symbol), None)
         if held and held["side"] == side:
@@ -1370,6 +1400,7 @@ def enter_weekly_signals(files: Files, account: dict, seen: dict, now: datetime,
     if not waiting:
         return
     bars = entry_bars(set(waiting), now)
+    gaps = big_gaps(set(waiting), now) if trading else {}
     nifty = None
     for symbol, setup in sorted(waiting.items()):
         side = setup["side"]
@@ -1383,6 +1414,9 @@ def enter_weekly_signals(files: Files, account: dict, seen: dict, now: datetime,
             continue
         if not trading:
             mark(seen, [signal], "Not traded: switch off, page closed")
+            continue
+        if symbol in gaps:
+            mark(seen, [signal], gap_note(gaps[symbol]))
             continue
         held = next((p for p in account["positions"] if p.get("system") == system and p["symbol"] == symbol), None)
         if held and held["side"] == side:
@@ -1581,6 +1615,8 @@ def enter_signals(files: Files, account: dict, signals: list[dict], dashboard: d
             wanted[symbol] = (side, found, styles)
         else:
             mark(seen, found, "Already traded or open")
+    for symbol, gap in big_gaps(set(wanted), now).items():
+        mark(seen, wanted.pop(symbol)[1], gap_note(gap))
     if not wanted:
         return
 

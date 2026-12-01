@@ -1010,7 +1010,8 @@ def main() -> None:
     st.set_page_config(page_title="Auto Trader", page_icon="🤖", layout="wide")
     st.title("🤖 Auto trader")
     chart_site_picker()
-    st.caption(
+    # The strategies written out, closed by default to keep the page short.
+    st.expander("ℹ️ How it works").caption(
         f"Paper-trades the Chartink RSI signals as **RSI Daily** (RSI 2H and 4H retired on 27 Nov 2026; they and "
         f"RSI Weekly are hidden from this page; only the entry signal's timeframe differs between them, "
         f"the SL and exits are all 2H), 1 lot, SL at the previous 2H candle (Heikin Ashi: the previous HA "
@@ -1032,7 +1033,8 @@ def main() -> None:
         f"**HA 15m index** trades NIFTY and BANKNIFTY futures on 15-minute Heikin Ashi candles (from Yahoo 5-minute "
         f"bars: a green HA candle with no lower wick after a doji or a red HA candle (closing above its body), in an SMA 20/50/200 uptrend, or the mirror for shorts), SL 1.1 x ATR(14) trailed from each 15-minute close, out at the close of the first HA doji, "
         f"squared off at 3:15 PM; a new trade once the last one closed, not twice on one candle. "
-        f"A stock is traded once per side, style and strategy per day. Runs on GitHub: every {LIVE_EVERY} minutes while "
+        f"A stock is traded once per side, style and strategy per day, and not at all on a day it opened further from "
+        f"the previous close than its daily ATR (gap up or down; from 1 Dec 2026). Runs on GitHub: every {LIVE_EVERY} minutes while "
         f"this page is open in market hours, else every 15 minutes if the switch below is on.")
 
     account, error = load_account()
