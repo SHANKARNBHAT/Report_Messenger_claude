@@ -351,7 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796102743459-4904",
@@ -439,7 +439,7 @@
    "strike": 4600.0,
    "spot": 4590.2,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 44.5, SMA RSI 56.3) \u2192 PE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796103900000-4906",
@@ -462,7 +462,7 @@
    "passed": false,
    "high": 261.85,
    "low": 174.9,
-   "ltp": 201.75,
+   "ltp": 203.0,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -483,7 +483,7 @@
    "strike": 8200.0,
    "spot": 8217.5,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 63.4, SMA RSI 63.0) \u2192 CE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796103900000-4908",
@@ -505,8 +505,8 @@
    "status": "open",
    "passed": false,
    "high": 154.0,
-   "low": 122.05,
-   "ltp": 122.05,
+   "low": 121.8,
+   "ltp": 122.5,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -527,7 +527,7 @@
    "strike": 3700.0,
    "spot": 3693.9,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 40.6, SMA RSI 40.2) \u2192 PE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796103900000-4909",
@@ -550,7 +550,7 @@
    "passed": false,
    "high": 309.35,
    "low": 269.0,
-   "ltp": 300.85,
+   "ltp": 300.4,
    "nifty": -1.01,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,7 +571,7 @@
    "strike": 12700.0,
    "spot": 12691.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 56.4, SMA RSI 58.3) \u2192 PE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796111100000-4919",
@@ -594,7 +594,7 @@
    "passed": false,
    "high": 259.45,
    "low": 236.6,
-   "ltp": 251.8,
+   "ltp": 245.25,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -615,7 +615,7 @@
    "strike": 25900.0,
    "spot": 25909.9,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.1, SMA RSI 60.6) \u2192 CE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796111100000-4920",
@@ -637,8 +637,8 @@
    "status": "open",
    "passed": false,
    "high": 148.0,
-   "low": 118.0,
-   "ltp": 118.0,
+   "low": 110.8,
+   "ltp": 111.45,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -659,7 +659,7 @@
    "strike": 4400.0,
    "spot": 4380.0,
    "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.2, SMA RSI 52.7) \u2192 PE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796111100000-4921",
@@ -682,7 +682,7 @@
    "passed": false,
    "high": 268.0,
    "low": 254.0,
-   "ltp": 258.0,
+   "ltp": 255.6,
    "nifty": -0.92,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -703,7 +703,7 @@
    "strike": 9200.0,
    "spot": 9163.0,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.8, SMA RSI 64.5) \u2192 CE",
-   "checked": 1796112300
+   "checked": 1796112600
   },
   {
    "id": "1796111100000-4922",
@@ -747,11 +747,13 @@
    "strike": 3850.0,
    "spot": 3872.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 52.7, SMA RSI 56.1) \u2192 PE",
-   "checked": 1796112300
+   "checked": 1796112600
   }
  ],
  "seq": 4922,
  "log": [
+  "01 Dec 13:40  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 13:40  OPT RSI: 0 entered, 0 triggers still watched",
   "01 Dec 13:35  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 13:35  OPT RSI: 0 entered, 0 triggers still watched",
   "01 Dec 13:35  BANKNIFTY 29DEC 64300 PE: Trailing SL at 1039.15 (OPT ATM HA)",
@@ -1049,12 +1051,10 @@
   "30 Nov 12:45  OPT RSI PAGEIND|PE: Dhan refused the access token (expired? it lasts 24 hours): Invalid Token",
   "30 Nov 12:45  ASIANPAINT: RSI Daily BUY 250 at 2598.5, SL 2540.5 (DAILY; trail)",
   "30 Nov 12:45  HA CE/PE alert (15m/30m candles ending 12:45, 21 of 40 checked): PAGEIND 29DEC 31000 CE 30m, DIVISLAB 29DEC 11700 CE 15m, APOLLOHOSP 29DEC 9100 PE 15m, PERSISTENT 29DEC 6200 PE 15m, PERSISTENT 29DEC 6200 PE 30m",
-  "30 Nov 12:45  HA CE/PE alert: GVT&D: Dhan refused the access token (expired? it lasts 24 hours): Invalid Token",
-  "30 Nov 12:45  SHREECEM 29DEC 26000 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)",
-  "30 Nov 12:45  RADICO 29DEC 4700 CE: no Dhan bars (Dhan refused the access token (expired? it lasts 24 hours): Invalid Token)"
+  "30 Nov 12:45  HA CE/PE alert: GVT&D: Dhan refused the access token (expired? it lasts 24 hours): Invalid Token"
  ],
- "page_run": 1796112335257,
- "updated": 1796112335257,
+ "page_run": 1796112643242,
+ "updated": 1796112643242,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1075,10 +1075,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796112335,
-  "NIFTY PE": 1796112335,
-  "BANKNIFTY CE": 1796112335,
-  "BANKNIFTY PE": 1796112335
+  "NIFTY CE": 1796112643,
+  "NIFTY PE": 1796112643,
+  "BANKNIFTY CE": 1796112643,
+  "BANKNIFTY PE": 1796112643
  },
  "alerted": {
   "dhan": "2026-12-01"
