@@ -57,42 +57,24 @@ st.html(
     unsafe_allow_javascript=True,
 )
 
-# Menu at the top: the page links share the width equally and are larger.
+# Menu at the top (see the end): a row of sections and, under it, the open section's pages as
+# tabs of equal width; the open section and page are coloured.
 st.html(
     """
     <style>
-    [data-testid="stToolbar"] .rc-overflow { flex: 1 1 auto; }
-    /* Equal widths whatever the label: a tab may be narrower than its text (min-width: 0),
-       which then wraps onto a second line rather than widening it. */
-    [data-testid="stToolbar"] .rc-overflow-item:has([data-testid="stTopNavLink"]) { flex: 1 1 0; min-width: 0; }
-    [data-testid="stToolbar"] .rc-overflow-item:has([data-testid="stTopNavLink"]) > div,
-    [data-testid="stTopNavLinkContainer"] { width: 100%; min-width: 0; }
-    /* All the tabs fit on one row: the text scales with the window (about 1rem on a wide
-       screen, smaller on a laptop) and wraps only between words, never inside one. */
-    [data-testid="stTopNavLink"] {
-      width: calc(100% - .3rem); min-width: 0; margin: 0 .15rem; min-height: 2.6rem; justify-content: center;
-      gap: .3rem; padding: .2rem .35rem; border: 1px solid #dce6f3; border-radius: 10px; overflow: hidden;
+    .st-key-menu [data-testid="stPageLink"] a {
+      justify-content: center; min-height: 2.6rem; border: 1px solid #dce6f3; border-radius: 10px;
     }
-    [data-testid="stTopNavLink"] * { font-size: clamp(.72rem, .78vw, 1rem) !important; font-weight: 600; }
-    [data-testid="stTopNavLink"] > :last-child,
-    [data-testid="stTopNavLink"] > :last-child * {
-      min-width: 0; white-space: normal !important; text-align: center; line-height: 1.15;
-      overflow-wrap: normal; word-break: normal; hyphens: none;
+    .st-key-menu [data-testid="stPageLink"] a * { font-weight: 600; }
+    .st-key-menu [class*="st-key-menu-"][class*="-on-"] [data-testid="stPageLink"] a {
+      background: #e6f3f2; border-color: #126e72; color: #126e72;
     }
-    /* Narrower windows: drop the icons to leave the room to the names. */
-    @media (max-width: 1250px) {
-      [data-testid="stTopNavLink"] > :first-child:not(:last-child) { display: none; }
-    }
+    /* The sections by name only, without their first page's icon. */
+    .st-key-menu [class*="st-key-menu-s-"] [data-testid="stPageLink"] a > :first-child:not(:last-child) { display: none; }
+    .st-key-menu [class*="st-key-menu-s-"] [data-testid="stPageLink"] a * { font-size: 1.05rem; letter-spacing: .04em; }
 
-    /* Phones: the page menu moves into the sidebar, so make its button easy to see, and
-       wrap tabs onto more lines on every page so none hide off the right edge. */
+    /* Phones: wrap tabs onto more lines on every page so none hide off the right edge. */
     @media (max-width: 700px) {
-      [data-testid="stExpandSidebarButton"] {
-        width: auto !important; height: auto !important; padding: .35rem .8rem;
-        border: 1px solid #126e72; border-radius: 10px; background: #e6f3f2; color: #126e72;
-      }
-      [data-testid="stExpandSidebarButton"] > * { display: none; }
-      [data-testid="stExpandSidebarButton"]::after { content: "☰ Menu"; font-weight: 600; }
       [data-testid="stTabs"] [role="tablist"] { flex-wrap: wrap; gap: .3rem; overflow: visible !important; }
       [data-testid="stTabs"] [data-baseweb="tab-highlight"],
       [data-testid="stTabs"] [data-baseweb="tab-border"] { display: none; }
@@ -107,7 +89,7 @@ st.html(
     """
 )
 
-# Three menus at the top, each opening a list of its pages.
+# The pages by section, as the menu shows them.
 pages = {
     "CASH": [
         st.Page("chartink_dashboard.py", title="Chartink dashboard", icon="📊", url_path="chartink", default=True),
@@ -126,4 +108,14 @@ pages = {
         st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
     ],
 }
-st.navigation(pages, position="top").run()
+page = st.navigation(pages, position="hidden")
+section = next(name for name, items in pages.items() if any(p.title == page.title for p in items))
+with st.container(key="menu"):
+    # A section opens on its first page.
+    for column, (name, items) in zip(st.columns(len(pages)), pages.items()):
+        with column.container(key=f"menu-s-{'on' if name == section else 'off'}-{name.lower()}"):
+            st.page_link(items[0], label=name, width="stretch")
+    for column, item in zip(st.columns(len(pages[section])), pages[section]):
+        with column.container(key=f"menu-p-{'on' if item.title == page.title else 'off'}-{item.url_path or 'home'}"):
+            st.page_link(item, width="stretch")
+page.run()
