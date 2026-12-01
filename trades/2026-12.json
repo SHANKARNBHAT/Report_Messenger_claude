@@ -1139,5 +1139,44 @@
   "strike": 3700.0,
   "frame": "2H",
   "why": "2H SMA 14 cross bearish at the candle's close (RSI 40.6, SMA RSI 40.2) \u2192 PE"
+ },
+ {
+  "id": "1796103900000-4906",
+  "symbol": "EICHERMOT 29DEC 8200 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 260.0,
+  "exit": 174.9,
+  "entry_time": 1796103900000,
+  "exit_time": 1796114100000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 158.85,
+  "tp": null,
+  "high": 261.85,
+  "low": 174.9,
+  "nifty": -0.9,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's close (RSI 63.4, SMA RSI 63.0) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 63.01,
+  "gross": -8510.0,
+  "charges": 92.24,
+  "net": -8602.24,
+  "underlying": "EICHERMOT",
+  "expiry": "2026-12-29",
+  "strike": 8200.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's close (RSI 63.4, SMA RSI 63.0) \u2192 CE"
  }
 ]
