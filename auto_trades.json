@@ -330,7 +330,7 @@
    "passed": false,
    "high": 269.15,
    "low": 192.5,
-   "ltp": 232.5,
+   "ltp": 231.45,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796109900
+   "checked": 1796110200
   },
   {
    "id": "1796096700000-4896",
@@ -377,7 +377,7 @@
    "passed": false,
    "high": 142.45,
    "low": 104.0,
-   "ltp": 105.6,
+   "ltp": 106.55,
    "nifty": -0.73,
    "source": "Auto OPT RSI X Daily",
    "timeframes": [
@@ -398,7 +398,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796109938,
+   "checked": 1796110250,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -470,7 +470,7 @@
    "passed": false,
    "high": 173.6,
    "low": 160.45,
-   "ltp": 170.9,
+   "ltp": 170.2,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -491,7 +491,7 @@
    "strike": 4600.0,
    "spot": 4590.2,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 44.5, SMA RSI 56.3) \u2192 PE",
-   "checked": 1796109900
+   "checked": 1796110200
   },
   {
    "id": "1796103900000-4906",
@@ -513,8 +513,8 @@
    "status": "open",
    "passed": false,
    "high": 261.85,
-   "low": 227.0,
-   "ltp": 235.85,
+   "low": 222.55,
+   "ltp": 226.0,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -535,7 +535,7 @@
    "strike": 8200.0,
    "spot": 8217.5,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 63.4, SMA RSI 63.0) \u2192 CE",
-   "checked": 1796109900
+   "checked": 1796110200
   },
   {
    "id": "1796103900000-4908",
@@ -558,7 +558,7 @@
    "passed": false,
    "high": 154.0,
    "low": 135.05,
-   "ltp": 138.05,
+   "ltp": 137.0,
    "nifty": -0.9,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -579,7 +579,7 @@
    "strike": 3700.0,
    "spot": 3693.9,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 40.6, SMA RSI 40.2) \u2192 PE",
-   "checked": 1796109900
+   "checked": 1796110200
   },
   {
    "id": "1796103900000-4909",
@@ -623,7 +623,7 @@
    "strike": 12700.0,
    "spot": 12691.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 56.4, SMA RSI 58.3) \u2192 PE",
-   "checked": 1796109900
+   "checked": 1796110200
   },
   {
    "id": "1796103900000-4910",
@@ -646,7 +646,7 @@
    "passed": false,
    "high": 159.25,
    "low": 141.0,
-   "ltp": 152.7,
+   "ltp": 142.6,
    "nifty": -1.01,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -667,11 +667,100 @@
    "strike": 4250.0,
    "spot": 4251.5,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.4, SMA RSI 52.1) \u2192 CE",
-   "checked": 1796109900
+   "checked": 1796110200
+  },
+  {
+   "id": "1796110200000-4917",
+   "symbol": "BANKNIFTY 29DEC 64300 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 30,
+   "entry": 1108.65,
+   "sl": 971.45,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT ATM HA",
+   "stop": 971.45,
+   "time": 1796110200000,
+   "status": "open",
+   "passed": false,
+   "high": 1108.65,
+   "low": 1108.65,
+   "ltp": 1108.65,
+   "nifty": -0.97,
+   "source": "Auto OPT ATM HA 15m",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "ATM CE/PE \u00b7 first solid green HA after red"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY PE",
+   "underlying": "BANKNIFTY",
+   "security_id": 59970,
+   "expiry": "2026-12-29",
+   "strike": 64300.0
+  },
+  {
+   "id": "1796110200000-4918",
+   "symbol": "TITAN 29DEC 4700 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 175,
+   "entry": 106.0,
+   "sl": 95.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI",
+   "stop": 95.0,
+   "time": 1796110200000,
+   "status": "open",
+   "passed": false,
+   "high": 106.0,
+   "low": 106.0,
+   "ltp": 106.0,
+   "nifty": -0.98,
+   "source": "Auto OPT RSI 15m",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "RSI 2H bearish \u2192 PE 15m Higher high"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796107245012,
+    "price": null
+   },
+   "leg": "TITAN|PE",
+   "underlying": "TITAN",
+   "instrument": "OPTSTK",
+   "security_id": 147847,
+   "expiry": "2026-12-29",
+   "strike": 4700.0,
+   "spot": 4704.3,
+   "why": "RSI 2H bearish \u2192 PE 15m Higher high"
   }
  ],
- "seq": 4916,
+ "seq": 4918,
  "log": [
+  "01 Dec 13:00  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 13:00  OPT RSI: 1 entered, 0 triggers still watched",
+  "01 Dec 13:00  TITAN 29DEC 4700 PE: OPT RSI BUY 175 at 106.0 (13:00, RSI 2H bearish \u2192 PE 15m Higher high), SL 95.0",
+  "01 Dec 13:00  HA CE/PE alert (15m candles ending 13:00, 39 of 39 checked): NIFTY 08DEC 25900 PE 15m, BANKNIFTY 29DEC 64300 PE 15m, SOLARINDS 29DEC 20000 PE 15m, ULTRACEMCO 29DEC 12600 PE 15m, BAJAJ-AUTO 29DEC 10300 PE 15m, GVT&D 29DEC 4500 PE 15m, BSE 29DEC 4150 PE 15m, TATAELXSI 29DEC 3850 PE 15m",
+  "01 Dec 13:00  BANKNIFTY 29DEC 64300 PE: OPT ATM HA BUY 30 at 1108.65 (13:00, solid green HA after red), SL 971.45",
   "01 Dec 12:55  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 12:55  OPT RSI: 0 entered, 1 triggers still watched",
   "01 Dec 12:55  TATAELXSI 29DEC 3900 CE: Trailing SL at 154.55 (OPT RSI)",
@@ -966,15 +1055,10 @@
   "30 Nov 12:25  OPT RSI: 0 entered, 2 triggers still watched",
   "30 Nov 12:25  HA CE/PE alert (15m/30m/1H/3H candles ending 12:15, 40 of 40 checked): BSE 29DEC 4000 PE 30m, SIEMENS 29DEC 3650 CE 3H, ENRIN 29DEC 3300 CE 3H, RADICO 29DEC 4700 CE 3H, M&M 29DEC 3500 CE 3H, APLAPOLLO 29DEC 1560 CE 3H",
   "30 Nov 12:25  SHREECEM 29DEC 25500 CE: Trailing SL at 955.85 (OPT RSI)",
-  "30 Nov 12:20  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 12:20  OPT RSI: 0 entered, 1 triggers still watched",
-  "30 Nov 12:20  OPT RSI PAGEIND|PE: Dhan refused the access token (expired? it lasts 24 hours): Invalid Token",
-  "30 Nov 12:20  HA CE/PE alert (15m/30m/1H/3H candles ending 12:15, 31 of 40 checked): BANKNIFTY 29DEC 64000 CE 3H, PAGEIND 29DEC 31000 PE 1H, BOSCHLTD 29DEC 53500 CE 3H, FORCEMOT 29DEC 21250 CE 15m, FORCEMOT 29DEC 21250 CE 3H, SHREECEM 29DEC 25750 CE 3H, DIXON 29DEC 13250 CE 1H, DIVISLAB 29DEC 11700 CE 1H, ULTRACEMCO 29DEC 12700 CE 3H, EICHERMOT 29DEC 8000 CE 15m, MCX 29DEC 3950 PE 1H, LTM 29DEC 4400 CE 1H",
-  "30 Nov 12:20  HA CE/PE alert: BSE: Dhan refused the access token (expired? it lasts 24 hours): Invalid Token",
-  "30 Nov 12:20  M&M 29DEC 3500 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Too many attempts. Please try again after sometime.)"
+  "30 Nov 12:20  OPT RSI X: 0 new triggers, 0 entered"
  ],
- "page_run": 1796109938749,
- "updated": 1796109938749,
+ "page_run": 1796110250585,
+ "updated": 1796110250585,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -995,10 +1079,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796109938,
-  "NIFTY PE": 1796109938,
-  "BANKNIFTY CE": 1796109938,
-  "BANKNIFTY PE": 1796109938
+  "NIFTY CE": 1796110250,
+  "NIFTY PE": 1796110250,
+  "BANKNIFTY CE": 1796110250,
+  "BANKNIFTY PE": 1796110250
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1572,8 +1656,8 @@
      "2H"
     ],
     "since": 1796107245.012,
-    "checked": 1796109938,
-    "status": "watching"
+    "checked": 1796110250,
+    "status": "entered"
    },
    "NIFTY|CE": {
     "symbol": "NIFTY",
@@ -1673,6 +1757,17 @@
     "since": 1796109041.566,
     "checked": 0,
     "status": "ATR 20 \u2264 100"
+   },
+   "VBL|CE": {
+    "symbol": "VBL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796110250.585,
+    "checked": 0,
+    "status": "ATR 9 \u2264 100"
    }
   }
  },
@@ -2044,10 +2139,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796109300,
+  "end": 1796110200,
   "frames": [
-   "15m",
-   "30m"
+   "15m"
   ],
   "checked": [
    "NIFTY",
