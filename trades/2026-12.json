@@ -944,5 +944,83 @@
   "expiry": "2026-12-29",
   "strike": 3900.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796096700000-4896",
+  "symbol": "ALKEM 29DEC 5250 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 142.45,
+  "exit": 101.8,
+  "entry_time": 1796096700000,
+  "exit_time": 1796110200000,
+  "reason": "Stop loss",
+  "source": "Auto OPT RSI X Daily",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 101.8,
+  "tp": 146.7,
+  "high": 142.45,
+  "low": 101.8,
+  "nifty": -0.73,
+  "strategies": [
+   "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 50.98,
+  "gross": -5081.25,
+  "charges": 79.48,
+  "net": -5160.73,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5250.0,
+  "frame": "Daily",
+  "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE"
+ },
+ {
+  "id": "1796103900000-4910",
+  "symbol": "CUMMINSIND 29DEC 4250 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 144.25,
+  "exit": 137.0,
+  "entry_time": 1796103900000,
+  "exit_time": 1796110500000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 137.0,
+  "tp": null,
+  "high": 159.25,
+  "low": 137.0,
+  "nifty": -1.01,
+  "strategies": [
+   "2H RSI 60 cross bullish at the candle's close (RSI 60.4, SMA RSI 52.1) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 52.12,
+  "gross": -1450.0,
+  "charges": 112.48,
+  "net": -1562.48,
+  "underlying": "CUMMINSIND",
+  "expiry": "2026-12-29",
+  "strike": 4250.0,
+  "frame": "2H",
+  "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.4, SMA RSI 52.1) \u2192 CE"
  }
 ]
