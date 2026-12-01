@@ -9,11 +9,13 @@ from the page, for a morning the workflow missed.
 
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import re
 import time
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from urllib.parse import quote
 
 import pandas as pd
@@ -23,6 +25,12 @@ import streamlit as st
 import dhan_data
 import futures_simulator as fs
 import pre_open as po
+
+# Streamlit Cloud keeps imported modules in memory when it pulls new code, so a pre_open.py changed
+# since the server started is reloaded here (else the 15m history is never loaded and the page stays empty).
+if Path(po.__file__).stat().st_mtime > getattr(po, "_loaded_at", 0):
+    po = importlib.reload(po)
+    po._loaded_at = Path(po.__file__).stat().st_mtime
 from chartink_dashboard import OPTIONS_SNAPSHOT
 
 CACHE = os.path.join(po.HERE, ".pre_open_cache.json")
