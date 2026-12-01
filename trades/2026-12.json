@@ -382,5 +382,46 @@
   "gross": -54040.0,
   "charges": 328.62,
   "net": -54368.62
+ },
+ {
+  "id": "1796098500000-4900",
+  "symbol": "LTM 29DEC 4400 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 176.0,
+  "exit": 165.5,
+  "entry_time": 1796098500000,
+  "exit_time": 1796099640000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 141.05,
+  "tp": null,
+  "high": 178.8,
+  "low": 165.5,
+  "nifty": -0.55,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796097044591,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1575.0,
+  "charges": 106.46,
+  "net": -1681.46,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4400.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
