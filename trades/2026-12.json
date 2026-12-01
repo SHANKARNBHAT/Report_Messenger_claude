@@ -232,5 +232,44 @@
   "strike": 7300.0,
   "frame": "Daily",
   "why": "Daily RSI 60 cross bullish at the candle's close (RSI 64.2, SMA RSI 55.3) \u2192 CE"
+ },
+ {
+  "id": "1796096700000-4897",
+  "symbol": "KEI 29DEC 3800 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 150.0,
+  "exit": 154.5,
+  "entry_time": 1796096700000,
+  "exit_time": 1796097240000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X Daily",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 147.75,
+  "tp": 154.5,
+  "high": 157.45,
+  "low": 150.0,
+  "nifty": -0.73,
+  "strategies": [
+   "Daily RSI 40 cross bearish at the candle's open (RSI 39.6, SMA RSI 38.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 38.91,
+  "gross": 787.5,
+  "charges": 110.63,
+  "net": 676.87,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3800.0,
+  "frame": "Daily",
+  "why": "Daily RSI 40 cross bearish at the candle's open (RSI 39.6, SMA RSI 38.9) \u2192 PE"
  }
 ]
