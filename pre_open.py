@@ -149,13 +149,16 @@ def check(series: dict, op: float) -> dict:
         if mark:
             rsi_hits.append(f"{mark}{tf}")
         closes = series["D"] if tf == "D" else chartink
-        crosses = []
+        crosses, lives = [], {}
         for n in SMAS:
-            cell, mark, live = sma_cross(closes, op, n)
+            cell, mark, lives[n] = sma_cross(closes, op, n)
             row[f"{tf} SMA{n}"] = cell
             if mark:
                 crosses.append(f"{mark}{n}")
         row[f"SMA cross {tf}"] = " ".join(crosses)
+        # The trend at the open: the live SMA 20 above the SMA 50 is bullish, below bearish.
+        row[f"Trend {tf}"] = ("" if lives[20] is None or lives[50] is None else
+                              "Bullish" if lives[20] > lives[50] else "Bearish" if lives[20] < lives[50] else "")
     row["RSI cross"] = " ".join(rsi_hits)
     return row
 

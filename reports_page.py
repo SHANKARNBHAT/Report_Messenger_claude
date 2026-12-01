@@ -320,7 +320,7 @@ def chart_link():
     Same choice as the Chartink dashboard page; TradingView opens your saved chart layout.
     """
     site = st.session_state.get("charts") or MY_LAYOUT
-    snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or "")
+    snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     if site == MY_LAYOUT and not snapshot:
         site = "Chartink"  # no usable snapshot link
     if site == "TradingView":

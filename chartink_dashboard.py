@@ -693,7 +693,7 @@ def show_table(table: pd.DataFrame, columns: dict | None = None) -> None:
     """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
     replaces the default one."""
     site = st.session_state.get("charts") or MY_LAYOUT
-    snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or "")
+    snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     if site == MY_LAYOUT and not snapshot:
         site = "Chartink"  # no usable snapshot link in the sidebar
     config = {

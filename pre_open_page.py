@@ -21,7 +21,7 @@ import streamlit as st
 import dhan_data
 import futures_simulator as fs
 import pre_open as po
-from chartink_dashboard import CHART_SITES, MY_LAYOUT
+from chartink_dashboard import CHART_SITES, DEFAULT_SNAPSHOT, MY_LAYOUT
 
 CACHE = os.path.join(po.HERE, ".pre_open_cache.json")
 DAYS_BACK = 7
@@ -78,9 +78,9 @@ def crosses(row: pd.Series, tf: str) -> str:
 
 
 def chart_links(frame: pd.DataFrame) -> pd.DataFrame:
-    """The frame with each Stock as a link to its Chartink chart: with the "My indicators" snapshot
-    when one is set, else the plain chart."""
-    snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or "")
+    """The frame with each Stock as a link to its Chartink chart, with the "My indicators" snapshot
+    (chartink_dashboard.DEFAULT_SNAPSHOT unless another is set)."""
+    snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     link = CHART_SITES[MY_LAYOUT if snapshot else "Chartink"]
     return frame.assign(Stock=frame["Stock"].map(lambda s: link(s, snapshot and snapshot.group(1))))
 
@@ -95,6 +95,29 @@ def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> 
                  .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}"}),
                  hide_index=True, width="stretch", height=min(600, 40 + 35 * len(frame)), key=key,
                  column_config=STOCK_LINK)
+
+
+TRENDS = (("Bullish", "🟢 Bullish", "SMA 20 above SMA 50"), ("Bearish", "🔴 Bearish", "SMA 20 below SMA 50"))
+
+
+def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw) -> None:
+    """The stocks under a Bullish and a Bearish heading by the `tf` SMA 20 vs SMA 50 (at the open), each
+    drawn with draw(part, suffix). Results saved before the trend was kept show in one table."""
+    column = f"Trend {tf}"
+    if column not in frame or not frame[column].isin([t for t, _, _ in TRENDS]).any():
+        draw(frame, "all")
+        return
+    for value, label, note in TRENDS:
+        part = frame[frame[column] == value]
+        st.markdown(f"**{label}** · {len(part)} stock(s) · {name} {note}")
+        if part.empty:
+            st.info("None.")
+        else:
+            draw(part, value.lower())
+    rest = frame[~frame[column].isin([t for t, _, _ in TRENDS])]
+    if not rest.empty:
+        st.markdown(f"**No trend** · {len(rest)} stock(s) · not enough {name} history for the SMA 50")
+        draw(rest, "none")
 
 
 def show(rows: list[dict], heading: str, key: str = "saved") -> None:
@@ -135,8 +158,9 @@ def show(rows: list[dict], heading: str, key: str = "saved") -> None:
                 columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
                         {f"{tf} SMA{n}": f"SMA{n}" for n in po.SMAS})
             sma_cols = [f"SMA{n}" for n in po.SMAS]
-            table(hits, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
-                  ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}")
+            split_by_trend(hits, tf, name, lambda part, s: table(
+                part, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
+                ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}-{s}"))
             st.caption(f"{name} candles: ▲20 = the open crossed above the {name} SMA 20 (the last {name} close was "
                        f"below it), ▼ = below. RSI: the last {name} candle's RSI (14) → the RSI at the open; ▲60 = "
                        "crossed above 60, ▼40 = below 40." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
@@ -147,9 +171,11 @@ def show(rows: list[dict], heading: str, key: str = "saved") -> None:
         else:
             common = common.assign(On=common["On"].map(lambda n: f"{n} of 3")).rename(
                 columns={f"On {tf}": name for tf, name in TABS.items()})
-            table(common, ["Stock", "On", "2H", "4H", "Daily", "Open", "Gap %"], ["2H", "4H", "Daily"],
-                  f"pre-open-{key}-common")
-            st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, all three first. "
+            split_by_trend(common, "D", "Daily", lambda part, s: table(
+                part, ["Stock", "On", "2H", "4H", "Daily", "Open", "Gap %"], ["2H", "4H", "Daily"],
+                f"pre-open-{key}-common-{s}"))
+            st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, all three first; "
+                       "Bullish / Bearish by the Daily SMA 20 vs SMA 50. "
                        "Big gaps crossing many levels at once can be news-driven: check before trading.")
     with st.expander(f"All {len(df)} stocks"):
         st.dataframe(chart_links(df.drop(columns=[c for c in df.columns if c.startswith("On")])
