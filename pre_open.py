@@ -36,6 +36,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IDS_FILE = os.path.join(HERE, "strike_steps.json")
 FOLDER = "pre-open"
 SMAS = [5, 14, 20, 50, 200]
+SMAS_15M = sorted(SMAS + [125, 375, 500, 1500])  # on 15m also the long ones (1500 candles: about 60 sessions)
+
+
+def smas(tf: str) -> list[int]:
+    """The SMAs worked out on a timeframe."""
+    return SMAS_15M if tf == "15m" else SMAS
 HISTORY_DAYS = 320  # calendar days: a little over 200 trading days
 PRE_OPEN = dtime(9, 8, 15)  # NSE's pre-open sets the open at about 9:08
 MARKET_OPEN = dtime(9, 15, 30)  # Dhan's ohlc.open is sure to be there by now
@@ -89,8 +95,7 @@ def load_history(ids: dict[str, int], progress: Callable[[int, str], None] | Non
                 ("D" if frame == "Daily" else frame): [float(r[4]) for r in rows.get(sym, []) if before_today(r[0])]
                 for frame, rows in frames.items()}}
             time.sleep(0.22)
-            closes[sym]["rsi"]["15m"] = [float(b[4]) for b in dhan_data.candles(
-                sid, minutes=15, days=INTRADAY_DAYS, instrument="EQUITY", segment="NSE_EQ") if before_today(b[0])]
+            closes[sym]["rsi"]["15m"] = [float(b[4]) for b in intraday(sid) if before_today(b[0])]
         except dhan_data.DhanError as e:
             if "token" in str(e).lower() or "plan" in str(e).lower():
                 raise
@@ -149,8 +154,27 @@ def rsi_level(closes: list[float], target: float) -> float | None:
     return round((lo + hi) / 2, 2)
 
 
-TIMEFRAMES = ("15m", "2H", "4H", "D")  # 15m: Dhan's 15-minute candles for both the RSI and the SMAs
-INTRADAY_DAYS = 20  # calendar days of 15-minute candles: about 14 sessions, 350 candles, for the SMA 200  # D: the SMAs on Dhan's daily closes (more history), the RSI on Chartink's
+TIMEFRAMES = ("15m", "2H", "4H", "D")  # 15m: Dhan's 15-minute candles for both the RSI and the SMAs;
+# D: the SMAs on Dhan's daily closes (more history), the RSI on Chartink's
+INTRADAY_DAYS = 100  # calendar days of 15-minute candles: about 65 sessions, 1600 candles, for the SMA 1500
+INTRADAY_CHUNK = 60  # days per Dhan request (it gives at most 90 a time)
+
+
+def intraday(sid: int, minutes: int = 15) -> list[tuple]:
+    """A stock's `minutes` candles of the last INTRADAY_DAYS days from Dhan, oldest first, in INTRADAY_CHUNK
+    day requests."""
+    end, out = now(), []
+    start = end - timedelta(days=INTRADAY_DAYS)
+    while start < end:
+        stop = min(start + timedelta(days=INTRADAY_CHUNK), end)
+        data = dhan_data.post("/charts/intraday", {
+            "securityId": str(sid), "exchangeSegment": "NSE_EQ", "instrument": "EQUITY",
+            "interval": str(minutes), "oi": False,
+            "fromDate": start.strftime("%Y-%m-%d 09:15:00"), "toDate": stop.strftime("%Y-%m-%d %H:%M:%S")})
+        out += [b for b in dhan_data._bars(data) if not out or b[0] > out[-1][0]]
+        start = stop
+        time.sleep(0.22)  # under Dhan's 5 data requests a second
+    return out
 
 
 def sma_cross(closes: list[float], op: float, n: int) -> tuple[str, str, float | None]:
@@ -189,7 +213,7 @@ def check(series: dict, op: float) -> dict:
                 levels.append([mark, level])
         closes = series["D"] if tf == "D" else chartink
         crosses, lives = [], {}
-        for n in SMAS:
+        for n in smas(tf):
             cell, mark, lives[n] = sma_cross(closes, op, n)
             row[f"{tf} SMA{n}"] = cell
             if mark:

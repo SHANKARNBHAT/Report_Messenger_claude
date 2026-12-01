@@ -288,8 +288,8 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             hits = with_holds(hits, [tf])
             hits = hits.sort_values(["r", "n", "Gap %"], ascending=False).rename(
                 columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
-                        {f"{tf} SMA{n}": f"SMA{n}" for n in po.SMAS})
-            sma_cols = [f"SMA{n}" for n in po.SMAS]
+                        {f"{tf} SMA{n}": f"SMA{n}" for n in po.smas(tf)})
+            sma_cols = [f"SMA{n}" for n in po.smas(tf)]
             split_by_trend(hits, tf, name, lambda part, s: table(
                 part, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
                 ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}-{s}"), only_checked)
@@ -324,8 +324,8 @@ def run_here() -> None:
     """The old manual way: load the history (about 3 minutes), then get the open prices."""
     ids = po.stock_ids()
     cache = load_cache()
-    # History loaded for a longer list: its part; loaded before the 15m tab (1 Dec 2026): load it again.
-    closes = {s: c for s, c in cache.get("closes", {}).items() if s in ids and "15m" in (c.get("rsi") or {})}
+    # History loaded for a longer list: its part; loaded before the 15m tab had 1500 candles (1 Dec 2026): again.
+    closes = {s: c for s, c in cache.get("closes", {}).items() if s in ids and len((c.get("rsi") or {}).get("15m") or []) > 1000}
     c1, c2, c3 = st.columns([1, 1, 2])
     if c1.button("1. Load daily history", disabled=bool(closes), width="stretch"):
         bar = st.progress(0.0, text="Loading 2H / 4H / Daily candles from Chartink, then Dhan's daily history...")
