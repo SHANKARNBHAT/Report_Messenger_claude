@@ -1,5 +1,7 @@
 """
-Entry point of the dashboard. A menu at the top switches between:
+Entry point of the dashboard. Three menus at the top, CASH (Chartink dashboard, Fundamentals),
+FUTURES (Futures simulator, Auto trader) and OPTIONS (Pre open, Option chain, Autotrader INDEX\\FUTURES,
+Alerts log), switch between:
   * Chartink dashboard  chartink_dashboard.py: live results of a Chartink dashboard (opens first)
   * (Market reports      reports_page.py: Futures and Cash reports from the pipeline; off
     the menu for now, see the commented line in `pages`)
@@ -105,16 +107,23 @@ st.html(
     """
 )
 
-pages = [
-    st.Page("chartink_dashboard.py", title="Chartink dashboard", icon="📊", url_path="chartink", default=True),
-    # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
-    st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
-    st.Page("futures_simulator.py", title="Futures simulator", icon="🧪", url_path="simulator"),
-    st.Page("auto_trader_page.py", title="Auto trader", icon="🤖", url_path="auto"),
-    # st.Page("atr_strikes_page.py", title="F&O ATR", icon="📏", url_path="fno-atr"),  # retired 28 Nov 2026: ATR lags (code kept)
-    st.Page("index_trader_page.py", title="Autotrader INDEX\\FUTURES", icon="📈", url_path="auto-index"),
-    st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
-    st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
-    st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
-]
+# Three menus at the top, each opening a list of its pages.
+pages = {
+    "CASH": [
+        st.Page("chartink_dashboard.py", title="Chartink dashboard", icon="📊", url_path="chartink", default=True),
+        # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
+        st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
+    ],
+    "FUTURES": [
+        st.Page("futures_simulator.py", title="Futures simulator", icon="🧪", url_path="simulator"),
+        st.Page("auto_trader_page.py", title="Auto trader", icon="🤖", url_path="auto"),
+        # st.Page("atr_strikes_page.py", title="F&O ATR", icon="📏", url_path="fno-atr"),  # retired 28 Nov 2026: ATR lags (code kept)
+    ],
+    "OPTIONS": [
+        st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
+        st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
+        st.Page("index_trader_page.py", title="Autotrader INDEX\\FUTURES", icon="📈", url_path="auto-index"),
+        st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
+    ],
+}
 st.navigation(pages, position="top").run()

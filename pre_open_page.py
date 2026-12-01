@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from datetime import date, datetime, timedelta
 
 import pandas as pd
@@ -20,6 +21,7 @@ import streamlit as st
 import dhan_data
 import futures_simulator as fs
 import pre_open as po
+from chartink_dashboard import CHART_SITES, MY_LAYOUT
 
 CACHE = os.path.join(po.HERE, ".pre_open_cache.json")
 DAYS_BACK = 7
@@ -75,10 +77,24 @@ def crosses(row: pd.Series, tf: str) -> str:
                                   f"RSI {rsi}" if rsi else "") if x)
 
 
+def chart_links(frame: pd.DataFrame) -> pd.DataFrame:
+    """The frame with each Stock as a link to its Chartink chart: with the "My indicators" snapshot
+    when one is set, else the plain chart."""
+    snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or "")
+    link = CHART_SITES[MY_LAYOUT if snapshot else "Chartink"]
+    return frame.assign(Stock=frame["Stock"].map(lambda s: link(s, snapshot and snapshot.group(1))))
+
+
+# The Stock column shows the symbol out of its chart link (chart_links).
+STOCK_LINK = {"Stock": st.column_config.LinkColumn("Stock", display_text=r"[?&]symbol=([^&]+)$",
+                                                   help="Opens the chart on Chartink")}
+
+
 def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> None:
-    st.dataframe(frame[cols].style.map(colour, subset=marked)
+    st.dataframe(chart_links(frame[cols]).style.map(colour, subset=marked)
                  .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}"}),
-                 hide_index=True, width="stretch", height=min(600, 40 + 35 * len(frame)), key=key)
+                 hide_index=True, width="stretch", height=min(600, 40 + 35 * len(frame)), key=key,
+                 column_config=STOCK_LINK)
 
 
 def show(rows: list[dict], heading: str, key: str = "saved") -> None:
@@ -136,8 +152,9 @@ def show(rows: list[dict], heading: str, key: str = "saved") -> None:
             st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, all three first. "
                        "Big gaps crossing many levels at once can be news-driven: check before trading.")
     with st.expander(f"All {len(df)} stocks"):
-        st.dataframe(df.drop(columns=[c for c in df.columns if c.startswith("On")]).sort_values("Gap %", ascending=False)
-                     .style.map(colour).format(precision=2), hide_index=True, width="stretch")
+        st.dataframe(chart_links(df.drop(columns=[c for c in df.columns if c.startswith("On")])
+                                 .sort_values("Gap %", ascending=False))
+                     .style.map(colour).format(precision=2), hide_index=True, width="stretch", column_config=STOCK_LINK)
 
 
 def run_here() -> None:
