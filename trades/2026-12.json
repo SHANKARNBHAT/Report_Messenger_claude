@@ -581,5 +581,83 @@
   "strike": 6800.0,
   "frame": "4H",
   "why": "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE"
+ },
+ {
+  "id": "1796100300000-4902",
+  "symbol": "NIFTY 01DEC 26000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 78.2,
+  "exit": 107.55,
+  "entry_time": 1796100300000,
+  "exit_time": 1796104080000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 53.1,
+  "tp": null,
+  "high": 137.0,
+  "low": 68.6,
+  "nifty": -0.6,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1907.75,
+  "charges": 62.84,
+  "net": 1844.91,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-01",
+  "strike": 26000.0
+ },
+ {
+  "id": "1796102100000-4903",
+  "symbol": "EICHERMOT 29DEC 8200 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 259.5,
+  "exit": 248.9,
+  "entry_time": 1796102100000,
+  "exit_time": 1796104140000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 238.75,
+  "tp": null,
+  "high": 262.0,
+  "low": 242.9,
+  "nifty": -0.91,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796101543035,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1060.0,
+  "charges": 106.39,
+  "net": -1166.39,
+  "underlying": "EICHERMOT",
+  "expiry": "2026-12-29",
+  "strike": 8200.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
