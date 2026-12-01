@@ -14,7 +14,8 @@ import pandas as pd
 import streamlit as st
 
 from chartink_dashboard import (BREAKOUT_MARK, BREAKOUT_WIDGET, CHART_SITES, DEFAULT_SNAPSHOT, FUNDAMENTALS_DASHBOARD,
-                                FUNDAMENTALS_ROWS, ChartinkError, fetch_dashboard, show_table, show_widget)
+                                FUNDAMENTALS_LEVELS, FUNDAMENTALS_ROWS, ChartinkError, fetch_dashboard, show_table,
+                                show_widget)
 from page_settings import remember
 
 # What each widget finds, by its name on Chartink. "DII" is mutual funds plus insurance
@@ -143,7 +144,9 @@ def breakouts_table() -> pd.DataFrame:
 phone = bool(re.search(r"Mobi|Android|iPhone", st.context.headers.get("User-Agent", "")))
 all_quarters = not phone or st.toggle("Show all 8 quarters", help=f"On a phone the tables show the holding up to "
                                       f"{PHONE_QUARTERS} quarters ago, to keep them narrow.")
-tabs = st.tabs([f"{BREAKOUT_MARK} Breakouts"] * bool(breakout) + [w["name"] for w in widgets])
+# Short names for the lists (as on the Chartink Triggers page), the full name on each tab's table.
+SHORT = {name: short for name, _, short in FUNDAMENTALS_LEVELS} | {BREAKOUT_WIDGET: "RSI scan"}
+tabs = st.tabs([f"{BREAKOUT_MARK} Breakouts"] * bool(breakout) + [SHORT.get(w["name"], w["name"]) for w in widgets])
 if breakout:
     with tabs[0]:
         st.markdown(
@@ -156,7 +159,8 @@ if breakout:
         if table.empty:
             st.info("None of the stocks breaking out this week is on an institutional list.")
         else:
-            show_table(table)
+            show_table(table, {w["name"]: st.column_config.TextColumn(SHORT[w["name"]], help=w["name"], width="small")
+                               for w in holdings if w["name"] in SHORT and w["name"] in table})
 for tab, widget in zip(tabs[bool(breakout):], widgets):
     with tab:
         if widget["name"] in WIDGET_NOTES:
