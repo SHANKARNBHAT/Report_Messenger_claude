@@ -155,7 +155,7 @@
    "time": 1795752335990,
    "status": "open",
    "passed": true,
-   "high": 693.45,
+   "high": 693.65,
    "low": 646.9,
    "nifty": -0.14,
    "source": "Auto 2H",
@@ -199,7 +199,7 @@
    "time": 1795753855419,
    "status": "open",
    "passed": true,
-   "high": 693.45,
+   "high": 693.65,
    "low": 646.9,
    "nifty": -0.19,
    "source": "Auto 4H",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 230.0,
    "low": 192.5,
-   "ltp": 228.0,
+   "ltp": 229.0,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4400.0,
    "spot": 4402.5,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE",
-   "checked": 1796098920
+   "checked": 1796099100
   },
   {
    "id": "1796096700000-4889",
@@ -395,7 +395,7 @@
    "strike": 12700.0,
    "spot": 12747.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE",
-   "checked": 1796098920
+   "checked": 1796099100
   },
   {
    "id": "1796096700000-4891",
@@ -418,7 +418,7 @@
    "passed": false,
    "high": 322.75,
    "low": 270.95,
-   "ltp": 299.8,
+   "ltp": 288.1,
    "nifty": -0.73,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -439,7 +439,7 @@
    "strike": 9100.0,
    "spot": 9143.5,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE",
-   "checked": 1796098920
+   "checked": 1796099100
   },
   {
    "id": "1796096700000-4892",
@@ -486,7 +486,7 @@
    "strike": 6800.0,
    "spot": 6831.0,
    "why": "4H SMA 14 cross bullish at the candle's open (RSI 58.9, SMA RSI 61.3) \u2192 CE",
-   "checked": 1796098945,
+   "checked": 1796099134,
    "protect": {
     "atr": 105.41,
     "cost": 1.23,
@@ -517,7 +517,7 @@
    "passed": false,
    "high": 142.45,
    "low": 114.9,
-   "ltp": 114.9,
+   "ltp": 119.55,
    "nifty": -0.73,
    "source": "Auto OPT RSI X Daily",
    "timeframes": [
@@ -538,7 +538,7 @@
    "strike": 5250.0,
    "spot": 5244.0,
    "why": "Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE",
-   "checked": 1796098945,
+   "checked": 1796099134,
    "protect": {
     "atr": 38.34,
     "cost": 0.76,
@@ -566,7 +566,7 @@
    "passed": false,
    "high": 178.8,
    "low": 170.0,
-   "ltp": 170.7,
+   "ltp": 171.4,
    "nifty": -0.55,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -593,6 +593,8 @@
  ],
  "seq": 4900,
  "log": [
+  "01 Dec 09:55  OPT RSI X: 0 new triggers, 0 entered",
+  "01 Dec 09:55  OPT RSI: 0 entered, 1 triggers still watched",
   "01 Dec 09:52  APLAPOLLO: exited at 1570.7",
   "01 Dec 09:51  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 09:51  OPT RSI: 0 entered, 1 triggers still watched",
@@ -890,12 +892,10 @@
   "30 Nov 11:10  SHREECEM 29DEC 25500 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "30 Nov 11:10  INDIGO 29DEC 5550 PE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "30 Nov 11:10  CUMMINSIND 29DEC 4200 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 11:10  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 11:10  SIEMENS 29DEC 3650 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "30 Nov 11:10  FORCEMOT 29DEC 20750 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)"
+  "30 Nov 11:10  NIFTY 01DEC 25800 CE: no Dhan bars (Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one token every 2 minutes): HTTP 200 Invalid TOTP)"
  ],
- "page_run": 1796098945838,
- "updated": 1796098945838,
+ "page_run": 1796099134587,
+ "updated": 1796099134587,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -916,10 +916,10 @@
  },
  "summary_day": "2026-11-30",
  "opt_checked": {
-  "NIFTY CE": 1796098879,
-  "NIFTY PE": 1796098879,
-  "BANKNIFTY CE": 1796098879,
-  "BANKNIFTY PE": 1796098879
+  "NIFTY CE": 1796099134,
+  "NIFTY PE": 1796099134,
+  "BANKNIFTY CE": 1796099134,
+  "BANKNIFTY PE": 1796099134
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1195,7 +1195,7 @@
      "2H"
     ],
     "since": 1796098803.104,
-    "checked": 1796098879,
+    "checked": 1796099134,
     "status": "watching"
    },
    "IRFC|CE": {
