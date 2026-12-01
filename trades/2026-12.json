@@ -1063,5 +1063,42 @@
   "expiry": "2026-12-29",
   "strike": 4700.0,
   "why": "RSI 2H bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1796110200000-4917",
+  "symbol": "BANKNIFTY 29DEC 64300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1108.65,
+  "exit": 1039.15,
+  "entry_time": 1796110200000,
+  "exit_time": 1796112180000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 971.45,
+  "tp": null,
+  "high": 1123.6,
+  "low": 1035.7,
+  "nifty": -0.97,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2085.0,
+  "charges": 121.67,
+  "net": -2206.67,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 64300.0
  }
 ]
