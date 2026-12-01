@@ -739,5 +739,46 @@
   "expiry": "2026-12-29",
   "strike": 3700.0,
   "why": "RSI 2H bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1796107500000-4913",
+  "symbol": "MARUTI 29DEC 13700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 418.0,
+  "exit": 377.3,
+  "entry_time": 1796107500000,
+  "exit_time": 1796108400000,
+  "reason": "SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 377.3,
+  "tp": null,
+  "high": 449.1,
+  "low": 377.3,
+  "nifty": -0.65,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796100340190,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2035.0,
+  "charges": 92.61,
+  "net": -2127.61,
+  "underlying": "MARUTI",
+  "expiry": "2026-12-29",
+  "strike": 13700.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
