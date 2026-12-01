@@ -903,5 +903,46 @@
   "expiry": "2026-12-08",
   "strike": 26000.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796108400000-4914",
+  "symbol": "TATAELXSI 29DEC 3900 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 160.7,
+  "exit": 154.55,
+  "entry_time": 1796108400000,
+  "exit_time": 1796109840000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 150.15,
+  "tp": null,
+  "high": 160.7,
+  "low": 154.55,
+  "nifty": -0.65,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796099450917,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -768.75,
+  "charges": 93.12,
+  "net": -861.87,
+  "underlying": "TATAELXSI",
+  "expiry": "2026-12-29",
+  "strike": 3900.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
