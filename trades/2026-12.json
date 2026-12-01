@@ -1022,5 +1022,46 @@
   "strike": 4250.0,
   "frame": "2H",
   "why": "2H RSI 60 cross bullish at the candle's close (RSI 60.4, SMA RSI 52.1) \u2192 CE"
+ },
+ {
+  "id": "1796110200000-4918",
+  "symbol": "TITAN 29DEC 4700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 106.0,
+  "exit": 102.85,
+  "entry_time": 1796110200000,
+  "exit_time": 1796111160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 95.0,
+  "tp": null,
+  "high": 109.9,
+  "low": 102.85,
+  "nifty": -0.98,
+  "strategies": [
+   "RSI 2H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796107245012,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -551.25,
+  "charges": 89.91,
+  "net": -641.16,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4700.0,
+  "why": "RSI 2H bearish \u2192 PE 15m Higher high"
  }
 ]
