@@ -244,7 +244,7 @@
    "status": "open",
    "passed": false,
    "high": 612.25,
-   "low": 605.2,
+   "low": 603.6,
    "nifty": -0.75,
    "source": "Auto Daily",
    "timeframes": [
@@ -286,7 +286,7 @@
    "passed": false,
    "high": 182.9,
    "low": 150.0,
-   "ltp": 168.0,
+   "ltp": 171.0,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796185800
+   "checked": 1796186100
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 106.3,
+   "ltp": 107.65,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796185800
+   "checked": 1796186100
   },
   {
    "id": "1796184000000-4937",
@@ -372,9 +372,9 @@
    "time": 1796184000000,
    "status": "open",
    "passed": false,
-   "high": 213.65,
+   "high": 219.45,
    "low": 184.7,
-   "ltp": 209.3,
+   "ltp": 210.15,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -411,9 +411,9 @@
    "time": 1796184000000,
    "status": "open",
    "passed": false,
-   "high": 1102.85,
+   "high": 1125.0,
    "low": 1029.9,
-   "ltp": 1093.2,
+   "ltp": 1088.5,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -451,8 +451,8 @@
    "status": "open",
    "passed": false,
    "high": 167.0,
-   "low": 167.0,
-   "ltp": 167.0,
+   "low": 161.5,
+   "ltp": 161.5,
    "nifty": -1.01,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -479,6 +479,8 @@
  ],
  "seq": 4940,
  "log": [
+  "02 Dec 10:05  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 10:05  OPT RSI: 0 entered, 4 triggers still watched",
   "02 Dec 10:00  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 10:00  OPT RSI: 1 entered, 3 triggers still watched",
   "02 Dec 10:00  LTM 29DEC 4300 CE: OPT RSI BUY 150 at 167.0 (10:00, RSI 4H bullish \u2192 CE 15m Higher high), SL 154.4",
@@ -776,12 +778,10 @@
   "01 Dec 09:20  APOLLOHOSP 29DEC 9100 CE: OPT RSI X BUY 125 at 292.05 (09:15, 2H SMA 14 cross bullish at the candle's open (RSI 62.5, SMA RSI 66.2) \u2192 CE), SL 269.5",
   "01 Dec 09:20  TATAELXSI 29DEC 3900 CE: SL at 170.4 (OPT RSI X)",
   "01 Dec 09:20  TATAELXSI 29DEC 3900 CE: OPT RSI X BUY 125 at 180.0 (09:15, 2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 56.7) \u2192 CE), SL 170.4",
-  "01 Dec 09:20  ULTRACEMCO 29DEC 12700 CE: OPT RSI X BUY 50 at 350.7 (09:15, 2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE), SL 346.5",
-  "01 Dec 09:20  GVT&D 29DEC 4400 CE: OPT RSI X BUY 125 at 195.0 (09:15, 2H RSI 60 cross bullish at the candle's open (RSI 60.0, SMA RSI 50.2) \u2192 CE), SL 157.35",
-  "01 Dec 09:20  OPT RSI: 0 entered, 1 triggers still watched"
+  "01 Dec 09:20  ULTRACEMCO 29DEC 12700 CE: OPT RSI X BUY 50 at 350.7 (09:15, 2H RSI 60 cross bullish at the candle's open (RSI 60.7, SMA RSI 59.0) \u2192 CE), SL 346.5"
  ],
- "page_run": 1796185850011,
- "updated": 1796185850011,
+ "page_run": 1796186147551,
+ "updated": 1796186147551,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -802,10 +802,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796185850,
-  "NIFTY PE": 1796185850,
-  "BANKNIFTY CE": 1796185850,
-  "BANKNIFTY PE": 1796185850
+  "NIFTY CE": 1796186147,
+  "NIFTY PE": 1796186147,
+  "BANKNIFTY CE": 1796186147,
+  "BANKNIFTY PE": 1796186147
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1077,7 +1077,7 @@
      "Daily"
     ],
     "since": 1796183141.915,
-    "checked": 1796185850,
+    "checked": 1796186147,
     "status": "watching"
    },
    "NIFTY|CE": {
@@ -1088,7 +1088,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796185850,
+    "checked": 1796186147,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1121,7 +1121,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796185850,
+    "checked": 1796186147,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1134,6 +1134,17 @@
     "since": 1796185531.771,
     "checked": 0,
     "status": "ATR 7 \u2264 100"
+   },
+   "TITAN|PE": {
+    "symbol": "TITAN",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796186147.551,
+    "checked": 1796186147,
+    "status": "watching"
    }
   }
  },
