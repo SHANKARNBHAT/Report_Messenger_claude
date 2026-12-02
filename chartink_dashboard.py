@@ -929,10 +929,33 @@ def show_common_triggers(title: str, widgets: list[dict]) -> None:
         show_table(common)
 
 
-def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_profile", link=None) -> None:
+def nearest_levels(table: pd.DataFrame, periods: list[str]) -> pd.DataFrame:
+    """The table with, after Close, the nearest POC / VAH / VAL of `periods` above the close ("▲ Nearest":
+    "Monthly VAH 1250.00", "▲ %": how far up) and below it ("▼ Nearest", "▼ %", how far down)."""
+    names = [f"{p} {lv}" for p in periods for lv in ("POC", "VAH", "VAL") if f"{p} {lv}" in table.columns]
+
+    def near(row, up):
+        found = [(row[n], n) for n in names if pd.notna(row[n]) and (row[n] > row["Close"] if up else row[n] < row["Close"])]
+        if not found:
+            return "", None
+        value, name = min(found) if up else max(found)
+        return f"{name} {value:.2f}", round(abs(value / row["Close"] - 1) * 100, 2)
+
+    table = table.copy()
+    at = table.columns.get_loc("Close") + 1
+    for i, (mark, up) in enumerate((("▲", True), ("▼", False))):
+        found = table.apply(lambda r: near(r, up), axis=1, result_type="expand") if len(table) else None
+        table.insert(at + 2 * i, f"{mark} Nearest", found[0] if found is not None else [])
+        table.insert(at + 2 * i + 1, f"{mark} %", found[1] if found is not None else [])
+    return table
+
+
+def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_profile", link=None,
+                        nearest: bool = False) -> None:
     """VOLUME PROFILE tab: POC, VAH, VAL and the low volume zones of each futures stock, over each period.
     With `symbols` (the Pre open page's tab) only those stocks, without the "Dashboard stocks only" switch;
-    `key`: the widgets' keys; `link`: symbol -> chart link (show_table)."""
+    `key`: the widgets' keys; `link`: symbol -> chart link (show_table); `nearest`: the nearest level above
+    and below the close (nearest_levels)."""
     try:
         levels = fetch_volume_profile()
     except (OSError, ValueError) as exc:
@@ -955,6 +978,10 @@ def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_pr
                                     if level in ("POC", "VAH", "VAL") or f"{period} {level}" in table.columns)]
     if table.empty:
         st.info("None of the dashboard's stocks has levels." if symbols is None else "None of these stocks has levels.")
+    elif nearest:
+        shown = nearest_levels(table[columns], periods)
+        show_table(shown, {c: st.column_config.NumberColumn(c, format="%.2f%%", help=f"How far {word} the close")
+                           for c, word in (("▲ %", "above"), ("▼ %", "below"))}, link=link)
     else:
         show_table(table[columns], link=link)
     st.caption("POC: the price with the most volume. VAH and VAL: the top and bottom of the 70% of volume around it. "
@@ -963,7 +990,9 @@ def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_pr
                "Weekly and Monthly are the last finished week and month; 3M, 6M and 1Y are rolling, up to the last "
                "close. From Yahoo's 15-minute bars (60-minute before the last 60 days), in bins of 0.25% of the price, "
                "with each bar's volume spread evenly over its range. Cash stock on NSE, so a futures chart sits apart "
-               "by the premium. A blank means too little history for the period, as after a listing or demerger.")
+               "by the premium. A blank means too little history for the period, as after a listing or demerger."
+               + (" ▲ / ▼ Nearest: the closest POC, VAH or VAL of the chosen periods above / below the close, and how "
+                  "far in %." if nearest else ""))
 
 
 def show_ha_trend() -> None:

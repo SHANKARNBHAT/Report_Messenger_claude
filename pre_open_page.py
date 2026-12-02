@@ -37,7 +37,7 @@ import chartink_dashboard
 if Path(chartink_dashboard.__file__).stat().st_mtime > getattr(chartink_dashboard, "_loaded_at", 0):
     chartink_dashboard = importlib.reload(chartink_dashboard)
     chartink_dashboard._loaded_at = Path(chartink_dashboard.__file__).stat().st_mtime
-from chartink_dashboard import OPTIONS_SNAPSHOT, VOLUME_PROFILE_TAB, show_volume_profile
+from chartink_dashboard import OPTIONS_SNAPSHOT, VOLUME_PROFILE_TAB, fetch_volume_profile, show_volume_profile
 
 CACHE = os.path.join(po.HERE, ".pre_open_cache.json")
 DAYS_BACK = 7
@@ -107,12 +107,45 @@ STOCK_LINK = {"Stock": st.column_config.LinkColumn("Stock", display_text=r"[?&]s
 
 
 def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> None:
-    # The first-candle check and the "still holding" ones after the Stock.
+    # The first-candle check and the "still holding" ones after the Stock; the nearest volume profile levels
+    # after the Gap %.
     cols = cols[:1] + [c for c in frame if c in CHECKS.values() or c.startswith("Held ") or c == "Holding now"] + cols[1:]
+    vp = [c for c in frame if c.startswith(("▲ ", "▼ "))]
+    at = cols.index("Gap %") + 1 if "Gap %" in cols else len(cols)
+    cols = cols[:at] + vp + cols[at:]
     st.dataframe(chart_links(frame[cols]).style.map(colour, subset=marked)
-                 .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}"}),
+                 .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}", "▲ %": "{:.2f}",
+                          "▼ %": "{:.2f}"}, na_rep=""),
                  hide_index=True, width="stretch", height=min(600, 40 + 35 * len(frame)), key=key,
                  column_config=STOCK_LINK)
+
+
+# Each tab's volume profile period for the nearest levels: 15m the Weekly, 2H / 4H the Monthly, Daily the 3M.
+VP_PERIODS = {"15m": "Weekly", "2H": "Monthly", "4H": "Monthly", "D": "3M"}
+
+
+def with_vp(frame: pd.DataFrame, tf: str, profile: dict) -> pd.DataFrame:
+    """The frame with the nearest POC / VAH / VAL of the tab's VP_PERIODS period above the open ("▲ Monthly":
+    "VAH 1250.00", "▲ %": how far up) and below it ("▼ Monthly", "▼ %"); `profile`: symbol -> its levels."""
+    period = VP_PERIODS[tf]
+
+    def near(stock, op, up):
+        row = profile.get(stock) or {}
+        found = [(row[f"{period} {lv}"], lv) for lv in ("POC", "VAH", "VAL")
+                 if row.get(f"{period} {lv}") is not None and (row[f"{period} {lv}"] > op if up else row[f"{period} {lv}"] < op)]
+        if not found:
+            return "", None
+        value, name = min(found) if up else max(found)
+        return f"{name} {value:.2f}", round(abs(value / op - 1) * 100, 2)
+
+    if not profile:
+        return frame
+    frame = frame.copy()
+    for mark, up in (("▲", True), ("▼", False)):
+        found = [near(s, o, up) for s, o in zip(frame["Stock"], frame["Open"])]
+        frame[f"{mark} {period}"] = [f for f, _ in found]
+        frame[f"{mark} %"] = [d for _, d in found]
+    return frame
 
 
 TRENDS = (("Bullish", "🟢 Bullish", "SMA 20 above SMA 50"), ("Bearish", "🔴 Bearish", "SMA 20 below SMA 50"))
@@ -276,6 +309,10 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
     if df.empty:
         st.info("No stock had an open price.")
         return
+    try:  # the volume profile levels (the VOLUME PROFILE tab's file), for the nearest levels in each tab
+        profile = {r["Symbol"]: r for r in fetch_volume_profile()["stocks"]}
+    except (OSError, ValueError, KeyError):
+        profile = {}
     check_note = add_checks(df, day or po.today())
     if check_note:
         st.caption(check_note)
@@ -313,7 +350,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             # Most confirmation first: an RSI cross, then the most SMA crosses, then the gap.
             hits["r"] = hits[f"On {tf}"].str.contains("RSI").astype(int)
             hits["n"] = hits[f"SMA cross {tf}"].str.count(r"[▲▼]")
-            hits = with_checks(hits, tf, [tf])
+            hits = with_vp(with_checks(hits, tf, [tf]), tf, profile)
             hits = hits.sort_values(["r", "n", "Gap %"], ascending=False).rename(
                 columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
                         {f"{tf} SMA{n}": f"SMA{n}" for n in po.smas(tf)})
@@ -327,12 +364,14 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        f"crossed above 60, ▼40 = below 40. Open = Low / High and Held {FRAMES[tf][0]}: the day's first {name} "
                        f"candle (9:15 to {FRAMES[tf][0]}) opened at its low / high, and closed past every level the "
                        "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
-                       "Holding now: the last price still is (refresh to update)." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
+                       "Holding now: the last price still is (refresh to update). "
+                       f"▲ / ▼ {VP_PERIODS[tf]}: the nearest {VP_PERIODS[tf]} volume profile POC, VAH or VAL above / "
+                       "below the open, and how far in %." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
     with tabs[-1]:
         # The Chartink Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
         show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
-                            link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}")
+                            link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
     with tabs[-2]:
         if stamp:
             st.caption(stamp)
