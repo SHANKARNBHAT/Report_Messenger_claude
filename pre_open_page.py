@@ -249,6 +249,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
 
 
 POC_TABS = {"ABOVE POC": True, "BELOW POC": False}
+SHOW_POC_TABS = False  # ABOVE POC / BELOW POC hidden for now; True shows them again
 
 
 def show_poc_side(df: pd.DataFrame, profile: dict, above: bool, key: str) -> None:
@@ -289,7 +290,7 @@ def show_poc_side(df: pd.DataFrame, profile: dict, above: bool, key: str) -> Non
                "first.")
 
 
-CROSSES_TAB = "CROSSES"
+CROSSES_TAB = "VP CROSSES"
 CROSS_LEVELS = {"POC": "POC", "VAH": "VAH", "VAL": "VAL", "High": "LV top", "Low": "LV bottom"}
 CROSS_MOVES = {"At the open": ("Prev close", "Open"), "Open → now": ("Open", "_now"),
                "Prev close → now": ("Prev close", "_now")}
@@ -315,7 +316,7 @@ def level_crosses(row: dict, start: float, end: float, periods: list[str], level
 
 
 def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
-    """CROSSES tab: the stocks that crossed a Weekly / Monthly / Quarterly / Yearly POC, VAH, VAL, High or Low,
+    """VP CROSSES tab: the stocks that crossed a Weekly / Monthly / Quarterly / Yearly POC, VAH, VAL, High or Low,
     at the open (prev close to open) or since (to the last price); tap a row for its chart."""
     has_now = "_now" in df and df["_now"].notna().any()
     c1, c2 = st.columns([3, 2])
@@ -636,7 +637,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *POC_TABS]
+    extra = [VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                    + extra)
     named = dict(zip(extra, tabs[len(TABS) + 1:]))
@@ -677,7 +678,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             show_crosses(df, profile, key)
         else:
             st.info("Could not load the volume profile levels.")
-    for tab, above in zip([named[t] for t in POC_TABS], POC_TABS.values()):
+    for tab, above in zip([named[t] for t in POC_TABS if t in named], POC_TABS.values()):
         with tab:
             if profile:
                 show_poc_side(df, profile, above, key)
