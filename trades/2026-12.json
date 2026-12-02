@@ -2340,5 +2340,46 @@
   "expiry": "2026-12-29",
   "strike": 4450.0,
   "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796197500000-4947",
+  "symbol": "EICHERMOT 29DEC 8100 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 261.7,
+  "exit": 244.6,
+  "entry_time": 1796197500000,
+  "exit_time": 1796198880000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 222.15,
+  "tp": null,
+  "high": 264.0,
+  "low": 244.58,
+  "nifty": -0.94,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796196645049,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1710.0,
+  "charges": 105.66,
+  "net": -1815.66,
+  "underlying": "EICHERMOT",
+  "expiry": "2026-12-29",
+  "strike": 8100.0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high"
  }
 ]
