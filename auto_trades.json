@@ -134,94 +134,6 @@
    }
   },
   {
-   "id": "1795752335990-4830",
-   "symbol": "KALYANKJIL",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 1350,
-   "entry": 657.9,
-   "sl": 637.45,
-   "tp": 677.65,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 9.85,
-    "step": 3.3
-   },
-   "style": "trail",
-   "system": "RSI",
-   "stop": 697.5,
-   "time": 1795752335990,
-   "status": "open",
-   "passed": true,
-   "high": 708.25,
-   "low": 646.9,
-   "nifty": -0.14,
-   "source": "Auto 2H",
-   "timeframes": [
-    "2 HOUR"
-   ],
-   "strategies": [
-    "2H RSI Bullish Strategy"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1795752335990,
-    "price": 657.9
-   },
-   "protect": {
-    "atr": 39.36,
-    "cost": 0.46,
-    "since": 1795752335990
-   }
-  },
-  {
-   "id": "1795753855419-4831",
-   "symbol": "KALYANKJIL",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 1350,
-   "entry": 653.25,
-   "sl": 637.45,
-   "tp": 672.85,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 9.8,
-    "step": 3.25
-   },
-   "style": "trail",
-   "system": "RSI 4H",
-   "stop": 695.55,
-   "time": 1795753855419,
-   "status": "open",
-   "passed": true,
-   "high": 708.25,
-   "low": 646.9,
-   "nifty": -0.19,
-   "source": "Auto 4H",
-   "timeframes": [
-    "4 HOUR"
-   ],
-   "strategies": [
-    "4h RSI BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1795753855419,
-    "price": 653.25
-   },
-   "protect": {
-    "atr": 39.36,
-    "cost": 0.45,
-    "since": 1795753855419
-   }
-  },
-  {
    "id": "1796011843452-4866",
    "symbol": "LICHSGFIN",
    "side": "BUY",
@@ -263,50 +175,6 @@
     "atr": 19.56,
     "cost": 0.44,
     "since": 1796011843452
-   }
-  },
-  {
-   "id": "1796022941333-4882",
-   "symbol": "ASIANPAINT",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 250,
-   "entry": 2598.5,
-   "sl": 2540.5,
-   "tp": 2676.45,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 39.0,
-    "step": 13.0
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 2540.5,
-   "time": 1796022941333,
-   "status": "open",
-   "passed": false,
-   "high": 2601.1,
-   "low": 2544.9,
-   "nifty": 1.22,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796022941333,
-    "price": 2598.5
-   },
-   "protect": {
-    "atr": 71.77,
-    "cost": 1.7,
-    "since": 1796022941333
    }
   },
   {
@@ -354,50 +222,6 @@
    }
   },
   {
-   "id": "1796116850693-4925",
-   "symbol": "IOC",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 4875,
-   "entry": 145.85,
-   "sl": 143.65,
-   "tp": 150.25,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 2.2,
-    "step": 0.75
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 143.65,
-   "time": 1796116850693,
-   "status": "open",
-   "passed": false,
-   "high": 145.85,
-   "low": 145.2,
-   "nifty": -0.73,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796116850693,
-    "price": 145.85
-   },
-   "protect": {
-    "atr": 3.51,
-    "cost": 0.14,
-    "since": 1796116850693
-   }
-  },
-  {
    "id": "1796183141915-4926",
    "symbol": "HDFCAMC",
    "side": "BUY",
@@ -417,7 +241,7 @@
    "system": "RSI Daily",
    "stop": 2589.5,
    "time": 1796183141915,
-   "status": "waiting",
+   "status": "open",
    "passed": false,
    "high": 2641.0,
    "low": 2641.0,
@@ -461,7 +285,7 @@
    "system": "RSI Daily",
    "stop": 601.5,
    "time": 1796183141915,
-   "status": "waiting",
+   "status": "open",
    "passed": false,
    "high": 610.65,
    "low": 610.65,
@@ -504,7 +328,7 @@
    "time": 1796183100000,
    "status": "open",
    "passed": false,
-   "high": 168.15,
+   "high": 171.35,
    "low": 150.0,
    "ltp": 166.35,
    "nifty": -0.76,
@@ -527,7 +351,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796183400
+   "checked": 1796183700
   },
   {
    "id": "1796183100000-4932",
@@ -548,9 +372,9 @@
    "time": 1796183100000,
    "status": "open",
    "passed": false,
-   "high": 111.65,
+   "high": 119.95,
    "low": 60.0,
-   "ltp": 110.7,
+   "ltp": 119.55,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -571,11 +395,17 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796183400
+   "checked": 1796183700
   }
  ],
  "seq": 4936,
  "log": [
+  "02 Dec 09:25  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 09:25  OPT RSI: 0 entered, 4 triggers still watched",
+  "02 Dec 09:25  IOC: Stop loss at 143.1 (Hold \u00b7 trail)",
+  "02 Dec 09:25  ASIANPAINT: Stop loss at 2540.5 (Hold \u00b7 trail)",
+  "02 Dec 09:25  KALYANKJIL: TSL after target at 695.55 (Hold \u00b7 trail)",
+  "02 Dec 09:25  KALYANKJIL: TSL after target at 697.5 (Hold \u00b7 trail)",
   "02 Dec 09:20  OPT RSI X: 12 new triggers, 6 entered",
   "02 Dec 09:20  DIXON 29DEC 13250 CE: Stop loss at 555.15 (OPT RSI X)",
   "02 Dec 09:20  DIXON 29DEC 13250 CE: OPT RSI X BUY 50 at 563.6 (09:15, 4H RSI 60 cross bullish at the candle's close (RSI 60.0, SMA RSI 57.6) \u2192 CE), SL 555.15",
@@ -869,16 +699,10 @@
   "30 Nov 14:50  OPT RSI X: 0 new triggers, 0 entered",
   "30 Nov 14:50  OPT RSI: 0 entered, 0 triggers still watched",
   "30 Nov 14:45  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 14:45  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 14:45  HA CE/PE alert (15m/30m candles ending 14:45, 40 of 40 checked): NIFTY 01DEC 25950 PE 15m, DIXON 29DEC 13250 PE 15m, POLYCAB 29DEC 7500 PE 15m, HEROMOTOCO 29DEC 5550 PE 30m, TVSMOTOR 29DEC 4500 PE 30m",
-  "30 Nov 14:40  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 14:40  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 14:40  PHOENIXLTD: RSI Daily BUY 350 at 2260.0, SL 2226.1 (DAILY; trail)",
-  "30 Nov 14:35  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 14:35  OPT RSI: 0 entered, 0 triggers still watched"
+  "30 Nov 14:45  OPT RSI: 0 entered, 0 triggers still watched"
  ],
- "page_run": 1796183443305,
- "updated": 1796183443305,
+ "page_run": 1796183731501,
+ "updated": 1796183731501,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -899,10 +723,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796183443,
-  "NIFTY PE": 1796183443,
-  "BANKNIFTY CE": 1796183443,
-  "BANKNIFTY PE": 1796183443
+  "NIFTY CE": 1796183731,
+  "NIFTY PE": 1796183731,
+  "BANKNIFTY CE": 1796183731,
+  "BANKNIFTY PE": 1796183731
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1064,7 +888,7 @@
      "4H"
     ],
     "since": 1796183141.915,
-    "checked": 1796183443,
+    "checked": 1796183731,
     "status": "watching"
    },
    "SAIL|PE": {
@@ -1163,7 +987,7 @@
      "Daily"
     ],
     "since": 1796183141.915,
-    "checked": 1796183443,
+    "checked": 1796183731,
     "status": "watching"
    },
    "KEI|PE": {
@@ -1174,7 +998,7 @@
      "Daily"
     ],
     "since": 1796183141.915,
-    "checked": 1796183443,
+    "checked": 1796183731,
     "status": "watching"
    },
    "NIFTY|CE": {
@@ -1185,7 +1009,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796183443,
+    "checked": 1796183731,
     "status": "watching"
    }
   }

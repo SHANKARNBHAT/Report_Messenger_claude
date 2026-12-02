@@ -1798,5 +1798,153 @@
   "strike": 13250.0,
   "frame": "4H",
   "why": "4H RSI 60 cross bullish at the candle's close (RSI 60.0, SMA RSI 57.6) \u2192 CE"
+ },
+ {
+  "id": "1795752335990-4830",
+  "symbol": "KALYANKJIL",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1350,
+  "entry": 657.9,
+  "exit": 697.5,
+  "entry_time": 1795752335990,
+  "exit_time": 1796183100000,
+  "reason": "TSL after target",
+  "source": "Auto 2H",
+  "timeframes": [
+   "2 HOUR"
+  ],
+  "system": "RSI",
+  "style": "trail",
+  "passed": true,
+  "carried": true,
+  "sl": 637.45,
+  "tp": 677.65,
+  "high": 708.25,
+  "low": 646.9,
+  "nifty": -0.14,
+  "strategies": [
+   "2H RSI Bullish Strategy"
+  ],
+  "first_seen": {
+   "time": 1795752335990,
+   "price": 657.9
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": 53460.0,
+  "charges": 575.29,
+  "net": 52884.71
+ },
+ {
+  "id": "1795753855419-4831",
+  "symbol": "KALYANKJIL",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1350,
+  "entry": 653.25,
+  "exit": 695.55,
+  "entry_time": 1795753855419,
+  "exit_time": 1796183100000,
+  "reason": "TSL after target",
+  "source": "Auto 4H",
+  "timeframes": [
+   "4 HOUR"
+  ],
+  "system": "RSI 4H",
+  "style": "trail",
+  "passed": true,
+  "carried": true,
+  "sl": 637.45,
+  "tp": 672.85,
+  "high": 708.25,
+  "low": 646.9,
+  "nifty": -0.19,
+  "strategies": [
+   "4h RSI BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1795753855419,
+   "price": 653.25
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": 57105.0,
+  "charges": 573.65,
+  "net": 56531.35
+ },
+ {
+  "id": "1796022941333-4882",
+  "symbol": "ASIANPAINT",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 250,
+  "entry": 2598.5,
+  "exit": 2540.5,
+  "entry_time": 1796022941333,
+  "exit_time": 1796183100000,
+  "reason": "Stop loss",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 2540.5,
+  "tp": 2676.45,
+  "high": 2601.1,
+  "low": 2540.5,
+  "nifty": 1.22,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796022941333,
+   "price": 2598.5
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -14500.0,
+  "charges": 405.5,
+  "net": -14905.5
+ },
+ {
+  "id": "1796116850693-4925",
+  "symbol": "IOC",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 4875,
+  "entry": 145.85,
+  "exit": 143.1,
+  "entry_time": 1796116850693,
+  "exit_time": 1796183100000,
+  "reason": "Stop loss",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 143.65,
+  "tp": 150.25,
+  "high": 145.85,
+  "low": 143.1,
+  "nifty": -0.73,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796116850693,
+   "price": 145.85
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -13406.25,
+  "charges": 440.64,
+  "net": -13846.89
  }
 ]
