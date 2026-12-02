@@ -239,6 +239,40 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str) -> None:
                "levels may be off the chart.")
 
 
+POC_TABS = {"ABOVE POC": True, "BELOW POC": False}
+
+
+def show_poc_side(df: pd.DataFrame, profile: dict, above: bool, key: str) -> None:
+    """ABOVE POC / BELOW POC tab: the stocks whose open is above (below) the POC of each timeframe's volume
+    profile period (VP_PERIODS: 15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y), the nearest to it first."""
+    side = "above" if above else "below"
+    tf = st.segmented_control("Timeframe", list(TABS), default="15m", format_func=lambda t: TABS[t],
+                              key=f"pre-open-poc-{side}-{key}") or "15m"
+    for period in VP_PERIODS[tf]:
+        rows = []
+        for stock, op in zip(df["Stock"], df["Open"]):
+            row = profile.get(stock) or {}
+            poc = row.get(f"{period} POC")
+            if poc is None or pd.isna(poc) or (op > poc) != above or op == poc:
+                continue
+            rows.append({"Stock": stock, "Open": op, f"{period} POC": poc,
+                         "From POC %": round((op / poc - 1) * 100, 2),
+                         f"{period} VAH": row.get(f"{period} VAH"), f"{period} VAL": row.get(f"{period} VAL")})
+        st.markdown(f"**{'🟢' if above else '🔴'} {side.capitalize()} the {period} POC** · {len(rows)} stock(s) · "
+                    f"{TABS[tf]} tab's period")
+        if not rows:
+            st.info("None.")
+            continue
+        table = pd.DataFrame(rows).sort_values("From POC %", key=abs)
+        st.dataframe(chart_links(table).style.format(precision=2, na_rep="")
+                     .format({"From POC %": "{:+.2f}"}), hide_index=True, width="stretch",
+                     height=min(600, 40 + 35 * len(table)), key=f"pre-open-poc-{side}-{key}-{period}",
+                     column_config=STOCK_LINK)
+    st.caption(f"The open vs the POC (the price with the most volume) of the {TABS[tf]} tab's volume profile period: "
+               "15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. From POC %: how far the open is from it, the nearest "
+               "first.")
+
+
 def show_targets(df: pd.DataFrame, profile: dict, key: str = "saved") -> None:
     """TARGETS tab: per stock, the upper and lower target (UT / LT) of each period: its nearest volume profile
     level above and below the open (nearest_level)."""
@@ -503,7 +537,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
     tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
-                   + [VOLUME_PROFILE_TAB, TARGETS_TAB])
+                   + [VOLUME_PROFILE_TAB, TARGETS_TAB, *POC_TABS])
     for tab, (tf, name) in zip(tabs, TABS.items()):
         with tab:
             if stamp:
@@ -534,16 +568,22 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
                        "below the open, and how far in %." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
-    with tabs[-1]:
+    for tab, above in zip(tabs[-2:], POC_TABS.values()):
+        with tab:
+            if profile:
+                show_poc_side(df, profile, above, key)
+            else:
+                st.info("Could not load the volume profile levels.")
+    with tabs[-3]:
         if profile:
             show_targets(df, profile, key)
         else:
             st.info("Could not load the volume profile levels.")
-    with tabs[-2]:
+    with tabs[-4]:
         # The Chartink Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
         show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
                             link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
-    with tabs[-3]:
+    with tabs[-5]:
         if stamp:
             st.caption(stamp)
         if common.empty:
