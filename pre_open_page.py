@@ -153,6 +153,8 @@ TARGET_PERIODS = {"Weekly": "Weekly", "Monthly": "Monthly", "3M": "Quarterly", "
 CHART_TFS = {"15m": (15, 20, None, 125), "2H": (60, 90, 120, 120), "4H": (60, 90, 240, 100), "D": ("D", 500, None, 200)}
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
+# Short names on the chart's level labels, so labels of nearby levels overlap less.
+SHORT_PERIODS = {"Weekly": "W", "Monthly": "M", "3M": "Q", "6M": "6M", "1Y": "Y"}
 # The levels every chart opens with (the Levels box can add 6M or take any off).
 CHART_LEVELS = ["Weekly", "Monthly", "3M", "1Y"]
 LEVEL_DASH = {"POC": "solid", "VAH": "dash", "VAL": "dash", "LV top": "dot", "LV bottom": "dot"}
@@ -224,7 +226,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             if value is None or pd.isna(value):
                 continue
             fig.add_hline(y=value, line=dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
-                          annotation_text=f"{period} {VP_NAMES[lv]} {value:.2f}", annotation_position="right",
+                          annotation_text=f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}", annotation_position="right",
                           annotation_font=dict(size=10, color=LEVEL_COLOURS[period]))
         # The chart reaches to the targets: the nearest level above and below the open.
         for up in (True, False):
@@ -232,15 +234,15 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             if got and not pd.isna(got[1]):
                 low, high = min(low, got[1]), max(high, got[1])
     if op:
-        fig.add_hline(y=op, line=dict(color="#6b7280", width=1, dash="dashdot"), annotation_text=f"Open {op:.2f}",
+        fig.add_hline(y=op, line=dict(color="#6b7280", width=1, dash="dashdot"), annotation_text=f"Open {op:.0f}",
                       annotation_position="top left", annotation_font=dict(size=10, color="#6b7280"))
     pad = (high - low) * 0.05 or high * 0.01
-    fig.update_layout(height=560, margin=dict(l=60, r=150, t=40, b=10), xaxis_rangeslider_visible=False,
+    fig.update_layout(height=560, margin=dict(l=60, r=90, t=40, b=10), xaxis_rangeslider_visible=False,
                       yaxis=dict(range=[low - pad, high + pad], side="left"),
                       xaxis=dict(type="category", nticks=10), legend=dict(orientation="h", y=1.06),
                       title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=14)))
     st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
-    st.caption("Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
+    st.caption("Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
                "levels may be off the chart.")
