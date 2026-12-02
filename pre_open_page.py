@@ -179,7 +179,7 @@ def chart_bars(sid: int, tf: str) -> list[tuple]:
 
 
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
-               start_tf: str = "15m") -> None:
+               start_tf: str = "15m", levels: list[str] | None = None) -> None:
     """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
     chosen periods (each tab's by default: VP_PERIODS) and the open. With `stock` given (a row tapped in a
     table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on."""
@@ -192,7 +192,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         c2, c3 = st.columns([2, 3])
     tf = c2.segmented_control("Timeframe", list(CHART_TFS), default=start_tf, key=f"pre-open-chart-tf-{key}",
                               format_func=lambda t: TABS[t]) or start_tf
-    periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(VP_PERIODS[tf]),
+    periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or VP_PERIODS[tf]),
                              key=f"pre-open-chart-levels-{key}-{tf}")
     sid = po.stock_ids().get(stock)
     try:
@@ -283,6 +283,91 @@ def show_poc_side(df: pd.DataFrame, profile: dict, above: bool, key: str) -> Non
     st.caption(f"The open vs the POC (the price with the most volume) of the {TABS[tf]} tab's volume profile period: "
                "15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. From POC %: how far the open is from it, the nearest "
                "first.")
+
+
+CROSSES_TAB = "CROSSES"
+CROSS_LEVELS = {"POC": "POC", "VAH": "VAH", "VAL": "VAL", "High": "LV top", "Low": "LV bottom"}
+CROSS_MOVES = {"At the open": ("Prev close", "Open"), "Open → now": ("Open", "_now"),
+               "Prev close → now": ("Prev close", "_now")}
+
+
+def level_crosses(row: dict, start: float, end: float, periods: list[str], levels: list[str]) -> dict[str, list[str]]:
+    """{period: ["▲POC", "▼VAL", ...]}: the volume profile levels crossed going from `start` to `end`
+    (▲ start below the level and end at or above it, ▼ the other way)."""
+    out = {}
+    for period in periods:
+        marks = []
+        for name in levels:
+            lv = row.get(f"{period} {CROSS_LEVELS[name]}")
+            if lv is None or pd.isna(lv):
+                continue
+            if start < lv <= end:
+                marks.append(f"▲{name}")
+            elif start > lv >= end:
+                marks.append(f"▼{name}")
+        if marks:
+            out[period] = marks
+    return out
+
+
+def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
+    """CROSSES tab: the stocks that crossed a Weekly / Monthly / Quarterly / Yearly POC, VAH, VAL, High or Low,
+    at the open (prev close to open) or since (to the last price); tap a row for its chart."""
+    has_now = "_now" in df and df["_now"].notna().any()
+    c1, c2 = st.columns([3, 2])
+    move = c1.segmented_control("Crossed", list(CROSS_MOVES) if has_now else ["At the open"], default="At the open",
+                                key=f"pre-open-crosses-move-{key}") or "At the open"
+    side = c2.segmented_control("Direction", ["All", "▲ Up", "▼ Down"], default="All",
+                                key=f"pre-open-crosses-side-{key}") or "All"
+    c3, c4 = st.columns(2)
+    periods = c3.multiselect("Periods", list(TARGET_PERIODS), default=list(TARGET_PERIODS),
+                             format_func=TARGET_PERIODS.get, key=f"pre-open-crosses-periods-{key}")
+    levels = c4.multiselect("Levels", list(CROSS_LEVELS), default=list(CROSS_LEVELS),
+                            key=f"pre-open-crosses-levels-{key}")
+    start_col, end_col = CROSS_MOVES[move]
+    rows = []
+    for _, r in df.iterrows():
+        start, end = r.get(start_col), r.get(end_col)
+        if start is None or end is None or pd.isna(start) or pd.isna(end):
+            continue
+        got = level_crosses(profile.get(r["Stock"]) or {}, start, end, periods, levels)
+        if side != "All":
+            got = {p: m for p, m in ((p, [x for x in m if x[0] == side[0]]) for p, m in got.items()) if m}
+        if not got:
+            continue
+        row = {"Stock": r["Stock"], "Crossed": sum(len(m) for m in got.values()), "Prev close": r["Prev close"],
+               "Open": r["Open"]}
+        if has_now:
+            row["Now"] = r.get("_now")
+        row["Gap %"] = r["Gap %"]
+        row |= {TARGET_PERIODS[p]: " ".join(got.get(p, [])) for p in periods}
+        rows.append(row)
+    if not rows:
+        st.info("No stock crossed a chosen level" + (" at the open." if move == "At the open" else " since."))
+        return
+    table = pd.DataFrame(rows).sort_values(["Crossed", "Gap %"], ascending=[False, False], key=lambda c: c if c.name == "Crossed" else c.abs()).reset_index(drop=True)
+    ups = table[[TARGET_PERIODS[p] for p in periods]].apply(lambda c: c.str.count("▲")).sum().sum()
+    downs = table[[TARGET_PERIODS[p] for p in periods]].apply(lambda c: c.str.count("▼")).sum().sum()
+    st.caption(f"{len(table)} stock(s) · {ups} level(s) crossed up ▲, {downs} down ▼ · the most crosses first")
+    marked = [TARGET_PERIODS[p] for p in periods]
+    picked = st.dataframe(chart_links(table).style.map(colour, subset=marked)
+                          .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"},
+                                  na_rep=""),
+                          hide_index=True, width="stretch", height=min(600, 40 + 35 * len(table)),
+                          key=f"pre-open-crosses-{key}", column_config=STOCK_LINK, on_select="rerun",
+                          selection_mode="single-row")
+    if picked.selection.rows:
+        stock = table.loc[picked.selection.rows[0], "Stock"]
+        crossed = [p for p in periods if table.loc[picked.selection.rows[0], TARGET_PERIODS[p]]]
+        show_chart(list(table["Stock"]), profile, dict(zip(df["Stock"], df["Open"])), f"crosses-{key}",
+                   stock=stock, start_tf="2H", levels=crossed)
+    else:
+        st.caption("Tap a row (the box at its left) to see the stock's chart here, with the levels it crossed.")
+    st.caption("▲POC = crossed above the period's POC, ▼ = below; High / Low: the period's high and low (the ends of "
+               "its low volume zones). At the open: from the previous close to the open; Open → now and Prev close "
+               "→ now: to the last price (today only, refresh to update). Weekly and Monthly: the last finished week "
+               "and month; Quarterly (3M) and Yearly (1Y): rolling, up to the last close. The levels as on the VOLUME "
+               "PROFILE tab.")
 
 
 def show_targets(df: pd.DataFrame, profile: dict, key: str = "saved") -> None:
@@ -548,8 +633,10 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
+    extra = [VOLUME_PROFILE_TAB, TARGETS_TAB, *POC_TABS, CROSSES_TAB]
     tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
-                   + [VOLUME_PROFILE_TAB, TARGETS_TAB, *POC_TABS])
+                   + extra)
+    named = dict(zip(extra, tabs[len(TABS) + 1:]))
     for tab, (tf, name) in zip(tabs, TABS.items()):
         with tab:
             if stamp:
@@ -580,22 +667,29 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
                        "below the open, and how far in %." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
-    for tab, above in zip(tabs[-2:], POC_TABS.values()):
+    with named[CROSSES_TAB]:
+        if stamp:
+            st.caption(stamp)
+        if profile:
+            show_crosses(df, profile, key)
+        else:
+            st.info("Could not load the volume profile levels.")
+    for tab, above in zip([named[t] for t in POC_TABS], POC_TABS.values()):
         with tab:
             if profile:
                 show_poc_side(df, profile, above, key)
             else:
                 st.info("Could not load the volume profile levels.")
-    with tabs[-3]:
+    with named[TARGETS_TAB]:
         if profile:
             show_targets(df, profile, key)
         else:
             st.info("Could not load the volume profile levels.")
-    with tabs[-4]:
+    with named[VOLUME_PROFILE_TAB]:
         # The Chartink Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
         show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
                             link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
-    with tabs[-5]:
+    with tabs[len(TABS)]:  # Common
         if stamp:
             st.caption(stamp)
         if common.empty:
