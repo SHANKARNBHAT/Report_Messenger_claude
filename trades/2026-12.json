@@ -2217,5 +2217,46 @@
   "expiry": "2026-12-08",
   "strike": 25600.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796186700000-4941",
+  "symbol": "KEI 29DEC 3800 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 134.65,
+  "exit": 152.35,
+  "entry_time": 1796186700000,
+  "exit_time": 1796192520000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 120.0,
+  "tp": null,
+  "high": 160.15,
+  "low": 130.95,
+  "nifty": -1.03,
+  "strategies": [
+   "RSI Daily bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796183141915,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 3097.5,
+  "charges": 108.72,
+  "net": 2988.78,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3800.0,
+  "why": "RSI Daily bearish \u2192 PE 15m Higher high"
  }
 ]
