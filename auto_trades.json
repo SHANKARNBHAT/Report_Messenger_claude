@@ -242,7 +242,7 @@
    "passed": false,
    "high": 216.3,
    "low": 150.0,
-   "ltp": 214.4,
+   "ltp": 204.95,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -263,7 +263,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796191200
+   "checked": 1796191500
   },
   {
    "id": "1796183100000-4932",
@@ -286,7 +286,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 104.65,
+   "ltp": 105.15,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796191200
+   "checked": 1796191500
   },
   {
    "id": "1796186700000-4941",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 160.0,
    "low": 130.95,
-   "ltp": 159.25,
+   "ltp": 158.95,
    "nifty": -1.03,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -373,9 +373,9 @@
    "time": 1796190300000,
    "status": "open",
    "passed": false,
-   "high": 241.9,
+   "high": 242.7,
    "low": 220.85,
-   "ltp": 240.0,
+   "ltp": 238.1,
    "nifty": -1.13,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -419,8 +419,8 @@
    "status": "open",
    "passed": false,
    "high": 224.25,
-   "low": 217.9,
-   "ltp": 218.35,
+   "low": 213.25,
+   "ltp": 214.25,
    "nifty": -1.13,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -441,7 +441,7 @@
    "strike": 6200.0,
    "spot": 6178.5,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 50.4, SMA RSI 57.3) \u2192 PE",
-   "checked": 1796191200
+   "checked": 1796191500
   },
   {
    "id": "1796190300000-4944",
@@ -464,7 +464,7 @@
    "passed": false,
    "high": 233.1,
    "low": 222.2,
-   "ltp": 228.5,
+   "ltp": 227.7,
    "nifty": -1.16,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -485,11 +485,13 @@
    "strike": 7500.0,
    "spot": 7480.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 46.8, SMA RSI 47.2) \u2192 PE",
-   "checked": 1796191200
+   "checked": 1796191500
   }
  ],
  "seq": 4944,
  "log": [
+  "02 Dec 11:35  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 11:35  OPT RSI: 0 entered, 2 triggers still watched",
   "02 Dec 11:30  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 11:30  OPT RSI: 0 entered, 2 triggers still watched",
   "02 Dec 11:30  HA CE/PE alert (15m candles ending 11:30, 40 of 40 checked): ULTRACEMCO 29DEC 12400 PE 15m, TVSMOTOR 29DEC 4450 PE 15m, BSE 29DEC 4000 CE 15m",
@@ -787,12 +789,10 @@
   "01 Dec 10:20  OPT RSI: 0 entered, 2 triggers still watched",
   "01 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 10:15  OPT RSI: 0 entered, 2 triggers still watched",
-  "01 Dec 10:15  HA CE/PE alert (15m/30m/1H candles ending 10:15, 39 of 39 checked): FORCEMOT 29DEC 21250 PE 15m, DIXON 29DEC 13500 CE 1H, BAJAJ-AUTO 29DEC 10400 PE 15m, GVT&D 29DEC 4500 CE 1H, BRITANNIA 29DEC 5050 CE 15m, LTM 29DEC 4400 PE 15m, TITAN 29DEC 4700 PE 15m",
-  "01 Dec 10:15  NIFTY 01DEC 26000 PE: OPT ATM HA BUY 65 at 78.2 (10:15, solid green HA after red), SL 53.1",
-  "01 Dec 10:10  OPT RSI X: 0 new triggers, 0 entered"
+  "01 Dec 10:15  HA CE/PE alert (15m/30m/1H candles ending 10:15, 39 of 39 checked): FORCEMOT 29DEC 21250 PE 15m, DIXON 29DEC 13500 CE 1H, BAJAJ-AUTO 29DEC 10400 PE 15m, GVT&D 29DEC 4500 CE 1H, BRITANNIA 29DEC 5050 CE 15m, LTM 29DEC 4400 PE 15m, TITAN 29DEC 4700 PE 15m"
  ],
- "page_run": 1796191256048,
- "updated": 1796191256048,
+ "page_run": 1796191533904,
+ "updated": 1796191533904,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -813,10 +813,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796191256,
-  "NIFTY PE": 1796191256,
-  "BANKNIFTY CE": 1796191256,
-  "BANKNIFTY PE": 1796191256
+  "NIFTY CE": 1796191533,
+  "NIFTY PE": 1796191533,
+  "BANKNIFTY CE": 1796191533,
+  "BANKNIFTY PE": 1796191533
  },
  "alerted": {
   "dhan": "2026-12-02"
@@ -1133,7 +1133,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796191256,
+    "checked": 1796191533,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1156,7 +1156,7 @@
      "4H"
     ],
     "since": 1796186147.551,
-    "checked": 1796191256,
+    "checked": 1796191533,
     "status": "watching"
    },
    "JUBLFOOD|PE": {
@@ -1175,7 +1175,8 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796187937.452,
     "checked": 0,
