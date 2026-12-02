@@ -2176,5 +2176,46 @@
   "gross": -9150.0,
   "charges": 386.34,
   "net": -9536.34
+ },
+ {
+  "id": "1796190300000-4942",
+  "symbol": "NIFTY 08DEC 25600 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 225.0,
+  "exit": 225.95,
+  "entry_time": 1796190300000,
+  "exit_time": 1796192280000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 204.0,
+  "tp": null,
+  "high": 245.85,
+  "low": 220.85,
+  "nifty": -1.13,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796183141000,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 61.75,
+  "charges": 81.82,
+  "net": -20.07,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-08",
+  "strike": 25600.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
