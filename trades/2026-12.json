@@ -1946,5 +1946,46 @@
   "gross": -13406.25,
   "charges": 440.64,
   "net": -13846.89
+ },
+ {
+  "id": "1796184000000-4939",
+  "symbol": "BOSCHLTD 29DEC 54000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1683.9,
+  "exit": 1584.4,
+  "entry_time": 1796184000000,
+  "exit_time": 1796184300000,
+  "reason": "SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1584.4,
+  "tp": null,
+  "high": 1726.1,
+  "low": 1584.4,
+  "nifty": -0.83,
+  "strategies": [
+   "RSI Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796183141915,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2487.5,
+  "charges": 141.75,
+  "net": -2629.25,
+  "underlying": "BOSCHLTD",
+  "expiry": "2026-12-29",
+  "strike": 54000.0,
+  "why": "RSI Daily bullish \u2192 CE 15m Higher high"
  }
 ]

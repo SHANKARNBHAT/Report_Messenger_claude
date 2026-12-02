@@ -244,7 +244,7 @@
    "status": "open",
    "passed": false,
    "high": 2641.0,
-   "low": 2595.9,
+   "low": 2593,
    "nifty": -0.75,
    "source": "Auto Daily",
    "timeframes": [
@@ -288,7 +288,7 @@
    "status": "open",
    "passed": false,
    "high": 612.25,
-   "low": 609.2,
+   "low": 608.8,
    "nifty": -0.75,
    "source": "Auto Daily",
    "timeframes": [
@@ -328,9 +328,9 @@
    "time": 1796183100000,
    "status": "open",
    "passed": false,
-   "high": 181.8,
+   "high": 182.05,
    "low": 150.0,
-   "ltp": 179.2,
+   "ltp": 176.15,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796184000
+   "checked": 1796184300
   },
   {
    "id": "1796183100000-4932",
@@ -374,7 +374,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 113.0,
+   "ltp": 115.0,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -395,7 +395,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796184000
+   "checked": 1796184300
   },
   {
    "id": "1796184000000-4937",
@@ -416,9 +416,9 @@
    "time": 1796184000000,
    "status": "open",
    "passed": false,
-   "high": 205.3,
-   "low": 205.3,
-   "ltp": 205.3,
+   "high": 208.6,
+   "low": 188.65,
+   "ltp": 194.9,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -455,9 +455,9 @@
    "time": 1796184000000,
    "status": "open",
    "passed": false,
-   "high": 1089.8,
-   "low": 1089.8,
-   "ltp": 1089.8,
+   "high": 1094.75,
+   "low": 1032.0,
+   "ltp": 1042.35,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -474,55 +474,13 @@
    "security_id": 59948,
    "expiry": "2026-12-29",
    "strike": 63600.0
-  },
-  {
-   "id": "1796184000000-4939",
-   "symbol": "BOSCHLTD 29DEC 54000 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 25,
-   "entry": 1683.9,
-   "sl": 1584.4,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 1584.4,
-   "time": 1796184000000,
-   "status": "open",
-   "passed": false,
-   "high": 1683.9,
-   "low": 1683.9,
-   "ltp": 1683.9,
-   "nifty": -0.83,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI Daily bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796183141915,
-    "price": null
-   },
-   "leg": "BOSCHLTD|CE",
-   "underlying": "BOSCHLTD",
-   "instrument": "OPTSTK",
-   "security_id": 91349,
-   "expiry": "2026-12-29",
-   "strike": 54000.0,
-   "spot": 53840.0,
-   "why": "RSI Daily bullish \u2192 CE 15m Higher high"
   }
  ],
  "seq": 4939,
  "log": [
+  "02 Dec 09:35  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 09:35  OPT RSI: 0 entered, 3 triggers still watched",
+  "02 Dec 09:35  BOSCHLTD 29DEC 54000 CE: SL at 1584.4 (OPT RSI)",
   "02 Dec 09:30  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 09:30  OPT RSI: 1 entered, 3 triggers still watched",
   "02 Dec 09:30  BOSCHLTD 29DEC 54000 CE: OPT RSI BUY 25 at 1683.9 (09:30, RSI Daily bullish \u2192 CE 15m Higher high), SL 1584.4",
@@ -819,13 +777,10 @@
   "30 Nov 15:15  NIFTY 01DEC 25800 CE: 3:15 PM square-off at 231.1 (OPT RSI X)",
   "30 Nov 15:15  SIEMENS 29DEC 3650 CE: 3:15 PM square-off at 143.45 (OPT RSI X)",
   "30 Nov 15:15  FORCEMOT 29DEC 20750 CE: 3:15 PM square-off at 1375.0 (OPT RSI X)",
-  "30 Nov 15:10  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 15:05  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 15:00  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 15:00  HA CE/PE alert (15m candles ending 15:00, 40 of 40 checked): KEI 29DEC 3700 PE 15m, BRITANNIA 29DEC 5050 PE 15m, HAL 29DEC 5250 CE 15m"
+  "30 Nov 15:10  OPT RSI X: 0 new triggers, 0 entered"
  ],
- "page_run": 1796184051576,
- "updated": 1796184051576,
+ "page_run": 1796184339531,
+ "updated": 1796184339531,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -846,10 +801,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796184051,
-  "NIFTY PE": 1796184051,
-  "BANKNIFTY CE": 1796184051,
-  "BANKNIFTY PE": 1796184051
+  "NIFTY CE": 1796184339,
+  "NIFTY PE": 1796184339,
+  "BANKNIFTY CE": 1796184339,
+  "BANKNIFTY PE": 1796184339
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1011,7 +966,7 @@
      "4H"
     ],
     "since": 1796183141.915,
-    "checked": 1796184051,
+    "checked": 1796184339,
     "status": "watching"
    },
    "SAIL|PE": {
@@ -1121,7 +1076,7 @@
      "Daily"
     ],
     "since": 1796183141.915,
-    "checked": 1796184051,
+    "checked": 1796184339,
     "status": "watching"
    },
    "NIFTY|CE": {
@@ -1132,7 +1087,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796184051,
+    "checked": 1796184339,
     "status": "watching"
    }
   }
