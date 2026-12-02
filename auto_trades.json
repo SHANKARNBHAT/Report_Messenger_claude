@@ -286,7 +286,7 @@
    "passed": false,
    "high": 182.9,
    "low": 150.0,
-   "ltp": 169.35,
+   "ltp": 176.5,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796187600
+   "checked": 1796187900
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 103.0,
+   "ltp": 106.75,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796187600
+   "checked": 1796187900
   },
   {
    "id": "1796184000000-4937",
@@ -374,7 +374,7 @@
    "passed": false,
    "high": 236.25,
    "low": 184.7,
-   "ltp": 217.9,
+   "ltp": 224.65,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -413,7 +413,7 @@
    "passed": false,
    "high": 1209.0,
    "low": 1029.9,
-   "ltp": 1137.6,
+   "ltp": 1142.8,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -430,51 +430,6 @@
    "security_id": 59948,
    "expiry": "2026-12-29",
    "strike": 63600.0
-  },
-  {
-   "id": "1796185800000-4940",
-   "symbol": "LTM 29DEC 4300 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 150,
-   "entry": 167.0,
-   "sl": 154.4,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 163.0,
-   "time": 1796185800000,
-   "status": "open",
-   "passed": false,
-   "high": 176.0,
-   "low": 161.5,
-   "ltp": 165.05,
-   "nifty": -1.01,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI 4H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796183141915,
-    "price": null
-   },
-   "leg": "LTM|CE",
-   "underlying": "LTM",
-   "instrument": "OPTSTK",
-   "security_id": 110251,
-   "expiry": "2026-12-29",
-   "strike": 4300.0,
-   "spot": 4281.7,
-   "why": "RSI 4H bullish \u2192 CE 15m Higher high"
   },
   {
    "id": "1796186700000-4941",
@@ -497,7 +452,7 @@
    "passed": false,
    "high": 139.45,
    "low": 130.95,
-   "ltp": 136.8,
+   "ltp": 136.0,
    "nifty": -1.03,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -524,6 +479,9 @@
  ],
  "seq": 4941,
  "log": [
+  "02 Dec 10:35  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 10:35  OPT RSI: 0 entered, 3 triggers still watched",
+  "02 Dec 10:35  LTM 29DEC 4300 CE: Trailing SL at 163.0 (OPT RSI)",
   "02 Dec 10:30  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 10:30  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:30  HA CE/PE alert (15m candles ending 10:30, 40 of 40 checked): BOSCHLTD 29DEC 54000 PE 15m, MARUTI 29DEC 13600 CE 15m, AMBER 29DEC 6800 CE 15m, EICHERMOT 29DEC 8000 CE 15m, LTM 29DEC 4300 CE 15m, APLAPOLLO 29DEC 1600 PE 15m",
@@ -820,13 +778,10 @@
   "01 Dec 09:25  OPT RSI: 0 entered, 1 triggers still watched",
   "01 Dec 09:25  KEI 29DEC 3800 PE: TSL after target at 154.5 (OPT RSI X)",
   "01 Dec 09:20  OPT RSI X: 18 new triggers, 12 entered",
-  "01 Dec 09:20  ABB 29DEC 7300 CE: TSL after target at 271.5 (OPT RSI X)",
-  "01 Dec 09:20  ABB 29DEC 7300 CE: OPT RSI X BUY 125 at 260.65 (09:15, Daily RSI 60 cross bullish at the candle's close (RSI 64.2, SMA RSI 55.3) \u2192 CE), SL 226.8",
-  "01 Dec 09:20  RADICO 29DEC 4750 CE: TSL after target at 183.05 (OPT RSI X)",
-  "01 Dec 09:20  RADICO 29DEC 4750 CE: OPT RSI X BUY 150 at 173.65 (09:15, Daily RSI 60 cross bullish at the candle's close (RSI 65.3, SMA RSI 59.6) \u2192 CE), SL 168.95"
+  "01 Dec 09:20  ABB 29DEC 7300 CE: TSL after target at 271.5 (OPT RSI X)"
  ],
- "page_run": 1796187652037,
- "updated": 1796187652037,
+ "page_run": 1796187937452,
+ "updated": 1796187937452,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -847,10 +802,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796187652,
-  "NIFTY PE": 1796187652,
-  "BANKNIFTY CE": 1796187652,
-  "BANKNIFTY PE": 1796187652
+  "NIFTY CE": 1796187937,
+  "NIFTY PE": 1796187937,
+  "BANKNIFTY CE": 1796187937,
+  "BANKNIFTY PE": 1796187937
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1133,7 +1088,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796187652,
+    "checked": 1796187937,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1167,7 +1122,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796187652,
+    "checked": 1796187937,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1189,7 +1144,7 @@
      "2H"
     ],
     "since": 1796186147.551,
-    "checked": 1796187652,
+    "checked": 1796187937,
     "status": "watching"
    },
    "JUBLFOOD|PE": {
@@ -1202,6 +1157,17 @@
     "since": 1796186752.667,
     "checked": 0,
     "status": "ATR 10 \u2264 100"
+   },
+   "SUZLON|PE": {
+    "symbol": "SUZLON",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796187937.452,
+    "checked": 0,
+    "status": "ATR 1 \u2264 100"
    }
   }
  },
