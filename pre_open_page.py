@@ -149,6 +149,96 @@ TARGETS_TAB = "TARGETS"
 TARGET_PERIODS = {"Weekly": "Weekly", "Monthly": "Monthly", "3M": "Quarterly", "1Y": "Yearly"}
 
 
+# The TARGETS tab's chart: (Dhan bar minutes, days fetched, candle minutes to build, candles shown) per timeframe.
+CHART_TFS = {"15m": (15, 20, None, 125), "2H": (60, 90, 120, 120), "4H": (60, 90, 240, 100), "D": ("D", 500, None, 200)}
+CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
+LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
+LEVEL_DASH = {"POC": "solid", "VAH": "dash", "VAL": "dash", "LV top": "dot", "LV bottom": "dot"}
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def chart_bars(sid: int, tf: str) -> list[tuple]:
+    """(start, open, high, low, close) candles of a stock on `tf` from Dhan, oldest first. 2H / 4H are built
+    from hourly bars, each day from 9:15 (as Chartink's: 9:15, 11:15, 13:15, 15:15 / 9:15, 13:15)."""
+    minutes, days, build, _ = CHART_TFS[tf]
+    if minutes == "D":
+        return [b[:5] for b in dhan_data.daily_candles(sid, days=days)]
+    bars = dhan_data.candles(sid, minutes=minutes, days=days, instrument="EQUITY", segment="NSE_EQ")
+    if not build:
+        return [b[:5] for b in bars]
+    out, key = [], None
+    for start, o, h, l, c, *_ in bars:
+        t = datetime.fromtimestamp(start, dhan_data.IST)
+        k = (t.date(), (t.hour * 60 + t.minute - 9 * 60 - 15) // build)
+        if k != key:
+            out.append([start, o, h, l, c])
+            key = k
+        else:
+            out[-1][2], out[-1][3], out[-1][4] = max(out[-1][2], h), min(out[-1][3], l), c
+    return [tuple(b) for b in out]
+
+
+def show_chart(stocks: list[str], profile: dict, opens: dict, key: str) -> None:
+    """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
+    chosen periods (each tab's by default: VP_PERIODS) and the open."""
+    import plotly.graph_objects as go
+
+    c1, c2, c3 = st.columns([2, 2, 3])
+    stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
+    tf = c2.segmented_control("Timeframe", list(CHART_TFS), default="15m", key=f"pre-open-chart-tf-{key}",
+                              format_func=lambda t: TABS[t]) or "15m"
+    periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(VP_PERIODS[tf]),
+                             key=f"pre-open-chart-levels-{key}-{tf}")
+    sid = po.stock_ids().get(stock)
+    try:
+        bars = chart_bars(sid, tf) if sid else []
+    except dhan_data.DhanError as e:
+        st.error(str(e))
+        return
+    if not bars:
+        st.info(f"No {TABS[tf]} candles from Dhan for {stock}.")
+        return
+    frame = pd.DataFrame(bars, columns=["t", "o", "h", "l", "c"])
+    for n in CHART_SMAS:
+        frame[f"sma{n}"] = frame["c"].rolling(n).mean()
+    frame = frame.tail(CHART_TFS[tf][3])
+    fmt = "%d %b" if tf == "D" else "%d %b %H:%M"
+    x = [datetime.fromtimestamp(t, dhan_data.IST).strftime(fmt) for t in frame["t"]]
+    fig = go.Figure(go.Candlestick(x=x, open=frame["o"], high=frame["h"], low=frame["l"], close=frame["c"],
+                                   name=stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
+    for n, colour in CHART_SMAS.items():
+        fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=1.4))
+    low, high = frame["l"].min(), frame["h"].max()
+    row = profile.get(stock) or {}
+    op = opens.get(stock)
+    for period in periods:
+        for lv, dash in LEVEL_DASH.items():
+            value = row.get(f"{period} {lv}")
+            if value is None or pd.isna(value):
+                continue
+            fig.add_hline(y=value, line=dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
+                          annotation_text=f"{period} {VP_NAMES[lv]} {value:.2f}", annotation_position="right",
+                          annotation_font=dict(size=10, color=LEVEL_COLOURS[period]))
+        # The chart reaches to the targets: the nearest level above and below the open.
+        for up in (True, False):
+            got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
+            if got and not pd.isna(got[1]):
+                low, high = min(low, got[1]), max(high, got[1])
+    if op:
+        fig.add_hline(y=op, line=dict(color="#6b7280", width=1, dash="dashdot"), annotation_text=f"Open {op:.2f}",
+                      annotation_position="top left", annotation_font=dict(size=10, color="#6b7280"))
+    pad = (high - low) * 0.05 or high * 0.01
+    fig.update_layout(height=560, margin=dict(l=60, r=150, t=40, b=10), xaxis_rangeslider_visible=False,
+                      yaxis=dict(range=[low - pad, high + pad], side="left"),
+                      xaxis=dict(type="category", nticks=10), legend=dict(orientation="h", y=1.06),
+                      title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=14)))
+    st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
+    st.caption("Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
+               "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
+               "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
+               "levels may be off the chart.")
+
+
 def show_targets(df: pd.DataFrame, profile: dict, key: str = "saved") -> None:
     """TARGETS tab: per stock, the upper and lower target (UT / LT) of each period: its nearest volume profile
     level above and below the open (nearest_level)."""
@@ -161,6 +251,7 @@ def show_targets(df: pd.DataFrame, profile: dict, key: str = "saved") -> None:
                 row[f"{label} {side}"] = got[1] if got else float("nan")
         rows.append(row)
     table = pd.DataFrame(rows).sort_values("Stock")
+    show_chart(list(table["Stock"]), profile, dict(zip(df["Stock"], df["Open"])), key)
     st.dataframe(chart_links(table).style.format(precision=2, na_rep=""), hide_index=True, width="stretch",
                  height=min(700, 40 + 35 * len(table)), key=f"pre-open-targets-{key}",
                  column_config=STOCK_LINK | {c: st.column_config.NumberColumn(
