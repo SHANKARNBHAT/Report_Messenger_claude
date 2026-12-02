@@ -244,7 +244,7 @@
    "status": "open",
    "passed": false,
    "high": 612.25,
-   "low": 603.1,
+   "low": 602.5,
    "nifty": -0.75,
    "source": "Auto Daily",
    "timeframes": [
@@ -286,7 +286,7 @@
    "passed": false,
    "high": 195.35,
    "low": 150.0,
-   "ltp": 193.0,
+   "ltp": 192.15,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796189100
+   "checked": 1796189400
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 108.3,
+   "ltp": 105.5,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796189100
+   "checked": 1796189400
   },
   {
    "id": "1796184000000-4937",
@@ -368,13 +368,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 211.25,
+   "stop": 218.35,
    "time": 1796184000000,
    "status": "open",
    "passed": false,
    "high": 264.55,
    "low": 184.7,
-   "ltp": 240.55,
+   "ltp": 234.5,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -407,13 +407,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1110.05,
+   "stop": 1132.3,
    "time": 1796184000000,
    "status": "open",
    "passed": false,
    "high": 1221.5,
    "low": 1029.9,
-   "ltp": 1177.0,
+   "ltp": 1160.45,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -446,13 +446,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 134.55,
+   "stop": 139.05,
    "time": 1796186700000,
    "status": "open",
    "passed": false,
    "high": 157.1,
    "low": 130.95,
-   "ltp": 154.3,
+   "ltp": 153.0,
    "nifty": -1.03,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -479,6 +479,11 @@
  ],
  "seq": 4941,
  "log": [
+  "02 Dec 11:00  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 11:00  OPT RSI: 0 entered, 3 triggers still watched",
+  "02 Dec 11:00  HA CE/PE alert (15m candles ending 11:00, 38 of 40 checked): HEROMOTOCO 29DEC 5400 PE 15m",
+  "02 Dec 11:00  HA CE/PE alert: HAL: Dhan did not answer: HTTPSConnectionPool(host='api.dhan.co', port=443): Read timed out. (read timeout=15)",
+  "02 Dec 11:00  HA CE/PE alert: KEI: Dhan did not answer: HTTPSConnectionPool(host='api.dhan.co', port=443): Read timed out. (read timeout=15)",
   "02 Dec 10:55  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 10:55  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:50  OPT RSI X: 0 new triggers, 0 entered",
@@ -773,15 +778,10 @@
   "01 Dec 09:45  OPT RSI: 1 entered, 0 triggers still watched",
   "01 Dec 09:45  LTM 29DEC 4400 CE: OPT RSI BUY 150 at 176.0 (09:45, RSI 2H bullish \u2192 CE 15m Higher high), SL 141.05",
   "01 Dec 09:45  HA CE/PE alert (15m/30m candles ending 09:45, 39 of 39 checked): DIXON 29DEC 13500 CE 30m, BAJAJ-AUTO 29DEC 10500 CE 15m, EICHERMOT 29DEC 8200 CE 15m, GVT&D 29DEC 4500 CE 30m, KEI 29DEC 3800 PE 15m, TATAELXSI 29DEC 3950 CE 15m",
-  "01 Dec 09:40  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 09:40  OPT RSI: 0 entered, 1 triggers still watched",
-  "01 Dec 09:35  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 09:35  OPT RSI: 0 entered, 1 triggers still watched",
-  "01 Dec 09:30  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 09:30  OPT RSI: 0 entered, 1 triggers still watched"
+  "01 Dec 09:40  OPT RSI X: 0 new triggers, 0 entered"
  ],
- "page_run": 1796189137740,
- "updated": 1796189137740,
+ "page_run": 1796189449892,
+ "updated": 1796189449892,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -802,10 +802,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796189137,
-  "NIFTY PE": 1796189137,
-  "BANKNIFTY CE": 1796189137,
-  "BANKNIFTY PE": 1796189137
+  "NIFTY CE": 1796189449,
+  "NIFTY PE": 1796189449,
+  "BANKNIFTY CE": 1796189449,
+  "BANKNIFTY PE": 1796189449
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1088,7 +1088,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796189137,
+    "checked": 1796189449,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1122,7 +1122,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796189137,
+    "checked": 1796189449,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1145,7 +1145,7 @@
      "4H"
     ],
     "since": 1796186147.551,
-    "checked": 1796189137,
+    "checked": 1796189449,
     "status": "watching"
    },
    "JUBLFOOD|PE": {
@@ -1213,6 +1213,17 @@
     "since": 1796189137.74,
     "checked": 0,
     "status": "ATR 16 \u2264 100"
+   },
+   "INOXWIND|PE": {
+    "symbol": "INOXWIND",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796189449.892,
+    "checked": 0,
+    "status": "ATR 2 \u2264 100"
    }
   }
  },
@@ -1523,10 +1534,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796188500,
+  "end": 1796189400,
   "frames": [
-   "15m",
-   "30m"
+   "15m"
   ],
   "checked": [
    "NIFTY",
@@ -1553,8 +1563,6 @@
    "HEROMOTOCO",
    "INDIGO",
    "MCX",
-   "KEI",
-   "HAL",
    "KAYNES",
    "ALKEM",
    "ENRIN",
@@ -1570,6 +1578,6 @@
    "TORNTPHARM",
    "SIEMENS"
   ],
-  "complete": true
+  "complete": false
  }
 }
