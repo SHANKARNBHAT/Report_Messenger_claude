@@ -244,7 +244,7 @@
    "status": "open",
    "passed": false,
    "high": 612.25,
-   "low": 608.3,
+   "low": 607,
    "nifty": -0.75,
    "source": "Auto Daily",
    "timeframes": [
@@ -286,7 +286,7 @@
    "passed": false,
    "high": 182.9,
    "low": 150.0,
-   "ltp": 180.0,
+   "ltp": 177.4,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796184900
+   "checked": 1796185200
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 110.95,
+   "ltp": 108.45,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796184900
+   "checked": 1796185200
   },
   {
    "id": "1796184000000-4937",
@@ -374,7 +374,7 @@
    "passed": false,
    "high": 208.6,
    "low": 184.7,
-   "ltp": 198.6,
+   "ltp": 201.05,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -413,7 +413,7 @@
    "passed": false,
    "high": 1102.85,
    "low": 1029.9,
-   "ltp": 1073.0,
+   "ltp": 1067.0,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -434,6 +434,8 @@
  ],
  "seq": 4939,
  "log": [
+  "02 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 09:50  OPT RSI: 0 entered, 4 triggers still watched",
   "02 Dec 09:45  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 09:45  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 09:45  HA CE/PE alert (15m/30m candles ending 09:45, 40 of 40 checked): NIFTY 08DEC 25650 PE 30m, BANKNIFTY 29DEC 63700 PE 30m, BOSCHLTD 29DEC 54000 PE 15m, PAGEIND 29DEC 31500 PE 30m, SHREECEM 29DEC 25000 PE 30m, SOLARINDS 29DEC 20250 PE 30m, ULTRACEMCO 29DEC 12500 PE 30m, POLYCAB 29DEC 7500 PE 30m, ABB 29DEC 7400 CE 30m, INDIGO 29DEC 5550 PE 30m, HAL 29DEC 5400 CE 30m, KAYNES 29DEC 2700 PE 30m, TVSMOTOR 29DEC 4450 CE 15m, BRITANNIA 29DEC 4900 PE 30m, LTM 29DEC 4300 PE 30m, TITAN 29DEC 4600 PE 30m",
@@ -731,12 +733,10 @@
   "30 Nov 15:30  LICHSGFIN: 2H close past SMA 8 at 597.95 (Hold \u00b7 2H SMA 8 exit)",
   "30 Nov 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 40 of 40 checked): NIFTY 01DEC 25950 CE 3H, FORCEMOT 29DEC 21250 PE 15m, SOLARINDS 29DEC 20000 PE 15m, DIVISLAB 29DEC 11800 CE 3H, PERSISTENT 29DEC 6300 CE 1H, CUMMINSIND 29DEC 4200 PE 15m, GVT&D 29DEC 4300 PE 1H, LTM 29DEC 4400 CE 3H, LTM 29DEC 4400 PE 15m, SIEMENS 29DEC 3650 PE 15m, TATAELXSI 29DEC 3900 CE 3H",
   "30 Nov 15:15  CUMMINSIND 29DEC 4250 CE: 3:15 PM square-off at 136.9 (OPT RSI X)",
-  "30 Nov 15:15  M&M 29DEC 3500 CE: 3:15 PM square-off at 104.0 (OPT RSI X)",
-  "30 Nov 15:15  ULTRACEMCO 29DEC 12700 CE: 3:15 PM square-off at 362.75 (OPT RSI X)",
-  "30 Nov 15:15  SHREECEM 29DEC 26000 CE: 3:15 PM square-off at 679.65 (OPT RSI X)"
+  "30 Nov 15:15  M&M 29DEC 3500 CE: 3:15 PM square-off at 104.0 (OPT RSI X)"
  ],
- "page_run": 1796184946155,
- "updated": 1796184946155,
+ "page_run": 1796185251104,
+ "updated": 1796185251104,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -757,10 +757,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796184946,
-  "NIFTY PE": 1796184946,
-  "BANKNIFTY CE": 1796184946,
-  "BANKNIFTY PE": 1796184946
+  "NIFTY CE": 1796185251,
+  "NIFTY PE": 1796185251,
+  "BANKNIFTY CE": 1796185251,
+  "BANKNIFTY PE": 1796185251
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -922,7 +922,7 @@
      "4H"
     ],
     "since": 1796183141.915,
-    "checked": 1796184946,
+    "checked": 1796185251,
     "status": "watching"
    },
    "SAIL|PE": {
@@ -1032,7 +1032,7 @@
      "Daily"
     ],
     "since": 1796183141.915,
-    "checked": 1796184946,
+    "checked": 1796185251,
     "status": "watching"
    },
    "NIFTY|CE": {
@@ -1043,7 +1043,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796184946,
+    "checked": 1796185251,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1067,6 +1067,17 @@
     "since": 1796184946.155,
     "checked": 0,
     "status": "ATR 7 \u2264 100"
+   },
+   "SIEMENS|CE": {
+    "symbol": "SIEMENS",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796185251.104,
+    "checked": 1796185251,
+    "status": "watching"
    }
   }
  },
