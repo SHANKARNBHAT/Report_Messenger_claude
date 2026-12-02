@@ -396,10 +396,261 @@
     "cost": 0.14,
     "since": 1796116850693
    }
+  },
+  {
+   "id": "1796183141915-4926",
+   "symbol": "HDFCAMC",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 300,
+   "entry": 2641.0,
+   "sl": 2589.5,
+   "tp": 2720.25,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 39.6,
+    "step": 13.2
+   },
+   "style": "trail",
+   "system": "RSI Daily",
+   "stop": 2589.5,
+   "time": 1796183141915,
+   "status": "open",
+   "passed": false,
+   "high": 2641.0,
+   "low": 2641.0,
+   "nifty": -0.75,
+   "source": "Auto Daily",
+   "timeframes": [
+    "DAILY"
+   ],
+   "strategies": [
+    "DAILY RSI  BULLISH STRATEGY"
+   ],
+   "agrees": "Yes",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796183141915,
+    "price": 2641.0
+   },
+   "protect": {
+    "atr": 83.96,
+    "cost": 1.69,
+    "since": 1796183141915
+   }
+  },
+  {
+   "id": "1796183141915-4927",
+   "symbol": "LICHSGFIN",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 1000,
+   "entry": 610.65,
+   "sl": 601.5,
+   "tp": 628.95,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 9.15,
+    "step": 3.05
+   },
+   "style": "trail",
+   "system": "RSI Daily",
+   "stop": 601.5,
+   "time": 1796183141915,
+   "status": "open",
+   "passed": false,
+   "high": 610.65,
+   "low": 610.65,
+   "nifty": -0.75,
+   "source": "Auto Daily",
+   "timeframes": [
+    "DAILY"
+   ],
+   "strategies": [
+    "DAILY RSI  BULLISH STRATEGY"
+   ],
+   "agrees": "Yes",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796183141915,
+    "price": 610.65
+   },
+   "protect": {
+    "atr": 20.34,
+    "cost": 0.44,
+    "since": 1796183141915
+   }
+  },
+  {
+   "id": "1796183100000-4928",
+   "symbol": "BAJAJ-AUTO 29DEC 10200 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 75,
+   "entry": 289.95,
+   "sl": 233.5,
+   "tp": 298.65,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 4.35,
+    "step": 1.45
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 233.5,
+   "time": 1796183100000,
+   "status": "open",
+   "passed": false,
+   "high": 289.95,
+   "low": 289.95,
+   "ltp": 289.95,
+   "nifty": -0.75,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily RSI 40 cross bearish at the candle's close (RSI 38.9, SMA RSI 52.0) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 52.05,
+   "first_seen": null,
+   "leg": "BAJAJ-AUTO|PE",
+   "underlying": "BAJAJ-AUTO",
+   "instrument": "OPTSTK",
+   "security_id": 84714,
+   "expiry": "2026-12-29",
+   "strike": 10200.0,
+   "spot": 10187.0,
+   "why": "Daily RSI 40 cross bearish at the candle's close (RSI 38.9, SMA RSI 52.0) \u2192 PE",
+   "checked": 1796183141,
+   "protect": {
+    "atr": 86.53,
+    "cost": 1.36,
+    "since": 1796183100000
+   }
+  },
+  {
+   "id": "1796183100000-4929",
+   "symbol": "GVT&D 29DEC 4400 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 222.0,
+   "sl": 212.5,
+   "tp": 228.65,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 3.35,
+    "step": 1.1
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 212.5,
+   "time": 1796183100000,
+   "status": "open",
+   "passed": false,
+   "high": 222.0,
+   "low": 222.0,
+   "ltp": 222.0,
+   "nifty": -0.75,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily RSI 60 cross bullish at the candle's close (RSI 60.6, SMA RSI 55.0) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 55.02,
+   "first_seen": null,
+   "leg": "GVT&D|CE",
+   "underlying": "GVT&D",
+   "instrument": "OPTSTK",
+   "security_id": 113578,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "spot": 4432.1,
+   "why": "Daily RSI 60 cross bullish at the candle's close (RSI 60.6, SMA RSI 55.0) \u2192 CE",
+   "checked": 1796183141,
+   "protect": {
+    "atr": 66.86,
+    "cost": 0.95,
+    "since": 1796183100000
+   }
+  },
+  {
+   "id": "1796183100000-4930",
+   "symbol": "RADICO 29DEC 4600 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 150,
+   "entry": 174.95,
+   "sl": 155.0,
+   "tp": 180.2,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 2.6,
+    "step": 0.85
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 155.0,
+   "time": 1796183100000,
+   "status": "open",
+   "passed": false,
+   "high": 174.95,
+   "low": 174.95,
+   "ltp": 174.95,
+   "nifty": -0.75,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily SMA 14 cross bearish at the candle's close (RSI 52.0, SMA RSI 59.1) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 59.15,
+   "first_seen": null,
+   "leg": "RADICO|PE",
+   "underlying": "RADICO",
+   "instrument": "OPTSTK",
+   "security_id": 143884,
+   "expiry": "2026-12-29",
+   "strike": 4600.0,
+   "spot": 4587.9,
+   "why": "Daily SMA 14 cross bearish at the candle's close (RSI 52.0, SMA RSI 59.1) \u2192 PE",
+   "checked": 1796183141,
+   "protect": {
+    "atr": 40.26,
+    "cost": 0.78,
+    "since": 1796183100000
+   }
   }
  ],
- "seq": 4925,
+ "seq": 4930,
  "log": [
+  "02 Dec 09:15  OPT RSI X: 5 new triggers, 3 entered",
+  "02 Dec 09:15  RADICO 29DEC 4600 PE: OPT RSI X BUY 150 at 174.95 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 52.0, SMA RSI 59.1) \u2192 PE), SL 155.0",
+  "02 Dec 09:15  GVT&D 29DEC 4400 CE: OPT RSI X BUY 125 at 222.0 (09:15, Daily RSI 60 cross bullish at the candle's close (RSI 60.6, SMA RSI 55.0) \u2192 CE), SL 212.5",
+  "02 Dec 09:15  BAJAJ-AUTO 29DEC 10200 PE: OPT RSI X BUY 75 at 289.95 (09:15, Daily RSI 40 cross bearish at the candle's close (RSI 38.9, SMA RSI 52.0) \u2192 PE), SL 233.5",
+  "02 Dec 09:15  OPT RSI: 0 entered, 4 triggers still watched",
+  "02 Dec 09:15  LICHSGFIN: RSI Daily BUY 1000 at 610.65, SL 601.5 (DAILY; trail)",
+  "02 Dec 09:15  HDFCAMC: RSI Daily BUY 300 at 2641.0, SL 2589.5 (DAILY; trail)",
   "01 Dec 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 39 of 39 checked): PAGEIND 29DEC 32000 CE 30m, DIVISLAB 29DEC 12200 CE 3H, PERSISTENT 29DEC 6300 CE 1H, KAYNES 29DEC 2700 CE 1H, BRITANNIA 29DEC 5000 CE 15m, BRITANNIA 29DEC 5000 CE 1H, LTM 29DEC 4400 CE 1H, SIEMENS 29DEC 3700 CE 15m, SIEMENS 29DEC 3700 CE 2H, RADICO 29DEC 4600 CE 15m",
   "01 Dec 15:15  NIFTY 01DEC 25950 CE: 3:15 PM square-off at 70.35 (OPT ATM HA)",
   "01 Dec 15:15  TATAELXSI 29DEC 3850 PE: 3:15 PM square-off at 125.15 (OPT RSI X)",
@@ -692,17 +943,10 @@
   "30 Nov 14:15  OPT RSI: 0 entered, 0 triggers still watched",
   "30 Nov 14:15  HA CE/PE alert (15m/30m/1H candles ending 14:15, 40 of 40 checked): FORCEMOT 29DEC 21250 PE 30m, DIXON 29DEC 13250 PE 15m, DIVISLAB 29DEC 11700 PE 15m, ULTRACEMCO 29DEC 12700 PE 15m, POLYCAB 29DEC 7500 CE 1H, CUMMINSIND 29DEC 4250 CE 1H, GVT&D 29DEC 4400 PE 1H, KAYNES 29DEC 2700 PE 30m, LTM 29DEC 4400 CE 15m, BRITANNIA 29DEC 5100 CE 30m, ALKEM 29DEC 5150 CE 30m, BSE 29DEC 4000 CE 15m, TATAELXSI 29DEC 3900 CE 30m",
   "30 Nov 14:10  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 14:10  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 14:06  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 14:06  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 14:05  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 14:05  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 14:00  OPT RSI X: 0 new triggers, 0 entered",
-  "30 Nov 14:00  OPT RSI: 0 entered, 0 triggers still watched",
-  "30 Nov 14:00  HA CE/PE alert (15m candles ending 14:00, 40 of 40 checked): OFSS 29DEC 9500 CE 15m, APOLLOHOSP 29DEC 9100 PE 15m"
+  "30 Nov 14:10  OPT RSI: 0 entered, 0 triggers still watched"
  ],
- "page_run": 1796182847488,
- "updated": 1796182847488,
+ "page_run": 1796183141915,
+ "updated": 1796183141915,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -723,501 +967,38 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796118936,
-  "NIFTY PE": 1796118936,
-  "BANKNIFTY CE": 1796118936,
-  "BANKNIFTY PE": 1796118936
+  "NIFTY CE": 1796183141,
+  "NIFTY PE": 1796183141,
+  "BANKNIFTY CE": 1796183141,
+  "BANKNIFTY PE": 1796183141
  },
  "alerted": {
   "dhan": "2026-12-01"
  },
  "rsi_opt": {
-  "day": "2026-12-01",
+  "day": "2026-12-02",
   "watch": {
-   "LICI|CE": {
-    "symbol": "LICI",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 9 \u2264 100"
-   },
-   "IREDA|CE": {
-    "symbol": "IREDA",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 6 \u2264 100"
-   },
-   "FEDERALBNK|CE": {
-    "symbol": "FEDERALBNK",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 9 \u2264 100"
-   },
-   "MOTHERSON|CE": {
-    "symbol": "MOTHERSON",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 6 \u2264 100"
-   },
-   "PETRONET|CE": {
-    "symbol": "PETRONET",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 7 \u2264 100"
-   },
-   "GRASIM|CE": {
-    "symbol": "GRASIM",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 73 \u2264 100"
-   },
-   "COFORGE|CE": {
-    "symbol": "COFORGE",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 83 \u2264 100"
-   },
-   "SBIN|CE": {
-    "symbol": "SBIN",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 28 \u2264 100"
-   },
-   "LT|CE": {
-    "symbol": "LT",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 79 \u2264 100"
-   },
-   "UPL|CE": {
-    "symbol": "UPL",
+   "IOC|CE": {
+    "symbol": "IOC",
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
      "2H"
     ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 19 \u2264 100"
-   },
-   "RBLBANK|CE": {
-    "symbol": "RBLBANK",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "Daily"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 12 \u2264 100"
-   },
-   "DABUR|CE": {
-    "symbol": "DABUR",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 10 \u2264 100"
-   },
-   "LTM|CE": {
-    "symbol": "LTM",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 1796098543,
-    "status": "entered"
-   },
-   "NAM-INDIA|PE": {
-    "symbol": "NAM-INDIA",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 38 \u2264 100"
-   },
-   "SWIGGY|PE": {
-    "symbol": "SWIGGY",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 7 \u2264 100"
-   },
-   "CONCOR|PE": {
-    "symbol": "CONCOR",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 10 \u2264 100"
-   },
-   "JIOFIN|PE": {
-    "symbol": "JIOFIN",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 5 \u2264 100"
-   },
-   "CGPOWER|PE": {
-    "symbol": "CGPOWER",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 25 \u2264 100"
-   },
-   "MUTHOOTFIN|PE": {
-    "symbol": "MUTHOOTFIN",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 90 \u2264 100"
-   },
-   "WAAREEENER|PE": {
-    "symbol": "WAAREEENER",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 84 \u2264 100"
-   },
-   "MANAPPURAM|PE": {
-    "symbol": "MANAPPURAM",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796097044.591,
-    "checked": 0,
-    "status": "ATR 11 \u2264 100"
-   },
-   "DRREDDY|CE": {
-    "symbol": "DRREDDY",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1796097938.969,
-    "checked": 0,
-    "status": "ATR 23 \u2264 100"
-   },
-   "KALYANKJIL|CE": {
-    "symbol": "KALYANKJIL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1796098243.382,
-    "checked": 0,
-    "status": "ATR 38 \u2264 100"
-   },
-   "DIXON|CE": {
-    "symbol": "DIXON",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796098803.104,
-    "checked": 1796099450,
-    "status": "entered"
-   },
-   "IRFC|CE": {
-    "symbol": "IRFC",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796098879.048,
+    "since": 1796183141.915,
     "checked": 0,
     "status": "ATR 3 \u2264 100"
    },
-   "ADANIENT|PE": {
-    "symbol": "ADANIENT",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796098879.048,
-    "checked": 0,
-    "status": "ATR 70 \u2264 100"
-   },
-   "TATAELXSI|CE": {
-    "symbol": "TATAELXSI",
+   "M&M|CE": {
+    "symbol": "M&M",
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
      "2H"
     ],
-    "since": 1796099450.917,
-    "checked": 1796108455,
-    "status": "entered"
-   },
-   "INOXWIND|PE": {
-    "symbol": "INOXWIND",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796099450.917,
+    "since": 1796183141.915,
     "checked": 0,
-    "status": "ATR 3 \u2264 100"
-   },
-   "HDFCAMC|CE": {
-    "symbol": "HDFCAMC",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796100340.19,
-    "checked": 0,
-    "status": "ATR 78 \u2264 100"
-   },
-   "INDHOTEL|CE": {
-    "symbol": "INDHOTEL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1796100340.19,
-    "checked": 0,
-    "status": "ATR 24 \u2264 100"
-   },
-   "MARUTI|CE": {
-    "symbol": "MARUTI",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796100340.19,
-    "checked": 1796107552,
-    "status": "entered"
-   },
-   "BHEL|CE": {
-    "symbol": "BHEL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1796100941.498,
-    "checked": 0,
-    "status": "ATR 13 \u2264 100"
-   },
-   "MARICO|CE": {
-    "symbol": "MARICO",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796101265.544,
-    "checked": 0,
-    "status": "ATR 17 \u2264 100"
-   },
-   "PNB|CE": {
-    "symbol": "PNB",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796101265.544,
-    "checked": 0,
-    "status": "ATR 5 \u2264 100"
-   },
-   "ICICIBANK|CE": {
-    "symbol": "ICICIBANK",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "Daily"
-    ],
-    "since": 1796101265.544,
-    "checked": 0,
-    "status": "ATR 38 \u2264 100"
-   },
-   "TATASTEEL|PE": {
-    "symbol": "TATASTEEL",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796101265.544,
-    "checked": 0,
-    "status": "ATR 6 \u2264 100"
-   },
-   "EICHERMOT|CE": {
-    "symbol": "EICHERMOT",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796101543.035,
-    "checked": 1796102150,
-    "status": "entered"
-   },
-   "AMBER|CE": {
-    "symbol": "AMBER",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796101543.035,
-    "checked": 1796108455,
-    "status": "entered"
-   },
-   "ATHERENERG|CE": {
-    "symbol": "ATHERENERG",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796101849.443,
-    "checked": 0,
-    "status": "ATR 64 \u2264 100"
-   },
-   "AUROPHARMA|CE": {
-    "symbol": "AUROPHARMA",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1796102743.459,
-    "checked": 0,
-    "status": "ATR 40 \u2264 100"
-   },
-   "GVT&D|CE": {
-    "symbol": "GVT&D",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796102743.459,
-    "checked": 1796106650,
-    "status": "entered"
-   },
-   "CANBK|CE": {
-    "symbol": "CANBK",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796102743.459,
-    "checked": 0,
-    "status": "ATR 4 \u2264 100"
+    "status": "ATR 99 \u2264 100"
    },
    "PGEL|CE": {
     "symbol": "PGEL",
@@ -1227,215 +1008,31 @@
      "2H",
      "4H"
     ],
-    "since": 1796103644.404,
+    "since": 1796183141.915,
     "checked": 0,
     "status": "ATR 21 \u2264 100"
    },
-   "MOTILALOFS|CE": {
-    "symbol": "MOTILALOFS",
+   "BIOCON|CE": {
+    "symbol": "BIOCON",
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
      "2H"
     ],
-    "since": 1796103942.153,
+    "since": 1796183141.915,
     "checked": 0,
-    "status": "ATR 47 \u2264 100"
+    "status": "ATR 8 \u2264 100"
    },
-   "KOTAKBANK|CE": {
-    "symbol": "KOTAKBANK",
+   "DABUR|CE": {
+    "symbol": "DABUR",
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
      "2H"
     ],
-    "since": 1796104242.384,
+    "since": 1796183141.915,
     "checked": 0,
     "status": "ATR 11 \u2264 100"
-   },
-   "SAIL|PE": {
-    "symbol": "SAIL",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796104242.384,
-    "checked": 0,
-    "status": "ATR 6 \u2264 100"
-   },
-   "KEI|PE": {
-    "symbol": "KEI",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796104242.384,
-    "checked": 1796104854,
-    "status": "entered"
-   },
-   "AXISBANK|CE": {
-    "symbol": "AXISBANK",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796106336.298,
-    "checked": 0,
-    "status": "ATR 39 \u2264 100"
-   },
-   "GAIL|CE": {
-    "symbol": "GAIL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796106936.828,
-    "checked": 0,
-    "status": "ATR 4 \u2264 100"
-   },
-   "TITAN|PE": {
-    "symbol": "TITAN",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796107245.012,
-    "checked": 1796110250,
-    "status": "entered"
-   },
-   "NIFTY|CE": {
-    "symbol": "NIFTY",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796107552,
-    "checked": 1796108455,
-    "status": "entered"
-   },
-   "JSWSTEEL|CE": {
-    "symbol": "JSWSTEEL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796107839.766,
-    "checked": 0,
-    "status": "ATR 29 \u2264 100"
-   },
-   "SUZLON|PE": {
-    "symbol": "SUZLON",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796108132.273,
-    "checked": 0,
-    "status": "ATR 1 \u2264 100"
-   },
-   "PNBHOUSING|CE": {
-    "symbol": "PNBHOUSING",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1796108455.437,
-    "checked": 0,
-    "status": "ATR 34 \u2264 100"
-   },
-   "RELIANCE|CE": {
-    "symbol": "RELIANCE",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796108455.437,
-    "checked": 0,
-    "status": "ATR 28 \u2264 100"
-   },
-   "JINDALSTEL|CE": {
-    "symbol": "JINDALSTEL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796108746.061,
-    "checked": 0,
-    "status": "ATR 30 \u2264 100"
-   },
-   "GODREJCP|CE": {
-    "symbol": "GODREJCP",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1796108746.061,
-    "checked": 0,
-    "status": "ATR 25 \u2264 100"
-   },
-   "HDFCLIFE|CE": {
-    "symbol": "HDFCLIFE",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1796109041.566,
-    "checked": 0,
-    "status": "ATR 18 \u2264 100"
-   },
-   "LICHSGFIN|CE": {
-    "symbol": "LICHSGFIN",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1796109041.566,
-    "checked": 0,
-    "status": "ATR 20 \u2264 100"
-   },
-   "VBL|CE": {
-    "symbol": "VBL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796110250.585,
-    "checked": 0,
-    "status": "ATR 9 \u2264 100"
-   },
-   "IOC|CE": {
-    "symbol": "IOC",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "Daily"
-    ],
-    "since": 1796116535.523,
-    "checked": 0,
-    "status": "ATR 4 \u2264 100"
    },
    "KFINTECH|CE": {
     "symbol": "KFINTECH",
@@ -1445,31 +1042,9 @@
      "2H",
      "4H"
     ],
-    "since": 1796117733.217,
+    "since": 1796183141.915,
     "checked": 0,
-    "status": "ATR 31 \u2264 100"
-   },
-   "BIOCON|CE": {
-    "symbol": "BIOCON",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796118039.069,
-    "checked": 0,
-    "status": "ATR 8 \u2264 100"
-   },
-   "DMART|CE": {
-    "symbol": "DMART",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1796118342.823,
-    "checked": 0,
-    "status": "ATR 65 \u2264 100"
+    "status": "ATR 33 \u2264 100"
    },
    "HINDPETRO|CE": {
     "symbol": "HINDPETRO",
@@ -1478,31 +1053,20 @@
     "timeframes": [
      "2H"
     ],
-    "since": 1796118342.823,
+    "since": 1796183141.915,
     "checked": 0,
     "status": "ATR 10 \u2264 100"
    },
-   "SONACOMS|CE": {
-    "symbol": "SONACOMS",
+   "DMART|CE": {
+    "symbol": "DMART",
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "Daily"
+     "2H"
     ],
-    "since": 1796118643.181,
+    "since": 1796183141.915,
     "checked": 0,
-    "status": "ATR 23 \u2264 100"
-   },
-   "BOSCHLTD|CE": {
-    "symbol": "BOSCHLTD",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "Daily"
-    ],
-    "since": 1796118643.181,
-    "checked": 0,
-    "status": "watching"
+    "status": "ATR 69 \u2264 100"
    },
    "DLF|CE": {
     "symbol": "DLF",
@@ -1511,7 +1075,7 @@
     "timeframes": [
      "2H"
     ],
-    "since": 1796118643.181,
+    "since": 1796183141.915,
     "checked": 0,
     "status": "ATR 19 \u2264 100"
    },
@@ -1522,373 +1086,239 @@
     "timeframes": [
      "2H"
     ],
-    "since": 1796118643.181,
+    "since": 1796183141.915,
     "checked": 0,
     "status": "ATR 32 \u2264 100"
+   },
+   "MARICO|CE": {
+    "symbol": "MARICO",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 18 \u2264 100"
+   },
+   "PATANJALI|CE": {
+    "symbol": "PATANJALI",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 10 \u2264 100"
+   },
+   "AUROPHARMA|CE": {
+    "symbol": "AUROPHARMA",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H",
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 42 \u2264 100"
+   },
+   "LTM|CE": {
+    "symbol": "LTM",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796183141.915,
+    "checked": 1796183141,
+    "status": "watching"
+   },
+   "SAIL|PE": {
+    "symbol": "SAIL",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 5 \u2264 100"
+   },
+   "HDFCAMC|CE": {
+    "symbol": "HDFCAMC",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 84 \u2264 100"
+   },
+   "PNBHOUSING|CE": {
+    "symbol": "PNBHOUSING",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 35 \u2264 100"
+   },
+   "BHEL|CE": {
+    "symbol": "BHEL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 13 \u2264 100"
+   },
+   "LICHSGFIN|CE": {
+    "symbol": "LICHSGFIN",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 20 \u2264 100"
+   },
+   "KALYANKJIL|CE": {
+    "symbol": "KALYANKJIL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 37 \u2264 100"
+   },
+   "SONACOMS|CE": {
+    "symbol": "SONACOMS",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 25 \u2264 100"
+   },
+   "INDHOTEL|CE": {
+    "symbol": "INDHOTEL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 0,
+    "status": "ATR 23 \u2264 100"
+   },
+   "BOSCHLTD|CE": {
+    "symbol": "BOSCHLTD",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 1796183141,
+    "status": "watching"
+   },
+   "KEI|PE": {
+    "symbol": "KEI",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1796183141.915,
+    "checked": 1796183141,
+    "status": "watching"
+   },
+   "NIFTY|CE": {
+    "symbol": "NIFTY",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796183141,
+    "checked": 1796183141,
+    "status": "watching"
    }
   }
  },
  "rsi_cross": {
-  "day": "2026-12-01",
+  "day": "2026-12-02",
   "seen": [
    {
-    "symbol": "INDIGO",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1796096700,
-    "rsi": 58.8,
-    "sma_rsi": 57.49,
-    "status": "gap up: skipped"
-   },
-   {
-    "symbol": "GVT&D",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 60.04,
-    "sma_rsi": 50.24,
-    "status": "entered"
-   },
-   {
-    "symbol": "ULTRACEMCO",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 60.71,
-    "sma_rsi": 58.98,
-    "status": "entered"
-   },
-   {
-    "symbol": "TATAELXSI",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 60.69,
-    "sma_rsi": 56.71,
-    "status": "entered"
-   },
-   {
-    "symbol": "PERSISTENT",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 60.64,
-    "sma_rsi": 58.43,
-    "status": "option's previous 2H HA low 260.626571393013 not below the entry 241.05: skipped"
-   },
-   {
-    "symbol": "APOLLOHOSP",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1796096700,
-    "rsi": 62.49,
-    "sma_rsi": 66.24,
-    "status": "entered"
-   },
-   {
-    "symbol": "AMBER",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1796096700,
-    "rsi": 58.87,
-    "sma_rsi": 61.26,
-    "status": "entered"
-   },
-   {
-    "symbol": "INDIGO",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1796096700,
-    "rsi": 55.77,
-    "sma_rsi": 59.99,
-    "status": "gap up: skipped"
-   },
-   {
-    "symbol": "INDIGO",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 60.04,
-    "sma_rsi": 60.15,
-    "status": "gap up: skipped"
-   },
-   {
-    "symbol": "SIEMENS",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 62.81,
-    "sma_rsi": 54.45,
-    "status": "entered"
-   },
-   {
-    "symbol": "APOLLOHOSP",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1796096700,
-    "rsi": 66.44,
-    "sma_rsi": 72.5,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "TVSMOTOR",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 62.82,
-    "sma_rsi": 64.57,
-    "status": "entered"
-   },
-   {
-    "symbol": "POLYCAB",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1796096700,
-    "rsi": 47.31,
-    "sma_rsi": 42.81,
-    "status": "gap up: skipped"
-   },
-   {
-    "symbol": "SOLARINDS",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 61.01,
-    "sma_rsi": 46.47,
-    "status": "entered"
-   },
-   {
     "symbol": "ALKEM",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1796096700,
-    "rsi": 56.66,
-    "sma_rsi": 50.98,
-    "status": "entered"
-   },
-   {
-    "symbol": "KEI",
     "leg": "PE",
     "frame": "Daily",
     "bias": "Bearish",
-    "when": "open",
-    "rule": "RSI 40",
-    "moment": 1796096700,
-    "rsi": 39.57,
-    "sma_rsi": 38.91,
-    "status": "entered"
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1796183100,
+    "rsi": 49.48,
+    "sma_rsi": 49.87,
+    "status": "gap down: skipped"
    },
    {
-    "symbol": "RADICO",
-    "leg": "CE",
+    "symbol": "HEROMOTOCO",
+    "leg": "PE",
     "frame": "Daily",
-    "bias": "Bullish",
+    "bias": "Bearish",
     "when": "close",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 65.29,
-    "sma_rsi": 59.65,
-    "status": "entered"
+    "rule": "SMA 14",
+    "moment": 1796183100,
+    "rsi": 50.15,
+    "sma_rsi": 58.22,
+    "status": "gap down: skipped"
    },
    {
-    "symbol": "ABB",
-    "leg": "CE",
+    "symbol": "BAJAJ-AUTO",
+    "leg": "PE",
     "frame": "Daily",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1796096700,
-    "rsi": 64.25,
-    "sma_rsi": 55.32,
-    "status": "entered"
-   },
-   {
-    "symbol": "RADICO",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1796103900,
-    "rsi": 44.55,
-    "sma_rsi": 56.27,
-    "status": "entered"
-   },
-   {
-    "symbol": "EICHERMOT",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1796103900,
-    "rsi": 63.36,
-    "sma_rsi": 63.01,
-    "status": "entered"
-   },
-   {
-    "symbol": "AMBER",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1796103900,
-    "rsi": 60.14,
-    "sma_rsi": 61.29,
-    "status": "entered"
-   },
-   {
-    "symbol": "KEI",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1796103900,
-    "rsi": 40.61,
-    "sma_rsi": 40.22,
-    "status": "entered"
-   },
-   {
-    "symbol": "ULTRACEMCO",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1796103900,
-    "rsi": 56.44,
-    "sma_rsi": 58.34,
-    "status": "entered"
-   },
-   {
-    "symbol": "CUMMINSIND",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1796103900,
-    "rsi": 60.38,
-    "sma_rsi": 52.12,
-    "status": "entered"
-   },
-   {
-    "symbol": "NIFTY",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1796111100,
-    "rsi": 60.11,
-    "sma_rsi": 60.57,
-    "status": "entered"
-   },
-   {
-    "symbol": "TVSMOTOR",
-    "leg": "PE",
-    "frame": "2H",
     "bias": "Bearish",
     "when": "close",
     "rule": "RSI 40",
-    "moment": 1796111100,
-    "rsi": 37.19,
-    "sma_rsi": 52.71,
-    "status": "entered"
-   },
-   {
-    "symbol": "APOLLOHOSP",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1796111100,
-    "rsi": 60.77,
-    "sma_rsi": 64.46,
+    "moment": 1796183100,
+    "rsi": 38.87,
+    "sma_rsi": 52.05,
     "status": "entered"
    },
    {
     "symbol": "GVT&D",
     "leg": "CE",
-    "frame": "4H",
+    "frame": "Daily",
     "bias": "Bullish",
     "when": "close",
     "rule": "RSI 60",
-    "moment": 1796111100,
-    "rsi": 61.85,
-    "sma_rsi": 51.85,
-    "status": "already holding this side"
+    "moment": 1796183100,
+    "rsi": 60.56,
+    "sma_rsi": 55.02,
+    "status": "entered"
    },
    {
-    "symbol": "KEI",
+    "symbol": "RADICO",
     "leg": "PE",
-    "frame": "4H",
+    "frame": "Daily",
     "bias": "Bearish",
     "when": "close",
-    "rule": "RSI 40",
-    "moment": 1796111100,
-    "rsi": 38.4,
-    "sma_rsi": 38.58,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "TATAELXSI",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "open",
     "rule": "SMA 14",
-    "moment": 1796111100,
-    "rsi": 52.71,
-    "sma_rsi": 56.12,
+    "moment": 1796183100,
+    "rsi": 52.03,
+    "sma_rsi": 59.15,
     "status": "entered"
    }
   ],
@@ -1970,7 +1400,12 @@
    "APOLLOHOSP|CE|2H|1796111100": "2026-12-01",
    "GVT&D|CE|4H|1796111100": "2026-12-01",
    "KEI|PE|4H|1796111100": "2026-12-01",
-   "TATAELXSI|PE|2H|1796111100": "2026-12-01"
+   "TATAELXSI|PE|2H|1796111100": "2026-12-01",
+   "ALKEM|PE|Daily|1796183100": "2026-12-02",
+   "HEROMOTOCO|PE|Daily|1796183100": "2026-12-02",
+   "BAJAJ-AUTO|PE|Daily|1796183100": "2026-12-02",
+   "GVT&D|CE|Daily|1796183100": "2026-12-02",
+   "RADICO|PE|Daily|1796183100": "2026-12-02"
   }
  },
  "opt_ha_alert": {
