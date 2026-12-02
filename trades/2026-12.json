@@ -2381,5 +2381,42 @@
   "expiry": "2026-12-29",
   "strike": 8100.0,
   "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1795584651629-4815",
+  "symbol": "GRASIM",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 250,
+  "entry": 3154.6,
+  "exit": 3117.3,
+  "entry_time": 1795584651629,
+  "exit_time": 1796201100000,
+  "reason": "30m RSI SMA 39.3 < 40",
+  "source": "Auto 2H",
+  "timeframes": [
+   "2 HOUR"
+  ],
+  "system": "RSI",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 3072.4,
+  "tp": 3249.25,
+  "high": 3239.0,
+  "low": 3110.0,
+  "nifty": 2.14,
+  "strategies": [
+   "2H RSI Bullish Strategy"
+  ],
+  "first_seen": {
+   "time": 1795584651629,
+   "price": 3154.6
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -9325.0,
+  "charges": 486.49,
+  "net": -9811.49
  }
 ]

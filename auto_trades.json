@@ -2,50 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1795584651629-4815",
-   "symbol": "GRASIM",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 250,
-   "entry": 3154.6,
-   "sl": 3072.4,
-   "tp": 3249.25,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 47.3,
-    "step": 15.75
-   },
-   "style": "trail",
-   "system": "RSI",
-   "stop": 3072.4,
-   "time": 1795584651629,
-   "status": "open",
-   "passed": false,
-   "high": 3239.0,
-   "low": 3110.0,
-   "nifty": 2.14,
-   "source": "Auto 2H",
-   "timeframes": [
-    "2 HOUR"
-   ],
-   "strategies": [
-    "2H RSI Bullish Strategy"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1795584651629,
-    "price": 3154.6
-   },
-   "protect": {
-    "atr": 72.61,
-    "cost": 2.02,
-    "since": 1795584651629
-   }
-  },
-  {
    "id": "1795667137066-4821",
    "symbol": "UPL",
    "side": "BUY",
@@ -242,7 +198,7 @@
    "passed": false,
    "high": 216.3,
    "low": 150.0,
-   "ltp": 198.0,
+   "ltp": 200.0,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -263,7 +219,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796200800
+   "checked": 1796201100
   },
   {
    "id": "1796183100000-4932",
@@ -286,7 +242,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 101.7,
+   "ltp": 99.0,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +263,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796200800
+   "checked": 1796201100
   },
   {
    "id": "1796190300000-4943",
@@ -329,8 +285,8 @@
    "status": "open",
    "passed": false,
    "high": 224.95,
-   "low": 209.75,
-   "ltp": 212.0,
+   "low": 208.3,
+   "ltp": 208.3,
    "nifty": -1.13,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +307,7 @@
    "strike": 6200.0,
    "spot": 6178.5,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 50.4, SMA RSI 57.3) \u2192 PE",
-   "checked": 1796200800
+   "checked": 1796201100
   },
   {
    "id": "1796190300000-4944",
@@ -374,7 +330,7 @@
    "passed": false,
    "high": 233.1,
    "low": 212.25,
-   "ltp": 219.0,
+   "ltp": 219.5,
    "nifty": -1.16,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -395,7 +351,7 @@
    "strike": 7500.0,
    "spot": 7480.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 46.8, SMA RSI 47.2) \u2192 PE",
-   "checked": 1796200800
+   "checked": 1796201100
   },
   {
    "id": "1796194800000-4946",
@@ -412,13 +368,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 134.45,
+   "stop": 136.05,
    "time": 1796194800000,
    "status": "open",
    "passed": false,
    "high": 143.8,
    "low": 113.75,
-   "ltp": 137.2,
+   "ltp": 138.65,
    "nifty": -1.21,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -463,7 +419,7 @@
    "passed": false,
    "high": 143.8,
    "low": 134.8,
-   "ltp": 137.2,
+   "ltp": 138.65,
    "nifty": -0.94,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -484,7 +440,7 @@
    "strike": 3700.0,
    "spot": 3712.5,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 62.5, SMA RSI 57.2) \u2192 CE",
-   "checked": 1796200800
+   "checked": 1796201100
   },
   {
    "id": "1796197500000-4950",
@@ -505,9 +461,9 @@
    "time": 1796197500000,
    "status": "open",
    "passed": false,
-   "high": 308.85,
+   "high": 310.5,
    "low": 272.65,
-   "ltp": 305.8,
+   "ltp": 310.0,
    "nifty": -0.94,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -528,7 +484,7 @@
    "strike": 12400.0,
    "spot": 12367.0,
    "why": "2H RSI 40 cross bearish at the candle's close (RSI 38.6, SMA RSI 53.8) \u2192 PE",
-   "checked": 1796200800
+   "checked": 1796201100
   },
   {
    "id": "1796197500000-4951",
@@ -551,7 +507,7 @@
    "passed": false,
    "high": 264.0,
    "low": 219.85,
-   "ltp": 224.7,
+   "ltp": 223.7,
    "nifty": -0.94,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -572,7 +528,7 @@
    "strike": 8100.0,
    "spot": 8140.0,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 55.3, SMA RSI 56.5) \u2192 CE",
-   "checked": 1796200800
+   "checked": 1796201100
   },
   {
    "id": "1796197500000-4952",
@@ -619,7 +575,7 @@
    "strike": 25000.0,
    "spot": 24970.0,
    "why": "4H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 60.0) \u2192 PE",
-   "checked": 1796200842,
+   "checked": 1796201142,
    "protect": {
     "atr": 181.55,
     "cost": 3.42,
@@ -629,6 +585,10 @@
  ],
  "seq": 4952,
  "log": [
+  "02 Dec 14:15  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 14:15  OPT RSI: 0 entered, 1 triggers still watched",
+  "02 Dec 14:15  HA CE/PE alert (15m/30m/1H candles ending 14:15, 40 of 40 checked): POWERINDIA 29DEC 32500 PE 15m, BOSCHLTD 29DEC 54000 CE 1H, PAGEIND 29DEC 31500 PE 30m, SOLARINDS 29DEC 20250 CE 1H, OFSS 29DEC 9750 CE 15m, ABB 29DEC 7400 CE 1H, GVT&D 29DEC 4300 PE 30m, MCX 29DEC 3900 PE 30m, ENRIN 29DEC 3300 CE 1H, TORNTPHARM 29DEC 5050 CE 1H, TORNTPHARM 29DEC 5050 PE 15m, SIEMENS 29DEC 3700 CE 1H",
+  "02 Dec 14:15  GRASIM: 30m RSI SMA 39.3 < 40 at 3117.3 (Hold \u00b7 trail)",
   "02 Dec 14:10  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 14:10  OPT RSI: 0 entered, 1 triggers still watched",
   "02 Dec 14:05  OPT RSI X: 0 new triggers, 0 entered",
@@ -924,14 +884,10 @@
   "01 Dec 12:35  AMBER 29DEC 6800 CE: SL at 272.0 (OPT RSI)",
   "01 Dec 12:30  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 12:30  OPT RSI: 3 entered, 1 triggers still watched",
-  "01 Dec 12:30  NIFTY 08DEC 26000 CE: OPT RSI BUY 65 at 236.8 (12:30, RSI 2H bullish \u2192 CE 15m Higher high), SL 187.0",
-  "01 Dec 12:30  AMBER 29DEC 6800 CE: OPT RSI BUY 100 at 286.3 (12:30, RSI 2H bullish \u2192 CE 15m HA doji), SL 272.0",
-  "01 Dec 12:30  TATAELXSI 29DEC 3900 CE: OPT RSI BUY 125 at 160.7 (12:30, RSI 2H bullish \u2192 CE 15m Higher high), SL 150.15",
-  "01 Dec 12:30  HA CE/PE alert (15m candles ending 12:30, 39 of 39 checked): AMBER 29DEC 6800 CE 15m, ULTRACEMCO 29DEC 12700 CE 15m, ABB 29DEC 7300 CE 15m, HAL 29DEC 5400 CE 15m, ENRIN 29DEC 3300 CE 15m",
-  "01 Dec 12:30  MARUTI 29DEC 13700 CE: SL at 377.3 (OPT RSI)"
+  "01 Dec 12:30  NIFTY 08DEC 26000 CE: OPT RSI BUY 65 at 236.8 (12:30, RSI 2H bullish \u2192 CE 15m Higher high), SL 187.0"
  ],
- "page_run": 1796200842136,
- "updated": 1796200842136,
+ "page_run": 1796201142777,
+ "updated": 1796201142777,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -952,10 +908,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796200842,
-  "NIFTY PE": 1796200842,
-  "BANKNIFTY CE": 1796200842,
-  "BANKNIFTY PE": 1796200842
+  "NIFTY CE": 1796201142,
+  "NIFTY PE": 1796201142,
+  "BANKNIFTY CE": 1796201142,
+  "BANKNIFTY PE": 1796201142
  },
  "alerted": {
   "dhan": "2026-12-02"
@@ -1490,7 +1446,7 @@
      "2H"
     ],
     "since": 1796196036.671,
-    "checked": 1796200842,
+    "checked": 1796201142,
     "status": "watching"
    },
    "ASIANPAINT|CE": {
@@ -1977,9 +1933,11 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1796200200,
+  "end": 1796201100,
   "frames": [
-   "15m"
+   "15m",
+   "30m",
+   "1H"
   ],
   "checked": [
    "NIFTY",
