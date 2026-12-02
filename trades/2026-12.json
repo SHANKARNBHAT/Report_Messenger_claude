@@ -2258,5 +2258,46 @@
   "expiry": "2026-12-29",
   "strike": 3800.0,
   "why": "RSI Daily bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1796193000000-4945",
+  "symbol": "TITAN 29DEC 4600 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 109.35,
+  "exit": 105.45,
+  "entry_time": 1796193000000,
+  "exit_time": 1796194620000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 104.0,
+  "tp": null,
+  "high": 110.0,
+  "low": 105.45,
+  "nifty": -1.35,
+  "strategies": [
+   "RSI 2H/4H bearish \u2192 PE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796186147551,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -682.5,
+  "charges": 91.04,
+  "net": -773.54,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4600.0,
+  "why": "RSI 2H/4H bearish \u2192 PE 15m HA solid green"
  }
 ]
