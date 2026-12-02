@@ -95,6 +95,16 @@ def crosses(row: pd.Series, tf: str) -> str:
                                   f"RSI {rsi}" if rsi else "") if x)
 
 
+def on_phone() -> bool:
+    """True when the page is open in a phone's browser (by its user agent), for the phone-only layouts;
+    a desktop or a tablet gets the usual ones."""
+    try:
+        agent = st.context.headers.get("User-Agent", "")
+    except Exception:  # no request headers (as in tests): the desktop layout
+        return False
+    return "Mobi" in agent or ("Android" in agent and "Tablet" not in agent)
+
+
 def chart_links(frame: pd.DataFrame) -> pd.DataFrame:
     """The frame with each Stock as a link to its Chartink chart, with the OPTIONS pages' snapshot
     (chartink_dashboard.OPTIONS_SNAPSHOT)."""
@@ -189,6 +199,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on."""
     import plotly.graph_objects as go
 
+    phone = on_phone()
     if stock is None:
         c1, c2, c3 = st.columns([2, 2, 3])
         stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
@@ -226,8 +237,9 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             if value is None or pd.isna(value):
                 continue
             fig.add_hline(y=value, line=dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
-                          annotation_text=f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}", annotation_position="right",
-                          annotation_font=dict(size=10, color=LEVEL_COLOURS[period]))
+                          annotation_text=f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}",
+                          annotation_position="top left" if phone else "right",
+                          annotation_font=dict(size=9 if phone else 10, color=LEVEL_COLOURS[period]))
         # The chart reaches to the targets: the nearest level above and below the open.
         for up in (True, False):
             got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
@@ -235,13 +247,27 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                 low, high = min(low, got[1]), max(high, got[1])
     if op:
         fig.add_hline(y=op, line=dict(color="#6b7280", width=1, dash="dashdot"), annotation_text=f"Open {op:.0f}",
-                      annotation_position="top left", annotation_font=dict(size=10, color="#6b7280"))
+                      annotation_position="bottom right" if phone else "top left",
+                      annotation_font=dict(size=9 if phone else 10, color="#6b7280"))
     pad = (high - low) * 0.05 or high * 0.01
-    fig.update_layout(height=560, margin=dict(l=60, r=90, t=40, b=10), xaxis_rangeslider_visible=False,
-                      yaxis=dict(range=[low - pad, high + pad], side="left"),
-                      xaxis=dict(type="category", nticks=10), legend=dict(orientation="h", y=1.06),
-                      title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=14)))
-    st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
+    if not phone:
+        fig.update_layout(height=560, margin=dict(l=60, r=90, t=40, b=10), xaxis_rangeslider_visible=False,
+                          yaxis=dict(range=[low - pad, high + pad], side="left"),
+                          xaxis=dict(type="category", nticks=10), legend=dict(orientation="h", y=1.06),
+                          title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=14)))
+        st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
+    # On a phone: labels inside the plot, thin margins, few dates, and no drag-to-zoom, so a finger
+    # scrolling the page over the chart scrolls the page (the chart's tooltips still show on a tap).
+    else:
+        fig.update_layout(height=480, margin=dict(l=44, r=6, t=56, b=6), xaxis_rangeslider_visible=False,
+                          yaxis=dict(range=[low - pad, high + pad], side="left", tickfont=dict(size=10),
+                                     tickformat=",.0f"),
+                          xaxis=dict(type="category", nticks=5, tickfont=dict(size=10), tickangle=0),
+                          legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0, font=dict(size=10)),
+                          title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=13), y=0.99, yanchor="top"),
+                          dragmode=False, hovermode="x")
+        st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}",
+                        config={"displayModeBar": False, "scrollZoom": False})
     st.caption("Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
@@ -355,11 +381,16 @@ def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
     downs = table[[TARGET_PERIODS[p] for p in periods]].apply(lambda c: c.str.count("▼")).sum().sum()
     st.caption(f"{len(table)} stock(s) · {ups} level(s) crossed up ▲, {downs} down ▼ · the most crosses first")
     marked = [TARGET_PERIODS[p] for p in periods]
+    phone = on_phone()
+    if phone:
+        table = table[["Stock", *marked, "Gap %", *[c for c in ("Open", "Now", "Prev close", "Crossed") if c in table]]]
     picked = st.dataframe(chart_links(table).style.map(colour, subset=marked)
                           .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"},
                                   na_rep=""),
                           hide_index=True, width="stretch", height=min(600, 40 + 35 * len(table)),
-                          key=f"pre-open-crosses-{key}", column_config=STOCK_LINK, on_select="rerun",
+                          key=f"pre-open-crosses-{key}", on_select="rerun",
+                          column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(
+                              "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}),
                           selection_mode="single-row")
     if picked.selection.rows:
         stock = table.loc[picked.selection.rows[0], "Stock"]
