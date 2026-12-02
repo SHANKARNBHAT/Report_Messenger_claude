@@ -2139,5 +2139,42 @@
   "underlying": "NIFTY",
   "expiry": "2026-12-08",
   "strike": 25650.0
+ },
+ {
+  "id": "1796183141915-4927",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 610.65,
+  "exit": 601.5,
+  "entry_time": 1796183141915,
+  "exit_time": 1796190600000,
+  "reason": "Stop loss",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 601.5,
+  "tp": 628.95,
+  "high": 612.25,
+  "low": 601.5,
+  "nifty": -0.75,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796183141915,
+   "price": 610.65
+  },
+  "agrees": "Yes",
+  "sma_rsi": null,
+  "gross": -9150.0,
+  "charges": 386.34,
+  "net": -9536.34
  }
 ]
