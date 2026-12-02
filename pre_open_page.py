@@ -175,6 +175,7 @@ def chart_bars(sid: int, tf: str) -> list[tuple]:
     """(start, open, high, low, close) candles of a stock on `tf` from Dhan, oldest first. 2H / 4H are built
     from hourly bars, each day from 9:15 (as Chartink's: 9:15, 11:15, 13:15, 15:15 / 9:15, 13:15)."""
     minutes, days, build, _ = CHART_TFS[tf]
+    time.sleep(0.25)  # Dhan's data API: a few requests a second (the HA tab reads every stock; cached after)
     if minutes == "D":
         return [b[:5] for b in dhan_data.daily_candles(sid, days=days)]
     bars = dhan_data.candles(sid, minutes=minutes, days=days, instrument="EQUITY", segment="NSE_EQ")
@@ -193,7 +194,7 @@ def chart_bars(sid: int, tf: str) -> list[tuple]:
 
 
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
-               start_tf: str = "15m", levels: list[str] | None = None) -> None:
+               start_tf: str = "15m", levels: list[str] | None = None, start_candles: str = "Normal") -> None:
     """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
     chosen periods (Weekly, Monthly, 3M and 1Y by default: CHART_LEVELS) and the open. With `stock` given (a row tapped in a
     table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on."""
@@ -201,10 +202,12 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
 
     phone = on_phone()
     if stock is None:
-        c1, c2, c3 = st.columns([2, 2, 3])
+        c1, c2, c4, c3 = st.columns([2, 2, 1.6, 3])
         stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
     else:
-        c2, c3 = st.columns([2, 3])
+        c2, c4, c3 = st.columns([2, 1.6, 3])
+    style = c4.segmented_control("Candles", ["Normal", "Heikin Ashi"], default=start_candles,
+                                 key=f"pre-open-chart-candles-{key}") or start_candles
     tf = c2.segmented_control("Timeframe", list(CHART_TFS), default=start_tf, key=f"pre-open-chart-tf-{key}",
                               format_func=lambda t: TABS[t]) or start_tf
     periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
@@ -219,13 +222,15 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         st.info(f"No {TABS[tf]} candles from Dhan for {stock}.")
         return
     frame = pd.DataFrame(bars, columns=["t", "o", "h", "l", "c"])
-    for n in CHART_SMAS:
+    for n in CHART_SMAS:  # on the normal closes, whichever candles are drawn
         frame[f"sma{n}"] = frame["c"].rolling(n).mean()
+    if style == "Heikin Ashi":
+        frame[["o", "h", "l", "c"]] = [list(b[1:]) for b in heikin_ashi(bars)]
     frame = frame.tail(CHART_TFS[tf][3])
     fmt = "%d %b" if tf == "D" else "%d %b %H:%M"
     x = [datetime.fromtimestamp(t, dhan_data.IST).strftime(fmt) for t in frame["t"]]
     fig = go.Figure(go.Candlestick(x=x, open=frame["o"], high=frame["h"], low=frame["l"], close=frame["c"],
-                                   name=stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
+                                   name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
     for n, colour in CHART_SMAS.items():
         fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=1.4))
     low, high = frame["l"].min(), frame["h"].max()
@@ -274,6 +279,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                "levels may be off the chart.")
 
 
+SHOW_SMA_TABS = False  # the SMA / RSI cross tabs (15m, 2H, 4H, Daily, Common) hidden; True shows them again
 POC_TABS = {"ABOVE POC": True, "BELOW POC": False}
 SHOW_POC_TABS = False  # ABOVE POC / BELOW POC hidden for now; True shows them again
 
@@ -314,6 +320,121 @@ def show_poc_side(df: pd.DataFrame, profile: dict, above: bool, key: str) -> Non
     st.caption(f"The open vs the POC (the price with the most volume) of the {TABS[tf]} tab's volume profile period: "
                "15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. From POC %: how far the open is from it, the nearest "
                "first.")
+
+
+HA_TAB = "HA AT LEVELS"
+HA_BODY = 0.6        # strong: the HA body at least this part of the HA candle's range
+HA_NEAR_PCT = 0.5    # near: the HA low (green) / high (red) within this % of a level
+# The levels a strong candle is checked at: green at the support side, red at the resistance side.
+HA_LEVELS = {True: ("POC", "VAL", "LV bottom"), False: ("POC", "VAH", "LV top")}
+
+
+def heikin_ashi(bars: list[tuple]) -> list[tuple]:
+    """(start, open, high, low, close) Heikin Ashi candles of (start, open, high, low, close) bars."""
+    out, prev = [], None
+    for t, o, h, l, c, *_ in bars:
+        hc = (o + h + l + c) / 4
+        ho = (o + c) / 2 if prev is None else (prev[1] + prev[4]) / 2
+        prev = (t, ho, max(h, ho, hc), min(l, ho, hc), hc)
+        out.append(prev)
+    return out
+
+
+def candle_end(start: float, tf: str) -> datetime:
+    """When the `tf` candle that starts at `start` closes (at 15:30 at the latest)."""
+    t = datetime.fromtimestamp(start, dhan_data.IST)
+    close = t.replace(hour=15, minute=30, second=0, microsecond=0)
+    if tf == "D":
+        return close
+    build = CHART_TFS[tf][2] or CHART_TFS[tf][0]
+    open_ = t.replace(hour=9, minute=15, second=0, microsecond=0)
+    k = int((t - open_).total_seconds() // 60) // build
+    return min(open_ + timedelta(minutes=build * (k + 1)), close)
+
+
+def ha_at_level(sid: int, tf: str, row: dict, now: datetime) -> dict | None:
+    """The last finished `tf` HA candle if it is strong (HA_BODY) and its low (green) / high (red) is near
+    (HA_NEAR_PCT) one of HA_LEVELS of the tab's volume profile periods (VP_PERIODS), else None."""
+    ha = heikin_ashi(chart_bars(sid, tf))
+    done = [c for c in ha if candle_end(c[0], tf) <= now]
+    if not done:
+        return None
+    t, o, h, l, c = done[-1]
+    if h <= l or abs(c - o) < HA_BODY * (h - l):
+        return None
+    green = c > o
+    price = l if green else h
+    near = []
+    for period in VP_PERIODS[tf]:
+        for lv in HA_LEVELS[green]:
+            value = row.get(f"{period} {lv}")
+            if value is None or pd.isna(value) or not value:
+                continue
+            off = (price / value - 1) * 100
+            if abs(off) <= HA_NEAR_PCT:
+                near.append((abs(off), off, f"{SHORT_PERIODS[period]} {VP_NAMES[lv]}", value))
+    if not near:
+        return None
+    _, off, name, value = min(near)
+    return {"Signal": "🟢 Green" if green else "🔴 Red", "Near": name, "Level": value,
+            "HA low / high": price, "Off %": round(off, 2), "Body %": round(abs(c - o) / (h - l) * 100),
+            "Candle": datetime.fromtimestamp(t, dhan_data.IST).strftime("%d %b" if tf == "D" else "%d %b %H:%M"),
+            "Also near": ", ".join(n for _, _, n, _ in sorted(near)[1:])}
+
+
+def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
+    """HA AT LEVELS tab: the stocks whose last finished HA candle on the chosen timeframe is a strong green one
+    near a POC, VAL or the period's Low, or a strong red one near a VAH, POC or the period's High."""
+    c1, c2 = st.columns([3, 2])
+    tf = c1.segmented_control("Timeframe", list(TABS), default="15m", format_func=lambda t: TABS[t],
+                              key=f"pre-open-ha-tf-{key}") or "15m"
+    side = c2.segmented_control("Show", ["All", "🟢 Green", "🔴 Red"], default="All",
+                                key=f"pre-open-ha-side-{key}") or "All"
+    ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
+    rows, failed = [], []
+    with st.spinner(f"Reading the {TABS[tf]} candles from Dhan..."):
+        for stock, op in zip(df["Stock"], df["Open"]):
+            if stock not in ids:
+                continue
+            try:
+                got = ha_at_level(ids[stock], tf, profile.get(stock) or {}, now)
+            except dhan_data.DhanError:
+                failed.append(stock)
+                continue
+            if got and (side == "All" or got["Signal"] == side):
+                rows.append({"Stock": stock, **got, "Open": op})
+    periods = " and ".join(VP_PERIODS[tf])
+    if failed:
+        st.caption(f"No {TABS[tf]} candles from Dhan for {len(failed)}: {', '.join(failed)}.")
+    if not rows:
+        st.info(f"No strong {TABS[tf]} HA candle near a {periods} level on the last finished candle.")
+    else:
+        table = pd.DataFrame(rows)
+        table = table.assign(_g=table["Signal"] != "🟢 Green", _a=table["Off %"].abs()).sort_values(["_g", "_a"]).drop(columns=["_g", "_a"])
+        table = table.reset_index(drop=True)
+        greens = int((table["Signal"] == "🟢 Green").sum())
+        st.caption(f"{len(table)} stock(s) · {greens} green, {len(table) - greens} red · last finished {TABS[tf]} "
+                   f"candle · {periods} levels · the nearest first")
+        phone = on_phone()
+        picked = st.dataframe(
+            chart_links(table).style.map(lambda v: colour("▲" if "Green" in str(v) else "▼" if "Red" in str(v) else ""),
+                                         subset=["Signal"])
+            .format({"Level": "{:.2f}", "HA low / high": "{:.2f}", "Off %": "{:+.2f}", "Open": "{:.2f}"}, na_rep=""),
+            hide_index=True, width="stretch", height=min(600, 40 + 35 * len(table)), key=f"pre-open-ha-{key}-{tf}",
+            on_select="rerun", selection_mode="single-row",
+            column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(
+                "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
+        if picked.selection.rows:
+            show_chart(list(table["Stock"]), profile, dict(zip(df["Stock"], df["Open"])), f"ha-{key}",
+                       stock=table.loc[picked.selection.rows[0], "Stock"], start_tf=tf, start_candles="Heikin Ashi")
+        else:
+            st.caption("Tap a row (the box at its left) to see the stock's chart here, in Heikin Ashi.")
+    st.caption(f"Strong: the Heikin Ashi body is at least {HA_BODY:.0%} of the HA candle's range. Green: its HA low "
+               f"within {HA_NEAR_PCT:g}% of a POC, VAL or the period's Low; red: its HA high within {HA_NEAR_PCT:g}% "
+               "of a VAH, POC or the period's High. Off %: how far from the level (the nearest one; Also near: the "
+               "others). Levels per timeframe: 15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. The last finished "
+               "candle: Daily is yesterday's until 3:30 PM. Candles from Dhan, 2H / 4H built from hourly bars "
+               "from 9:15; refresh to update.")
 
 
 CROSSES_TAB = "VP CROSSES"
@@ -644,16 +765,24 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         profile = {r["Symbol"]: r for r in fetch_volume_profile()["stocks"]}
     except (OSError, ValueError, KeyError):
         profile = {}
-    check_note = add_checks(df, day or po.today())
-    if check_note:
-        st.caption(check_note)
+    if SHOW_SMA_TABS:
+        check_note = add_checks(df, day or po.today())
+        if check_note:
+            st.caption(check_note)
+    else:  # only the last price (VP CROSSES' "now"), on today's results
+        now = datetime.now(dhan_data.IST)
+        if (day or po.today()) == now.date().isoformat() and (now.hour, now.minute) >= (9, 15):
+            ids = po.stock_ids()
+            df["_now"] = df["Stock"].map(last_prices(tuple(sorted((s, ids[s]) for s in df["Stock"] if s in ids))))
     for tf in TABS:
         df[f"On {tf}"] = df.apply(lambda r: crosses(r, tf), axis=1)
     df["On"] = sum((df[f"On {tf}"] != "").astype(int) for tf in TABS)
-    f1, f2 = st.columns(2)
-    rsi_only = f1.toggle("Only stocks with an RSI cross", key=f"pre-open-rsi-only-{key}")
-    no_sma5 = f2.toggle("Hide SMA 5-only crosses", key=f"pre-open-no-sma5-{key}")
-    only_checked = st.toggle(f"Only Bullish with open = low and Bearish with open = high (each tab's first candle, "
+    rsi_only = no_sma5 = only_checked = False
+    if SHOW_SMA_TABS:
+        f1, f2 = st.columns(2)
+        rsi_only = f1.toggle("Only stocks with an RSI cross", key=f"pre-open-rsi-only-{key}")
+        no_sma5 = f2.toggle("Hide SMA 5-only crosses", key=f"pre-open-no-sma5-{key}")
+        only_checked = st.toggle(f"Only Bullish with open = low and Bearish with open = high (each tab's first candle, "
                              f"within {MATCH_PCT:g}%)",
                              key=f"pre-open-checked-{key}")
 
@@ -668,11 +797,16 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
-    tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
-                   + extra)
-    named = dict(zip(extra, tabs[len(TABS) + 1:]))
-    for tab, (tf, name) in zip(tabs, TABS.items()):
+    extra = [HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
+    sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
+                if SHOW_SMA_TABS else [])
+    tabs = st.tabs(sma_tabs + extra)
+    named = dict(zip(extra, tabs[len(sma_tabs):]))
+    with named[HA_TAB]:
+        if stamp:
+            st.caption(stamp)
+        show_ha_levels(df, profile, key)
+    for tab, (tf, name) in zip(tabs[:len(sma_tabs)], TABS.items()):
         with tab:
             if stamp:
                 st.caption(stamp)
@@ -724,22 +858,23 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         # The Chartink Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
         show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
                             link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
-    with tabs[len(TABS)]:  # Common
-        if stamp:
-            st.caption(stamp)
-        if common.empty:
-            st.info("No stock's open crossed on two or more timeframes.")
-        else:
-            common = with_checks(common, "15m", list(TABS))
-            common["_dir"] = [direction(*row) for row in common[[f"On {tf}" for tf in TABS]].itertuples(index=False)]
-            common = common.assign(On=common["On"].map(lambda n: f"{n} of {len(TABS)}")).rename(
-                columns={f"On {tf}": name for tf, name in TABS.items()})
-            split_by_trend(common, "D", "Daily", lambda part, s: table(
-                part, ["Stock", "On", *TABS.values(), "Open", "Gap %"], list(TABS.values()),
-                f"pre-open-{key}-common-{s}"), only_checked, "the first 15m candle (9:15 to 9:30)")
-            st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, the most first; "
-                       "Bullish / Bearish by the Daily SMA 20 vs SMA 50. "
-                       "Big gaps crossing many levels at once can be news-driven: check before trading.")
+    if SHOW_SMA_TABS:
+        with tabs[len(TABS)]:  # Common
+            if stamp:
+                st.caption(stamp)
+            if common.empty:
+                st.info("No stock's open crossed on two or more timeframes.")
+            else:
+                common = with_checks(common, "15m", list(TABS))
+                common["_dir"] = [direction(*row) for row in common[[f"On {tf}" for tf in TABS]].itertuples(index=False)]
+                common = common.assign(On=common["On"].map(lambda n: f"{n} of {len(TABS)}")).rename(
+                    columns={f"On {tf}": name for tf, name in TABS.items()})
+                split_by_trend(common, "D", "Daily", lambda part, s: table(
+                    part, ["Stock", "On", *TABS.values(), "Open", "Gap %"], list(TABS.values()),
+                    f"pre-open-{key}-common-{s}"), only_checked, "the first 15m candle (9:15 to 9:30)")
+                st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, the most first; "
+                           "Bullish / Bearish by the Daily SMA 20 vs SMA 50. "
+                           "Big gaps crossing many levels at once can be news-driven: check before trading.")
     with st.expander(f"All {len(df)} stocks"):
         st.dataframe(chart_links(df.drop(columns=[c for c in df.columns if c.startswith(("On", "Levels", "_"))])
                                  .sort_values("Gap %", ascending=False))
