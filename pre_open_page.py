@@ -31,7 +31,13 @@ import pre_open as po
 if Path(po.__file__).stat().st_mtime > getattr(po, "_loaded_at", 0):
     po = importlib.reload(po)
     po._loaded_at = Path(po.__file__).stat().st_mtime
-from chartink_dashboard import OPTIONS_SNAPSHOT
+import chartink_dashboard
+
+# The same for chartink_dashboard.py (the VOLUME PROFILE tab's show_volume_profile).
+if Path(chartink_dashboard.__file__).stat().st_mtime > getattr(chartink_dashboard, "_loaded_at", 0):
+    chartink_dashboard = importlib.reload(chartink_dashboard)
+    chartink_dashboard._loaded_at = Path(chartink_dashboard.__file__).stat().st_mtime
+from chartink_dashboard import OPTIONS_SNAPSHOT, VOLUME_PROFILE_TAB, show_volume_profile
 
 CACHE = os.path.join(po.HERE, ".pre_open_cache.json")
 DAYS_BACK = 7
@@ -294,7 +300,8 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"])
+    tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
+                   + [VOLUME_PROFILE_TAB])
     for tab, (tf, name) in zip(tabs, TABS.items()):
         with tab:
             if stamp:
@@ -323,6 +330,10 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        "Holding now: the last price still is (refresh to update)." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
     with tabs[-1]:
+        # The Chartink Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
+        show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
+                            link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}")
+    with tabs[-2]:
         if stamp:
             st.caption(stamp)
         if common.empty:

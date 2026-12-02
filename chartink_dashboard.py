@@ -692,9 +692,9 @@ def fetch_volume_profile() -> dict:
 # ---------------------------------------------------------------------------
 # Page
 # ---------------------------------------------------------------------------
-def show_table(table: pd.DataFrame, columns: dict | None = None) -> None:
+def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> None:
     """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
-    replaces the default one."""
+    replaces the default one; `link`: symbol -> its chart link, instead of the "Open charts on" choice."""
     site = st.session_state.get("charts") or MY_LAYOUT
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     if site == MY_LAYOUT and not snapshot:
@@ -711,8 +711,10 @@ def show_table(table: pd.DataFrame, columns: dict | None = None) -> None:
         elif pd.api.types.is_float_dtype(table[column]):
             config[column] = st.column_config.NumberColumn(column, format="%.2f")
     config |= columns or {}
-    link = CHART_SITES[site]
-    shown = table.assign(Symbol=table["Symbol"].map(lambda s: link(s, snapshot and snapshot.group(1))))
+    if link is None:
+        site_link = CHART_SITES[site]
+        link = lambda s: site_link(s, snapshot and snapshot.group(1))
+    shown = table.assign(Symbol=table["Symbol"].map(link))
     st.dataframe(shown, column_config=config, hide_index=True, width="stretch",
                  height=min(600, 38 + 35 * len(shown)))
 
@@ -927,8 +929,10 @@ def show_common_triggers(title: str, widgets: list[dict]) -> None:
         show_table(common)
 
 
-def show_volume_profile(widgets: list[dict]) -> None:
-    """VOLUME PROFILE tab: POC, VAH, VAL and the low volume zones of each futures stock, over each period."""
+def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_profile", link=None) -> None:
+    """VOLUME PROFILE tab: POC, VAH, VAL and the low volume zones of each futures stock, over each period.
+    With `symbols` (the Pre open page's tab) only those stocks, without the "Dashboard stocks only" switch;
+    `key`: the widgets' keys; `link`: symbol -> chart link (show_table)."""
     try:
         levels = fetch_volume_profile()
     except (OSError, ValueError) as exc:
@@ -936,10 +940,11 @@ def show_volume_profile(widgets: list[dict]) -> None:
         return
     periods_col, stocks_col = st.columns([3, 1], vertical_alignment="bottom")
     periods = periods_col.multiselect("Periods", VOLUME_PROFILE_PERIODS, default=VOLUME_PROFILE_PERIODS,
-                                      key="volume_profile_periods")
-    on_dashboard = stocks_col.toggle("Dashboard stocks only", key="volume_profile_dashboard")
+                                      key=f"{key}_periods")
     table = pd.DataFrame(levels["stocks"])
-    if on_dashboard:
+    if symbols is not None:
+        table = table[table["Symbol"].isin(set(symbols))]
+    elif stocks_col.toggle("Dashboard stocks only", key=f"{key}_dashboard"):
         table = table[table["Symbol"].isin(chartink_sides(widgets))]
     dates = " · ".join(f"{period}: {pd.Timestamp(first):%d %b %Y} to {pd.Timestamp(last):%d %b %Y}"
                        for period, (first, last) in levels["periods"].items())
@@ -949,9 +954,9 @@ def show_volume_profile(widgets: list[dict]) -> None:
                                     for level in ("POC", "VAH", "VAL", "LV top", "LV bottom")
                                     if level in ("POC", "VAH", "VAL") or f"{period} {level}" in table.columns)]
     if table.empty:
-        st.info("None of the dashboard's stocks has levels.")
+        st.info("None of the dashboard's stocks has levels." if symbols is None else "None of these stocks has levels.")
     else:
-        show_table(table[columns])
+        show_table(table[columns], link=link)
     st.caption("POC: the price with the most volume. VAH and VAL: the top and bottom of the 70% of volume around it. "
                "Low volume zones, outside the value area: from the VAH up to LV top (the period's high) and from the "
                "VAL down to LV bottom (its low). "
