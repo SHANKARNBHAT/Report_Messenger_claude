@@ -1987,5 +1987,42 @@
   "expiry": "2026-12-29",
   "strike": 54000.0,
   "why": "RSI Daily bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796183141915-4926",
+  "symbol": "HDFCAMC",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 300,
+  "entry": 2641.0,
+  "exit": 2589.5,
+  "entry_time": 1796183141915,
+  "exit_time": 1796184000000,
+  "reason": "Stop loss",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 2589.5,
+  "tp": 2720.25,
+  "high": 2641.0,
+  "low": 2589.5,
+  "nifty": -0.75,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796183141915,
+   "price": 2641.0
+  },
+  "agrees": "Yes",
+  "sma_rsi": null,
+  "gross": -15450.0,
+  "charges": 485.36,
+  "net": -15935.36
  }
 ]
