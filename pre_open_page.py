@@ -109,42 +109,50 @@ STOCK_LINK = {"Stock": st.column_config.LinkColumn("Stock", display_text=r"[?&]s
 def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> None:
     # The first-candle check and the "still holding" ones after the Stock; the nearest volume profile levels
     # after the Gap %.
-    cols = cols[:1] + [c for c in frame if c in CHECKS.values() or c.startswith("Held ") or c == "Holding now"] + cols[1:]
+    cols = cols[:1] + [c for c in frame if c in CHECKS.values() or c.startswith("Held ") or c in ("Holding now", "Trend")] + cols[1:]
     vp = [c for c in frame if c.startswith(("▲ ", "▼ "))]
     at = cols.index("Gap %") + 1 if "Gap %" in cols else len(cols)
     cols = cols[:at] + vp + cols[at:]
     st.dataframe(chart_links(frame[cols]).style.map(colour, subset=marked)
-                 .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}", "▲ %": "{:.2f}",
-                          "▼ %": "{:.2f}"}, na_rep=""),
+                 .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Gap %": "{:+.2f}"}
+                         | {c: "{:.2f}" for c in vp if c.endswith(" %")}, na_rep=""),
                  hide_index=True, width="stretch", height=min(600, 40 + 35 * len(frame)), key=key,
                  column_config=STOCK_LINK)
 
 
 # Each tab's volume profile period for the nearest levels: 15m the Weekly, 2H / 4H the Monthly, Daily the 3M.
-VP_PERIODS = {"15m": "Weekly", "2H": "Monthly", "4H": "Monthly", "D": "3M"}
+VP_PERIODS = {"15m": ("Weekly",), "2H": ("Monthly",), "4H": ("Monthly",), "D": ("3M", "1Y")}
 
 
 def with_vp(frame: pd.DataFrame, tf: str, profile: dict) -> pd.DataFrame:
-    """The frame with the nearest POC / VAH / VAL of the tab's VP_PERIODS period above the open ("▲ Monthly":
-    "VAH 1250.00", "▲ %": how far up) and below it ("▼ Monthly", "▼ %"); `profile`: symbol -> its levels."""
-    period = VP_PERIODS[tf]
+    """The frame with, for each of the tab's VP_PERIODS periods, the nearest POC / VAH / VAL above the open
+    ("▲ Monthly": "VAH 1250.00", "▲ Monthly %": how far up) and below it ("▼ Monthly", "▼ Monthly %"); past
+    the VAH (VAL) the period's high (low), the end of its low volume zone; past that "above high" ("below
+    low"). `profile`: symbol -> its levels."""
+    names = {"POC": "POC", "VAH": "VAH", "VAL": "VAL", "LV top": "High", "LV bottom": "Low"}
 
-    def near(stock, op, up):
+    def near(stock, op, up, period):
         row = profile.get(stock) or {}
-        found = [(row[f"{period} {lv}"], lv) for lv in ("POC", "VAH", "VAL")
-                 if row.get(f"{period} {lv}") is not None and (row[f"{period} {lv}"] > op if up else row[f"{period} {lv}"] < op)]
+        if row.get(f"{period} POC") is None:
+            return "", float("nan")  # no levels for the period (too little history)
+        past = lambda lv: row.get(f"{period} {lv}") is not None and (row[f"{period} {lv}"] > op if up
+                                                                      else row[f"{period} {lv}"] < op)
+        # POC / VAH / VAL first; the high (going up) or the low (going down) only when the open is past all three.
+        found = ([(row[f"{period} {lv}"], names[lv]) for lv in ("POC", "VAH", "VAL") if past(lv)]
+                 or [(row[f"{period} {lv}"], names[lv]) for lv in (("LV top",) if up else ("LV bottom",)) if past(lv)])
         if not found:
-            return "", None
+            return ("above high" if up else "below low"), float("nan")
         value, name = min(found) if up else max(found)
         return f"{name} {value:.2f}", round(abs(value / op - 1) * 100, 2)
 
     if not profile:
         return frame
     frame = frame.copy()
-    for mark, up in (("▲", True), ("▼", False)):
-        found = [near(s, o, up) for s, o in zip(frame["Stock"], frame["Open"])]
-        frame[f"{mark} {period}"] = [f for f, _ in found]
-        frame[f"{mark} %"] = [d for _, d in found]
+    for period in VP_PERIODS[tf]:
+        for mark, up in (("▲", True), ("▼", False)):
+            found = [near(s, o, up, period) for s, o in zip(frame["Stock"], frame["Open"])]
+            frame[f"{mark} {period}"] = [f for f, _ in found]
+            frame[f"{mark} {period} %"] = [d for _, d in found]
     return frame
 
 
@@ -264,18 +272,32 @@ def with_checks(frame: pd.DataFrame, tf: str, level_tfs: list[str]) -> pd.DataFr
     return frame
 
 
+def direction(*crossed: str) -> str:
+    """"up" if the open's crosses ("SMA ▲5 ▲14 · RSI ▲60") are mostly up, "down" if mostly down, else "mixed"."""
+    text = " ".join(crossed)
+    up, down = text.count("▲"), text.count("▼")
+    return "up" if up > down else "down" if down > up else "mixed"
+
+
+WANTED = {"Bullish": "up", "Bearish": "down"}  # the trend and the cross that agree with it
+
+
 def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw, only_checked: bool = False,
                    candle: str = "") -> None:
     """The stocks under a Bullish and a Bearish heading by the `tf` SMA 20 vs SMA 50 (at the open), each
     drawn with draw(part, suffix), Bullish with its "Open = Low" check, Bearish "Open = High" (only the ✅
-    ones with `only_checked`); `candle` names the checked candle. Results saved before the trend was kept
-    show in one table."""
+    ones with `only_checked`); `candle` names the checked candle. With a "_dir" column (direction()) only the
+    stocks whose open crossed the trend's way: the others (a cross down in an uptrend, as TITAN on 1 Dec 2026)
+    go under "Against the trend". Results saved before the trend was kept show in one table."""
     column = f"Trend {tf}"
     if column not in frame or not frame[column].isin([t for t, _, _ in TRENDS]).any():
         draw(frame.drop(columns=list(CHECKS.values()), errors="ignore"), "all")
         return
+    agrees = (frame["_dir"] == frame[column].map(WANTED)) if "_dir" in frame else frame[column].isin(WANTED)
     for value, label, note in TRENDS:
-        part = frame[frame[column] == value]
+        part = frame[(frame[column] == value) & agrees]
+        if "_dir" in frame:
+            note += f", open crossed {WANTED[value]}"
         check = CHECKS[value]
         if check in part:
             # Bullish: open = low first (Bearish: open = high), the rest after in their order; only those
@@ -294,6 +316,13 @@ def split_by_trend(frame: pd.DataFrame, tf: str, name: str, draw, only_checked: 
             st.info("None.")
         else:
             draw(part, value.lower())
+    against = frame[frame[column].isin(WANTED) & ~agrees]
+    if not against.empty:
+        st.markdown(f"**↔️ Against the trend** · {len(against)} stock(s) · the open crossed against the {name} trend "
+                    "(a pullback, or the start of a turn) or both ways")
+        against = against.assign(Trend=[f"{'Up' if t == 'Bullish' else 'Down'} trend, crossed {d}"
+                                        for t, d in zip(against[column], against["_dir"])])
+        draw(against.drop(columns=list(CHECKS.values()), errors="ignore"), "against")
     rest = frame[~frame[column].isin([t for t, _, _ in TRENDS])]
     if not rest.empty:
         st.markdown(f"**No trend** · {len(rest)} stock(s) · " + ("SMAs 20 / 50 / 200 not in order, or not enough "
@@ -351,6 +380,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             hits["r"] = hits[f"On {tf}"].str.contains("RSI").astype(int)
             hits["n"] = hits[f"SMA cross {tf}"].str.count(r"[▲▼]")
             hits = with_vp(with_checks(hits, tf, [tf]), tf, profile)
+            hits["_dir"] = hits[f"On {tf}"].map(direction)
             hits = hits.sort_values(["r", "n", "Gap %"], ascending=False).rename(
                 columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
                         {f"{tf} SMA{n}": f"SMA{n}" for n in po.smas(tf)})
@@ -365,7 +395,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        f"candle (9:15 to {FRAMES[tf][0]}) opened at its low / high, and closed past every level the "
                        "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
                        "Holding now: the last price still is (refresh to update). "
-                       f"▲ / ▼ {VP_PERIODS[tf]}: the nearest {VP_PERIODS[tf]} volume profile POC, VAH or VAL above / "
+                       f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
                        "below the open, and how far in %." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
     with tabs[-1]:
@@ -379,6 +409,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             st.info("No stock's open crossed on two or more timeframes.")
         else:
             common = with_checks(common, "15m", list(TABS))
+            common["_dir"] = [direction(*row) for row in common[[f"On {tf}" for tf in TABS]].itertuples(index=False)]
             common = common.assign(On=common["On"].map(lambda n: f"{n} of {len(TABS)}")).rename(
                 columns={f"On {tf}": name for tf, name in TABS.items()})
             split_by_trend(common, "D", "Daily", lambda part, s: table(

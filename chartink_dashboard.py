@@ -931,13 +931,18 @@ def show_common_triggers(title: str, widgets: list[dict]) -> None:
 
 def nearest_levels(table: pd.DataFrame, periods: list[str]) -> pd.DataFrame:
     """The table with, after Close, the nearest POC / VAH / VAL of `periods` above the close ("▲ Nearest":
-    "Monthly VAH 1250.00", "▲ %": how far up) and below it ("▼ Nearest", "▼ %", how far down)."""
-    names = [f"{p} {lv}" for p in periods for lv in ("POC", "VAH", "VAL") if f"{p} {lv}" in table.columns]
+    "Monthly VAH 1250.00", "▲ %": how far up) and below it ("▼ Nearest", "▼ %", how far down); past every
+    value area the periods' high (low), the end of the low volume zone; past that "above high"."""
+    labels = {"POC": "POC", "VAH": "VAH", "VAL": "VAL", "LV top": "High", "LV bottom": "Low"}
+    names = {f"{p} {lv}": f"{p} {label}" for p in periods for lv, label in labels.items() if f"{p} {lv}" in table.columns}
 
     def near(row, up):
-        found = [(row[n], n) for n in names if pd.notna(row[n]) and (row[n] > row["Close"] if up else row[n] < row["Close"])]
+        past = lambda v: pd.notna(v) and (v > row["Close"] if up else v < row["Close"])
+        # The value area levels first; the highs / lows only when the close is past all of them.
+        found = ([(row[n], label) for n, label in names.items() if not label.endswith(("High", "Low")) and past(row[n])]
+                 or [(row[n], label) for n, label in names.items() if past(row[n])])
         if not found:
-            return "", None
+            return ("above high" if up else "below low"), float("nan")
         value, name = min(found) if up else max(found)
         return f"{name} {value:.2f}", round(abs(value / row["Close"] - 1) * 100, 2)
 
