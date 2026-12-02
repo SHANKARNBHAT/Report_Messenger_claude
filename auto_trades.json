@@ -286,7 +286,7 @@
    "passed": false,
    "high": 182.9,
    "low": 150.0,
-   "ltp": 161.0,
+   "ltp": 168.4,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796187000
+   "checked": 1796187300
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 106.25,
+   "ltp": 106.4,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796187000
+   "checked": 1796187300
   },
   {
    "id": "1796184000000-4937",
@@ -374,7 +374,7 @@
    "passed": false,
    "high": 236.25,
    "low": 184.7,
-   "ltp": 218.95,
+   "ltp": 223.3,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -413,7 +413,7 @@
    "passed": false,
    "high": 1209.0,
    "low": 1029.9,
-   "ltp": 1170.0,
+   "ltp": 1169.15,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -452,7 +452,7 @@
    "passed": false,
    "high": 176.0,
    "low": 161.5,
-   "ltp": 174.5,
+   "ltp": 164.6,
    "nifty": -1.01,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -496,8 +496,8 @@
    "status": "open",
    "passed": false,
    "high": 139.45,
-   "low": 131.4,
-   "ltp": 131.4,
+   "low": 130.95,
+   "ltp": 132.1,
    "nifty": -1.03,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -524,6 +524,8 @@
  ],
  "seq": 4941,
  "log": [
+  "02 Dec 10:25  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 10:25  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:20  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 10:20  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
@@ -821,12 +823,10 @@
   "01 Dec 09:20  RADICO 29DEC 4750 CE: OPT RSI X BUY 150 at 173.65 (09:15, Daily RSI 60 cross bullish at the candle's close (RSI 65.3, SMA RSI 59.6) \u2192 CE), SL 168.95",
   "01 Dec 09:20  KEI 29DEC 3800 PE: OPT RSI X BUY 175 at 150.0 (09:15, Daily RSI 40 cross bearish at the candle's open (RSI 39.6, SMA RSI 38.9) \u2192 PE), SL 147.75",
   "01 Dec 09:20  ALKEM 29DEC 5250 CE: OPT RSI X BUY 125 at 142.45 (09:15, Daily SMA 14 cross bullish at the candle's close (RSI 56.7, SMA RSI 51.0) \u2192 CE), SL 101.8",
-  "01 Dec 09:20  SOLARINDS 29DEC 20000 CE: Stop loss at 820.0 (OPT RSI X)",
-  "01 Dec 09:20  SOLARINDS 29DEC 20000 CE: OPT RSI X BUY 50 at 850.5 (09:15, Daily RSI 60 cross bullish at the candle's close (RSI 61.0, SMA RSI 46.5) \u2192 CE), SL 820.0",
-  "01 Dec 09:20  TVSMOTOR 29DEC 4550 CE: TSL after target at 151.1 (OPT RSI X)"
+  "01 Dec 09:20  SOLARINDS 29DEC 20000 CE: Stop loss at 820.0 (OPT RSI X)"
  ],
- "page_run": 1796187044467,
- "updated": 1796187044467,
+ "page_run": 1796187339371,
+ "updated": 1796187339371,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -847,10 +847,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796187044,
-  "NIFTY PE": 1796187044,
-  "BANKNIFTY CE": 1796187044,
-  "BANKNIFTY PE": 1796187044
+  "NIFTY CE": 1796187339,
+  "NIFTY PE": 1796187339,
+  "BANKNIFTY CE": 1796187339,
+  "BANKNIFTY PE": 1796187339
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1133,7 +1133,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796187044,
+    "checked": 1796187339,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1167,7 +1167,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796187044,
+    "checked": 1796187339,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1189,7 +1189,7 @@
      "2H"
     ],
     "since": 1796186147.551,
-    "checked": 1796187044,
+    "checked": 1796187339,
     "status": "watching"
    },
    "JUBLFOOD|PE": {
