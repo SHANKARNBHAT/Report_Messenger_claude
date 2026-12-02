@@ -68,7 +68,7 @@
    "status": "open",
    "passed": false,
    "high": 575.25,
-   "low": 556.4,
+   "low": 555.5,
    "nifty": 0.08,
    "source": "Auto 2H",
    "timeframes": [
@@ -112,7 +112,7 @@
    "status": "open",
    "passed": false,
    "high": 575.25,
-   "low": 557.15,
+   "low": 556.5,
    "nifty": 0.37,
    "source": "Auto 4H",
    "timeframes": [
@@ -284,9 +284,9 @@
    "time": 1796183100000,
    "status": "open",
    "passed": false,
-   "high": 192.95,
+   "high": 195.35,
    "low": 150.0,
-   "ltp": 192.95,
+   "ltp": 189.3,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796188500
+   "checked": 1796188800
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 107.75,
+   "ltp": 105.05,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796188500
+   "checked": 1796188800
   },
   {
    "id": "1796184000000-4937",
@@ -372,9 +372,9 @@
    "time": 1796184000000,
    "status": "open",
    "passed": false,
-   "high": 236.85,
+   "high": 257.85,
    "low": 184.7,
-   "ltp": 233.1,
+   "ltp": 254.15,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -411,9 +411,9 @@
    "time": 1796184000000,
    "status": "open",
    "passed": false,
-   "high": 1209.0,
+   "high": 1217.5,
    "low": 1029.9,
-   "ltp": 1167.9,
+   "ltp": 1206.5,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -450,9 +450,9 @@
    "time": 1796186700000,
    "status": "open",
    "passed": false,
-   "high": 151.2,
+   "high": 154.55,
    "low": 130.95,
-   "ltp": 150.05,
+   "ltp": 152.6,
    "nifty": -1.03,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -479,6 +479,8 @@
  ],
  "seq": 4941,
  "log": [
+  "02 Dec 10:50  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 10:50  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:45  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 10:45  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:45  HA CE/PE alert (15m/30m candles ending 10:45, 40 of 40 checked): DIVISLAB 29DEC 12300 CE 15m, ABB 29DEC 7300 PE 30m, CUMMINSIND 29DEC 4250 PE 30m, RADICO 29DEC 4600 CE 15m, TORNTPHARM 29DEC 5050 PE 30m",
@@ -776,12 +778,10 @@
   "01 Dec 09:30  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 09:30  OPT RSI: 0 entered, 1 triggers still watched",
   "01 Dec 09:30  HA CE/PE alert (15m candles ending 09:30, 39 of 39 checked): FORCEMOT 29DEC 21750 CE 15m, SOLARINDS 29DEC 20250 PE 15m, DIXON 29DEC 13250 CE 15m, OFSS 29DEC 9750 CE 15m, LTM 29DEC 4400 PE 15m",
-  "01 Dec 09:30  PHOENIXLTD: TSL after target at 2373.0 (Hold \u00b7 trail)",
-  "01 Dec 09:30  LAURUSLABS: TSL after target at 2536.8 (Hold \u00b7 trail)",
-  "01 Dec 09:30  AMBER 29DEC 6800 CE: no Dhan bars (Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)"
+  "01 Dec 09:30  PHOENIXLTD: TSL after target at 2373.0 (Hold \u00b7 trail)"
  ],
- "page_run": 1796188536434,
- "updated": 1796188536434,
+ "page_run": 1796188845006,
+ "updated": 1796188845006,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -802,10 +802,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796188536,
-  "NIFTY PE": 1796188536,
-  "BANKNIFTY CE": 1796188536,
-  "BANKNIFTY PE": 1796188536
+  "NIFTY CE": 1796188845,
+  "NIFTY PE": 1796188845,
+  "BANKNIFTY CE": 1796188845,
+  "BANKNIFTY PE": 1796188845
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1088,7 +1088,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796188536,
+    "checked": 1796188845,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1122,7 +1122,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796188536,
+    "checked": 1796188845,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1145,7 +1145,7 @@
      "4H"
     ],
     "since": 1796186147.551,
-    "checked": 1796188536,
+    "checked": 1796188845,
     "status": "watching"
    },
    "JUBLFOOD|PE": {
@@ -1169,6 +1169,28 @@
     "since": 1796187937.452,
     "checked": 0,
     "status": "ATR 1 \u2264 100"
+   },
+   "JIOFIN|PE": {
+    "symbol": "JIOFIN",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796188845.006,
+    "checked": 0,
+    "status": "ATR 5 \u2264 100"
+   },
+   "NBCC|PE": {
+    "symbol": "NBCC",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796188845.006,
+    "checked": 0,
+    "status": "ATR 2 \u2264 100"
    }
   }
  },
