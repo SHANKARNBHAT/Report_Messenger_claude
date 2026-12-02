@@ -124,6 +124,56 @@ def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> 
 VP_PERIODS = {"15m": ("Weekly",), "2H": ("Monthly",), "4H": ("Monthly",), "D": ("3M", "1Y")}
 
 
+VP_NAMES = {"POC": "POC", "VAH": "VAH", "VAL": "VAL", "LV top": "High", "LV bottom": "Low"}
+
+
+def nearest_level(row: dict, period: str, price: float, up: bool) -> tuple[str, float] | None:
+    """(name, value) of the `period`'s nearest POC / VAH / VAL above `price` (below it if not `up`); past
+    all three the period's high (low), the end of its low volume zone; ("above high" / "below low", nan) past
+    that too; None without levels for the period."""
+    if row.get(f"{period} POC") is None or pd.isna(row.get(f"{period} POC")):
+        return None
+
+    def past(lv):
+        value = row.get(f"{period} {lv}")
+        return value is not None and not pd.isna(value) and (value > price if up else value < price)
+    found = ([(row[f"{period} {lv}"], VP_NAMES[lv]) for lv in ("POC", "VAH", "VAL") if past(lv)]
+             or [(row[f"{period} {lv}"], VP_NAMES[lv]) for lv in (("LV top",) if up else ("LV bottom",)) if past(lv)])
+    if not found:
+        return ("above high" if up else "below low"), float("nan")
+    value, name = min(found) if up else max(found)
+    return name, value
+
+
+TARGETS_TAB = "TARGETS"
+TARGET_PERIODS = {"Weekly": "Weekly", "Monthly": "Monthly", "3M": "Quarterly", "1Y": "Yearly"}
+
+
+def show_targets(df: pd.DataFrame, profile: dict, key: str = "saved") -> None:
+    """TARGETS tab: per stock, the upper and lower target (UT / LT) of each period: its nearest volume profile
+    level above and below the open (nearest_level)."""
+    rows = []
+    for stock, op in zip(df["Stock"], df["Open"]):
+        row = {"Stock": stock, "Open": op}
+        for period, label in TARGET_PERIODS.items():
+            for side, up in (("UT", True), ("LT", False)):
+                got = nearest_level(profile.get(stock) or {}, period, op, up)
+                row[f"{label} {side}"] = got[1] if got else float("nan")
+        rows.append(row)
+    table = pd.DataFrame(rows).sort_values("Stock")
+    st.dataframe(chart_links(table).style.format(precision=2, na_rep=""), hide_index=True, width="stretch",
+                 height=min(700, 40 + 35 * len(table)), key=f"pre-open-targets-{key}",
+                 column_config=STOCK_LINK | {c: st.column_config.NumberColumn(
+                     c, help=f"{'Upper' if c.endswith('UT') else 'Lower'} target: the nearest {c.split()[0]} POC, "
+                             f"VAH or VAL {'above' if c.endswith('UT') else 'below'} the open (past them the "
+                             f"{c.split()[0].lower()} {'high' if c.endswith('UT') else 'low'})")
+                     for c in table.columns[2:]})
+    st.caption("UT / LT: the nearest volume profile POC, VAH or VAL above / below the open; past all three the "
+               "period's high / low (the end of its low volume zone); blank when the open is past that too, or "
+               "the period has too little history. Weekly and Monthly: the last finished week and month; Quarterly "
+               "(3M) and Yearly (1Y): rolling, up to the last close. The levels as on the VOLUME PROFILE tab.")
+
+
 def with_vp(frame: pd.DataFrame, tf: str, profile: dict) -> pd.DataFrame:
     """The frame with, for each of the tab's VP_PERIODS periods, the nearest POC / VAH / VAL above the open
     ("▲ Monthly": "VAH 1250.00", "▲ Monthly %": how far up) and below it ("▼ Monthly", "▼ Monthly %"); past
@@ -132,17 +182,12 @@ def with_vp(frame: pd.DataFrame, tf: str, profile: dict) -> pd.DataFrame:
     names = {"POC": "POC", "VAH": "VAH", "VAL": "VAL", "LV top": "High", "LV bottom": "Low"}
 
     def near(stock, op, up, period):
-        row = profile.get(stock) or {}
-        if row.get(f"{period} POC") is None:
+        got = nearest_level(profile.get(stock) or {}, period, op, up)
+        if got is None:
             return "", float("nan")  # no levels for the period (too little history)
-        past = lambda lv: row.get(f"{period} {lv}") is not None and (row[f"{period} {lv}"] > op if up
-                                                                      else row[f"{period} {lv}"] < op)
-        # POC / VAH / VAL first; the high (going up) or the low (going down) only when the open is past all three.
-        found = ([(row[f"{period} {lv}"], names[lv]) for lv in ("POC", "VAH", "VAL") if past(lv)]
-                 or [(row[f"{period} {lv}"], names[lv]) for lv in (("LV top",) if up else ("LV bottom",)) if past(lv)])
-        if not found:
-            return ("above high" if up else "below low"), float("nan")
-        value, name = min(found) if up else max(found)
+        name, value = got
+        if pd.isna(value):
+            return name, float("nan")
         return f"{name} {value:.2f}", round(abs(value / op - 1) * 100, 2)
 
     if not profile:
@@ -367,7 +412,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
     tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
-                   + [VOLUME_PROFILE_TAB])
+                   + [VOLUME_PROFILE_TAB, TARGETS_TAB])
     for tab, (tf, name) in zip(tabs, TABS.items()):
         with tab:
             if stamp:
@@ -399,10 +444,15 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        "below the open, and how far in %." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
                        "Chartink's candles." if tf == "D" else ""))
     with tabs[-1]:
+        if profile:
+            show_targets(df, profile, key)
+        else:
+            st.info("Could not load the volume profile levels.")
+    with tabs[-2]:
         # The Chartink Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
         show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
                             link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
-    with tabs[-2]:
+    with tabs[-3]:
         if stamp:
             st.caption(stamp)
         if common.empty:
