@@ -244,7 +244,7 @@
    "status": "open",
    "passed": false,
    "high": 612.25,
-   "low": 607,
+   "low": 606.85,
    "nifty": -0.75,
    "source": "Auto Daily",
    "timeframes": [
@@ -286,7 +286,7 @@
    "passed": false,
    "high": 182.9,
    "low": 150.0,
-   "ltp": 177.4,
+   "ltp": 176.7,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796185200
+   "checked": 1796185500
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 108.45,
+   "ltp": 110.1,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796185200
+   "checked": 1796185500
   },
   {
    "id": "1796184000000-4937",
@@ -372,9 +372,9 @@
    "time": 1796184000000,
    "status": "open",
    "passed": false,
-   "high": 208.6,
+   "high": 210.95,
    "low": 184.7,
-   "ltp": 201.05,
+   "ltp": 210.0,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -413,7 +413,7 @@
    "passed": false,
    "high": 1102.85,
    "low": 1029.9,
-   "ltp": 1067.0,
+   "ltp": 1084.0,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -434,6 +434,8 @@
  ],
  "seq": 4939,
  "log": [
+  "02 Dec 09:55  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 09:55  OPT RSI: 0 entered, 4 triggers still watched",
   "02 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 09:50  OPT RSI: 0 entered, 4 triggers still watched",
   "02 Dec 09:45  OPT RSI X: 0 new triggers, 0 entered",
@@ -731,12 +733,10 @@
   "30 Nov 20:07  WAAREEENER: Stop loss at 2432.2 (Hold \u00b7 trail)",
   "30 Nov 15:55  GLENMARK: TSL after target at 2779.0 (Hold \u00b7 trail)",
   "30 Nov 15:30  LICHSGFIN: 2H close past SMA 8 at 597.95 (Hold \u00b7 2H SMA 8 exit)",
-  "30 Nov 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 40 of 40 checked): NIFTY 01DEC 25950 CE 3H, FORCEMOT 29DEC 21250 PE 15m, SOLARINDS 29DEC 20000 PE 15m, DIVISLAB 29DEC 11800 CE 3H, PERSISTENT 29DEC 6300 CE 1H, CUMMINSIND 29DEC 4200 PE 15m, GVT&D 29DEC 4300 PE 1H, LTM 29DEC 4400 CE 3H, LTM 29DEC 4400 PE 15m, SIEMENS 29DEC 3650 PE 15m, TATAELXSI 29DEC 3900 CE 3H",
-  "30 Nov 15:15  CUMMINSIND 29DEC 4250 CE: 3:15 PM square-off at 136.9 (OPT RSI X)",
-  "30 Nov 15:15  M&M 29DEC 3500 CE: 3:15 PM square-off at 104.0 (OPT RSI X)"
+  "30 Nov 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 40 of 40 checked): NIFTY 01DEC 25950 CE 3H, FORCEMOT 29DEC 21250 PE 15m, SOLARINDS 29DEC 20000 PE 15m, DIVISLAB 29DEC 11800 CE 3H, PERSISTENT 29DEC 6300 CE 1H, CUMMINSIND 29DEC 4200 PE 15m, GVT&D 29DEC 4300 PE 1H, LTM 29DEC 4400 CE 3H, LTM 29DEC 4400 PE 15m, SIEMENS 29DEC 3650 PE 15m, TATAELXSI 29DEC 3900 CE 3H"
  ],
- "page_run": 1796185251104,
- "updated": 1796185251104,
+ "page_run": 1796185531771,
+ "updated": 1796185531771,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -757,10 +757,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796185251,
-  "NIFTY PE": 1796185251,
-  "BANKNIFTY CE": 1796185251,
-  "BANKNIFTY PE": 1796185251
+  "NIFTY CE": 1796185531,
+  "NIFTY PE": 1796185531,
+  "BANKNIFTY CE": 1796185531,
+  "BANKNIFTY PE": 1796185531
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -922,7 +922,7 @@
      "4H"
     ],
     "since": 1796183141.915,
-    "checked": 1796185251,
+    "checked": 1796185531,
     "status": "watching"
    },
    "SAIL|PE": {
@@ -1032,7 +1032,7 @@
      "Daily"
     ],
     "since": 1796183141.915,
-    "checked": 1796185251,
+    "checked": 1796185531,
     "status": "watching"
    },
    "NIFTY|CE": {
@@ -1043,7 +1043,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796185251,
+    "checked": 1796185531,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1076,8 +1076,19 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796185251,
+    "checked": 1796185531,
     "status": "watching"
+   },
+   "BPCL|PE": {
+    "symbol": "BPCL",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796185531.771,
+    "checked": 0,
+    "status": "ATR 7 \u2264 100"
    }
   }
  },
