@@ -68,7 +68,7 @@
    "status": "open",
    "passed": false,
    "high": 575.25,
-   "low": 555.05,
+   "low": 555.0,
    "nifty": 0.08,
    "source": "Auto 2H",
    "timeframes": [
@@ -112,7 +112,7 @@
    "status": "open",
    "passed": false,
    "high": 575.25,
-   "low": 555.05,
+   "low": 555.0,
    "nifty": 0.37,
    "source": "Auto 4H",
    "timeframes": [
@@ -284,9 +284,9 @@
    "time": 1796183100000,
    "status": "open",
    "passed": false,
-   "high": 208.0,
+   "high": 209.4,
    "low": 150.0,
-   "ltp": 208.0,
+   "ltp": 206.65,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796190300
+   "checked": 1796190600
   },
   {
    "id": "1796183100000-4932",
@@ -324,13 +324,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI X",
-   "stop": 52.0,
+   "stop": 57.6,
    "time": 1796183100000,
    "status": "open",
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 107.0,
+   "ltp": 105.5,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,46 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796190000
-  },
-  {
-   "id": "1796184000000-4937",
-   "symbol": "NIFTY 08DEC 25650 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 65,
-   "entry": 205.3,
-   "sl": 69.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 220.0,
-   "time": 1796184000000,
-   "status": "open",
-   "passed": false,
-   "high": 264.55,
-   "low": 184.7,
-   "ltp": 226.5,
-   "nifty": -0.91,
-   "source": "Auto OPT ATM HA 15m",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "NIFTY PE",
-   "underlying": "NIFTY",
-   "security_id": 42749,
-   "expiry": "2026-12-08",
-   "strike": 25650.0
+   "checked": 1796190600
   },
   {
    "id": "1796186700000-4941",
@@ -413,7 +374,7 @@
    "passed": false,
    "high": 157.25,
    "low": 130.95,
-   "ltp": 151.0,
+   "ltp": 152.85,
    "nifty": -1.03,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -456,9 +417,9 @@
    "time": 1796190300000,
    "status": "open",
    "passed": false,
-   "high": 225.0,
-   "low": 225.0,
-   "ltp": 225.0,
+   "high": 231.75,
+   "low": 221.65,
+   "ltp": 231.1,
    "nifty": -1.13,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -501,9 +462,9 @@
    "time": 1796190300000,
    "status": "open",
    "passed": false,
-   "high": 220.0,
-   "low": 220.0,
-   "ltp": 220.0,
+   "high": 221.35,
+   "low": 218.4,
+   "ltp": 219.7,
    "nifty": -1.13,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -524,11 +485,59 @@
    "strike": 6200.0,
    "spot": 6178.5,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 50.4, SMA RSI 57.3) \u2192 PE",
-   "checked": 1796190300
+   "checked": 1796190600
+  },
+  {
+   "id": "1796190300000-4944",
+   "symbol": "POLYCAB 29DEC 7500 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 224.0,
+   "sl": 187.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 187.0,
+   "time": 1796190300000,
+   "status": "open",
+   "passed": false,
+   "high": 230.0,
+   "low": 222.2,
+   "ltp": 229.0,
+   "nifty": -1.16,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H SMA 14 cross bearish at the candle's open (RSI 46.8, SMA RSI 47.2) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 47.16,
+   "first_seen": null,
+   "leg": "POLYCAB|PE",
+   "underlying": "POLYCAB",
+   "instrument": "OPTSTK",
+   "security_id": 128933,
+   "expiry": "2026-12-29",
+   "strike": 7500.0,
+   "spot": 7480.0,
+   "why": "2H SMA 14 cross bearish at the candle's open (RSI 46.8, SMA RSI 47.2) \u2192 PE",
+   "checked": 1796190600
   }
  ],
- "seq": 4943,
+ "seq": 4944,
  "log": [
+  "02 Dec 11:20  OPT RSI X: 1 new triggers, 1 entered",
+  "02 Dec 11:20  POLYCAB 29DEC 7500 PE: OPT RSI X BUY 125 at 224.0 (11:15, 2H SMA 14 cross bearish at the candle's open (RSI 46.8, SMA RSI 47.2) \u2192 PE), SL 187.0",
+  "02 Dec 11:20  OPT RSI: 0 entered, 2 triggers still watched",
+  "02 Dec 11:20  NIFTY 08DEC 25650 PE: Trailing SL at 220.0 (OPT ATM HA)",
   "02 Dec 11:15  OPT RSI X: 2 new triggers, 1 entered",
   "02 Dec 11:15  PERSISTENT 29DEC 6200 PE: OPT RSI X BUY 125 at 220.0 (11:15, 2H SMA 14 cross bearish at the candle's close (RSI 50.4, SMA RSI 57.3) \u2192 PE), SL 172.0",
   "02 Dec 11:15  OPT RSI: 1 entered, 2 triggers still watched",
@@ -824,14 +833,10 @@
   "01 Dec 10:06  OPT RSI: 0 entered, 1 triggers still watched",
   "01 Dec 10:05  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 10:05  OPT RSI: 0 entered, 1 triggers still watched",
-  "01 Dec 10:05  LTM 29DEC 4400 CE: Trailing SL at 165.5 (OPT RSI)",
-  "01 Dec 10:00  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 10:00  OPT RSI: 1 entered, 1 triggers still watched",
-  "01 Dec 10:00  DIXON 29DEC 13500 CE: OPT RSI BUY 50 at 512.25 (10:00, RSI 2H bullish \u2192 CE 15m Higher high), SL 391.65",
-  "01 Dec 10:00  HA CE/PE alert (15m candles ending 10:00, 39 of 39 checked): KEI 29DEC 3700 PE 15m, KAYNES 29DEC 2750 PE 15m, ENRIN 29DEC 3300 PE 15m"
+  "01 Dec 10:05  LTM 29DEC 4400 CE: Trailing SL at 165.5 (OPT RSI)"
  ],
- "page_run": 1796190342369,
- "updated": 1796190342369,
+ "page_run": 1796190637171,
+ "updated": 1796190637171,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -852,10 +857,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796190342,
-  "NIFTY PE": 1796190342,
-  "BANKNIFTY CE": 1796190342,
-  "BANKNIFTY PE": 1796190342
+  "NIFTY CE": 1796190637,
+  "NIFTY PE": 1796190637,
+  "BANKNIFTY CE": 1796190637,
+  "BANKNIFTY PE": 1796190637
  },
  "alerted": {
   "dhan": "2026-12-02"
@@ -1172,7 +1177,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796190342,
+    "checked": 1796190637,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1195,7 +1200,7 @@
      "4H"
     ],
     "since": 1796186147.551,
-    "checked": 1796190342,
+    "checked": 1796190637,
     "status": "watching"
    },
    "JUBLFOOD|PE": {
@@ -1540,6 +1545,18 @@
     "rsi": 44.32,
     "sma_rsi": 48.98,
     "status": "gap down: skipped"
+   },
+   {
+    "symbol": "POLYCAB",
+    "leg": "PE",
+    "frame": "2H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1796190300,
+    "rsi": 46.79,
+    "sma_rsi": 47.16,
+    "status": "entered"
    }
   ],
   "done": {
@@ -1639,7 +1656,8 @@
    "TVSMOTOR|PE|4H|1796183100": "2026-12-02",
    "DIXON|CE|4H|1796183100": "2026-12-02",
    "PERSISTENT|PE|2H|1796190300": "2026-12-02",
-   "ALKEM|PE|2H|1796190300": "2026-12-02"
+   "ALKEM|PE|2H|1796190300": "2026-12-02",
+   "POLYCAB|PE|2H|1796190300": "2026-12-02"
   }
  },
  "opt_ha_alert": {

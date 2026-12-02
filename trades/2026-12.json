@@ -2102,5 +2102,42 @@
   "underlying": "BANKNIFTY",
   "expiry": "2026-12-29",
   "strike": 63600.0
+ },
+ {
+  "id": "1796184000000-4937",
+  "symbol": "NIFTY 08DEC 25650 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 205.3,
+  "exit": 220.0,
+  "entry_time": 1796184000000,
+  "exit_time": 1796190600000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 69.5,
+  "tp": null,
+  "high": 264.55,
+  "low": 184.7,
+  "nifty": -0.91,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 955.5,
+  "charges": 80.51,
+  "net": 874.99,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-08",
+  "strike": 25650.0
  }
 ]
