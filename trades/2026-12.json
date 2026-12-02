@@ -2065,5 +2065,42 @@
   "expiry": "2026-12-29",
   "strike": 4300.0,
   "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796184000000-4938",
+  "symbol": "BANKNIFTY 29DEC 63600 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1089.8,
+  "exit": 1132.3,
+  "entry_time": 1796184000000,
+  "exit_time": 1796189460000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 723.6,
+  "tp": null,
+  "high": 1221.5,
+  "low": 1029.9,
+  "nifty": -0.91,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1275.0,
+  "charges": 126.77,
+  "net": 1148.23,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63600.0
  }
 ]
