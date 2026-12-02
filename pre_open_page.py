@@ -153,6 +153,8 @@ TARGET_PERIODS = {"Weekly": "Weekly", "Monthly": "Monthly", "3M": "Quarterly", "
 CHART_TFS = {"15m": (15, 20, None, 125), "2H": (60, 90, 120, 120), "4H": (60, 90, 240, 100), "D": ("D", 500, None, 200)}
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
+# The levels every chart opens with (the Levels box can add 6M or take any off).
+CHART_LEVELS = ["Weekly", "Monthly", "3M", "1Y"]
 LEVEL_DASH = {"POC": "solid", "VAH": "dash", "VAL": "dash", "LV top": "dot", "LV bottom": "dot"}
 
 
@@ -181,7 +183,7 @@ def chart_bars(sid: int, tf: str) -> list[tuple]:
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
                start_tf: str = "15m", levels: list[str] | None = None) -> None:
     """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
-    chosen periods (each tab's by default: VP_PERIODS) and the open. With `stock` given (a row tapped in a
+    chosen periods (Weekly, Monthly, 3M and 1Y by default: CHART_LEVELS) and the open. With `stock` given (a row tapped in a
     table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on."""
     import plotly.graph_objects as go
 
@@ -192,8 +194,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         c2, c3 = st.columns([2, 3])
     tf = c2.segmented_control("Timeframe", list(CHART_TFS), default=start_tf, key=f"pre-open-chart-tf-{key}",
                               format_func=lambda t: TABS[t]) or start_tf
-    periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or VP_PERIODS[tf]),
-                             key=f"pre-open-chart-levels-{key}-{tf}")
+    periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
+                             key=f"pre-open-chart-levels-{key}")
     sid = po.stock_ids().get(stock)
     try:
         bars = chart_bars(sid, tf) if sid else []
@@ -358,11 +360,10 @@ def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
                           selection_mode="single-row")
     if picked.selection.rows:
         stock = table.loc[picked.selection.rows[0], "Stock"]
-        crossed = [p for p in periods if table.loc[picked.selection.rows[0], TARGET_PERIODS[p]]]
         show_chart(list(table["Stock"]), profile, dict(zip(df["Stock"], df["Open"])), f"crosses-{key}",
-                   stock=stock, start_tf="2H", levels=crossed)
+                   stock=stock, start_tf="2H")
     else:
-        st.caption("Tap a row (the box at its left) to see the stock's chart here, with the levels it crossed.")
+        st.caption("Tap a row (the box at its left) to see the stock's chart here.")
     st.caption("▲POC = crossed above the period's POC, ▼ = below; High / Low: the period's high and low (the ends of "
                "its low volume zones). At the open: from the previous close to the open; Open → now and Prev close "
                "→ now: to the last price (today only, refresh to update). Weekly and Monthly: the last finished week "
