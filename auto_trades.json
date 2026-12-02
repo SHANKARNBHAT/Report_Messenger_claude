@@ -236,13 +236,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI X",
-   "stop": 128.15,
+   "stop": 153.6,
    "time": 1796183100000,
    "status": "open",
    "passed": false,
    "high": 216.3,
    "low": 150.0,
-   "ltp": 201.0,
+   "ltp": 198.0,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -263,7 +263,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796197200
+   "checked": 1796197500
   },
   {
    "id": "1796183100000-4932",
@@ -280,13 +280,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI X",
-   "stop": 57.6,
+   "stop": 72.5,
    "time": 1796183100000,
    "status": "open",
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 98.5,
+   "ltp": 97.6,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796197200
+   "checked": 1796197500
   },
   {
    "id": "1796190300000-4943",
@@ -324,13 +324,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI X",
-   "stop": 172.0,
+   "stop": 188.7,
    "time": 1796190300000,
    "status": "open",
    "passed": false,
    "high": 224.95,
-   "low": 212.2,
-   "ltp": 212.2,
+   "low": 211.0,
+   "ltp": 211.0,
    "nifty": -1.13,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 6200.0,
    "spot": 6178.5,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 50.4, SMA RSI 57.3) \u2192 PE",
-   "checked": 1796197200
+   "checked": 1796197500
   },
   {
    "id": "1796190300000-4944",
@@ -368,13 +368,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI X",
-   "stop": 187.0,
+   "stop": 200.15,
    "time": 1796190300000,
    "status": "open",
    "passed": false,
    "high": 233.1,
    "low": 218.0,
-   "ltp": 229.65,
+   "ltp": 220.9,
    "nifty": -1.16,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -395,7 +395,7 @@
    "strike": 7500.0,
    "spot": 7480.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 46.8, SMA RSI 47.2) \u2192 PE",
-   "checked": 1796197200
+   "checked": 1796197500
   },
   {
    "id": "1796194800000-4946",
@@ -412,13 +412,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT RSI",
-   "stop": 114.1,
+   "stop": 119.0,
    "time": 1796194800000,
    "status": "open",
    "passed": false,
-   "high": 135.05,
+   "high": 137.25,
    "low": 113.75,
-   "ltp": 134.9,
+   "ltp": 134.8,
    "nifty": -1.21,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -441,10 +441,293 @@
    "strike": 3700.0,
    "spot": 3676.2,
    "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+  },
+  {
+   "id": "1796197500000-4947",
+   "symbol": "EICHERMOT 29DEC 8100 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 100,
+   "entry": 261.7,
+   "sl": 222.15,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI",
+   "stop": 222.15,
+   "time": 1796197500000,
+   "status": "open",
+   "passed": false,
+   "high": 261.7,
+   "low": 261.7,
+   "ltp": 261.7,
+   "nifty": -0.94,
+   "source": "Auto OPT RSI 15m",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "RSI 4H bullish \u2192 CE 15m Higher high"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796196645049,
+    "price": null
+   },
+   "leg": "EICHERMOT|CE",
+   "underlying": "EICHERMOT",
+   "instrument": "OPTSTK",
+   "security_id": 89336,
+   "expiry": "2026-12-29",
+   "strike": 8100.0,
+   "spot": 8141.0,
+   "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+  },
+  {
+   "id": "1796197500000-4948",
+   "symbol": "TVSMOTOR 29DEC 4450 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 175,
+   "entry": 140.6,
+   "sl": 126.45,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI",
+   "stop": 126.45,
+   "time": 1796197500000,
+   "status": "open",
+   "passed": false,
+   "high": 140.6,
+   "low": 140.6,
+   "ltp": 140.6,
+   "nifty": -0.94,
+   "source": "Auto OPT RSI 15m",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "RSI 4H bullish \u2192 CE 15m Higher high"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1796196946061,
+    "price": null
+   },
+   "leg": "TVSMOTOR|CE",
+   "underlying": "TVSMOTOR",
+   "instrument": "OPTSTK",
+   "security_id": 152145,
+   "expiry": "2026-12-29",
+   "strike": 4450.0,
+   "spot": 4432.4,
+   "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+  },
+  {
+   "id": "1796197500000-4949",
+   "symbol": "SIEMENS 29DEC 3700 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 175,
+   "entry": 134.8,
+   "sl": 104.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 104.0,
+   "time": 1796197500000,
+   "status": "open",
+   "passed": false,
+   "high": 134.8,
+   "low": 134.8,
+   "ltp": 134.8,
+   "nifty": -0.94,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H RSI 60 cross bullish at the candle's close (RSI 62.5, SMA RSI 57.2) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 57.25,
+   "first_seen": null,
+   "leg": "SIEMENS|CE",
+   "underlying": "SIEMENS",
+   "instrument": "OPTSTK",
+   "security_id": 145531,
+   "expiry": "2026-12-29",
+   "strike": 3700.0,
+   "spot": 3712.5,
+   "why": "2H RSI 60 cross bullish at the candle's close (RSI 62.5, SMA RSI 57.2) \u2192 CE",
+   "checked": 1796197500
+  },
+  {
+   "id": "1796197500000-4950",
+   "symbol": "ULTRACEMCO 29DEC 12400 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 50,
+   "entry": 283.05,
+   "sl": 194.25,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 194.25,
+   "time": 1796197500000,
+   "status": "open",
+   "passed": false,
+   "high": 283.05,
+   "low": 283.05,
+   "ltp": 283.05,
+   "nifty": -0.94,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H RSI 40 cross bearish at the candle's close (RSI 38.6, SMA RSI 53.8) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 53.77,
+   "first_seen": null,
+   "leg": "ULTRACEMCO|PE",
+   "underlying": "ULTRACEMCO",
+   "instrument": "OPTSTK",
+   "security_id": 148824,
+   "expiry": "2026-12-29",
+   "strike": 12400.0,
+   "spot": 12367.0,
+   "why": "2H RSI 40 cross bearish at the candle's close (RSI 38.6, SMA RSI 53.8) \u2192 PE",
+   "checked": 1796197500
+  },
+  {
+   "id": "1796197500000-4951",
+   "symbol": "EICHERMOT 29DEC 8100 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 100,
+   "entry": 261.7,
+   "sl": 208.35,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 208.35,
+   "time": 1796197500000,
+   "status": "open",
+   "passed": false,
+   "high": 261.7,
+   "low": 261.7,
+   "ltp": 261.7,
+   "nifty": -0.94,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H SMA 14 cross bullish at the candle's close (RSI 55.3, SMA RSI 56.5) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 56.54,
+   "first_seen": null,
+   "leg": "EICHERMOT|CE",
+   "underlying": "EICHERMOT",
+   "instrument": "OPTSTK",
+   "security_id": 89336,
+   "expiry": "2026-12-29",
+   "strike": 8100.0,
+   "spot": 8140.0,
+   "why": "2H SMA 14 cross bullish at the candle's close (RSI 55.3, SMA RSI 56.5) \u2192 CE",
+   "checked": 1796197500
+  },
+  {
+   "id": "1796197500000-4952",
+   "symbol": "SHREECEM 29DEC 25000 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 25,
+   "entry": 628.55,
+   "sl": 534.4,
+   "tp": 647.4,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 9.45,
+    "step": 3.15
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 534.4,
+   "time": 1796197500000,
+   "status": "open",
+   "passed": false,
+   "high": 628.55,
+   "low": 628.55,
+   "ltp": 628.55,
+   "nifty": -0.94,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 60.0) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 59.99,
+   "first_seen": null,
+   "leg": "SHREECEM|PE",
+   "underlying": "SHREECEM",
+   "instrument": "OPTSTK",
+   "security_id": 145292,
+   "expiry": "2026-12-29",
+   "strike": 25000.0,
+   "spot": 24970.0,
+   "why": "4H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 60.0) \u2192 PE",
+   "checked": 1796197541,
+   "protect": {
+    "atr": 181.55,
+    "cost": 3.42,
+    "since": 1796197500000
+   }
   }
  ],
- "seq": 4946,
+ "seq": 4952,
  "log": [
+  "02 Dec 13:15  OPT RSI X: 7 new triggers, 4 entered",
+  "02 Dec 13:15  SHREECEM 29DEC 25000 PE: OPT RSI X BUY 25 at 628.55 (13:15, 4H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 60.0) \u2192 PE), SL 534.4",
+  "02 Dec 13:15  EICHERMOT 29DEC 8100 CE: OPT RSI X BUY 100 at 261.7 (13:15, 2H SMA 14 cross bullish at the candle's close (RSI 55.3, SMA RSI 56.5) \u2192 CE), SL 208.35",
+  "02 Dec 13:15  ULTRACEMCO 29DEC 12400 PE: OPT RSI X BUY 50 at 283.05 (13:15, 2H RSI 40 cross bearish at the candle's close (RSI 38.6, SMA RSI 53.8) \u2192 PE), SL 194.25",
+  "02 Dec 13:15  SIEMENS 29DEC 3700 CE: OPT RSI X BUY 175 at 134.8 (13:15, 2H RSI 60 cross bullish at the candle's close (RSI 62.5, SMA RSI 57.2) \u2192 CE), SL 104.0",
+  "02 Dec 13:15  OPT RSI: 2 entered, 1 triggers still watched",
+  "02 Dec 13:15  TVSMOTOR 29DEC 4450 CE: OPT RSI BUY 175 at 140.6 (13:15, RSI 4H bullish \u2192 CE 15m Higher high), SL 126.45",
+  "02 Dec 13:15  EICHERMOT 29DEC 8100 CE: OPT RSI BUY 100 at 261.7 (13:15, RSI 4H bullish \u2192 CE 15m Higher high), SL 222.15",
+  "02 Dec 13:15  HA CE/PE alert (15m/30m/1H/2H/4H candles ending 13:15, 40 of 40 checked): NIFTY 08DEC 25650 CE 30m, NIFTY 08DEC 25650 PE 4H, BANKNIFTY 29DEC 63500 CE 30m, POWERINDIA 29DEC 32000 CE 30m, POWERINDIA 29DEC 32000 PE 4H, FORCEMOT 29DEC 22750 CE 4H, AMBER 29DEC 6700 PE 15m, BAJAJ-AUTO 29DEC 10300 CE 1H, OFSS 29DEC 9750 CE 30m, ABB 29DEC 7300 CE 30m, GVT&D 29DEC 4300 CE 30m, INDIGO 29DEC 5450 PE 4H, MCX 29DEC 3950 CE 30m, MCX 29DEC 3950 PE 2H, ENRIN 29DEC 3300 CE 1H, CUMMINSIND 29DEC 4250 PE 2H, RADICO 29DEC 4600 CE 1H, BRITANNIA 29DEC 4900 CE 15m, BRITANNIA 29DEC 4900 PE 4H, LTM 29DEC 4200 CE 30m, LTM 29DEC 4200 PE 4H, TATAELXSI 29DEC 3850 CE 30m, TATAELXSI 29DEC 3850 CE 1H, TORNTPHARM 29DEC 5050 CE 30m, TORNTPHARM 29DEC 5050 PE 2H, SIEMENS 29DEC 3700 CE 30m",
   "02 Dec 13:10  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 13:10  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 13:05  OPT RSI X: 0 new triggers, 0 entered",
@@ -735,19 +1018,10 @@
   "01 Dec 11:45  OPT RSI: 0 entered, 4 triggers still watched",
   "01 Dec 11:45  HA CE/PE alert (15m/30m candles ending 11:45, 39 of 39 checked): FORCEMOT 29DEC 21500 CE 15m, SOLARINDS 29DEC 20000 PE 30m, DIXON 29DEC 13250 PE 30m, AMBER 29DEC 6800 PE 15m, EICHERMOT 29DEC 8200 PE 30m, ABB 29DEC 7300 PE 30m, MCX 29DEC 4000 PE 30m, TVSMOTOR 29DEC 4550 PE 30m",
   "01 Dec 11:40  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 11:40  OPT RSI: 0 entered, 4 triggers still watched",
-  "01 Dec 11:35  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 11:35  OPT RSI: 0 entered, 4 triggers still watched",
-  "01 Dec 11:30  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 11:30  OPT RSI: 1 entered, 4 triggers still watched",
-  "01 Dec 11:30  KEI 29DEC 3700 PE: OPT RSI BUY 175 at 152.45 (11:30, RSI 2H bearish \u2192 PE 15m Higher high), SL 128.15",
-  "01 Dec 11:30  HA CE/PE alert (15m candles ending 11:30, 39 of 39 checked): DIVISLAB 29DEC 12100 PE 15m",
-  "01 Dec 11:25  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 11:25  OPT RSI: 0 entered, 5 triggers still watched",
-  "01 Dec 11:25  ULTRACEMCO 29DEC 12700 PE: no Dhan bars (Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)"
+  "01 Dec 11:40  OPT RSI: 0 entered, 4 triggers still watched"
  ],
- "page_run": 1796197245538,
- "updated": 1796197245538,
+ "page_run": 1796197541955,
+ "updated": 1796197541955,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -768,10 +1042,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796197245,
-  "NIFTY PE": 1796197245,
-  "BANKNIFTY CE": 1796197245,
-  "BANKNIFTY PE": 1796197245
+  "NIFTY CE": 1796197541,
+  "NIFTY PE": 1796197541,
+  "BANKNIFTY CE": 1796197541,
+  "BANKNIFTY PE": 1796197541
  },
  "alerted": {
   "dhan": "2026-12-02"
@@ -1304,7 +1578,7 @@
      "2H"
     ],
     "since": 1796196036.671,
-    "checked": 1796197245,
+    "checked": 1796197541,
     "status": "watching"
    },
    "ASIANPAINT|CE": {
@@ -1327,8 +1601,8 @@
      "4H"
     ],
     "since": 1796196645.049,
-    "checked": 1796197245,
-    "status": "watching"
+    "checked": 1796197541,
+    "status": "entered"
    },
    "TVSMOTOR|CE": {
     "symbol": "TVSMOTOR",
@@ -1338,8 +1612,8 @@
      "4H"
     ],
     "since": 1796196946.061,
-    "checked": 1796197245,
-    "status": "watching"
+    "checked": 1796197541,
+    "status": "entered"
    }
   }
  },
@@ -1585,6 +1859,90 @@
     "rsi": 46.79,
     "sma_rsi": 47.16,
     "status": "entered"
+   },
+   {
+    "symbol": "SIEMENS",
+    "leg": "CE",
+    "frame": "2H",
+    "bias": "Bullish",
+    "when": "close",
+    "rule": "RSI 60",
+    "moment": 1796197500,
+    "rsi": 62.49,
+    "sma_rsi": 57.25,
+    "status": "entered"
+   },
+   {
+    "symbol": "ULTRACEMCO",
+    "leg": "PE",
+    "frame": "2H",
+    "bias": "Bearish",
+    "when": "close",
+    "rule": "RSI 40",
+    "moment": 1796197500,
+    "rsi": 38.63,
+    "sma_rsi": 53.77,
+    "status": "entered"
+   },
+   {
+    "symbol": "EICHERMOT",
+    "leg": "CE",
+    "frame": "2H",
+    "bias": "Bullish",
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1796197500,
+    "rsi": 55.26,
+    "sma_rsi": 56.54,
+    "status": "entered"
+   },
+   {
+    "symbol": "SHREECEM",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1796197500,
+    "rsi": 47.39,
+    "sma_rsi": 59.99,
+    "status": "entered"
+   },
+   {
+    "symbol": "LTM",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1796197500,
+    "rsi": 46.89,
+    "sma_rsi": 56.83,
+    "status": "already holding this side"
+   },
+   {
+    "symbol": "EICHERMOT",
+    "leg": "CE",
+    "frame": "4H",
+    "bias": "Bullish",
+    "when": "close",
+    "rule": "RSI 60",
+    "moment": 1796197500,
+    "rsi": 60.55,
+    "sma_rsi": 64.42,
+    "status": "already holding this side"
+   },
+   {
+    "symbol": "ALKEM",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1796197500,
+    "rsi": 45.16,
+    "sma_rsi": 47.29,
+    "status": "gap down: skipped"
    }
   ],
   "done": {
@@ -1685,13 +2043,24 @@
    "DIXON|CE|4H|1796183100": "2026-12-02",
    "PERSISTENT|PE|2H|1796190300": "2026-12-02",
    "ALKEM|PE|2H|1796190300": "2026-12-02",
-   "POLYCAB|PE|2H|1796190300": "2026-12-02"
+   "POLYCAB|PE|2H|1796190300": "2026-12-02",
+   "SIEMENS|CE|2H|1796197500": "2026-12-02",
+   "ULTRACEMCO|PE|2H|1796197500": "2026-12-02",
+   "EICHERMOT|CE|2H|1796197500": "2026-12-02",
+   "SHREECEM|PE|4H|1796197500": "2026-12-02",
+   "LTM|PE|4H|1796197500": "2026-12-02",
+   "EICHERMOT|CE|4H|1796197500": "2026-12-02",
+   "ALKEM|PE|4H|1796197500": "2026-12-02"
   }
  },
  "opt_ha_alert": {
-  "end": 1796196600,
+  "end": 1796197500,
   "frames": [
-   "15m"
+   "15m",
+   "30m",
+   "1H",
+   "2H",
+   "4H"
   ],
   "checked": [
    "NIFTY",
