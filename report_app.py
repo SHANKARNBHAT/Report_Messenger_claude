@@ -14,6 +14,7 @@ Alerts log), switch between:
 
 import streamlit as st
 
+import app_switch
 from page_settings import restore
 
 # Choices made on one page, kept while another page is open (see page_settings.py).
@@ -108,13 +109,18 @@ pages = {
         st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
     ],
 }
+# Switched off (app_switch.py): only the "App is off" page, unless this browser is unlocked.
+app_switch.gate()
 page = st.navigation(pages, position="hidden")
 section = next(name for name, items in pages.items() if any(p.title == page.title for p in items))
 with st.container(key="menu"):
     # A section opens on its first page.
-    for column, (name, items) in zip(st.columns(len(pages)), pages.items()):
+    columns = st.columns([3] * len(pages) + [2], vertical_alignment="center")
+    for column, (name, items) in zip(columns, pages.items()):
         with column.container(key=f"menu-s-{'on' if name == section else 'off'}-{name.lower()}"):
             st.page_link(items[0], label=name, width="stretch")
+    with columns[-1]:
+        app_switch.control()  # the app's on / off switch
     for column, item in zip(st.columns(len(pages[section])), pages[section]):
         with column.container(key=f"menu-p-{'on' if item.title == page.title else 'off'}-{item.url_path or 'home'}"):
             st.page_link(item, width="stretch")

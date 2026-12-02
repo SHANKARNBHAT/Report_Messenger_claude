@@ -1,13 +1,10 @@
 name: Pre open
 
 on:
-  # Starts at 9:01 AM IST (UTC + 5:30) so the history (about 3 minutes) is in before the 9:08 open;
-  # pre_open.py then waits for 9:08. The backup at 9:16 does the work only if the first run was
-  # dropped or delayed past it (a run that finds today's file stops). Odd minutes: GitHub delays
-  # or drops scheduled runs most around :00 and :30.
-  schedule:
-    - cron: '31 3 * * 1-5'  # 9:01 AM IST
-    - cron: '46 3 * * 1-5'  # 9:16 AM IST (backup)
+  # Started at 9:01 AM IST, Monday to Friday, by an outside timer (cron-job.org, set up 1 Dec 2026, calling
+  # this workflow's dispatch with a token that may only run workflows): GitHub's own schedule never ran it
+  # on time (its 9:01 runs came at about 3:20 AM and sat waiting for 9:08 until the timeout). The history
+  # (about 4 minutes) loads first; pre_open.py then waits for 9:08. Can also be started by hand here.
   workflow_dispatch:
 
 permissions:

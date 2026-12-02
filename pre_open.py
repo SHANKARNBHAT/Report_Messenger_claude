@@ -45,6 +45,7 @@ def smas(tf: str) -> list[int]:
 HISTORY_DAYS = 320  # calendar days: a little over 200 trading days
 PRE_OPEN = dtime(9, 8, 15)  # NSE's pre-open sets the open at about 9:08
 MARKET_OPEN = dtime(9, 15, 30)  # Dhan's ohlc.open is sure to be there by now
+EARLIEST = dtime(8, 30)  # a run started before this stops at once (it would only sit waiting for 9:08)
 GIVE_UP = dtime(9, 40)  # no stock traded today by then: a holiday
 
 
@@ -251,6 +252,9 @@ def run(data_dir: str) -> int:
         return 0
     if os.path.exists(path):
         print(f"{path} is already saved (an earlier run): nothing to do.")
+        return 0
+    if now().time() < EARLIEST:
+        print(f"Started at {now():%H:%M} IST, before {EARLIEST:%H:%M}: too early to wait for the 9:08 open.")
         return 0
     ids = stock_ids()
     started = time.time()
