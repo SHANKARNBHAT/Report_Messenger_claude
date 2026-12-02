@@ -284,9 +284,9 @@
    "time": 1796183100000,
    "status": "open",
    "passed": false,
-   "high": 182.9,
+   "high": 184.4,
    "low": 150.0,
-   "ltp": 176.5,
+   "ltp": 182.55,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +307,7 @@
    "strike": 4300.0,
    "spot": 4284.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 55.2, SMA RSI 58.1) \u2192 PE",
-   "checked": 1796187900
+   "checked": 1796188200
   },
   {
    "id": "1796183100000-4932",
@@ -330,7 +330,7 @@
    "passed": false,
    "high": 122.7,
    "low": 60.0,
-   "ltp": 106.75,
+   "ltp": 106.2,
    "nifty": -0.76,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +351,7 @@
    "strike": 4600.0,
    "spot": 4612.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 43.9, SMA RSI 48.6) \u2192 PE",
-   "checked": 1796187900
+   "checked": 1796188200
   },
   {
    "id": "1796184000000-4937",
@@ -374,7 +374,7 @@
    "passed": false,
    "high": 236.25,
    "low": 184.7,
-   "ltp": 224.65,
+   "ltp": 225.3,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -413,7 +413,7 @@
    "passed": false,
    "high": 1209.0,
    "low": 1029.9,
-   "ltp": 1142.8,
+   "ltp": 1143.25,
    "nifty": -0.91,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -450,9 +450,9 @@
    "time": 1796186700000,
    "status": "open",
    "passed": false,
-   "high": 139.45,
+   "high": 146.75,
    "low": 130.95,
-   "ltp": 136.0,
+   "ltp": 146.0,
    "nifty": -1.03,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -479,6 +479,8 @@
  ],
  "seq": 4941,
  "log": [
+  "02 Dec 10:40  OPT RSI X: 0 new triggers, 0 entered",
+  "02 Dec 10:40  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:35  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 10:35  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:35  LTM 29DEC 4300 CE: Trailing SL at 163.0 (OPT RSI)",
@@ -776,12 +778,10 @@
   "01 Dec 09:30  AMBER 29DEC 6800 CE: no Dhan bars (Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "01 Dec 09:25  OPT RSI X: 0 new triggers, 0 entered",
   "01 Dec 09:25  OPT RSI: 0 entered, 1 triggers still watched",
-  "01 Dec 09:25  KEI 29DEC 3800 PE: TSL after target at 154.5 (OPT RSI X)",
-  "01 Dec 09:20  OPT RSI X: 18 new triggers, 12 entered",
-  "01 Dec 09:20  ABB 29DEC 7300 CE: TSL after target at 271.5 (OPT RSI X)"
+  "01 Dec 09:25  KEI 29DEC 3800 PE: TSL after target at 154.5 (OPT RSI X)"
  ],
- "page_run": 1796187937452,
- "updated": 1796187937452,
+ "page_run": 1796188241661,
+ "updated": 1796188241661,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -802,10 +802,10 @@
  },
  "summary_day": "2026-12-01",
  "opt_checked": {
-  "NIFTY CE": 1796187937,
-  "NIFTY PE": 1796187937,
-  "BANKNIFTY CE": 1796187937,
-  "BANKNIFTY PE": 1796187937
+  "NIFTY CE": 1796188241,
+  "NIFTY PE": 1796188241,
+  "BANKNIFTY CE": 1796188241,
+  "BANKNIFTY PE": 1796188241
  },
  "alerted": {
   "dhan": "2026-12-01"
@@ -1088,7 +1088,7 @@
      "2H"
     ],
     "since": 1796183141,
-    "checked": 1796187937,
+    "checked": 1796188241,
     "status": "watching"
    },
    "TATASTEEL|PE": {
@@ -1122,7 +1122,7 @@
      "4H"
     ],
     "since": 1796185251.104,
-    "checked": 1796187937,
+    "checked": 1796188241,
     "status": "watching"
    },
    "BPCL|PE": {
@@ -1144,7 +1144,7 @@
      "2H"
     ],
     "since": 1796186147.551,
-    "checked": 1796187937,
+    "checked": 1796188241,
     "status": "watching"
    },
    "JUBLFOOD|PE": {
