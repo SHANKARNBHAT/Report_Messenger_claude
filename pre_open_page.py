@@ -178,15 +178,20 @@ def chart_bars(sid: int, tf: str) -> list[tuple]:
     return [tuple(b) for b in out]
 
 
-def show_chart(stocks: list[str], profile: dict, opens: dict, key: str) -> None:
+def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
+               start_tf: str = "15m") -> None:
     """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
-    chosen periods (each tab's by default: VP_PERIODS) and the open."""
+    chosen periods (each tab's by default: VP_PERIODS) and the open. With `stock` given (a row tapped in a
+    table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on."""
     import plotly.graph_objects as go
 
-    c1, c2, c3 = st.columns([2, 2, 3])
-    stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
-    tf = c2.segmented_control("Timeframe", list(CHART_TFS), default="15m", key=f"pre-open-chart-tf-{key}",
-                              format_func=lambda t: TABS[t]) or "15m"
+    if stock is None:
+        c1, c2, c3 = st.columns([2, 2, 3])
+        stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
+    else:
+        c2, c3 = st.columns([2, 3])
+    tf = c2.segmented_control("Timeframe", list(CHART_TFS), default=start_tf, key=f"pre-open-chart-tf-{key}",
+                              format_func=lambda t: TABS[t]) or start_tf
     periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(VP_PERIODS[tf]),
                              key=f"pre-open-chart-levels-{key}-{tf}")
     sid = po.stock_ids().get(stock)
@@ -263,11 +268,18 @@ def show_poc_side(df: pd.DataFrame, profile: dict, above: bool, key: str) -> Non
         if not rows:
             st.info("None.")
             continue
-        table = pd.DataFrame(rows).sort_values("From POC %", key=abs)
-        st.dataframe(chart_links(table).style.format(precision=2, na_rep="")
-                     .format({"From POC %": "{:+.2f}"}), hide_index=True, width="stretch",
-                     height=min(600, 40 + 35 * len(table)), key=f"pre-open-poc-{side}-{key}-{period}",
-                     column_config=STOCK_LINK)
+        table = pd.DataFrame(rows).sort_values("From POC %", key=abs).reset_index(drop=True)
+        picked = st.dataframe(chart_links(table).style.format(precision=2, na_rep="")
+                              .format({"From POC %": "{:+.2f}"}), hide_index=True, width="stretch",
+                              height=min(600, 40 + 35 * len(table)), key=f"pre-open-poc-{side}-{key}-{tf}-{period}",
+                              column_config=STOCK_LINK, on_select="rerun", selection_mode="single-row")
+        if picked.selection.rows:
+            # The tapped stock's chart, on this timeframe, as on the TARGETS tab.
+            show_chart(list(table["Stock"]), profile, dict(zip(df["Stock"], df["Open"])),
+                       f"poc-{side}-{key}-{tf}-{period}", stock=table.loc[picked.selection.rows[0], "Stock"],
+                       start_tf=tf)
+        else:
+            st.caption("Tap a row (the box at its left) to see the stock's chart here.")
     st.caption(f"The open vs the POC (the price with the most volume) of the {TABS[tf]} tab's volume profile period: "
                "15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. From POC %: how far the open is from it, the nearest "
                "first.")
