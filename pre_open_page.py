@@ -636,7 +636,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [VOLUME_PROFILE_TAB, TARGETS_TAB, *POC_TABS, CROSSES_TAB]
+    extra = [VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *POC_TABS]
     tabs = st.tabs([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                    + extra)
     named = dict(zip(extra, tabs[len(TABS) + 1:]))
