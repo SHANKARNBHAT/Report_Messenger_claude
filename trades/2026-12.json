@@ -3672,5 +3672,44 @@
   "expiry": "2026-12-29",
   "strike": 13000.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796283900000-4991",
+  "symbol": "TITAN 29DEC 4600 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 105.8,
+  "exit": 104.2,
+  "entry_time": 1796283900000,
+  "exit_time": 1796284140000,
+  "reason": "Stop loss",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 104.2,
+  "tp": 108.95,
+  "high": 106.0,
+  "low": 104.2,
+  "nifty": -0.46,
+  "strategies": [
+   "4H RSI 40 cross bearish at the candle's close (RSI 38.2, SMA RSI 46.0) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 45.96,
+  "gross": -280.0,
+  "charges": 90.34,
+  "net": -370.34,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4600.0,
+  "frame": "4H",
+  "why": "4H RSI 40 cross bearish at the candle's close (RSI 38.2, SMA RSI 46.0) \u2192 PE"
  }
 ]
