@@ -3869,5 +3869,44 @@
   "expiry": "2026-12-29",
   "strike": 4200.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796283900000-4986",
+  "symbol": "ALKEM 29DEC 5150 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 103.3,
+  "exit": 98.0,
+  "entry_time": 1796283900000,
+  "exit_time": 1796286300000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 98.0,
+  "tp": null,
+  "high": 105.55,
+  "low": 98.0,
+  "nifty": -0.44,
+  "strategies": [
+   "2H SMA 14 cross bearish at the candle's close (RSI 48.5, SMA RSI 48.6) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 48.62,
+  "gross": -662.5,
+  "charges": 76.39,
+  "net": -738.89,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5150.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bearish at the candle's close (RSI 48.5, SMA RSI 48.6) \u2192 PE"
  }
 ]
