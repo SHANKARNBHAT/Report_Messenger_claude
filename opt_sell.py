@@ -1,5 +1,5 @@
 """
-Option SELLING, on paper, beside the option buying (Autotrader INDEX\\FUTURES option selling page).
+Option SELLING, on paper, beside the option buying (INDEX\\FUTURES option selling page).
 
 Same signals, same view, the other option sold: whenever OPT ATM HA, OPT RSI or OPT RSI X buys an option, the
 Auto trader also SELLS (writes) the opposite one, naked, 1 lot:

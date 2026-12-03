@@ -1,5 +1,5 @@
 """
-Autotrader INDEX\\FUTURES option selling page: the paper option SELLS of opt_sell.py, made by the Auto trader runs
+INDEX\\FUTURES option selling page: the paper option SELLS of opt_sell.py, made by the Auto trader runs
 beside each option buy of the Autotrader INDEX\\FUTURES page (OPT ATM HA, OPT RSI, OPT RSI X): same signal and view,
 the opposite option sold naked (bullish -> sell the PE, bearish -> sell the CE), intraday, with Dhan's margin.
 Shows the totals, return on margin, buying vs selling on the same signals, the open sells and the closed ones.
@@ -28,8 +28,8 @@ def underlying_of(frame: pd.DataFrame) -> pd.Series:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Autotrader INDEX\\FUTURES option selling", page_icon="📉", layout="wide")
-    st.title("📉 Autotrader INDEX\\FUTURES option selling")
+    st.set_page_config(page_title="INDEX\\FUTURES option selling", page_icon="📉", layout="wide")
+    st.title("📉 INDEX\\FUTURES option selling")
     account, error = atp.load_account()
     top = st.columns([1, 5])
     if top[0].button("↻ Reload", width="stretch", key="sell-reload"):

@@ -325,6 +325,25 @@ def cash_feed(symbol: str) -> dict:
 
 
 
+SPAN_PERIODS = ("Weekly", "Monthly", "3M")  # drawn from their period's start; 6M and 1Y across the whole chart
+
+
+def period_starts(stamps: pd.Series) -> dict[str, int]:
+    """The position of the first candle of the current week, month and quarter (of the chart's last candle) for
+    the SPAN_PERIODS, where their levels and CPR start; left out when that is the chart's first candle or
+    before it (then they run across the whole chart)."""
+    days = pd.Series([datetime.fromtimestamp(t, dhan_data.IST).date() for t in stamps])
+    last = pd.Timestamp(days.iloc[-1])
+    begins = {"Weekly": last - pd.Timedelta(days=last.weekday()), "Monthly": last.replace(day=1),
+              "3M": last.replace(month=(last.month - 1) // 3 * 3 + 1, day=1)}
+    starts = {}
+    for period in SPAN_PERIODS:
+        at = int((days < begins[period].date()).sum())
+        if at > 0:
+            starts[period] = at
+    return starts
+
+
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
                start_tf: str = "15m", levels: list[str] | None = None, start_candles: str = "Normal",
                feed: dict | None = None) -> None:
@@ -376,12 +395,23 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     op = opens.get(stock)
     # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
     shapes, labels = [], []
+    starts = period_starts(frame["t"])
 
-    def hline(y, line, text, colour, where):
-        shapes.append(dict(type="line", xref="paper", x0=0, x1=1, yref="y", y0=y, y1=y, line=line))
+    def span(period=None):
+        """The x reference and ends of a period's line or band: from its first candle on the chart to the right
+        edge (period_starts), or the whole width."""
+        at = starts.get(period)
+        return dict(xref="x", x0=at - 0.5, x1=len(frame) - 0.5) if at else dict(xref="paper", x0=0, x1=1)
+
+    def hline(y, line, text, colour, where, period=None):
+        reach = span(period)
+        shapes.append(dict(type="line", **reach, yref="y", y0=y, y1=y, line=line))
         x, xanchor, yanchor = {"right": (1, "left", "middle"), "top left": (0, "left", "bottom"),
                                "top right": (1, "right", "bottom"), "bottom right": (1, "right", "top")}[where]
-        labels.append(dict(xref="paper", x=x, yref="y", y=y, text=text, showarrow=False, xanchor=xanchor,
+        xref = "paper"
+        if where == "top left" and reach["xref"] == "x":  # labelled where the line starts
+            xref, x = "x", reach["x0"]
+        labels.append(dict(xref=xref, x=x, yref="y", y=y, text=text, showarrow=False, xanchor=xanchor,
                            yanchor=yanchor, font=dict(size=9 if phone else 10, color=colour),
                            # inside the plot: a light box, readable over the candles
                            bgcolor=None if where == "right" else "rgba(255,255,255,0.8)", borderpad=1))
@@ -390,7 +420,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         zone = row.get(f"{period} POC bottom"), row.get(f"{period} POC top")
         zone = zone if all(v is not None and not pd.isna(v) for v in zone) and zone[1] > zone[0] else None
         if zone:
-            shapes.append(dict(type="rect", xref="paper", x0=0, x1=1, yref="y", y0=zone[0], y1=zone[1],
+            shapes.append(dict(type="rect", **span(period), yref="y", y0=zone[0], y1=zone[1],
                                fillcolor=LEVEL_COLOURS[period], opacity=0.09, layer="below",
                                line=dict(color=LEVEL_COLOURS[period], width=1)))
         for lv, dash in LEVEL_DASH.items():
@@ -402,7 +432,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             hline(value, dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
                   f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}"
                   + (f" ({zone[0]:.0f}–{zone[1]:.0f})" if lv == "POC" and zone else ""), LEVEL_COLOURS[period],
-                  "top left" if left else "top right" if phone else "right")
+                  "top left" if left else "top right" if phone else "right", period)
         # The chart reaches to the targets: the nearest level above and below the open.
         for up in (True, False):
             got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
@@ -418,11 +448,11 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         if not c:
             continue
         colour = LEVEL_COLOURS[period]
-        shapes.append(dict(type="rect", xref="paper", x0=0, x1=1, yref="y", y0=c["Bottom"], y1=c["Top"],
+        shapes.append(dict(type="rect", **span(period), yref="y", y0=c["Bottom"], y1=c["Top"],
                            fillcolor=colour, opacity=0.13, line=dict(width=0), layer="below"))
         hline(c["Pivot"], dict(color=colour, width=1, dash="dot"),
               f"{SHORT_PERIODS[period]} CPR {c['Pivot']:.0f}" + (f" ({c['Size'].lower()})" if c["Size"] else ""),
-              colour, "top left" if period in LEFT_LABELS else "top right" if phone else "right")
+              colour, "top left" if period in LEFT_LABELS else "top right" if phone else "right", period)
         low, high = min(low, c["Bottom"]), max(high, c["Top"])
     if op:
         hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280", "bottom right")
@@ -449,7 +479,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     st.caption("POC zone: the band with a thin border around each POC (its high volume node: the prices next to "
                "the POC with at least 70% of its volume; price often turns at the zone's near edge), its range in "
                "the POC's label. CPR: the shaded band without a border (BC to TC) with the pivot dotted, this "
-               "week's / month's / quarter's / year's. "
+               "week's / month's / quarter's / year's. Weekly, Monthly and Quarterly levels and CPRs start at "
+               "their week's / month's / quarter's first candle; 6M and Yearly run across the chart. "
                "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
