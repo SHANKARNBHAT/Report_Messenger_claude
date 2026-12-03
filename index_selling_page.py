@@ -1,6 +1,6 @@
 """
-INDEX\\FUTURES option selling page: the paper option SELLS of opt_sell.py, made by the Auto trader runs
-beside each option buy of the Autotrader INDEX\\FUTURES page (OPT ATM HA, OPT RSI, OPT RSI X): same signal and view,
+Auto Options selling page: the paper option SELLS of opt_sell.py, made by the Auto trader runs
+beside each option buy of the Auto Options Buying page (OPT ATM HA, OPT RSI, OPT RSI X): same signal and view,
 the opposite option sold naked (bullish -> sell the PE, bearish -> sell the CE), intraday, with Dhan's margin.
 Shows the totals, return on margin, buying vs selling on the same signals, the open sells and the closed ones.
 """
@@ -28,8 +28,8 @@ def underlying_of(frame: pd.DataFrame) -> pd.Series:
 
 
 def main() -> None:
-    st.set_page_config(page_title="INDEX\\FUTURES option selling", page_icon="📉", layout="wide")
-    st.title("📉 INDEX\\FUTURES option selling")
+    st.set_page_config(page_title="Auto Options selling", page_icon="📉", layout="wide")
+    st.title("📉 Auto Options selling")
     account, error = atp.load_account()
     top = st.columns([1, 5])
     if top[0].button("↻ Reload", width="stretch", key="sell-reload"):
@@ -109,7 +109,7 @@ def main() -> None:
             "Bought_back": "Bought back", "symbol": "Option", "entry": "Sold at", "exit": "Bought back at",
             "net": "Net ₹", "margin": "Margin ₹"}), hide_index=True, width="stretch")
     elif not positions:
-        st.info("No sells yet: they start with the next option buy of the Autotrader INDEX\\FUTURES page.")
+        st.info("No sells yet: they start with the next option buy of the Auto Options Buying page.")
 
 
 if __name__ == "__main__":

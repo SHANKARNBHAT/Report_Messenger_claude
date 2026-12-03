@@ -379,7 +379,7 @@ def show_new(history: pd.DataFrame, positions: list[dict]) -> None:
                "(open). HA pure: the HA entry pattern without the SMA trend on 4H (2H and Daily retired), SL trailed on "
                "30-minute candles, out at the first HA doji, held overnight. HA IDX · no SMA: the same on 15-minute "
                "NIFTY / BANKNIFTY, intraday, only with the previous 4H HA candle solid green / red (also on the "
-               "Autotrader INDEX\\FUTURES tab). HA breakout: a wickless HA "
+               "Auto Options Buying tab). HA breakout: a wickless HA "
                "candle (green no lower wick / red no upper wick) closing past the previous HA high / low, no SMA "
                "filter, SL trailed to the previous HA candle's low / high, no other exit, on 15-minute NIFTY / "
                "BANKNIFTY intraday with the same 4H filter (the 2H / 4H / Daily stock version retired). RSI: with the 30-minute RSI "

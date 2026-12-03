@@ -4,7 +4,7 @@ SMA 8 / 20 / 50, the volume profile POC / VAH / VAL / High / Low, the CPRs and t
   /chart?stock=ABB&tf=2H                an Options stock (the Pre open tables): Dhan candles, 15m to Daily.
   /chart?stock=IRCON&kind=cash          a CASH page stock (Chartink Triggers, Fundamentals): end of day only,
                                         Yahoo's daily candles, no Dhan (pre_open_page.cash_feed).
-  /chart?stock=NIFTY&kind=index&tf=15m  NIFTY / BANKNIFTY (Autotrader INDEX\\FUTURES page): Dhan candles, 15m to
+  /chart?stock=NIFTY&kind=index&tf=15m  NIFTY / BANKNIFTY (Auto Options Buying page): Dhan candles, 15m to
                                         Daily (pre_open_page.index_feed).
 """
 

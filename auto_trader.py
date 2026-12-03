@@ -1774,7 +1774,7 @@ def main() -> None:
 
     files, name = Files(args.account.parent), args.account.name
     account = load(files, name)
-    # How many strikes out of the money each index's options are bought (set on the Autotrader INDEX\FUTURES page).
+    # How many strikes out of the money each index's options are bought (set on the Auto Options Buying page).
     opt_atm.dd.OTM_STEPS.update(account.get("otm_steps") or {})
     now = datetime.now(fs.IST)
     now_ms = int(now.timestamp() * 1000)

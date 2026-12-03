@@ -59,7 +59,7 @@ BANKNIFTY = {"name": "BANKNIFTY", "id": 25, "segment": "IDX_I", "step": 100, "ex
              "instrument": "OPTIDX"}
 INDICES = {i["name"]: i for i in (NIFTY, BANKNIFTY)}
 # Strikes out of the money the option strategies buy (OPT ATM HA, OPT RSI, OPT RSI X), by underlying; the rest at
-# the money. CE: ATM + n steps, PE: ATM - n steps. These are the defaults: the Autotrader INDEX\FUTURES page sets
+# the money. CE: ATM + n steps, PE: ATM - n steps. These are the defaults: the Auto Options Buying page sets
 # each index's (saved in the account as "otm_steps", put in here by each Auto trader run). BANKNIFTY 2 (3 Dec 2026:
 # its ATM premium swings too much). The HA CE / PE alerts stay on the ATM.
 OTM_STEPS = {"NIFTY": 0, "BANKNIFTY": 2}

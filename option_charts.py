@@ -1,7 +1,7 @@
 """
 The ATM CE / PE charts on 15-minute candles (Heikin Ashi or normal, from Dhan), at the day's opening ATM
 strike and at the ATM now, with the strategy's entry stars (the first solid green HA candle after a red one,
-opt_atm.py trades it): shared by the Option chain page (option_chain_page.py) and the Autotrader INDEX\\FUTURES
+opt_atm.py trades it): shared by the Option chain page (option_chain_page.py) and the Auto Options Buying
 page (index_trader_page.py).
 """
 

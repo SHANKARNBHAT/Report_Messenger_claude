@@ -1,5 +1,5 @@
 """
-Autotrader INDEX\\FUTURES page: the Auto trader's OPT ATM HA strategy (opt_atm.py), the NIFTY and
+Auto Options Buying page: the Auto trader's OPT ATM HA strategy (opt_atm.py), the NIFTY and
 BANKNIFTY ATM CE / PE on 15-minute candles from Dhan, apart from the stock strategies of the Auto
 trader page (auto_trader_page.py, whose account, runs and helpers it shares). The retired HA IDX
 strategies' trades are below it, folded.
@@ -287,8 +287,8 @@ def otm_choice(account: dict, name: str) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Autotrader INDEX\\FUTURES", page_icon="📈", layout="wide")
-    st.title("📈 Autotrader INDEX\\FUTURES")
+    st.set_page_config(page_title="Auto Options Buying", page_icon="📈", layout="wide")
+    st.title("📈 Auto Options Buying")
     account, error = atp.load_account()
     top = st.columns([1, 1, 4])
     if top[0].button("↻ Reload", width="stretch", key="index-reload"):

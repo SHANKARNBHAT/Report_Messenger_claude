@@ -1,6 +1,6 @@
 """
 Entry point of the dashboard. Three menus at the top, CASH (Chartink Triggers, Fundamentals),
-FUTURES (Futures simulator, Auto trader) and OPTIONS (Pre open, Option chain, Autotrader INDEX\\FUTURES,
+FUTURES (Futures simulator, Auto trader) and OPTIONS (Pre open, Option chain, Auto Options Buying,
 Alerts log), switch between:
   * Chartink Triggers   chartink_dashboard.py: live results of a Chartink dashboard (opens first)
   * (Market reports      reports_page.py: Futures and Cash reports from the pipeline; off
@@ -143,8 +143,8 @@ pages = {
     "OPTIONS": [
         st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
         st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
-        st.Page("index_trader_page.py", title="Autotrader INDEX\\FUTURES", icon="📈", url_path="auto-index"),
-        st.Page("index_selling_page.py", title="INDEX\\FUTURES option selling", icon="📉",
+        st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
+        st.Page("index_selling_page.py", title="Auto Options selling", icon="📉",
                 url_path="auto-index-selling"),
         st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
     ],
