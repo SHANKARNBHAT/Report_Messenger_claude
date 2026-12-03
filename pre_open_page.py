@@ -187,6 +187,7 @@ LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M
 SHORT_PERIODS = {"Weekly": "W", "Monthly": "M", "3M": "Q", "6M": "6M", "1Y": "Y"}
 # The levels every chart opens with (the Levels box can add 6M or take any off).
 CHART_LEVELS = ["Weekly", "Monthly", "3M", "1Y"]
+LEFT_LABELS = {"Weekly", "Monthly"}  # labelled on the chart's left; the longer periods on its right
 LEVEL_DASH = {"POC": "solid", "VAH": "dash", "VAL": "dash", "LV top": "dot", "LV bottom": "dot"}
 
 
@@ -331,25 +332,28 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     def hline(y, line, text, colour, where):
         shapes.append(dict(type="line", xref="paper", x0=0, x1=1, yref="y", y0=y, y1=y, line=line))
         x, xanchor, yanchor = {"right": (1, "left", "middle"), "top left": (0, "left", "bottom"),
-                               "bottom right": (1, "right", "top")}[where]
+                               "top right": (1, "right", "bottom"), "bottom right": (1, "right", "top")}[where]
         labels.append(dict(xref="paper", x=x, yref="y", y=y, text=text, showarrow=False, xanchor=xanchor,
-                           yanchor=yanchor, font=dict(size=9 if phone else 10, color=colour)))
+                           yanchor=yanchor, font=dict(size=9 if phone else 10, color=colour),
+                           # inside the plot: a light box, readable over the candles
+                           bgcolor=None if where == "right" else "rgba(255,255,255,0.8)", borderpad=1))
     for period in periods:
         for lv, dash in LEVEL_DASH.items():
             value = row.get(f"{period} {lv}")
             if value is None or pd.isna(value):
                 continue
+            # Weekly and Monthly labelled on the left, Quarterly, 6M and Yearly on the right: fewer overlaps.
+            left = period in LEFT_LABELS
             hline(value, dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
                   f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}", LEVEL_COLOURS[period],
-                  "top left" if phone else "right")
+                  "top left" if left else "top right" if phone else "right")
         # The chart reaches to the targets: the nearest level above and below the open.
         for up in (True, False):
             got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
             if got and not pd.isna(got[1]):
                 low, high = min(low, got[1]), max(high, got[1])
     if op:
-        hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280",
-              "bottom right" if phone else "top left")
+        hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280", "bottom right")
     fig.update_layout(shapes=shapes, annotations=labels)
     pad = (high - low) * 0.05 or high * 0.01
     if not phone:
