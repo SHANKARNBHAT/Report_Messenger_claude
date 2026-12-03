@@ -3711,5 +3711,44 @@
   "strike": 4600.0,
   "frame": "4H",
   "why": "4H RSI 40 cross bearish at the candle's close (RSI 38.2, SMA RSI 46.0) \u2192 PE"
+ },
+ {
+  "id": "1796283900000-4990",
+  "symbol": "ULTRACEMCO 29DEC 12100 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 246.0,
+  "exit": 234.25,
+  "entry_time": 1796283900000,
+  "exit_time": 1796284260000,
+  "reason": "Stop loss",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 234.25,
+  "tp": 253.4,
+  "high": 246.0,
+  "low": 234.25,
+  "nifty": -0.46,
+  "strategies": [
+   "4H RSI 40 cross bearish at the candle's close (RSI 38.3, SMA RSI 57.0) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 57.04,
+  "gross": -587.5,
+  "charges": 75.09,
+  "net": -662.59,
+  "underlying": "ULTRACEMCO",
+  "expiry": "2026-12-29",
+  "strike": 12100.0,
+  "frame": "4H",
+  "why": "4H RSI 40 cross bearish at the candle's close (RSI 38.3, SMA RSI 57.0) \u2192 PE"
  }
 ]
