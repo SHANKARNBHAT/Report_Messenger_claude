@@ -3471,5 +3471,44 @@
   "expiry": "2026-12-29",
   "strike": 4550.0,
   "why": "RSI 2H bearish \u2192 PE 15m HA solid green"
+ },
+ {
+  "id": "1796269500000-4963",
+  "symbol": "DIXON 29DEC 13250 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 450.05,
+  "exit": 422.65,
+  "entry_time": 1796269500000,
+  "exit_time": 1796276760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 416.45,
+  "tp": null,
+  "high": 553.9,
+  "low": 422.65,
+  "nifty": 0.3,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's open (RSI 54.4, SMA RSI 54.7) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 54.69,
+  "gross": -1370.0,
+  "charges": 97.66,
+  "net": -1467.66,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 13250.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.4, SMA RSI 54.7) \u2192 CE"
  }
 ]
