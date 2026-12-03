@@ -42,7 +42,7 @@ def api_key() -> str:
 
 
 @st.cache_data(ttl=900, show_spinner=False)  # the same table and note within 15 min: no new API call
-def _generate_brief(table_csv: str, report_name: str, note: str) -> str:
+def _generate_brief(table_csv: str, report_name: str, note: str, system: str = SYSTEM_PROMPT) -> str:
     import anthropic
 
     user_msg = f"Report: {report_name}\n"
@@ -52,7 +52,7 @@ def _generate_brief(table_csv: str, report_name: str, note: str) -> str:
     # Haiku 5.5 always thinks first, and the thinking counts within max_tokens: low effort keeps it short (and
     # cheap); 2000 leaves room for it and the brief (asked for under 200 words).
     resp = anthropic.Anthropic(api_key=api_key()).messages.create(
-        model=MODEL, max_tokens=2000, output_config={"effort": "low"}, system=SYSTEM_PROMPT,
+        model=MODEL, max_tokens=2000, output_config={"effort": "low"}, system=system,
         messages=[{"role": "user", "content": user_msg}])
     text = "".join(block.text for block in resp.content if block.type == "text")
     if resp.stop_reason == "max_tokens":
@@ -60,13 +60,16 @@ def _generate_brief(table_csv: str, report_name: str, note: str) -> str:
     return text
 
 
-def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | None = None, extra_note: str = "") -> None:
+def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | None = None, extra_note: str = "",
+                    system: str | None = None, label: str = "🤖 AI brief", button: str = "Generate brief") -> None:
     """A "Generate brief" button in an expander; the brief stays shown (until the table changes) across reruns,
-    e.g. when a row is tapped for its chart."""
+    e.g. when a row is tapped for its chart. `system`: the instructions instead of SYSTEM_PROMPT (e.g. a rule book
+    the brief predicts by)."""
+    system = system or SYSTEM_PROMPT
     if df is None or df.empty:
         return
     key = key or hashlib.md5(report_name.encode()).hexdigest()[:8]
-    with st.expander("🤖 AI brief", expanded=False):
+    with st.expander(label, expanded=False):
         if not api_key():
             st.caption("Add ANTHROPIC_API_KEY to the app's secrets (Streamlit → your app → Settings → Secrets) "
                        "to use the AI brief.")
@@ -75,11 +78,11 @@ def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | No
                              placeholder="e.g. only bullish setups near POC")
         table_csv = df.head(MAX_ROWS).to_csv(index=False, float_format="%.2f")
         state = f"ai-brief-{key}"
-        current = hashlib.md5((table_csv + note).encode()).hexdigest()
-        if st.button("Generate brief", key=f"ai-btn-{key}", width="stretch"):
+        current = hashlib.md5((table_csv + note + system).encode()).hexdigest()
+        if st.button(button, key=f"ai-btn-{key}", width="stretch"):
             with st.spinner("Reading the table..."):
                 try:
-                    st.session_state[state] = (current, _generate_brief(table_csv, report_name, note))
+                    st.session_state[state] = (current, _generate_brief(table_csv, report_name, note, system))
                 except ImportError:
                     st.error("The `anthropic` package is not installed (requirements.txt).")
                 except Exception as e:  # network / API errors shouldn't break the page

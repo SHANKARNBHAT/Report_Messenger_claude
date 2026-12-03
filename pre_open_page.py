@@ -25,6 +25,7 @@ import streamlit as st
 import dhan_data
 import futures_simulator as fs
 import candle_store as cs
+import cpr
 import pre_open as po
 from ai_brief import render_ai_brief
 
@@ -302,6 +303,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                               format_func=lambda t: TABS[t]) or start_tf
     periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
                              key=f"pre-open-chart-levels-{key}")
+    cpr_periods = c3.multiselect("CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
+                                 key=f"pre-open-chart-cpr-{key}")
     sid = po.stock_ids().get(stock)
     try:
         bars = chart_bars(stock, sid, tf) if sid else []
@@ -352,6 +355,22 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
             if got and not pd.isna(got[1]):
                 low, high = min(low, got[1]), max(high, got[1])
+    # CPR: a shaded band from BC to TC with the pivot dotted, in the period's colour, labelled on its side.
+    try:
+        cprs = cpr_of(stock, sid, po.today()) if sid and cpr_periods else {}
+    except dhan_data.DhanError:
+        cprs = {}
+    for period in cpr_periods:
+        c = cprs.get(period)
+        if not c:
+            continue
+        colour = LEVEL_COLOURS[period]
+        shapes.append(dict(type="rect", xref="paper", x0=0, x1=1, yref="y", y0=c["Bottom"], y1=c["Top"],
+                           fillcolor=colour, opacity=0.13, line=dict(width=0), layer="below"))
+        hline(c["Pivot"], dict(color=colour, width=1, dash="dot"),
+              f"{SHORT_PERIODS[period]} CPR {c['Pivot']:.0f}" + (f" ({c['Size'].lower()})" if c["Size"] else ""),
+              colour, "top left" if period in LEFT_LABELS else "top right" if phone else "right")
+        low, high = min(low, c["Bottom"]), max(high, c["Top"])
     if op:
         hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280", "bottom right")
     fig.update_layout(shapes=shapes, annotations=labels)
@@ -374,7 +393,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                           dragmode=False, hovermode="x")
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}",
                         config={"displayModeBar": False, "scrollZoom": False})
-    st.caption("Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
+    st.caption("CPR: the shaded band (BC to TC) with the pivot dotted, this week's / month's / quarter's / year's. "
+               "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
                "levels may be off the chart.")
@@ -551,6 +571,288 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                "others). Levels per timeframe: 15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. The last finished "
                "candle: Daily is yesterday's until 3:30 PM. Candles from Dhan, 2H / 4H built from hourly bars "
                "from 9:15; refresh to update.")
+
+
+RULES_TAB = "VP RULES"
+# The rule book the VP RULES tab applies and its AI prediction follows (Steidlmayer's Market Profile, James
+# Dalton's Mind Over Markets / Markets in Profile, Frank Ochoa's "Money Zone" in Secrets of a Pivot Boss).
+VP_RULES = """You are a volume profile analyst for an Indian F&O stock trader (NSE). You get one row per stock:
+its open today, the last price (Now, when the market is open), and for each volume profile period (Weekly = last
+finished week, Monthly = last finished month, Quarterly and Yearly = rolling 3 months and 1 year) its POC, VAH,
+VAL, High and Low, where the open and the last price sit against the value area (VA = VAL to VAH), and the
+rule each period gives. Predict today's likely move for the best setups using ONLY these rules:
+
+1. Value: the POC is the fairest price; the value area holds about 70% of the period's volume.
+2. Open inside value -> balance: expect a range between VAL and VAH; fade the edges, POC is the magnet.
+3. Open outside value and price stays outside (acceptance) -> new value is being built: trend in that
+   direction; the next target is the period's High (above) / Low (below), then beyond.
+4. Open outside value and price comes back inside (rejection) -> expect a move back through value toward the
+   far edge (above VAH back in -> toward POC, then VAL; below VAL back in -> toward POC, then VAH).
+5. 80% rule (Dalton): opened outside value and two 30-minute candles closed back inside -> high odds of
+   crossing the whole value area to the other edge.
+6. Beyond the High / Low (low volume): little trade there before, so price tends to move fast until it
+   finds volume again.
+7. Agreement: a setup is stronger when the periods agree (e.g. Weekly and Monthly both accepted above value);
+   conflicting periods mean caution. Longer periods (Quarterly, Yearly) are bigger, slower levels.
+
+Write, readable on a phone:
+- **Best setups** (up to 6): Stock - Bullish / Bearish / Range - which rule and period(s) - target level -
+  invalidation level (where the idea is wrong, e.g. back inside value or the far side of POC).
+- **Avoid**: stocks whose periods conflict, one line.
+Use only the numbers in the table, no news. Under 250 words. End with one line: rules-based, not advice."""
+
+
+def half_hours(bars: list, now: datetime) -> list[float]:
+    """The closes of today's finished 30-minute candles (from 9:15) out of 15-minute bars."""
+    out = {}
+    for t, o, h, l, c in bars:
+        start = datetime.fromtimestamp(t, dhan_data.IST)
+        k = (start.hour * 60 + start.minute - 9 * 60 - 15) // 30
+        end = start.replace(hour=9, minute=15, second=0) + timedelta(minutes=30 * (k + 1))
+        if end <= now:
+            out[k] = c
+    return [out[k] for k in sorted(out)]
+
+
+def vp_rule(row: dict, period: str, op: float, now: float | None, closes30: list[float]) -> dict | None:
+    """What the volume profile rules (VP_RULES) say for one stock and period: {"Read", "Bias", "Target", ...}."""
+    poc, vah, val = (row.get(f"{period} {lv}") for lv in ("POC", "VAH", "VAL"))
+    if any(v is None or pd.isna(v) for v in (poc, vah, val)):
+        return None
+    side = lambda p: "above" if p > vah else "below" if p < val else "inside"
+    opened, price = side(op), now if now is not None and not pd.isna(now) else op
+    where = side(price)
+    out = {"Open vs VA": opened, "Now vs VA": where if now is not None else "", "80% rule": ""}
+    rejected = False
+    # read: the long wording (for the AI), short: the table's
+    if opened == "inside":
+        if where == "inside":
+            read, short, bias = "Opened inside value: range", "Inside VA: range", "Range"
+        else:
+            read, short = f"Opened inside value, broke {where} it", f"Broke {where} VA"
+            bias = "Bullish" if where == "above" else "Bearish"
+    elif where == opened:
+        read, short = f"Opened {opened} value, holding (acceptance)", f"{opened.capitalize()} VA, holding"
+        bias = "Bullish" if opened == "above" else "Bearish"
+    elif where == "inside":
+        rejected = True
+        two = any(val <= a <= vah and val <= b <= vah for a, b in zip(closes30, closes30[1:]))
+        out["80% rule"] = "✅" if two else ""
+        read = f"Opened {opened} value, back inside (rejection)" + (" · 80% rule: two 30m closes inside" if two else "")
+        short = f"Back in from {opened}" + (" · 80%" if two else "")
+        bias = "Bearish" if opened == "above" else "Bullish"
+    else:  # went right through value to the other side
+        read, short = f"Opened {opened} value, now {where} it", f"{opened.capitalize()} → {where} VA"
+        bias = "Bullish" if where == "above" else "Bearish"
+    up = bias == "Bullish" if bias != "Range" else None
+    if up is None:
+        target = f"{val:.0f}–{vah:.0f}"
+    elif rejected:
+        target = f"{'VAL' if opened == 'above' else 'VAH'} {val if opened == 'above' else vah:.0f}"
+    else:
+        got = nearest_level(row, period, price, up)
+        target = "" if not got else got[0] if pd.isna(got[1]) else f"{got[0]} {got[1]:.0f}"
+    return out | {"Read": read, "Short": short, "Bias": bias, "Target": target}
+
+
+BIAS_MARK = {"Bullish": "🟢", "Bearish": "🔴", "Range": "⚪"}
+
+
+def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
+    """VP RULES tab: each stock's open (and last price) against the Weekly, Monthly, Quarterly and Yearly value
+    areas, what the volume profile rules say (VP_RULES), and an AI prediction from those rules."""
+    now = datetime.now(dhan_data.IST)
+    today = day == now.date().isoformat() and (now.hour, now.minute) >= (9, 15)
+    closes30 = {}
+    if today:  # the 80% rule: today's 30-minute closes (the 15-minute bars all tabs share)
+        ids = po.stock_ids()
+        groups: dict[str, list] = {}
+        try:
+            for s in df["Stock"]:
+                if s in ids:
+                    groups.setdefault(past_of(s, ids[s])[0], []).append((s, ids[s]))
+            with st.spinner("Reading today's candles from Dhan (once per candle)..."):
+                for since, part in groups.items():
+                    for s, bars in recent_bars(part, since, 30).items():
+                        closes30[s] = half_hours([b for b in bars if cs.ist_date(b[0]) == day], now)
+        except dhan_data.DhanError as e:
+            st.caption(f"No 30-minute candles from Dhan ({e}): the 80% rule is left out.")
+    rows, ai_rows = [], []
+    cprs = cpr_all(df, day)
+    for _, r in df.iterrows():
+        stock, op = r["Stock"], r["Open"]
+        cur = r.get("_now") if today else None
+        levels = profile.get(stock) or {}
+        row = {"Stock": stock, "Open": op}
+        if today:
+            row["Now"] = cur
+        row["Gap %"] = r["Gap %"]
+        ai = dict(row)
+        score = 0
+        for period, label in TARGET_PERIODS.items():
+            got = vp_rule(levels, period, op, cur, closes30.get(stock, []))
+            if not got:
+                row[label] = ""
+                continue
+            score += {"Bullish": 1, "Bearish": -1}.get(got["Bias"], 0)
+            row[label] = f"{BIAS_MARK[got['Bias']]} {got['Short']}" + (f" → {got['Target']}" if got["Target"] else "")
+            ai |= {f"{label} {lv}": levels.get(f"{period} {k}") for lv, k in
+                   (("POC", "POC"), ("VAH", "VAH"), ("VAL", "VAL"), ("High", "LV top"), ("Low", "LV bottom"))}
+            ai |= {f"{label} open vs VA": got["Open vs VA"], f"{label} now vs VA": got["Now vs VA"],
+                   f"{label} 80% rule": got["80% rule"], f"{label} rule": got["Read"], f"{label} target": got["Target"]}
+        for period, label in TARGET_PERIODS.items():
+            c = (cprs.get(stock) or {}).get(period)
+            if c:
+                price = cur if cur is not None and not pd.isna(cur) else op
+                ai |= {f"{label} CPR top": round(c["Top"], 2), f"{label} CPR pivot": round(c["Pivot"], 2),
+                       f"{label} CPR bottom": round(c["Bottom"], 2), f"{label} CPR width": c["Size"] or "",
+                       f"{label} open vs CPR": cpr.where(op, c), f"{label} now vs CPR": cpr.where(price, c) if today else "",
+                       f"{label} CPR relation": c["Relation"],
+                       f"{label} virgin CPR": round(c["Virgin"], 2) if c["Virgin"] else ""}
+        row["Agree"] = score
+        ai["Agree"] = score
+        rows.append(row)
+        ai_rows.append(ai)
+    if not rows:
+        st.info("No stocks.")
+        return
+    table = pd.DataFrame(rows).sort_values("Agree", key=abs, ascending=False).reset_index(drop=True)
+    side = st.segmented_control("Show", ["All", "🟢 Bullish", "🔴 Bearish", "⚪ Range"], default="All",
+                                key=f"pre-open-rules-side-{key}") or "All"
+    if side != "All":
+        table = table[table["Agree"] > 0] if "Bull" in side else table[table["Agree"] < 0] if "Bear" in side \
+            else table[table["Agree"] == 0]
+    st.caption(f"{len(table)} stock(s) · Agree: the periods saying Bullish minus those saying Bearish (+4 to −4), "
+               "the strongest first" + ("" if today else " · the market isn't open: the open only"))
+    labels = list(TARGET_PERIODS.values())
+    phone = on_phone()
+    if phone:
+        table = table[["Stock", "Agree", *labels, *[c for c in ("Gap %", "Open", "Now") if c in table]]]
+    shown = table.copy()
+    shown["Agree"] = shown["Agree"].map(lambda n: f"{n:+d}")
+    st.dataframe(chart_links(shown).style.map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
+                                                  else "color: #dc2626; font-weight: 600" if v.startswith("-") else "",
+                                                  subset=["Agree"])
+                 .format({"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"}, na_rep=""),
+                 hide_index=True, width="stretch", height=min(700, 40 + 35 * len(shown)),
+                 key=f"pre-open-rules-{key}",
+                 column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(
+                     "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
+    ai_table = pd.DataFrame(ai_rows)
+    ai_table = ai_table[ai_table["Stock"].isin(table["Stock"])]
+    ai_table = ai_table.reindex(ai_table["Agree"].abs().sort_values(ascending=False).index)
+    render_ai_brief(ai_table, f"Pre open VP RULES ({day}, {'market open' if today else 'open only'})",
+                    key=f"pre-open-rules-{key}-{side}", system=VP_RULES.replace(
+                        "\n\nWrite, readable on a phone:", CPR_RULES + "\n\nWrite, readable on a phone:"),
+                    label="🤖 AI prediction (volume profile + CPR rules)",
+                    button="Predict")
+    st.caption("The rules: open inside value → range between VAL and VAH. Open outside value and holding "
+               "(acceptance) → trend, to the period's High / Low. Open outside and back inside (rejection) → back "
+               "across value, to the far edge; 80% rule (Dalton): two 30-minute candles closed back inside → high "
+               "odds of reaching the far edge. Beyond the High / Low: low volume, moves fast. Value area: VAL to VAH "
+               "(about 70% of the volume); Weekly and Monthly: the last finished week and month; Quarterly and "
+               "Yearly: rolling. From Steidlmayer (Market Profile), Dalton (Mind Over Markets) and Ochoa (Money "
+               "Zone, Secrets of a Pivot Boss). Rules-based, not advice.")
+
+
+CPR_TAB = "CPR"
+CPR_RULES = """
+
+CPR rules (Frank Ochoa, Secrets of a Pivot Boss), per period: the Central Pivot Range from the previous period's
+high, low and close (Pivot, TC, BC; Top / Bottom: the higher / lower of TC and BC):
+8. Price above the CPR is bullish, below it bearish; the CPR then acts as support (resistance). Inside it:
+   undecided.
+9. A Narrow CPR (narrow for this stock and period) points to a trending period, a Wide one to a range.
+10. Relationship to the last period's CPR: Higher value / Overlapping higher = bullish bias; Lower value /
+    Overlapping lower = bearish; Inside = a breakout is coming; Outside / Unchanged = sideways.
+11. A virgin CPR (never traded through in its period) is a magnet: price often comes back to it.
+12. Strongest when the CPR and the volume profile agree, e.g. above value AND above a narrow, higher CPR; a CPR
+    level close to a POC / VAH / VAL makes a strong zone."""
+CPR_LINES = ["Weekly", "Monthly"]  # the CPRs every chart opens with (the CPR box adds Quarterly / Yearly)
+
+
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def cpr_of(stock: str, sid: int, day: str) -> dict:
+    """{period: CPR row} of a stock for `day` (cpr.read on the saved daily candles before it)."""
+    _, past = past_of(stock, sid)
+    daily = [b for b in past.get("D", []) if cs.ist_date(b[0]) < day]
+    return cpr.read(daily, date.fromisoformat(day))
+
+
+def cpr_all(df: pd.DataFrame, day: str) -> dict[str, dict]:
+    ids = po.stock_ids()
+    out = {}
+    for s in df["Stock"]:
+        if s in ids:
+            try:
+                out[s] = cpr_of(s, ids[s], day)
+            except dhan_data.DhanError:
+                out[s] = {}
+    return out
+
+
+def cpr_cell(row: dict, op: float, now) -> tuple[str, str]:
+    """(the table's text, the bias) of one stock's CPR for one period."""
+    price = now if now is not None and not pd.isna(now) else op
+    b = cpr.bias(row, op, price)
+    bits = [f"{cpr.where(price, row).capitalize()} CPR", row["Relation"].lower() if row["Relation"] else "",
+            row["Size"].lower() if row["Size"] else "", f"virgin {row['Virgin']:.0f}" if row["Virgin"] else ""]
+    return f"{BIAS_MARK.get(b, '🟡')} " + " · ".join(x for x in bits if x), b
+
+
+def show_cpr(df: pd.DataFrame, key: str, day: str) -> None:
+    """CPR tab: each stock's Weekly, Monthly, Quarterly and Yearly CPR read by Ochoa's rules."""
+    now = datetime.now(dhan_data.IST)
+    today = day == now.date().isoformat() and (now.hour, now.minute) >= (9, 15)
+    cprs = cpr_all(df, day)
+    rows = []
+    for _, r in df.iterrows():
+        row = {"Stock": r["Stock"], "Open": r["Open"]}
+        cur = r.get("_now") if today else None
+        if today:
+            row["Now"] = cur
+        row["Gap %"] = r["Gap %"]
+        score = 0
+        for period, label in TARGET_PERIODS.items():
+            c = (cprs.get(r["Stock"]) or {}).get(period)
+            if not c:
+                row[label] = ""
+                continue
+            row[label], b = cpr_cell(c, r["Open"], cur)
+            score += {"Bullish": 1, "Bearish": -1}.get(b, 0)
+            row[f"{label} width %"] = round(c["Width %"], 2)
+        row["Agree"] = score
+        rows.append(row)
+    table = pd.DataFrame(rows).sort_values("Agree", key=abs, ascending=False).reset_index(drop=True)
+    side = st.segmented_control("Show", ["All", "🟢 Bullish", "🔴 Bearish", "Narrow CPR"], default="All",
+                                key=f"pre-open-cpr-side-{key}") or "All"
+    labels = list(TARGET_PERIODS.values())
+    if side == "Narrow CPR":
+        table = table[table[labels].apply(lambda c: c.str.contains("narrow")).any(axis=1)]
+    elif side != "All":
+        table = table[table["Agree"] > 0] if "Bull" in side else table[table["Agree"] < 0]
+    st.caption(f"{len(table)} stock(s) · Agree: the periods whose CPR says Bullish minus Bearish (+4 to −4), the "
+               "strongest first" + ("" if today else " · the market isn't open: the open only"))
+    phone = on_phone()
+    cols = ["Stock", "Agree", *labels, "Gap %", "Open", *(["Now"] if today else []),
+            *[c for c in table if c.endswith("width %")]]
+    shown = table[[c for c in cols if c in table]].copy()
+    shown["Agree"] = shown["Agree"].map(lambda n: f"{n:+d}")
+    st.dataframe(chart_links(shown).style.map(
+                     lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
+                     else "color: #dc2626; font-weight: 600" if v.startswith("-") else "", subset=["Agree"])
+                 .format({"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"} |
+                         {c: "{:.2f}" for c in shown if c.endswith("width %")}, na_rep=""),
+                 hide_index=True, width="stretch", height=min(700, 40 + 35 * len(shown)), key=f"pre-open-cpr-{key}",
+                 column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(
+                     "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
+    st.caption("CPR (Frank Ochoa, Secrets of a Pivot Boss) from the previous week's / month's / calendar quarter's / "
+               "calendar year's high, low and close: Pivot = (H+L+C)/3, BC = (H+L)/2, TC = 2×Pivot − BC. Above / "
+               "below: the price (the last, else the open) above the CPR = bullish, below = bearish, the CPR as "
+               "support / resistance. Higher / lower value, overlapping, inside (a breakout is coming), outside "
+               "(sideways): this CPR against the last one. Narrow / wide: for this stock and period (its lowest / "
+               "highest quarter of past widths): narrow → trending, wide → range. Virgin: last period's CPR never "
+               "traded through, a magnet. Rules-based, not advice.")
 
 
 CROSSES_TAB = "VP CROSSES"
@@ -915,11 +1217,22 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
+    extra = [RULES_TAB, CPR_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                 if SHOW_SMA_TABS else [])
     tabs = st.tabs(sma_tabs + extra)
     named = dict(zip(extra, tabs[len(sma_tabs):]))
+    with named[RULES_TAB]:
+        if stamp:
+            st.caption(stamp)
+        if profile:
+            show_vp_rules(df, profile, key, day or po.today())
+        else:
+            st.info("Could not load the volume profile levels.")
+    with named[CPR_TAB]:
+        if stamp:
+            st.caption(stamp)
+        show_cpr(df, key, day or po.today())
     with named[HA_TAB]:
         if stamp:
             st.caption(stamp)

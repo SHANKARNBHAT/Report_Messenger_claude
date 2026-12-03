@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta
 import dhan_data
 
 FOLDER = "pre-open"
-KINDS = {"15": (15, 20), "60": (60, 90), "D": ("D", 500)}  # kind: (Dhan bar minutes or "D", days back)
+KINDS = {"15": (15, 20), "60": (60, 90), "D": ("D", 800)}  # daily: 800 days, last calendar year whole (CPR)  # kind: (Dhan bar minutes or "D", days back)
 WORKERS = 2  # Dhan's data API: a few requests a second (more: HTTP 429)
 
 
