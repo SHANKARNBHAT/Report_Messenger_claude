@@ -304,8 +304,8 @@
   "02 Dec 14:45  SHREECEM 29DEC 25000 PE: no Dhan bars (Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "02 Dec 14:45  ULTRACEMCO 29DEC 12400 PE: no Dhan bars (Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)"
  ],
- "page_run": 1796291145156,
- "updated": 1796291145156,
+ "page_run": 1796291452163,
+ "updated": 1796291452163,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -326,10 +326,10 @@
  },
  "summary_day": "2026-12-02",
  "opt_checked": {
-  "NIFTY CE": 1796291145,
-  "NIFTY PE": 1796291145,
-  "BANKNIFTY CE": 1796291145,
-  "BANKNIFTY PE": 1796291145
+  "NIFTY CE": 1796291452,
+  "NIFTY PE": 1796291452,
+  "BANKNIFTY CE": 1796291452,
+  "BANKNIFTY PE": 1796291452
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -689,7 +689,8 @@
     "bias": "Bearish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796272537.925,
     "checked": 0,
@@ -1096,6 +1097,29 @@
     "since": 1796291145.156,
     "checked": 0,
     "status": "ATR 10 \u2264 100"
+   },
+   "INDHOTEL|CE": {
+    "symbol": "INDHOTEL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H",
+     "4H"
+    ],
+    "since": 1796291452.163,
+    "checked": 0,
+    "status": "ATR 21 \u2264 100"
+   },
+   "HINDALCO|PE": {
+    "symbol": "HINDALCO",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796291452.163,
+    "checked": 0,
+    "status": "ATR 25 \u2264 100"
    }
   }
  },
