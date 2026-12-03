@@ -181,6 +181,7 @@ TARGET_PERIODS = {"Weekly": "Weekly", "Monthly": "Monthly", "3M": "Quarterly", "
 # The TARGETS tab's chart: (Dhan bar minutes, days fetched, candle minutes to build, candles shown) per timeframe.
 CHART_TFS = {"15m": (15, 20, None, 125), "2H": (60, 90, 120, 120), "4H": (60, 90, 240, 100), "D": ("D", 500, None, 200)}
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
+SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
 # Short names on the chart's level labels, so labels of nearby levels overlap less.
 SHORT_PERIODS = {"Weekly": "W", "Monthly": "M", "3M": "Q", "6M": "6M", "1Y": "Y"}
@@ -320,7 +321,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     fig = go.Figure(go.Candlestick(x=x, open=frame["o"], high=frame["h"], low=frame["l"], close=frame["c"],
                                    name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
     for n, colour in CHART_SMAS.items():
-        fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=1.4))
+        fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=SMA_WIDTHS[n]))
     low, high = frame["l"].min(), frame["h"].max()
     row = profile.get(stock) or {}
     op = opens.get(stock)
