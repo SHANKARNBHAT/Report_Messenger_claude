@@ -1,20 +1,51 @@
 """
-One stock's chart on a page of its own (/chart?stock=ABB&tf=2H): the Pre open page's chart (candles, SMA 8 / 20 /
-50, the volume profile POC / VAH / VAL / High / Low and the open), opened in a new browser tab from the 📈 link
-beside each stock in the Pre open tables. Only the Options stocks (the Option chain's F&O stocks with a daily
-ATR above ₹100: pre_open.stock_ids).
+One chart on a page of its own, opened in a new browser tab from a 📈 link: the Pre open page's chart (candles,
+SMA 8 / 20 / 50, the volume profile POC / VAH / VAL / High / Low, the CPRs and the open).
+  /chart?stock=ABB&tf=2H                an Options stock (the Pre open tables): Dhan candles, 15m to Daily.
+  /chart?stock=IRCON&kind=cash          a CASH page stock (Chartink Triggers, Fundamentals): end of day only,
+                                        Yahoo's daily candles, no Dhan (pre_open_page.cash_feed).
+  /chart?stock=NIFTY&kind=index&tf=15m  NIFTY / BANKNIFTY (Autotrader INDEX\\FUTURES page): Dhan candles, 15m to
+                                        Daily (pre_open_page.index_feed).
 """
 
 import streamlit as st
 
+import dhan_data
 import pre_open as po
 import pre_open_page as pop
 
+kind = st.query_params.get("kind") or "options"
+wanted = (st.query_params.get("stock") or "").upper().strip()
+tf = st.query_params.get("tf") if st.query_params.get("tf") in pop.CHART_TFS else None
+
+if kind == "cash":
+    stock = st.text_input("Stock (NSE symbol)", wanted, key="chart-page-cash").upper().strip()
+    if not stock:
+        st.stop()
+    st.query_params.update(stock=stock, kind=kind)
+    st.title(f"📈 {stock}")
+    with st.spinner("Daily candles..."):
+        feed = pop.cash_feed(stock)
+    pop.show_chart([stock], {}, {}, key=f"cash-{stock}", stock=stock, start_tf="D", feed=feed)
+    st.stop()
+
+if kind == "index":
+    names = list(dhan_data.INDICES)
+    stock = st.segmented_control("Index", names, default=wanted if wanted in names else names[0],
+                                 key="chart-page-index") or names[0]
+    st.query_params.update(stock=stock, kind=kind, tf=tf or "15m")
+    st.title(f"📈 {stock}")
+    try:
+        feed = pop.index_feed(stock)
+    except dhan_data.DhanError as e:
+        st.error(str(e))
+        st.stop()
+    pop.show_chart([stock], {}, {}, key=f"index-{stock}", stock=stock, start_tf=tf or "15m", feed=feed)
+    st.stop()
+
 ids = po.stock_ids()
 stocks = sorted(ids)
-wanted = (st.query_params.get("stock") or "").upper()
-tf = st.query_params.get("tf") if st.query_params.get("tf") in pop.CHART_TFS else "15m"
-
+tf = tf or "15m"
 if not stocks:
     st.error("Could not read the Options stocks.")
     st.stop()

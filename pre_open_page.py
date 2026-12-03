@@ -248,6 +248,11 @@ def chart_bars(stock: str, sid: int, tf: str, new: list | None = None) -> list[t
         new = recent_one(stock, sid, since)
     minutes, _, build, _ = CHART_TFS[tf]
     bars = cs.combine(past, new, since)["D" if minutes == "D" else str(minutes)]
+    return group_bars(bars, build)
+
+
+def group_bars(bars: list, build: int | None) -> list[tuple]:
+    """Hourly / 15-minute bars grouped into `build`-minute candles, each day from 9:15 (None: as they are)."""
     if not build:
         return [tuple(b) for b in bars]
     out, key = [], None
@@ -266,11 +271,67 @@ def chart_bars(stock: str, sid: int, tf: str, new: list | None = None) -> list[t
 TF_MINUTES = {"15m": 15, "2H": 120, "4H": 240, "D": None}
 
 
+# --- Charts of other than the Options stocks (stock_chart_page.py) ------------------------------------------
+INDEX_TFS = {"15m": (15, 20), "2H": (60, 90), "4H": (60, 90), "D": ("D", 800)}  # Dhan bars: kind, days
+
+
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def index_bars(name: str, tf: str, stamp: str) -> list[tuple]:
+    """NIFTY / BANKNIFTY candles on `tf` from Dhan, today's included (again when a 15m candle finishes: `stamp`)."""
+    idx = dhan_data.INDICES[name]
+    minutes, days = INDEX_TFS[tf]
+    if minutes == "D":
+        bars = [tuple(b[:5]) for b in dhan_data.daily_candles(idx["id"], days=days, instrument="INDEX",
+                                                              segment=idx["segment"])]
+        today = po.today()
+        if bars and cs.ist_date(bars[-1][0]) < today:  # Dhan's daily candle of today comes after the close
+            fine = [b for b in index_bars(name, "15m", stamp) if cs.ist_date(b[0]) == today]
+            if fine:
+                bars.append((fine[0][0], fine[0][1], max(b[2] for b in fine), min(b[3] for b in fine), fine[-1][4]))
+        return bars
+    bars = [tuple(b[:5]) for b in dhan_data.candles(idx["id"], minutes=minutes, days=days, instrument="INDEX",
+                                                    segment=idx["segment"])]
+    return group_bars(bars, CHART_TFS[tf][2])
+
+
+def index_feed(name: str) -> dict:
+    """The chart's data of NIFTY / BANKNIFTY: Dhan candles, the index's volume profile levels (its member stocks'
+    turnover as the volume, volume_profile.py) and CPRs."""
+    row = next((r for r in fetch_volume_profile().get("indices", []) if r["Symbol"] == name), {})
+    stamp = cs.bucket(15)
+    daily = index_bars(name, "D", stamp)
+    day = po.today()
+    return {"tfs": list(INDEX_TFS), "bars": lambda tf: index_bars(name, tf, stamp), "row": row,
+            "cprs": cpr.read([list(b) for b in daily if cs.ist_date(b[0]) < day], date.fromisoformat(day)),
+            "note": "Candles from Dhan. Volume profile: the index's member stocks' turnover as its volume."}
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def cash_daily(symbol: str, day: str) -> list[tuple]:
+    import cash_stocks
+    return cash_stocks.daily_bars(symbol)
+
+
+def cash_feed(symbol: str) -> dict:
+    """The chart's data of a CASH page stock, end of day only and not from Dhan (cash_stocks.py): Yahoo's daily
+    candles, the volume profile levels and CPRs from them."""
+    import cash_stocks
+    day = po.today()
+    bars = cash_daily(symbol, day)
+    return {"tfs": ["D"], "bars": lambda tf: [tuple(b[:5]) for b in bars],
+            "row": cash_stocks.profile_row(symbol, bars), "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
+            "note": "End of day: daily candles from Yahoo; the volume profile levels worked out from them (each "
+                    "day's volume spread over its range, so coarser than the futures stocks' hourly ones)."}
+
+
+
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
-               start_tf: str = "15m", levels: list[str] | None = None, start_candles: str = "Normal") -> None:
+               start_tf: str = "15m", levels: list[str] | None = None, start_candles: str = "Normal",
+               feed: dict | None = None) -> None:
     """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
     chosen periods (Weekly, Monthly, 3M and 1Y by default: CHART_LEVELS) and the open. With `stock` given (a row tapped in a
-    table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on."""
+    table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on. `feed`: the
+    data of a stock or index that isn't an Options stock (index_feed, cash_feed) instead of the Dhan stock candles."""
     import plotly.graph_objects as go
 
     phone = on_phone()
@@ -281,20 +342,22 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         c2, c4, c3 = st.columns([2, 1.6, 3])
     style = c4.segmented_control("Candles", ["Normal", "Heikin Ashi"], default=start_candles,
                                  key=f"pre-open-chart-candles-{key}") or start_candles
-    tf = c2.segmented_control("Timeframe", list(CHART_TFS), default=start_tf, key=f"pre-open-chart-tf-{key}",
+    tfs = feed["tfs"] if feed else list(CHART_TFS)
+    start_tf = start_tf if start_tf in tfs else tfs[-1]
+    tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
                               format_func=lambda t: TABS[t]) or start_tf
     periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
                              key=f"pre-open-chart-levels-{key}")
     cpr_periods = c3.multiselect("CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
                                  key=f"pre-open-chart-cpr-{key}")
-    sid = po.stock_ids().get(stock)
+    sid = None if feed else po.stock_ids().get(stock)
     try:
-        bars = chart_bars(stock, sid, tf) if sid else []
-    except dhan_data.DhanError as e:
+        bars = feed["bars"](tf) if feed else chart_bars(stock, sid, tf) if sid else []
+    except (dhan_data.DhanError, requests.RequestException) as e:
         st.error(str(e))
         return
     if not bars:
-        st.info(f"No {TABS[tf]} candles from Dhan for {stock}.")
+        st.info(f"No {TABS[tf]} candles for {stock}.")
         return
     frame = pd.DataFrame(bars, columns=["t", "o", "h", "l", "c"])
     for n in CHART_SMAS:  # on the normal closes, whichever candles are drawn
@@ -309,7 +372,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     for n, colour in CHART_SMAS.items():
         fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=SMA_WIDTHS[n]))
     low, high = frame["l"].min(), frame["h"].max()
-    row = profile.get(stock) or {}
+    row = feed["row"] if feed else profile.get(stock) or {}
     op = opens.get(stock)
     # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
     shapes, labels = [], []
@@ -339,7 +402,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                 low, high = min(low, got[1]), max(high, got[1])
     # CPR: a shaded band from BC to TC with the pivot dotted, in the period's colour, labelled on its side.
     try:
-        cprs = cpr_of(stock, sid, po.today()) if sid and cpr_periods else {}
+        cprs = feed["cprs"] if feed else cpr_of(stock, sid, po.today()) if sid and cpr_periods else {}
     except dhan_data.DhanError:
         cprs = {}
     for period in cpr_periods:
@@ -379,7 +442,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
-               "levels may be off the chart.")
+               "levels may be off the chart." + (f" {feed['note']}" if feed else ""))
 
 
 SHOW_SMA_TABS = False  # the SMA / RSI cross tabs (15m, 2H, 4H, Daily, Common) hidden; True shows them again
@@ -710,10 +773,10 @@ USD_INR = 88  # for showing the cost in rupees, roughly
 
 
 @st.cache_data(ttl=600, show_spinner=False)
-def saved_predictions() -> list[str]:
+def saved_predictions(folder: str = predictions.FOLDER) -> list[str]:
     """The days with a saved prediction (predictions.py), newest first."""
     try:
-        reply = requests.get(fs.DATA_URL.format(predictions.FOLDER), headers=fs.github_headers(raw=False), timeout=15)
+        reply = requests.get(fs.DATA_URL.format(folder), headers=fs.github_headers(raw=False), timeout=15)
         if reply.status_code == 404:
             return []
         reply.raise_for_status()
@@ -724,9 +787,9 @@ def saved_predictions() -> list[str]:
 
 
 @st.cache_data(ttl=6 * 3600, show_spinner=False)
-def saved_prediction(day: str) -> dict:
+def saved_prediction(day: str, folder: str = predictions.FOLDER) -> dict:
     try:
-        reply = fs.data_file(f"{predictions.FOLDER}/{day}.json")
+        reply = fs.data_file(f"{folder}/{day}.json")
         reply.raise_for_status()
         return reply.json()
     except (requests.RequestException, ValueError):
@@ -750,13 +813,19 @@ def day_close(stock: str, sid: int, day: str) -> float | None:
 def show_predictions(key: str) -> None:
     """PREDICTIONS tab: the predictions saved each trading day at 10:20 (predictions.py), each setup checked on the
     candles that came after, a scorecard over all of them, and what they cost."""
-    days = saved_predictions()
+    which = st.radio("Prediction", ["10:20 · all rules", "9:20 · opening rules only"], horizontal=True,
+                     key=f"pre-open-pred-which-{key}",
+                     help="9:20: from where each stock opened (vs value and CPR) before any 30-minute candle closed. "
+                          "10:20: with acceptance / rejection and the 80% rule. Both are scored the same way, so you "
+                          "can see whether waiting for confirmation pays.")
+    folder = predictions.EARLY_FOLDER if which.startswith("9:20") else predictions.FOLDER
+    days = saved_predictions(folder)
     if not days:
         st.info("No saved predictions yet. From the next trading day the morning run predicts at 10:20 by the volume "
                 "profile and CPR rules and saves it here (it needs the ANTHROPIC_API_KEY secret on GitHub).")
         return
     ids = po.stock_ids()
-    preds = {d: saved_prediction(d) for d in days}
+    preds = {d: saved_prediction(d, folder) for d in days}
     # Every setup's stock: its 15-minute bars from its first prediction day, fetched once.
     first: dict[str, str] = {}
     for d, pr in preds.items():
@@ -795,7 +864,7 @@ def show_predictions(key: str) -> None:
     m4.metric("Cost so far", f"₹{cost * USD_INR:.2f}", f"${cost:.4f}", delta_color="off",
               help=f"Anthropic API, from the tokens each prediction used (≈ ₹{USD_INR} a dollar)")
     day = st.selectbox("Prediction of", days, format_func=lambda d: datetime.fromisoformat(d).strftime("%a %d %b %Y"),
-                       key=f"pre-open-pred-day-{key}")
+                       key=f"pre-open-pred-day-{key}-{folder}")
     pr = preds[day]
     used = pr.get("usage") or {}
     st.caption(f"Made at {pr.get('at')} IST by {pr.get('model')} · {used.get('input', 0):,} tokens in, "
@@ -807,7 +876,7 @@ def show_predictions(key: str) -> None:
                       + str(pr.get("at")), "target": "Target", "invalidation": "Invalidation", "periods": "Periods",
                       "rule": "Rule"})
         st.dataframe(chart_links(shown).style.format(precision=2, na_rep="").format({"Best %": "{:+.2f}"}, na_rep=""),
-                     hide_index=True, width="stretch", key=f"pre-open-pred-{key}-{day}", column_config=STOCK_LINK)
+                     hide_index=True, width="stretch", key=f"pre-open-pred-{key}-{folder}-{day}", column_config=STOCK_LINK)
     if pr.get("avoid"):
         st.caption("Avoid: " + ", ".join(pr["avoid"]))
     with st.expander("The prediction as written"):

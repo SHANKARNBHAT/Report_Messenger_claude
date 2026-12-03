@@ -138,15 +138,19 @@ def charges(buy_value: float, sell_value: float) -> float:
 
 
 def atm_legs(name: str) -> dict:
-    """The nearest expiry's ATM CE and PE of an index now: {"expiry", "spot", "strike",
-    "CE": security id, "PE": security id}."""
+    """The nearest expiry's ATM CE and PE of an index now (BANKNIFTY: 2 strikes out of the money,
+    dd.OTM_STEPS): {"expiry", "spot", "strike" (the ATM), "strikes": {"CE", "PE"}, "CE": security id, "PE": ...}."""
     underlying = UNDERLYINGS[name]
     expiry = dd.expiries(underlying)[0]
     _time.sleep(3)  # Dhan allows one option chain request every 3 seconds
     spot, rows = dd.option_chain(expiry, underlying)
     strike = dd.atm_strike(spot, underlying)
-    row = min(rows, key=lambda r: abs(r["strike"] - strike))
-    return {"expiry": expiry, "spot": spot, "strike": row["strike"], "CE": row.get("ce_id"), "PE": row.get("pe_id")}
+    out = {"expiry": expiry, "spot": spot, "strike": strike, "strikes": {}}
+    for leg in ("CE", "PE"):
+        want = dd.leg_strike(strike, leg, underlying)
+        row = min(rows, key=lambda r: abs(r["strike"] - want))
+        out["strikes"][leg], out[leg] = row["strike"], row.get(f"{leg.lower()}_id")
+    return out
 
 
 def symbol(name: str, expiry: str, strike: float, leg: str) -> str:

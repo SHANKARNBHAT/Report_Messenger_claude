@@ -1,7 +1,8 @@
 """
 The daily AI prediction, saved to be checked later.
 
-Every trading day at 10:20 (after the 9:45 and 10:15 half-hour candles, so acceptance / rejection and Dalton's 80%
+Twice every trading day. At 9:20 (`python predictions.py data early`): from the opening rules only (open vs
+value and vs CPR, CPR width and relation), saved to pre-open/predictions-early/. At 10:20 (after the 9:45 and 10:15 half-hour candles, so acceptance / rejection and Dalton's 80%
 rule can be read), the Pre open workflow runs `python predictions.py data`: it applies the volume profile and CPR
 rules (vp_rules.py) to the morning's Pre open stocks, asks Claude for the best setups by those rules, and saves
 pre-open/predictions/<date>.json on the auto-trader-data branch:
@@ -27,6 +28,11 @@ import cpr
 import dhan_data
 
 FOLDER = "pre-open/predictions"
+EARLY_FOLDER = "pre-open/predictions-early"
+EARLY_AT = dtime(9, 20)
+EARLY_NOTE = (" EARLY prediction: only the first minutes have traded and no 30-minute candle has closed, so acceptance,"
+              " rejection and the 80% rule can't be judged yet: predict from the opening rules (where it opened vs"
+              " each value area and CPR, CPR width and relation, virgin CPRs) and the price now.")
 MODEL = "claude-haiku-5-5"
 PRICES = {"claude-haiku-5-5": (0.10, 0.50)}  # $ per million tokens in / out (Anthropic's price list, Dec 2026)
 PREDICT_AT, LATEST = dtime(10, 20), dtime(15, 0)
@@ -88,13 +94,14 @@ def quotes(ids: dict[str, int]) -> dict[str, float]:
     return {s: float(q[str(i)]["last_price"]) for s, i in ids.items() if (q.get(str(i)) or {}).get("last_price")}
 
 
-def make(data_dir: str) -> int:
+def make(data_dir: str, early: bool = False) -> int:
     import candle_store as cs
     import pre_open as po
     from vp_rules import half_hours, rule_rows
 
     day = po.today()
-    path = os.path.join(data_dir, FOLDER, f"{day}.json")
+    path = os.path.join(data_dir, EARLY_FOLDER if early else FOLDER, f"{day}.json")
+    at_time = EARLY_AT if early else PREDICT_AT
     if po.now().weekday() >= 5 or os.path.exists(path):
         print("Weekend, or today's prediction is saved already: nothing to do.")
         return 0
@@ -102,8 +109,8 @@ def make(data_dir: str) -> int:
     if not os.path.exists(morning):
         print(f"No Pre open result for {day} (a holiday?): no prediction.")
         return 0
-    if po.now().time() < PREDICT_AT:
-        po.wait_until(PREDICT_AT)
+    if po.now().time() < at_time:
+        po.wait_until(at_time)
     if po.now().time() > LATEST:
         print(f"After {LATEST:%H:%M}: too late in the day to predict.")
         return 0
@@ -121,8 +128,11 @@ def make(data_dir: str) -> int:
         cprs[s] = cpr.read([b for b in daily if cs.ist_date(b[0]) < day], date.fromisoformat(day))
 
     now = po.now()
-    bars = cs.recent(list(ids.items()), day)
-    closes30 = {s: half_hours([b for b in v if cs.ist_date(b[0]) == day], now) for s, v in bars.items()}
+    if early:
+        closes30 = {}
+    else:
+        bars = cs.recent(list(ids.items()), day)
+        closes30 = {s: half_hours([b for b in v if cs.ist_date(b[0]) == day], now) for s, v in bars.items()}
     prices = quotes(ids)
     rows = [r | {"_now": prices.get(r["Stock"])} for r in result["rows"] if r["Stock"] in ids]
     table, ai_rows = rule_rows(rows, profile, cprs, closes30, True)
@@ -137,7 +147,7 @@ def make(data_dir: str) -> int:
         w.writerow({k: (f"{v:.2f}" if isinstance(v, float) else v) for k, v in r.items()})
     at = now.strftime("%H:%M")
     started = time.time()
-    got = ask(out.getvalue(), f"Pre open VP RULES ({day}, prices at {at} IST, market open)")
+    got = ask(out.getvalue(), f"Pre open VP RULES ({day}, prices at {at} IST, market open)." + (EARLY_NOTE if early else ""))
     for s in got["setups"]:
         s["price"] = prices.get(s["stock"])
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -189,4 +199,4 @@ def score(setup: dict, day: str, at: str, bars: list) -> dict:
 
 
 if __name__ == "__main__":
-    sys.exit(make(sys.argv[1] if len(sys.argv) > 1 else "data"))
+    sys.exit(make(sys.argv[1] if len(sys.argv) > 1 else "data", early="early" in sys.argv[2:]))

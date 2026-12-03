@@ -95,7 +95,7 @@ LAST_ENTRY = time(15, 0)  # no new trades after this, ahead of the 3:15 PM squar
 SESSION_CLOSE = time(15, 30)
 PAGE_QUIET = 12  # minutes: scheduled runs skip while the page started a run this recently
 ACTIONS = ["run", "trail", "untrail", "exit", "unattended-on", "unattended-off", "test-chartink", "test-telegram",
-           "rsi-today", "ha-today"]
+           "rsi-today", "ha-today", "otm"]
 
 
 def tick(price: float) -> float:
@@ -712,7 +712,7 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
             if any(p.get("system") == opt_atm.SYSTEM and p.get("leg") == key for p in account["positions"]):
                 continue
             if not legs[leg]:
-                note(f"{key}: no security id for the ATM {legs['strike']:g} in Dhan's chain")
+                note(f"{key}: no security id for the {legs['strikes'][leg]:g} {leg} in Dhan's chain")
                 continue
             try:
                 bars = opt_atm.bars_of(legs[leg])
@@ -728,7 +728,7 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
                 continue  # already traded on this candle
             entry, sl = tick(found["entry"]), tick(found["sl"])
             qty = LOTS * opt_atm.LOT_SIZE[name]
-            symbol = opt_atm.symbol(name, legs["expiry"], legs["strike"], leg)
+            symbol = opt_atm.symbol(name, legs["expiry"], legs["strikes"][leg], leg)
             account["seq"] += 1
             position = {
                 "id": f"{found['time'] * 1000}-{account['seq']}", "symbol": symbol, "side": "BUY", "lots": LOTS,
@@ -737,7 +737,7 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
                 "status": "open", "passed": False, "high": entry, "low": entry, "ltp": entry, "nifty": fs.nifty_change(),
                 "source": f"Auto {opt_atm.SYSTEM} 15m", "timeframes": ["15 MIN"], "strategies": [opt_atm.NAME],
                 "agrees": "—", "sma_rsi": None, "first_seen": None, "leg": key, "underlying": name,
-                "security_id": int(legs[leg]), "expiry": legs["expiry"], "strike": legs["strike"],
+                "security_id": int(legs[leg]), "expiry": legs["expiry"], "strike": legs["strikes"][leg],
             }
             account["positions"].append(position)
             telegram_alerts.entry(position)
@@ -804,11 +804,12 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
                 expiry = stock_expiry
             else:
                 expiry = opt_ha_alert.nearest_expiry(opt_ha_alert.expiries(u), now.date())
-            spot, strike, legs = opt_ha_alert.atm_options(u, expiry)
+            spot, strike, legs = opt_ha_alert.atm_options(u, expiry, otm=True)
             leg = legs.get(w["leg"])
             if not leg:
                 note(f"{rsi_opt.SYSTEM} {key}: no ATM {strike:g} {w['leg']} in Dhan's chain")
                 continue
+            strike = leg["strike"]  # BANKNIFTY: 2 strikes out of the money (dd.OTM_STEPS)
             bars = rsi_opt.dd.candles(leg["id"], minutes=15, days=rsi_opt.DAYS, instrument=u["instrument"])
         except (rsi_opt.dd.DhanError, IndexError, ValueError, KeyError) as exc:
             note(f"{rsi_opt.SYSTEM} {key}: {exc}")
@@ -931,11 +932,12 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
             if group not in expiries:
                 expiries[group] = opt_ha_alert.expiries(u)
             expiry = rsi_cross.pick_expiry(expiries[group], now.date(), u["instrument"])
-            spot, strike, legs = opt_ha_alert.atm_options(u, expiry)
+            spot, strike, legs = opt_ha_alert.atm_options(u, expiry, otm=True)
             option = legs.get(leg)
             if not option:
                 finish(f"no ATM {strike:g} {leg} in Dhan's chain")
                 continue
+            strike = option["strike"]  # BANKNIFTY: 2 strikes out of the money (dd.OTM_STEPS)
             bars = opt_atm.bars_of(option["id"], u["instrument"])
             bars15 = rsi_cross.dd.candles(option["id"], minutes=15, days=rsi_cross.HA_DAYS[t["frame"]],
                                           instrument=u["instrument"]) if held else None
@@ -1696,6 +1698,8 @@ def main() -> None:
 
     files, name = Files(args.account.parent), args.account.name
     account = load(files, name)
+    # How many strikes out of the money each index's options are bought (set on the Autotrader INDEX\FUTURES page).
+    opt_atm.dd.OTM_STEPS.update(account.get("otm_steps") or {})
     now = datetime.now(fs.IST)
     now_ms = int(now.timestamp() * 1000)
     if args.scheduled and now_ms - account.get("page_run", 0) < PAGE_QUIET * 60_000:
@@ -1709,6 +1713,14 @@ def main() -> None:
     if args.action.startswith("unattended-"):
         account["unattended"] = args.action == "unattended-on"
         note("When the page is closed: " + ("auto-trade" if account["unattended"] else "only close positions"))
+    elif args.action == "otm":
+        index, _, steps = args.position.partition("=")
+        if index in opt_atm.dd.INDICES and steps.isdigit() and int(steps) <= opt_atm.dd.MAX_OTM:
+            account.setdefault("otm_steps", {})[index] = opt_atm.dd.OTM_STEPS[index] = int(steps)
+            note(f"{index} options: bought {int(steps)} strikes out of the money" if int(steps) else
+                 f"{index} options: bought at the money")
+        else:
+            note(f"otm: not understood: {args.position!r} (INDEX=strikes, 0 to {opt_atm.dd.MAX_OTM})")
     elif args.action == "test-chartink":
         test_chartink(note)
     elif args.action == "rsi-today":

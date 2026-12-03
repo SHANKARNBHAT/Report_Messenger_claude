@@ -15,10 +15,10 @@ on:
       action:
         description: run, or a request on one position
         type: choice
-        options: [run, trail, untrail, exit, unattended-on, unattended-off, test-chartink, test-telegram, rsi-today, ha-today]
+        options: [run, trail, untrail, exit, unattended-on, unattended-off, test-chartink, test-telegram, rsi-today, ha-today, otm]
         default: run
       position:
-        description: Position id (for trail, untrail and exit)
+        description: Position id (for trail, untrail and exit); for otm, INDEX=strikes (e.g. BANKNIFTY=2)
         type: string
         default: ''
 

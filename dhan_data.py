@@ -58,6 +58,18 @@ NIFTY = {"name": "NIFTY", "id": 13, "segment": "IDX_I", "step": 50, "expiry_flag
 BANKNIFTY = {"name": "BANKNIFTY", "id": 25, "segment": "IDX_I", "step": 100, "expiry_flag": "MONTH",
              "instrument": "OPTIDX"}
 INDICES = {i["name"]: i for i in (NIFTY, BANKNIFTY)}
+# Strikes out of the money the option strategies buy (OPT ATM HA, OPT RSI, OPT RSI X), by underlying; the rest at
+# the money. CE: ATM + n steps, PE: ATM - n steps. These are the defaults: the Autotrader INDEX\FUTURES page sets
+# each index's (saved in the account as "otm_steps", put in here by each Auto trader run). BANKNIFTY 2 (3 Dec 2026:
+# its ATM premium swings too much). The HA CE / PE alerts stay on the ATM.
+OTM_STEPS = {"NIFTY": 0, "BANKNIFTY": 2}
+MAX_OTM = 5
+
+
+def leg_strike(atm: float, side: str, underlying: dict) -> float:
+    """The strike the strategies buy on `side` ("CE" / "PE"): the ATM, or OTM_STEPS strikes out of the money."""
+    n = OTM_STEPS.get(underlying.get("name"), 0)
+    return atm + n * underlying["step"] * (1 if side.upper() == "CE" else -1)
 
 
 def stock(name: str, security_id: int, step: float) -> dict:

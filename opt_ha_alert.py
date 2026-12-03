@@ -188,15 +188,20 @@ def expiries(underlying: dict) -> list[str]:
     return dd.expiries(underlying)
 
 
-def atm_options(underlying: dict, expiry: str) -> tuple[float, float, dict[str, dict]]:
-    """(spot, the strike nearest the price, side "CE" / "PE" -> {"id", "ltp"} of the ones listed)."""
+def atm_options(underlying: dict, expiry: str, otm: bool = False) -> tuple[float, float, dict[str, dict]]:
+    """(spot, the strike nearest the price, side "CE" / "PE" -> {"id", "ltp", "strike"} of the ones listed).
+    `otm`: each side's strike dd.OTM_STEPS out of the money (BANKNIFTY for the strategies), else the ATM."""
     spot, rows = chain(underlying, expiry)
     rows = [r for r in rows if r.get("ce_id") or r.get("pe_id")]
     if not rows:
         raise IndexError("no options in the chain")
     row = min(rows, key=lambda r: abs(r["strike"] - spot))
-    legs = {side.upper(): {"id": int(row[f"{side}_id"]), "ltp": row.get(f"{side}_ltp")}
-            for side in ("ce", "pe") if row.get(f"{side}_id")}
+    legs = {}
+    for side in ("ce", "pe"):
+        want = dd.leg_strike(row["strike"], side, underlying) if otm else row["strike"]
+        pick = min(rows, key=lambda r: abs(r["strike"] - want))
+        if pick.get(f"{side}_id"):
+            legs[side.upper()] = {"id": int(pick[f"{side}_id"]), "ltp": pick.get(f"{side}_ltp"), "strike": pick["strike"]}
     return spot, row["strike"], legs
 
 

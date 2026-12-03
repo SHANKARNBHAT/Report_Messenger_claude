@@ -212,6 +212,44 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
         dte_split(trades)
 
 
+def index_chart(name: str) -> None:
+    """NIFTY / BANKNIFTY tab: the index's chart as the Pre open page's (Dhan candles 15m to Daily, SMA 8 / 20 / 50,
+    the index's volume profile levels and CPRs), and a link opening it in a new browser tab."""
+    import pre_open_page as pop
+
+    st.link_button(f"↗ Open the {name} chart in a new tab", f"{pop.CHART_PAGE}?stock={name}&kind=index&tf=15m")
+    try:
+        feed = pop.index_feed(name)
+    except (dd.DhanError, OSError, ValueError) as e:
+        st.error(f"No {name} candles from Dhan: {e}")
+        return
+    pop.show_chart([name], {}, {}, key=f"index-tab-{name}", stock=name, start_tf="15m", feed=feed)
+
+
+def otm_choice(account: dict, name: str) -> None:
+    """How many strikes out of the money the index's options are bought (OPT ATM HA, OPT RSI, OPT RSI X): saved by
+    an Auto trader run (action "otm"), so it holds for every run after it."""
+    saved = (account.get("otm_steps") or {}).get(name, dd.OTM_STEPS.get(name, 0))
+    pending = st.session_state.get(f"otm-pending-{name}")
+    step = dd.INDICES[name]["step"]
+
+    def label(n: int) -> str:
+        return "ATM" if n == 0 else f"{n} out (CE ATM+{n * step:g}, PE ATM−{n * step:g})"
+
+    def changed() -> None:
+        n = st.session_state[f"otm-{name}-{saved}"]
+        if atp.dispatch("otm", f"{name}={n}"):
+            st.session_state[f"otm-pending-{name}"] = n
+            st.toast(f"{name}: {label(n)} from the next trade. Saved by a run in about a minute; reload then.")
+
+    st.selectbox(f"{name} strike: strikes out of the money", list(range(dd.MAX_OTM + 1)), index=saved,
+                 format_func=label, key=f"otm-{name}-{saved}", on_change=changed,
+                 help="For OPT ATM HA, OPT RSI and OPT RSI X on this index: 0 buys the ATM; 2 buys the CE two "
+                      "strikes above the ATM and the PE two strikes below. Open positions keep their strike.")
+    if pending is not None and pending != saved:
+        st.caption(f"Saving {label(pending)}: the run takes about a minute (reload to see it).")
+
+
 def main() -> None:
     st.set_page_config(page_title="Autotrader INDEX\\FUTURES", page_icon="📈", layout="wide")
     st.title("📈 Autotrader INDEX\\FUTURES")
@@ -227,6 +265,16 @@ def main() -> None:
     top[2].caption(f"[Runs on GitHub]({atp.RUNS_URL}) · the same account and runs as the Auto trader tab. "
                    f"Last run {atp.when((account or {}).get('updated'))}.")
     atp.live((account or {}).get("updated"))
+    trader, *charts = st.tabs(["🤖 Autotrader"] + [f"📈 {n}" for n in dd.INDICES])
+    for tab, index in zip(charts, dd.INDICES):
+        with tab:
+            index_chart(index)
+    with trader:
+        trader_body(account, error)
+
+
+def trader_body(account: dict | None, error: str) -> None:
+    """The Autotrader tab: the OPT ATM HA strategy, OPT RSI, OPT RSI X and the retired HA IDX trades."""
     if account is None:
         st.info(error)
         return
@@ -237,6 +285,7 @@ def main() -> None:
                "HA candle's low; squared off at 3:15 PM. Prices: Dhan's 1-minute bars, LTP as of the last run.")
     # One index for the whole page: the totals, positions, trades, the index chart and the CE / PE charts.
     name = st.segmented_control("Index", list(dd.INDICES), default="NIFTY", key="index-page-symbol") or "NIFTY"
+    otm_choice(account, name)
     history = atp.load_trades("trades")
     mine = history[history["System"] == opt_atm.SYSTEM]
     trades = mine[mine["symbol"].astype(str).str.startswith(f"{name} ")]  # e.g. "NIFTY 01DEC 25350 PE"

@@ -67,6 +67,38 @@ jobs:
           echo "Could not save the result"
           exit 1
 
+      - name: Predict early (9:20)
+        # The early AI prediction from the opening rules only (no 30-minute candle closed yet), saved to check later (predictions.py). Skipped
+        # without the ANTHROPIC_API_KEY secret; a failure here doesn't touch the morning's result.
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_PIN: ${{ secrets.DHAN_PIN }}
+          DHAN_TOTP_SECRET: ${{ secrets.DHAN_TOTP_SECRET }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "No ANTHROPIC_API_KEY secret: no prediction."; exit 0; }
+          python predictions.py data early
+
+      - name: Save the prediction
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pre-open
+          git commit -q -m "Pre open early prediction $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
+          # The Auto trader may have pushed meanwhile: put this on top and retry.
+          for i in 1 2 3 4 5; do
+            git push origin auto-trader-data && exit 0
+            git fetch origin auto-trader-data
+            git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Pre open early prediction: save"; }
+            sleep 3
+          done
+          echo "Could not save the result"
+          exit 1
+
       - name: Predict (10:20)
         # The AI prediction by the volume profile and CPR rules, saved to check later (predictions.py). Skipped
         # without the ANTHROPIC_API_KEY secret; a failure here doesn't touch the morning's result.

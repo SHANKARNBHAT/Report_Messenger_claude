@@ -704,8 +704,14 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> N
             "Symbol", display_text=r"[?&]symbol=(?:NSE%3A)?([^&]+)$",
             help="Opens the chart" + (" with your indicators" if site == MY_LAYOUT else f" on {site}"),
         ),
+        "Chart": st.column_config.LinkColumn(
+            "Chart", display_text="📈", width="small",
+            help="Opens the stock's daily chart in this app (SMA 8 / 20 / 50, CPR, volume profile levels; end of "
+                 "day, from Yahoo) in a new browser tab"),
     }
     for column in table.columns[1:]:
+        if column == "Chart":
+            continue
         if "volume" in column.lower() and "perc" not in column.lower():
             config[column] = st.column_config.NumberColumn(column, format="localized")
         elif pd.api.types.is_float_dtype(table[column]):
@@ -715,6 +721,9 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> N
         site_link = CHART_SITES[site]
         link = lambda s: site_link(s, snapshot and snapshot.group(1))
     shown = table.assign(Symbol=table["Symbol"].map(link))
+    if "Chart" not in shown:  # this app's chart of the stock (stock_chart_page.py, end of day), after the Symbol
+        shown.insert(shown.columns.get_loc("Symbol") + 1, "Chart",
+                     table["Symbol"].map(lambda s: f"/chart?stock={quote(str(s), safe='')}&kind=cash"))
     st.dataframe(shown, column_config=config, hide_index=True, width="stretch",
                  height=min(600, 38 + 35 * len(shown)))
 
