@@ -3908,5 +3908,46 @@
   "strike": 5150.0,
   "frame": "2H",
   "why": "2H SMA 14 cross bearish at the candle's close (RSI 48.5, SMA RSI 48.6) \u2192 PE"
+ },
+ {
+  "id": "1796286600000-4992",
+  "symbol": "POLYCAB 29DEC 7500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 218.3,
+  "exit": 215.15,
+  "entry_time": 1796286600000,
+  "exit_time": 1796288460000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 209.45,
+  "tp": null,
+  "high": 220.0,
+  "low": 212.6,
+  "nifty": -1.07,
+  "strategies": [
+   "RSI 4H bearish \u2192 PE 15m HA doji"
+  ],
+  "first_seen": {
+   "time": 1796283052157,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -393.75,
+  "charges": 110.82,
+  "net": -504.57,
+  "underlying": "POLYCAB",
+  "expiry": "2026-12-29",
+  "strike": 7500.0,
+  "why": "RSI 4H bearish \u2192 PE 15m HA doji"
  }
 ]
