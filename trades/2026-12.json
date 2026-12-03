@@ -3631,5 +3631,46 @@
   "expiry": "2026-12-29",
   "strike": 4650.0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796281200000-4979",
+  "symbol": "DIXON 29DEC 13000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 442.9,
+  "exit": 425.0,
+  "entry_time": 1796281200000,
+  "exit_time": 1796282160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 424.5,
+  "tp": null,
+  "high": 445.0,
+  "low": 425.0,
+  "nifty": -0.6,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796272846491,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -895.0,
+  "charges": 97.73,
+  "net": -992.73,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 13000.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
