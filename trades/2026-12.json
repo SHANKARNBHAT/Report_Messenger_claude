@@ -3988,5 +3988,44 @@
   "strike": 4800.0,
   "frame": "2H",
   "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.5, SMA RSI 56.6) \u2192 PE"
+ },
+ {
+  "id": "1796276700000-4974",
+  "symbol": "SHREECEM 29DEC 24500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 557.9,
+  "exit": 472.95,
+  "entry_time": 1796276700000,
+  "exit_time": 1796289720000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 394.55,
+  "tp": null,
+  "high": 557.9,
+  "low": 472.95,
+  "nifty": -0.13,
+  "strategies": [
+   "2H RSI 40 cross bearish at the candle's close (RSI 37.3, SMA RSI 53.4) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 53.38,
+  "gross": -2123.75,
+  "charges": 76.04,
+  "net": -2199.79,
+  "underlying": "SHREECEM",
+  "expiry": "2026-12-29",
+  "strike": 24500.0,
+  "frame": "2H",
+  "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.3, SMA RSI 53.4) \u2192 PE"
  }
 ]
