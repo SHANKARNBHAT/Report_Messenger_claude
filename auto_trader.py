@@ -245,7 +245,7 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
         "agrees": position.get("agrees"), "sma_rsi": position.get("sma_rsi"),
         "gross": round(gross, 2), "charges": round(cost, 2),
         "net": round(gross - cost, 2),
-        **{k: position[k] for k in ("underlying", "expiry", "strike", "frame", "why") if position.get(k) is not None},
+        **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why") if position.get(k) is not None},
     })
     files.changed.add(f"trades/{month_of(when_ms)}.json")
     account["positions"].remove(position)
@@ -738,6 +738,7 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
                 "source": f"Auto {opt_atm.SYSTEM} 15m", "timeframes": ["15 MIN"], "strategies": [opt_atm.NAME],
                 "agrees": "—", "sma_rsi": None, "first_seen": None, "leg": key, "underlying": name,
                 "security_id": int(legs[leg]), "expiry": legs["expiry"], "strike": legs["strikes"][leg],
+                "otm": opt_atm.dd.OTM_STEPS.get(name, 0),  # strikes out of the money (the page's ATM vs OTM)
             }
             account["positions"].append(position)
             telegram_alerts.entry(position)
@@ -843,7 +844,7 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
             "strategies": [why], "agrees": "—", "sma_rsi": None,
             "first_seen": {"time": int(w["since"] * 1000), "price": None},
             "leg": key, "underlying": w["symbol"], "instrument": u["instrument"], "security_id": int(leg["id"]),
-            "expiry": expiry, "strike": strike, "spot": spot, "why": why,
+            "expiry": expiry, "strike": strike, "spot": spot, "why": why, "otm": opt_atm.dd.OTM_STEPS.get(u["name"], 0),
         }
         account["positions"].append(position)
         w["status"] = "entered"
@@ -972,6 +973,7 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
             "strategies": [why], "agrees": "—", "sma_rsi": t["sma_rsi"], "first_seen": None,
             "leg": f"{symbol}|{leg}", "underlying": symbol, "instrument": u["instrument"],
             "security_id": int(option["id"]), "expiry": expiry, "strike": strike, "spot": spot, "why": why,
+            "otm": opt_atm.dd.OTM_STEPS.get(u["name"], 0),
             "checked": at[1], **exits,
         }
         account["positions"].append(position)

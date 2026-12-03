@@ -16,6 +16,10 @@ import pre_open_page as pop
 
 kind = st.query_params.get("kind") or "options"
 wanted = (st.query_params.get("stock") or "").upper().strip()
+if kind == "options" and wanted in dhan_data.INDICES:
+    kind = "index"
+elif kind == "options" and wanted and wanted not in po.stock_ids():
+    kind = "cash"  # not an Options stock: its end-of-day chart
 tf = st.query_params.get("tf") if st.query_params.get("tf") in pop.CHART_TFS else None
 
 if kind == "cash":

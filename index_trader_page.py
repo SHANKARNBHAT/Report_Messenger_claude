@@ -226,6 +226,42 @@ def index_chart(name: str) -> None:
     pop.show_chart([name], {}, {}, key=f"index-tab-{name}", stock=name, start_tf="15m", feed=feed)
 
 
+OPTION_SYSTEMS = ("OPT ATM HA", "OPT RSI", "OPT RSI X")
+
+
+def show_otm_compare(history: pd.DataFrame, name: str) -> None:
+    """ATM vs out of the money: the index's option trades (OPT ATM HA, OPT RSI, OPT RSI X) by how many strikes out
+    they were bought (trades before the setting, 3 Dec 2026, were all at the ATM): how often the SL took them out
+    at a loss, how much those lost, and the net."""
+    st.divider()
+    st.subheader(f"{name} · ATM vs OTM strikes")
+    t = history[history["System"].isin(OPTION_SYSTEMS)].copy()
+    t = t[t["symbol"].astype(str).str.split().str[0] == name]
+    if t.empty:
+        st.caption(f"No {name} option trades yet.")
+        return
+    t["Strike"] = t["otm"].fillna(0).astype(int) if "otm" in t else 0
+    t["Strike"] = t["Strike"].map(lambda n: "ATM" if n == 0 else f"{n} out")
+    stopped = t["reason"].astype(str).str.contains("SL|Stop", case=False) & (t["net"] < 0)
+    t["_stopped"], t["_win"] = stopped, t["net"] > 0
+    t["_loss %"] = ((t["exit"] - t["entry"]) / t["entry"] * 100).where(stopped)
+    rows = []
+    for (system, strike), g in t.groupby(["System", "Strike"]):
+        rows.append({"Strategy": system, "Strike": strike, "Trades": len(g),
+                     "Won %": round(g["_win"].mean() * 100), "Stopped at a loss %": round(g["_stopped"].mean() * 100),
+                     "Avg stopped loss ₹": round(g.loc[g["_stopped"], "net"].mean()) if g["_stopped"].any() else None,
+                     "Avg stopped loss % of premium": round(g["_loss %"].mean(), 1) if g["_stopped"].any() else None,
+                     "Avg premium": round(g["entry"].mean(), 1), "Net per trade ₹": round(g["net"].mean()),
+                     "Net ₹": round(g["net"].sum())})
+    table = pd.DataFrame(rows).sort_values(["Strategy", "Strike"])
+    st.dataframe(table, hide_index=True, width="stretch",
+                 column_config={c: st.column_config.NumberColumn(c, format="localized")
+                                for c in ("Avg stopped loss ₹", "Net per trade ₹", "Net ₹")})
+    st.caption("Strike: how many strikes out of the money the option was bought (the box above). Stopped at a loss: "
+               "closed by the SL or trailing SL below the entry (a trailing SL above the entry counts as a win). "
+               "Before 3 Dec 2026 every trade was at the ATM. A few weeks of trades are needed before the rows mean much.")
+
+
 def otm_choice(account: dict, name: str) -> None:
     """How many strikes out of the money the index's options are bought (OPT ATM HA, OPT RSI, OPT RSI X): saved by
     an Auto trader run (action "otm"), so it holds for every run after it."""
@@ -300,6 +336,7 @@ def trader_body(account: dict | None, error: str) -> None:
     atp.show_index(trades, positions, unrealized, quotes, symbol=name, link=chartink,
                    link_column=linked(pd.DataFrame(columns=["Symbol"]), "Symbol")["Symbol"])
     option_charts(name)
+    show_otm_compare(history, name)
     show_rsi_opt(history, account)
     show_rsi_cross(history, account)
 

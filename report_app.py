@@ -12,10 +12,48 @@ Alerts log), switch between:
   * Option chain        option_chain_page.py: NIFTY / BANKNIFTY option chain and ATM CE/PE HA from Dhan
 """
 
+import importlib
+import os
+import sys
+import time
+
 import streamlit as st
 
-import app_switch
-from page_settings import restore
+
+@st.cache_resource(show_spinner=False)
+def _started() -> float:
+    """When this server loaded the app's modules (the first run)."""
+    return time.time()
+
+
+def _reload_changed() -> None:
+    """Streamlit Cloud pulls new code but keeps the app's modules imported before in memory, so a page could call a
+    function its module doesn't have yet (AttributeError). Each of the app's own modules whose file changed since it
+    was loaded is loaded again, the ones imported last (the helpers) first."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    started = _started()
+    changed = []
+    for name, module in list(sys.modules.items()):
+        path = getattr(module, "__file__", None) or ""
+        if not path.endswith(".py") or os.path.dirname(os.path.abspath(path)) != here:
+            continue
+        try:
+            if os.path.getmtime(path) > getattr(module, "_loaded_at", started):
+                changed.append(module)
+        except OSError:
+            continue
+    for module in reversed(changed):
+        try:
+            importlib.reload(module)
+        except Exception:  # a page imports it again as it can; the app keeps going
+            pass
+        module._loaded_at = time.time()
+
+
+_reload_changed()
+
+import app_switch  # noqa: E402
+from page_settings import restore  # noqa: E402
 
 # Choices made on one page, kept while another page is open (see page_settings.py).
 restore(["segment", "refresh", "charts", "snapshot", "atr-min-ratio", "atr-search"])

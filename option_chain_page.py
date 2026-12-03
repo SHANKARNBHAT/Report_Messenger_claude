@@ -101,8 +101,11 @@ if signal and signal["symbol"] == index:
             "charts below to 2 hour or 4 hour to see the signal's timeframe (4 hour is the longest).")
 # The chosen index / stock's chart on Chartink, with the dashboard's indicator snapshot or plain.
 _chartink = "https://chartink.com/stocks-new?symbol=" + quote(index, safe="")
+# and this app's own chart (stock_chart_page.py: SMA, CPR, volume profile), in a new browser tab.
+_app_chart = f"/chart?stock={quote(index, safe='')}" + ("&kind=index" if index in dd.INDICES else "") + "&tf=15m"
 st.markdown(f"📈 **{index}** chart on Chartink: [my indicators]({_chartink}&load-snapshot={CHARTINK_SNAPSHOT})"
-            f" · [plain]({_chartink})")
+            f" · [plain]({_chartink}) · <a href=\"{_app_chart}\" target=\"_blank\">with volume profile & CPR</a>",
+            unsafe_allow_html=True)
 
 try:
     expiries = oc.fetch(load_expiries, index)
