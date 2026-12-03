@@ -3750,5 +3750,44 @@
   "strike": 12100.0,
   "frame": "4H",
   "why": "4H RSI 40 cross bearish at the candle's close (RSI 38.3, SMA RSI 57.0) \u2192 PE"
+ },
+ {
+  "id": "1796283900000-4989",
+  "symbol": "DIXON 29DEC 13000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 521.1,
+  "exit": 536.75,
+  "entry_time": 1796283900000,
+  "exit_time": 1796284560000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 393.2,
+  "tp": 536.75,
+  "high": 545.0,
+  "low": 520.55,
+  "nifty": -0.44,
+  "strategies": [
+   "4H SMA 14 cross bearish at the candle's close (RSI 48.4, SMA RSI 55.6) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 55.6,
+  "gross": 782.5,
+  "charges": 110.16,
+  "net": 672.34,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 13000.0,
+  "frame": "4H",
+  "why": "4H SMA 14 cross bearish at the candle's close (RSI 48.4, SMA RSI 55.6) \u2192 PE"
  }
 ]
