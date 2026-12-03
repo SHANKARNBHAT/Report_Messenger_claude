@@ -3083,5 +3083,200 @@
   "strike": 25000.0,
   "frame": "4H",
   "why": "4H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 60.0) \u2192 PE"
+ },
+ {
+  "id": "1796269500000-4959",
+  "symbol": "EICHERMOT 29DEC 8100 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 255.5,
+  "exit": 224.5,
+  "entry_time": 1796269500000,
+  "exit_time": 1796271480000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 224.5,
+  "tp": null,
+  "high": 269.0,
+  "low": 224.5,
+  "nifty": 0.3,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's open (RSI 54.9, SMA RSI 54.7) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 54.71,
+  "gross": -3100.0,
+  "charges": 101.54,
+  "net": -3201.54,
+  "underlying": "EICHERMOT",
+  "expiry": "2026-12-29",
+  "strike": 8100.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.9, SMA RSI 54.7) \u2192 CE"
+ },
+ {
+  "id": "1796270400000-4966",
+  "symbol": "NIFTY 08DEC 25800 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 184.45,
+  "exit": 144.15,
+  "entry_time": 1796270400000,
+  "exit_time": 1796271360000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 127.4,
+  "tp": null,
+  "high": 193.6,
+  "low": 144.15,
+  "nifty": 0.42,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2619.5,
+  "charges": 70.47,
+  "net": -2689.97,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-08",
+  "strike": 25800.0
+ },
+ {
+  "id": "1796270400000-4967",
+  "symbol": "SIEMENS 29DEC 3800 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 123.65,
+  "exit": 110.5,
+  "entry_time": 1796270400000,
+  "exit_time": 1796271540000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 101.05,
+  "tp": null,
+  "high": 131.85,
+  "low": 110.5,
+  "nifty": 0.33,
+  "strategies": [
+   "RSI Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796269546560,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2301.25,
+  "charges": 93.84,
+  "net": -2395.09,
+  "underlying": "SIEMENS",
+  "expiry": "2026-12-29",
+  "strike": 3800.0,
+  "why": "RSI Daily bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796270400000-4968",
+  "symbol": "NIFTY 08DEC 25750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 211.75,
+  "exit": 167.4,
+  "entry_time": 1796270400000,
+  "exit_time": 1796271360000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 146.9,
+  "tp": null,
+  "high": 223.5,
+  "low": 167.4,
+  "nifty": 0.33,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796269855000,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2882.75,
+  "charges": 74.15,
+  "net": -2956.9,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-08",
+  "strike": 25750.0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+ },
+ {
+  "id": "1796011843452-4866",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 609.9,
+  "exit": 591.0,
+  "entry_time": 1796011843452,
+  "exit_time": 1796271000000,
+  "reason": "Stop loss",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 591.0,
+  "tp": 628.2,
+  "high": 621,
+  "low": 591.0,
+  "nifty": 0.98,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796011843452,
+   "price": 609.9
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -18900.0,
+  "charges": 380.83,
+  "net": -19280.83
  }
 ]

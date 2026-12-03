@@ -90,50 +90,6 @@
    }
   },
   {
-   "id": "1796011843452-4866",
-   "symbol": "LICHSGFIN",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 1000,
-   "entry": 609.9,
-   "sl": 591.0,
-   "tp": 628.2,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 9.15,
-    "step": 3.05
-   },
-   "style": "trail",
-   "system": "RSI Weekly",
-   "stop": 591.0,
-   "time": 1796011843452,
-   "status": "open",
-   "passed": false,
-   "high": 621,
-   "low": 593,
-   "nifty": 0.98,
-   "source": "Auto Weekly",
-   "timeframes": [
-    "WEEKLY"
-   ],
-   "strategies": [
-    "WEEKLY RSI BULLISH"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796011843452,
-    "price": 609.9
-   },
-   "protect": {
-    "atr": 19.56,
-    "cost": 0.44,
-    "since": 1796011843452
-   }
-  },
-  {
    "id": "1796269500000-4958",
    "symbol": "AMBER 29DEC 6800 CE",
    "side": "BUY",
@@ -154,7 +110,7 @@
    "passed": false,
    "high": 330.75,
    "low": 245.75,
-   "ltp": 305.0,
+   "ltp": 315.0,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -175,51 +131,7 @@
    "strike": 6800.0,
    "spot": 6767.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.1, SMA RSI 55.4) \u2192 CE",
-   "checked": 1796271300
-  },
-  {
-   "id": "1796269500000-4959",
-   "symbol": "EICHERMOT 29DEC 8100 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 100,
-   "entry": 255.5,
-   "sl": 224.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI X",
-   "stop": 224.5,
-   "time": 1796269500000,
-   "status": "open",
-   "passed": false,
-   "high": 269.0,
-   "low": 229.3,
-   "ltp": 230.9,
-   "nifty": 0.3,
-   "source": "Auto OPT RSI X 2H",
-   "timeframes": [
-    "2H"
-   ],
-   "frame": "2H",
-   "strategies": [
-    "2H SMA 14 cross bullish at the candle's open (RSI 54.9, SMA RSI 54.7) \u2192 CE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": 54.71,
-   "first_seen": null,
-   "leg": "EICHERMOT|CE",
-   "underlying": "EICHERMOT",
-   "instrument": "OPTSTK",
-   "security_id": 89336,
-   "expiry": "2026-12-29",
-   "strike": 8100.0,
-   "spot": 8128.0,
-   "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.9, SMA RSI 54.7) \u2192 CE",
-   "checked": 1796271300
+   "checked": 1796271600
   },
   {
    "id": "1796269500000-4960",
@@ -242,7 +154,7 @@
    "passed": false,
    "high": 178.0,
    "low": 115.0,
-   "ltp": 150.8,
+   "ltp": 136.95,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -263,7 +175,7 @@
    "strike": 4400.0,
    "spot": 4404.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 62.8, SMA RSI 58.0) \u2192 CE",
-   "checked": 1796271300
+   "checked": 1796271600
   },
   {
    "id": "1796269500000-4961",
@@ -284,9 +196,9 @@
    "time": 1796269500000,
    "status": "open",
    "passed": false,
-   "high": 182.3,
+   "high": 191.0,
    "low": 139.45,
-   "ltp": 182.15,
+   "ltp": 191.0,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -307,7 +219,7 @@
    "strike": 4000.0,
    "spot": 3979.9,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 67.2, SMA RSI 71.8) \u2192 CE",
-   "checked": 1796271300
+   "checked": 1796271600
   },
   {
    "id": "1796269500000-4962",
@@ -329,8 +241,8 @@
    "status": "open",
    "passed": false,
    "high": 171.95,
-   "low": 135.3,
-   "ltp": 138.75,
+   "low": 134.9,
+   "ltp": 149.0,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -351,7 +263,7 @@
    "strike": 4050.0,
    "spot": 4026.1,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 58.4, SMA RSI 63.4) \u2192 CE",
-   "checked": 1796271300
+   "checked": 1796271600
   },
   {
    "id": "1796269500000-4963",
@@ -374,7 +286,7 @@
    "passed": false,
    "high": 553.9,
    "low": 450.0,
-   "ltp": 479.1,
+   "ltp": 502.95,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -395,136 +307,7 @@
    "strike": 13250.0,
    "spot": 13263.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.4, SMA RSI 54.7) \u2192 CE",
-   "checked": 1796271300
-  },
-  {
-   "id": "1796270400000-4966",
-   "symbol": "NIFTY 08DEC 25800 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 65,
-   "entry": 184.45,
-   "sl": 127.4,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 144.15,
-   "time": 1796270400000,
-   "status": "open",
-   "passed": false,
-   "high": 193.6,
-   "low": 144.15,
-   "ltp": 148.25,
-   "nifty": 0.42,
-   "source": "Auto OPT ATM HA 15m",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "NIFTY CE",
-   "underlying": "NIFTY",
-   "security_id": 42754,
-   "expiry": "2026-12-08",
-   "strike": 25800.0
-  },
-  {
-   "id": "1796270400000-4967",
-   "symbol": "SIEMENS 29DEC 3800 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 175,
-   "entry": 123.65,
-   "sl": 101.05,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 110.5,
-   "time": 1796270400000,
-   "status": "open",
-   "passed": false,
-   "high": 131.85,
-   "low": 111.9,
-   "ltp": 114.3,
-   "nifty": 0.33,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI Daily bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796269546560,
-    "price": null
-   },
-   "leg": "SIEMENS|CE",
-   "underlying": "SIEMENS",
-   "instrument": "OPTSTK",
-   "security_id": 145533,
-   "expiry": "2026-12-29",
-   "strike": 3800.0,
-   "spot": 3783.0,
-   "why": "RSI Daily bullish \u2192 CE 15m Higher high"
-  },
-  {
-   "id": "1796270400000-4968",
-   "symbol": "NIFTY 08DEC 25750 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 65,
-   "entry": 211.75,
-   "sl": 146.9,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 167.4,
-   "time": 1796270400000,
-   "status": "open",
-   "passed": false,
-   "high": 223.5,
-   "low": 167.4,
-   "ltp": 173.05,
-   "nifty": 0.33,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI 2H bullish \u2192 CE 15m HA solid green"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796269855000,
-    "price": null
-   },
-   "leg": "NIFTY|CE",
-   "underlying": "NIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 42752,
-   "expiry": "2026-12-08",
-   "strike": 25750.0,
-   "spot": 25749.0,
-   "why": "RSI 2H bullish \u2192 CE 15m HA solid green"
+   "checked": 1796271600
   },
   {
    "id": "1796271300000-4969",
@@ -545,9 +328,9 @@
    "time": 1796271300000,
    "status": "open",
    "passed": false,
-   "high": 255.6,
-   "low": 255.6,
-   "ltp": 255.6,
+   "high": 269.0,
+   "low": 250.2,
+   "ltp": 253.5,
    "nifty": -0.07,
    "source": "Auto OPT RSI 30m",
    "timeframes": [
@@ -574,6 +357,13 @@
  ],
  "seq": 4969,
  "log": [
+  "03 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered",
+  "03 Dec 09:50  OPT RSI: 0 entered, 1 triggers still watched",
+  "03 Dec 09:50  LICHSGFIN: Stop loss at 591.0 (Hold \u00b7 trail)",
+  "03 Dec 09:50  NIFTY 08DEC 25750 CE: Trailing SL at 167.4 (OPT RSI)",
+  "03 Dec 09:50  SIEMENS 29DEC 3800 CE: Trailing SL at 110.5 (OPT RSI)",
+  "03 Dec 09:50  NIFTY 08DEC 25800 CE: Trailing SL at 144.15 (OPT ATM HA)",
+  "03 Dec 09:50  EICHERMOT 29DEC 8100 CE: SL at 224.5 (OPT RSI X)",
   "03 Dec 09:45  OPT RSI X: 0 new triggers, 0 entered",
   "03 Dec 09:45  OPT RSI: 1 entered, 1 triggers still watched",
   "03 Dec 09:45  AMBER 29DEC 6900 CE: OPT RSI BUY 100 at 255.6 (09:45, RSI 2H bullish \u2192 CE 30m HA solid green), SL 193.2",
@@ -866,17 +656,10 @@
   "01 Dec 14:50  OPT RSI: 0 entered, 0 triggers still watched",
   "01 Dec 14:50  IOC: RSI Daily BUY 4875 at 145.85, SL 143.65 (DAILY; trail)",
   "01 Dec 14:45  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 14:45  OPT RSI: 0 entered, 0 triggers still watched",
-  "01 Dec 14:45  HA CE/PE alert (15m/30m candles ending 14:45, 39 of 39 checked): POWERINDIA 29DEC 33500 CE 15m, FORCEMOT 29DEC 21500 CE 15m, MARUTI 29DEC 13700 CE 15m, BAJAJ-AUTO 29DEC 10200 CE 15m, EICHERMOT 29DEC 8100 CE 15m, APOLLOHOSP 29DEC 9100 CE 30m, PERSISTENT 29DEC 6300 CE 30m, KAYNES 29DEC 2750 CE 30m, BRITANNIA 29DEC 5000 CE 30m, LTM 29DEC 4400 CE 30m, ENRIN 29DEC 3300 CE 15m, RADICO 29DEC 4600 CE 30m",
-  "01 Dec 14:45  NIFTY 01DEC 25950 CE: OPT ATM HA BUY 65 at 30.2 (14:45, solid green HA after red), SL 10.85",
-  "01 Dec 14:40  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 14:40  OPT RSI: 0 entered, 0 triggers still watched",
-  "01 Dec 14:35  OPT RSI X: 0 new triggers, 0 entered",
-  "01 Dec 14:35  OPT RSI: 0 entered, 0 triggers still watched",
-  "01 Dec 14:31  OPT RSI X: 0 new triggers, 0 entered"
+  "01 Dec 14:45  OPT RSI: 0 entered, 0 triggers still watched"
  ],
- "page_run": 1796271342479,
- "updated": 1796271342479,
+ "page_run": 1796271638432,
+ "updated": 1796271638432,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -897,10 +680,10 @@
  },
  "summary_day": "2026-12-02",
  "opt_checked": {
-  "NIFTY CE": 1796271342,
-  "NIFTY PE": 1796271342,
-  "BANKNIFTY CE": 1796271342,
-  "BANKNIFTY PE": 1796271342
+  "NIFTY CE": 1796271638,
+  "NIFTY PE": 1796271638,
+  "BANKNIFTY CE": 1796271638,
+  "BANKNIFTY PE": 1796271638
  },
  "alerted": {
   "dhan": "2026-12-02"
@@ -1049,7 +832,7 @@
      "2H"
     ],
     "since": 1796269546.56,
-    "checked": 1796271342,
+    "checked": 1796271638,
     "status": "watching"
    },
    "ASIANPAINT|CE": {
@@ -1124,7 +907,8 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796270460.238,
     "checked": 0,
