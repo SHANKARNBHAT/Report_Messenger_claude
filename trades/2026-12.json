@@ -3278,5 +3278,46 @@
   "gross": -18900.0,
   "charges": 380.83,
   "net": -19280.83
+ },
+ {
+  "id": "1796271300000-4969",
+  "symbol": "AMBER 29DEC 6900 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 255.6,
+  "exit": 240.35,
+  "entry_time": 1796271300000,
+  "exit_time": 1796273280000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 30m",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 193.2,
+  "tp": null,
+  "high": 303.35,
+  "low": 240.35,
+  "nifty": -0.07,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 30m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796271042924,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1525.0,
+  "charges": 104.58,
+  "net": -1629.58,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6900.0,
+  "why": "RSI 2H bullish \u2192 CE 30m HA solid green"
  }
 ]
