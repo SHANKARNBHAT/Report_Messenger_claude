@@ -111,8 +111,11 @@ pages = {
 }
 # Switched off (app_switch.py): only the "App is off" page, unless this browser is unlocked.
 app_switch.gate()
-page = st.navigation(pages, position="hidden")
-section = next(name for name, items in pages.items() if any(p.title == page.title for p in items))
+# One stock's chart (stock_chart_page.py), opened in a new browser tab from the 📈 links of the Pre open
+# tables: not in the menu; the menu shows OPTIONS while it is open.
+chart_page = st.Page("stock_chart_page.py", title="Chart", icon="📈", url_path="chart")
+page = st.navigation(pages | {"CHART": [chart_page]}, position="hidden")
+section = next((name for name, items in pages.items() if any(p.title == page.title for p in items)), "OPTIONS")
 with st.container(key="menu"):
     # A section opens on its first page.
     columns = st.columns([3] * len(pages) + [2], vertical_alignment="center")

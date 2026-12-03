@@ -24,7 +24,9 @@ import streamlit as st
 
 import dhan_data
 import futures_simulator as fs
+import candle_store as cs
 import pre_open as po
+from ai_brief import render_ai_brief
 
 # Streamlit Cloud keeps imported modules in memory when it pulls new code, so a pre_open.py changed
 # since the server started is reloaded here (else the 15m history is never loaded and the page stays empty).
@@ -54,6 +56,12 @@ def saved(day: str) -> dict | None:
         return response.json()
     except (requests.RequestException, ValueError):
         return None
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def profile_rows() -> dict:
+    """{symbol: its volume profile levels} (the VOLUME PROFILE tab's file; made once a day)."""
+    return {r["Symbol"]: r for r in fetch_volume_profile()["stocks"]}
 
 
 def latest() -> dict | None:
@@ -105,15 +113,26 @@ def on_phone() -> bool:
     return "Mobi" in agent or ("Android" in agent and "Tablet" not in agent)
 
 
-def chart_links(frame: pd.DataFrame) -> pd.DataFrame:
+CHART_PAGE = "/chart"  # stock_chart_page.py: one stock's chart on a page of its own
+
+
+def chart_links(frame: pd.DataFrame, tf: str = "15m") -> pd.DataFrame:
     """The frame with each Stock as a link to its Chartink chart, with the OPTIONS pages' snapshot
-    (chartink_dashboard.OPTIONS_SNAPSHOT)."""
-    return frame.assign(Stock=frame["Stock"].map(lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}"))
+    (chartink_dashboard.OPTIONS_SNAPSHOT), and after it Chart: a link opening this app's chart of the stock
+    (on `tf`) in a new browser tab."""
+    out = frame.assign(Stock=frame["Stock"].map(lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}"))
+    if "Chart" not in out:
+        out.insert(out.columns.get_loc("Stock") + 1, "Chart",
+                   frame["Stock"].map(lambda s: f"{CHART_PAGE}?stock={quote(s, safe='')}&tf={tf}"))
+    return out
 
 
 # The Stock column shows the symbol out of its chart link (chart_links).
 STOCK_LINK = {"Stock": st.column_config.LinkColumn("Stock", display_text=r"[?&]symbol=([^&]+)$",
-                                                   help="Opens the chart on Chartink")}
+                                                   help="Opens the chart on Chartink"),
+              "Chart": st.column_config.LinkColumn("Chart", display_text="📈", width="small",
+                                                   help="Opens the stock's chart with its volume profile levels "
+                                                        "in a new browser tab")}
 
 
 def table(frame: pd.DataFrame, cols: list[str], marked: list[str], key: str) -> None:
@@ -170,19 +189,84 @@ CHART_LEVELS = ["Weekly", "Monthly", "3M", "1Y"]
 LEVEL_DASH = {"POC": "solid", "VAH": "dash", "VAL": "dash", "LV top": "dot", "LV bottom": "dot"}
 
 
-@st.cache_data(ttl=300, show_spinner=False)
-def chart_bars(sid: int, tf: str) -> list[tuple]:
-    """(start, open, high, low, close) candles of a stock on `tf` from Dhan, oldest first. 2H / 4H are built
-    from hourly bars, each day from 9:15 (as Chartink's: 9:15, 11:15, 13:15, 15:15 / 9:15, 13:15)."""
-    minutes, days, build, _ = CHART_TFS[tf]
-    time.sleep(0.25)  # Dhan's data API: a few requests a second (the HA tab reads every stock; cached after)
-    if minutes == "D":
-        return [b[:5] for b in dhan_data.daily_candles(sid, days=days)]
-    bars = dhan_data.candles(sid, minutes=minutes, days=days, instrument="EQUITY", segment="NSE_EQ")
+@st.cache_resource(ttl=12 * 3600, show_spinner=False)
+def stored_candles(day: str, stamp: str) -> tuple[str | None, dict]:
+    """(its day, {kind: {symbol: bars}}) of the newest past-candles file the Pre open workflow saved (in the
+    last 7 days); kept all day (`stamp` changes at 9:15, by when the morning's is saved), shared and
+    not copied (cache_resource: read only)."""
+    for d in cs.last_days(7, date.fromisoformat(day)):
+        try:
+            response = fs.data_file(cs.file_name(d))
+            if response.status_code == 200:
+                return d, cs.load(response.content)["kinds"]
+        except (requests.RequestException, OSError, ValueError, KeyError):
+            continue
+    return None, {}
+
+
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def fetched_past(sid: int, day: str) -> dict[str, list]:
+    """A stock's past candles from Dhan, when no saved file has it: once a day."""
+    return {kind: cs.past(sid, kind, day) for kind in cs.KINDS}
+
+
+def past_of(stock: str, sid: int) -> tuple[str, dict[str, list]]:
+    """(the day its new bars start, {kind: the stock's candles before it})."""
+    day = po.today()
+    since, kinds = stored_candles(day, cs.bucket(None))
+    if since and stock in kinds.get("15", {}):
+        return since, {kind: kinds[kind].get(stock, []) for kind in cs.KINDS}
+    return day, fetched_past(sid, day)
+
+
+@st.cache_resource(show_spinner=False)
+def recent_store() -> dict:
+    """{since: (when fetched, {symbol: 15-minute bars since `since`})}: today's bars, shared by every tab
+    and every visitor."""
+    return {}
+
+
+def recent_bars(stocks: list[tuple[str, int]], since: str, minutes: int | None) -> dict[str, list]:
+    """The stocks' 15-minute bars since `since`: the last fetch if it was made after the last `minutes`
+    candle finished (so the 2H tab uses the 15m tab's), else fetched now (about 15 s for all)."""
+    store = recent_store()
+    at, bars = store.get(since, (None, {}))
+    wanted = {s for s, _ in stocks}
+    if at and at >= cs.last_close(minutes) and wanted <= set(bars):
+        return bars
+    now = datetime.now(dhan_data.IST)
+    got = cs.recent(stocks, since)
+    store[since] = (now, (bars if at and at >= cs.last_close(15) else {}) | got)
+    return store[since][1]
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def recent_stock(sid: int, since: str, stamp: str) -> list:
+    return cs.recent_one(sid, since)
+
+
+def recent_one(stock: str, sid: int, since: str) -> list:
+    """One stock's bars since `since`: from the shared fetch when it is fresh, else this stock alone."""
+    at, bars = recent_store().get(since, (None, {}))
+    if at and at >= cs.last_close(15) and stock in bars:
+        return bars[stock]
+    return recent_stock(sid, since, cs.bucket(15))
+
+
+def chart_bars(stock: str, sid: int, tf: str, new: list | None = None) -> list[tuple]:
+    """(start, open, high, low, close) candles of a stock on `tf`, oldest first: the saved past candles plus
+    today's 15-minute bars (`new`, else fetched for this stock alone, again when a 15m candle finishes).
+    2H / 4H are grouped from hourly (and today's 15-minute) bars, each day from 9:15 (as Chartink's: 9:15,
+    11:15, 13:15, 15:15 / 9:15, 13:15)."""
+    since, past = past_of(stock, sid)
+    if new is None:
+        new = recent_one(stock, sid, since)
+    minutes, _, build, _ = CHART_TFS[tf]
+    bars = cs.combine(past, new, since)["D" if minutes == "D" else str(minutes)]
     if not build:
-        return [b[:5] for b in bars]
+        return [tuple(b) for b in bars]
     out, key = [], None
-    for start, o, h, l, c, *_ in bars:
+    for start, o, h, l, c in bars:
         t = datetime.fromtimestamp(start, dhan_data.IST)
         k = (t.date(), (t.hour * 60 + t.minute - 9 * 60 - 15) // build)
         if k != key:
@@ -191,6 +275,10 @@ def chart_bars(sid: int, tf: str) -> list[tuple]:
         else:
             out[-1][2], out[-1][3], out[-1][4] = max(out[-1][2], h), min(out[-1][3], l), c
     return [tuple(b) for b in out]
+
+
+# Today's bars on each tab: fetched again only when the tab's own candle finishes (minutes; Daily: at 3:30).
+TF_MINUTES = {"15m": 15, "2H": 120, "4H": 240, "D": None}
 
 
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
@@ -214,7 +302,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                              key=f"pre-open-chart-levels-{key}")
     sid = po.stock_ids().get(stock)
     try:
-        bars = chart_bars(sid, tf) if sid else []
+        bars = chart_bars(stock, sid, tf) if sid else []
     except dhan_data.DhanError as e:
         st.error(str(e))
         return
@@ -236,24 +324,32 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     low, high = frame["l"].min(), frame["h"].max()
     row = profile.get(stock) or {}
     op = opens.get(stock)
+    # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
+    shapes, labels = [], []
+
+    def hline(y, line, text, colour, where):
+        shapes.append(dict(type="line", xref="paper", x0=0, x1=1, yref="y", y0=y, y1=y, line=line))
+        x, xanchor, yanchor = {"right": (1, "left", "middle"), "top left": (0, "left", "bottom"),
+                               "bottom right": (1, "right", "top")}[where]
+        labels.append(dict(xref="paper", x=x, yref="y", y=y, text=text, showarrow=False, xanchor=xanchor,
+                           yanchor=yanchor, font=dict(size=9 if phone else 10, color=colour)))
     for period in periods:
         for lv, dash in LEVEL_DASH.items():
             value = row.get(f"{period} {lv}")
             if value is None or pd.isna(value):
                 continue
-            fig.add_hline(y=value, line=dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
-                          annotation_text=f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}",
-                          annotation_position="top left" if phone else "right",
-                          annotation_font=dict(size=9 if phone else 10, color=LEVEL_COLOURS[period]))
+            hline(value, dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
+                  f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}", LEVEL_COLOURS[period],
+                  "top left" if phone else "right")
         # The chart reaches to the targets: the nearest level above and below the open.
         for up in (True, False):
             got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
             if got and not pd.isna(got[1]):
                 low, high = min(low, got[1]), max(high, got[1])
     if op:
-        fig.add_hline(y=op, line=dict(color="#6b7280", width=1, dash="dashdot"), annotation_text=f"Open {op:.0f}",
-                      annotation_position="bottom right" if phone else "top left",
-                      annotation_font=dict(size=9 if phone else 10, color="#6b7280"))
+        hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280",
+              "bottom right" if phone else "top left")
+    fig.update_layout(shapes=shapes, annotations=labels)
     pad = (high - low) * 0.05 or high * 0.01
     if not phone:
         fig.update_layout(height=560, margin=dict(l=60, r=90, t=40, b=10), xaxis_rangeslider_visible=False,
@@ -352,10 +448,10 @@ def candle_end(start: float, tf: str) -> datetime:
     return min(open_ + timedelta(minutes=build * (k + 1)), close)
 
 
-def ha_at_level(sid: int, tf: str, row: dict, now: datetime) -> dict | None:
+def ha_at_level(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list) -> dict | None:
     """The last finished `tf` HA candle if it is strong (HA_BODY) and its low (green) / high (red) is near
     (HA_NEAR_PCT) one of HA_LEVELS of the tab's volume profile periods (VP_PERIODS), else None."""
-    ha = heikin_ashi(chart_bars(sid, tf))
+    ha = heikin_ashi(chart_bars(stock, sid, tf, new))
     done = [c for c in ha if candle_end(c[0], tf) <= now]
     if not done:
         return None
@@ -392,12 +488,25 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                                 key=f"pre-open-ha-side-{key}") or "All"
     ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
     rows, failed = [], []
-    with st.spinner(f"Reading the {TABS[tf]} candles from Dhan..."):
+    with st.spinner(f"Reading today's {TABS[tf]} candles from Dhan (once per candle)..."):
+        stocks = [(s, ids[s]) for s in df["Stock"] if s in ids]
+        groups: dict[str, list] = {}
+        try:
+            for s, i in stocks:
+                groups.setdefault(past_of(s, i)[0], []).append((s, i))
+        except dhan_data.DhanError as e:
+            st.error(str(e))
+            return
+        new = {}
+        for since, part in groups.items():
+            # Daily before 3:30: the last finished candle is yesterday's, in the saved file; no fetch.
+            if TF_MINUTES[tf] or since < po.today() or cs.bucket(None).endswith("closed"):
+                new |= recent_bars(part, since, TF_MINUTES[tf])
         for stock, op in zip(df["Stock"], df["Open"]):
             if stock not in ids:
                 continue
             try:
-                got = ha_at_level(ids[stock], tf, profile.get(stock) or {}, now)
+                got = ha_at_level(stock, ids[stock], tf, profile.get(stock) or {}, now, new.get(stock, []))
             except dhan_data.DhanError:
                 failed.append(stock)
                 continue
@@ -417,7 +526,7 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                    f"candle · {periods} levels · the nearest first")
         phone = on_phone()
         picked = st.dataframe(
-            chart_links(table).style.map(lambda v: colour("▲" if "Green" in str(v) else "▼" if "Red" in str(v) else ""),
+            chart_links(table, tf).style.map(lambda v: colour("▲" if "Green" in str(v) else "▼" if "Red" in str(v) else ""),
                                          subset=["Signal"])
             .format({"Level": "{:.2f}", "HA low / high": "{:.2f}", "Off %": "{:+.2f}", "Open": "{:.2f}"}, na_rep=""),
             hide_index=True, width="stretch", height=min(600, 40 + 35 * len(table)), key=f"pre-open-ha-{key}-{tf}",
@@ -429,6 +538,8 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                        stock=table.loc[picked.selection.rows[0], "Stock"], start_tf=tf, start_candles="Heikin Ashi")
         else:
             st.caption("Tap a row (the box at its left) to see the stock's chart here, in Heikin Ashi.")
+        render_ai_brief(table, f"Pre open HA AT LEVELS {TABS[tf]} (strong Heikin Ashi candles at volume profile "
+                        f"{periods} levels)", key=f"pre-open-ha-{key}-{tf}")
     st.caption(f"Strong: the Heikin Ashi body is at least {HA_BODY:.0%} of the HA candle's range. Green: its HA low "
                f"within {HA_NEAR_PCT:g}% of a POC, VAL or the period's Low; red: its HA high within {HA_NEAR_PCT:g}% "
                "of a VAH, POC or the period's High. Off %: how far from the level (the nearest one; Also near: the "
@@ -505,7 +616,7 @@ def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
     phone = on_phone()
     if phone:
         table = table[["Stock", *marked, "Gap %", *[c for c in ("Open", "Now", "Prev close", "Crossed") if c in table]]]
-    picked = st.dataframe(chart_links(table).style.map(colour, subset=marked)
+    picked = st.dataframe(chart_links(table, "2H").style.map(colour, subset=marked)
                           .format({"Prev close": "{:.2f}", "Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"},
                                   na_rep=""),
                           hide_index=True, width="stretch", height=min(600, 40 + 35 * len(table)),
@@ -519,6 +630,8 @@ def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
                    stock=stock, start_tf="2H")
     else:
         st.caption("Tap a row (the box at its left) to see the stock's chart here.")
+    render_ai_brief(table, f"Pre open VP CROSSES {move} (volume profile levels crossed; ▲ up, ▼ down)",
+                    key=f"pre-open-crosses-{key}")
     st.caption("▲POC = crossed above the period's POC, ▼ = below; High / Low: the period's high and low (the ends of "
                "its low volume zones). At the open: from the previous close to the open; Open → now and Prev close "
                "→ now: to the last price (today only, refresh to update). Weekly and Monthly: the last finished week "
@@ -762,7 +875,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         st.info("No stock had an open price.")
         return
     try:  # the volume profile levels (the VOLUME PROFILE tab's file), for the nearest levels in each tab
-        profile = {r["Symbol"]: r for r in fetch_volume_profile()["stocks"]}
+        profile = profile_rows()
     except (OSError, ValueError, KeyError):
         profile = {}
     if SHOW_SMA_TABS:
@@ -921,21 +1034,23 @@ def run_here() -> None:
                  stamp=f"🕒 Fetched at {snap['at']} IST")
 
 
-st.title("Pre open")
-st.caption("The Option chain page's F&O stocks (daily ATR above ₹100) whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and whether the "
-           "RSI (14) crosses 60 (or 40) on 15m, 2H, 4H and Daily. Worked out by itself every trading morning "
-           "from 9:01 (open prices from 9:08); refresh the page to see it.")
+# The page itself; not when stock_chart_page.py imports this file for its chart.
+if __name__ == "__main__":
+    st.title("Pre open")
+    st.caption("The Option chain page's F&O stocks (daily ATR above ₹100) whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and whether the "
+               "RSI (14) crosses 60 (or 40) on 15m, 2H, 4H and Daily. Worked out by itself every trading morning "
+               "from 9:01 (open prices from 9:08); refresh the page to see it.")
 
-result = latest()
-today = po.today()
-if result:
-    when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
-    note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
-    show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
-                         f"{result['stocks']} stocks{note}.", stamp=f"🕒 Fetched {when} at {result['at']} IST",
-         day=result["date"])
-else:
-    st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on trading days.")
+    result = latest()
+    today = po.today()
+    if result:
+        when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
+        note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
+        show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
+                             f"{result['stocks']} stocks{note}.", stamp=f"🕒 Fetched {when} at {result['at']} IST",
+             day=result["date"])
+    else:
+        st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on trading days.")
 
-with st.expander("Run it here instead (if the morning run was missed)"):
-    run_here()
+    with st.expander("Run it here instead (if the morning run was missed)"):
+        run_here()

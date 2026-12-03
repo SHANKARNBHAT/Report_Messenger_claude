@@ -261,6 +261,12 @@ def run(data_dir: str) -> int:
     closes, failed = load_history(ids)
     print(f"History: {len(closes)} of {len(ids)} stocks in {time.time() - started:.0f}s"
           + (f"; failed: {', '.join(failed)}" if failed else ""))
+    # While waiting for 9:08: every stock's past candles, so the page reads one file instead of Dhan all day.
+    try:
+        import candle_store
+        candle_store.save(data_dir, ids, today())
+    except Exception as e:  # the page fetches them itself then
+        print(f"Past candles not saved: {e}")
 
     wait_until(PRE_OPEN)
     opens, tries = {}, 0

@@ -1,0 +1,92 @@
+"""
+AI Market Brief: a short Claude-written summary of a report table, under the table.
+
+    from ai_brief import render_ai_brief
+    render_ai_brief(df, report_name="Chartink scan", key="unique-key")
+
+Setup (one time): Streamlit Cloud -> your app -> Settings -> Secrets, add
+    ANTHROPIC_API_KEY = "sk-ant-..."
+(a key from https://console.anthropic.com). Without it the expander says so and nothing else changes.
+"""
+
+from __future__ import annotations
+
+import hashlib
+
+import pandas as pd
+import streamlit as st
+
+MODEL = "claude-haiku-5-5"   # fast and cheap; "claude-sonnet-5-5" for deeper analysis
+MAX_ROWS = 40                # keeps the prompt small (cost + speed)
+
+SYSTEM_PROMPT = """You are a concise market analyst for an Indian stock/F&O trader (NSE).
+You get one report table from the trader's own screener app.
+Write a short brief that reads well on a phone:
+
+1. **Top setups** - the 3-5 strongest names from the table and why (cite the actual column values).
+2. **Common theme** - sector, direction, or pattern shared by many rows, if any.
+3. **Watch out** - weak signals, conflicting data, or anything that looks off.
+
+Rules:
+- Use only the data in the table. Do not invent prices, news or fundamentals.
+- If a column's meaning is unclear, say so instead of guessing.
+- Bullet points, under 200 words total. No disclaimers beyond one short line at the end.
+"""
+
+
+def api_key() -> str:
+    try:
+        return str(st.secrets.get("ANTHROPIC_API_KEY", "")).strip() if st.secrets.load_if_toml_exists() else ""
+    except Exception:
+        return ""
+
+
+@st.cache_data(ttl=900, show_spinner=False)  # the same table and note within 15 min: no new API call
+def _generate_brief(table_csv: str, report_name: str, note: str) -> str:
+    import anthropic
+
+    user_msg = f"Report: {report_name}\n"
+    if note:
+        user_msg += f"Context from the trader: {note}\n"
+    user_msg += f"\nTable (CSV):\n{table_csv}"
+    # Haiku 5.5 always thinks first, and the thinking counts within max_tokens: low effort keeps it short (and
+    # cheap); 2000 leaves room for it and the brief (asked for under 200 words).
+    resp = anthropic.Anthropic(api_key=api_key()).messages.create(
+        model=MODEL, max_tokens=2000, output_config={"effort": "low"}, system=SYSTEM_PROMPT,
+        messages=[{"role": "user", "content": user_msg}])
+    text = "".join(block.text for block in resp.content if block.type == "text")
+    if resp.stop_reason == "max_tokens":
+        text += "\n\n_(cut short)_"
+    return text
+
+
+def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | None = None, extra_note: str = "") -> None:
+    """A "Generate brief" button in an expander; the brief stays shown (until the table changes) across reruns,
+    e.g. when a row is tapped for its chart."""
+    if df is None or df.empty:
+        return
+    key = key or hashlib.md5(report_name.encode()).hexdigest()[:8]
+    with st.expander("🤖 AI brief", expanded=False):
+        if not api_key():
+            st.caption("Add ANTHROPIC_API_KEY to the app's secrets (Streamlit → your app → Settings → Secrets) "
+                       "to use the AI brief.")
+            return
+        note = st.text_input("Anything to focus on? (optional)", value=extra_note, key=f"ai-note-{key}",
+                             placeholder="e.g. only bullish setups near POC")
+        table_csv = df.head(MAX_ROWS).to_csv(index=False, float_format="%.2f")
+        state = f"ai-brief-{key}"
+        current = hashlib.md5((table_csv + note).encode()).hexdigest()
+        if st.button("Generate brief", key=f"ai-btn-{key}", width="stretch"):
+            with st.spinner("Reading the table..."):
+                try:
+                    st.session_state[state] = (current, _generate_brief(table_csv, report_name, note))
+                except ImportError:
+                    st.error("The `anthropic` package is not installed (requirements.txt).")
+                except Exception as e:  # network / API errors shouldn't break the page
+                    st.error(f"AI brief failed: {e}")
+        saved = st.session_state.get(state)
+        if saved and saved[0] == current:
+            st.markdown(saved[1])
+            if len(df) > MAX_ROWS:
+                st.caption(f"Based on the first {MAX_ROWS} of {len(df)} rows.")
+            st.caption(f"Written by {MODEL} from the table only; check before trading.")

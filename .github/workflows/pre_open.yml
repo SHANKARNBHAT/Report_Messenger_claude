@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write  # saves pre-open/<date>.json on the auto-trader-data branch
+  contents: write  # saves pre-open/<date>.json and candles-<date>.json.gz on the auto-trader-data branch
 
 concurrency:
   group: pre-open
