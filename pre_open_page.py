@@ -386,6 +386,13 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                            # inside the plot: a light box, readable over the candles
                            bgcolor=None if where == "right" else "rgba(255,255,255,0.8)", borderpad=1))
     for period in periods:
+        # The POC zone (volume_profile.poc_zone): a band with a thin border (the CPR's band has none).
+        zone = row.get(f"{period} POC bottom"), row.get(f"{period} POC top")
+        zone = zone if all(v is not None and not pd.isna(v) for v in zone) and zone[1] > zone[0] else None
+        if zone:
+            shapes.append(dict(type="rect", xref="paper", x0=0, x1=1, yref="y", y0=zone[0], y1=zone[1],
+                               fillcolor=LEVEL_COLOURS[period], opacity=0.09, layer="below",
+                               line=dict(color=LEVEL_COLOURS[period], width=1)))
         for lv, dash in LEVEL_DASH.items():
             value = row.get(f"{period} {lv}")
             if value is None or pd.isna(value):
@@ -393,7 +400,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             # Weekly and Monthly labelled on the left, Quarterly, 6M and Yearly on the right: fewer overlaps.
             left = period in LEFT_LABELS
             hline(value, dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
-                  f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}", LEVEL_COLOURS[period],
+                  f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}"
+                  + (f" ({zone[0]:.0f}–{zone[1]:.0f})" if lv == "POC" and zone else ""), LEVEL_COLOURS[period],
                   "top left" if left else "top right" if phone else "right")
         # The chart reaches to the targets: the nearest level above and below the open.
         for up in (True, False):
@@ -438,7 +446,10 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                           dragmode=False, hovermode="x")
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}",
                         config={"displayModeBar": False, "scrollZoom": False})
-    st.caption("CPR: the shaded band (BC to TC) with the pivot dotted, this week's / month's / quarter's / year's. "
+    st.caption("POC zone: the band with a thin border around each POC (its high volume node: the prices next to "
+               "the POC with at least 70% of its volume; price often turns at the zone's near edge), its range in "
+               "the POC's label. CPR: the shaded band without a border (BC to TC) with the pivot dotted, this "
+               "week's / month's / quarter's / year's. "
                "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "

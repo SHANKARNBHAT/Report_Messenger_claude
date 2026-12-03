@@ -44,7 +44,11 @@ finished week, Monthly = last finished month, Quarterly and Yearly = rolling 3 m
 VAL, High and Low, where the open and the last price sit against the value area (VA = VAL to VAH), and the
 rule each period gives. Predict today's likely move for the best setups using ONLY these rules:
 
-1. Value: the POC is the fairest price; the value area holds about 70% of the period's volume.
+1. Value: the POC is the fairest price; the value area holds about 70% of the period's volume. The POC zone
+   (POC zone bottom to top: the high volume node around the POC) is where price tends to react: coming down it
+   often turns at the zone's top, coming up at its bottom, before reaching the POC itself; price through the
+   whole zone means the POC failed. Use the zone's near edge as the target / entry, its far edge for the
+   invalidation.
 2. Open inside value -> balance: expect a range between VAL and VAH; fade the edges, POC is the magnet.
 3. Open outside value and price stays outside (acceptance) -> new value is being built: trend in that
    direction; the next target is the period's High (above) / Low (below), then beyond.
@@ -163,7 +167,8 @@ def rule_rows(rows: list[dict], profile: dict, cprs: dict, closes30: dict, today
             score += {"Bullish": 1, "Bearish": -1}.get(got["Bias"], 0)
             row[label] = f"{BIAS_MARK[got['Bias']]} {got['Short']}" + (f" → {got['Target']}" if got["Target"] else "")
             ai |= {f"{label} {lv}": levels.get(f"{period} {k}") for lv, k in
-                   (("POC", "POC"), ("VAH", "VAH"), ("VAL", "VAL"), ("High", "LV top"), ("Low", "LV bottom"))}
+                   (("POC", "POC"), ("VAH", "VAH"), ("VAL", "VAL"), ("High", "LV top"), ("Low", "LV bottom"),
+                    ("POC zone bottom", "POC bottom"), ("POC zone top", "POC top"))}
             ai |= {f"{label} open vs VA": got["Open vs VA"], f"{label} now vs VA": got["Now vs VA"],
                    f"{label} 80% rule": got["80% rule"], f"{label} rule": got["Read"], f"{label} target": got["Target"]}
         for period, label in TARGET_PERIODS.items():
