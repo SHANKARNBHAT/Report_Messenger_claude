@@ -22,7 +22,7 @@
    "passed": false,
    "high": 355.0,
    "low": 245.75,
-   "ltp": 254.05,
+   "ltp": 246.3,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -43,7 +43,7 @@
    "strike": 6800.0,
    "spot": 6767.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.1, SMA RSI 55.4) \u2192 CE",
-   "checked": 1796277900
+   "checked": 1796278200
   },
   {
    "id": "1796269500000-4960",
@@ -65,8 +65,8 @@
    "status": "open",
    "passed": false,
    "high": 178.0,
-   "low": 112.25,
-   "ltp": 116.0,
+   "low": 112.05,
+   "ltp": 112.05,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -87,7 +87,7 @@
    "strike": 4400.0,
    "spot": 4404.0,
    "why": "2H RSI 60 cross bullish at the candle's open (RSI 62.8, SMA RSI 58.0) \u2192 CE",
-   "checked": 1796277900
+   "checked": 1796278200
   },
   {
    "id": "1796269500000-4961",
@@ -110,7 +110,7 @@
    "passed": false,
    "high": 224.65,
    "low": 139.45,
-   "ltp": 209.0,
+   "ltp": 205.55,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -131,7 +131,7 @@
    "strike": 4000.0,
    "spot": 3979.9,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 67.2, SMA RSI 71.8) \u2192 CE",
-   "checked": 1796277900
+   "checked": 1796278200
   },
   {
    "id": "1796269500000-4962",
@@ -154,7 +154,7 @@
    "passed": false,
    "high": 190.4,
    "low": 134.9,
-   "ltp": 177.0,
+   "ltp": 172.3,
    "nifty": 0.3,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -175,52 +175,7 @@
    "strike": 4050.0,
    "spot": 4026.1,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 58.4, SMA RSI 63.4) \u2192 CE",
-   "checked": 1796277900
-  },
-  {
-   "id": "1796275800000-4972",
-   "symbol": "BSE 29DEC 4100 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 200,
-   "entry": 152.25,
-   "sl": 133.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 147.95,
-   "time": 1796275800000,
-   "status": "open",
-   "passed": false,
-   "high": 164.55,
-   "low": 151.0,
-   "ltp": 151.45,
-   "nifty": -0.18,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI 2H/4H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796274341788,
-    "price": null
-   },
-   "leg": "BSE|CE",
-   "underlying": "BSE",
-   "instrument": "OPTSTK",
-   "security_id": 39012,
-   "expiry": "2026-12-29",
-   "strike": 4100.0,
-   "spot": 4078.0,
-   "why": "RSI 2H/4H bullish \u2192 CE 15m Higher high"
+   "checked": 1796278200
   },
   {
    "id": "1796276700000-4973",
@@ -241,9 +196,9 @@
    "time": 1796276700000,
    "status": "open",
    "passed": false,
-   "high": 192.0,
+   "high": 192.1,
    "low": 171.0,
-   "ltp": 188.3,
+   "ltp": 179.85,
    "nifty": -0.13,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -309,7 +264,7 @@
    "strike": 24500.0,
    "spot": 24570.0,
    "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.3, SMA RSI 53.4) \u2192 PE",
-   "checked": 1796277900
+   "checked": 1796278200
   },
   {
    "id": "1796276700000-4975",
@@ -353,7 +308,7 @@
    "strike": 5150.0,
    "spot": 5156.0,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 52.5, SMA RSI 48.7) \u2192 CE",
-   "checked": 1796277900
+   "checked": 1796278200
   },
   {
    "id": "1796276700000-4976",
@@ -374,9 +329,9 @@
    "time": 1796276700000,
    "status": "open",
    "passed": false,
-   "high": 100.95,
+   "high": 101.05,
    "low": 96.1,
-   "ltp": 99.8,
+   "ltp": 101.05,
    "nifty": -0.13,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -397,7 +352,7 @@
    "strike": 4800.0,
    "spot": 4820.0,
    "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.5, SMA RSI 56.6) \u2192 PE",
-   "checked": 1796277900
+   "checked": 1796278200
   },
   {
    "id": "1796276700000-4977",
@@ -418,9 +373,9 @@
    "time": 1796276700000,
    "status": "open",
    "passed": false,
-   "high": 192.0,
+   "high": 192.1,
    "low": 171.0,
-   "ltp": 188.3,
+   "ltp": 179.85,
    "nifty": -0.13,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -441,7 +396,7 @@
    "strike": 4650.0,
    "spot": 4645.8,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 54.1, SMA RSI 51.1) \u2192 CE",
-   "checked": 1796277900
+   "checked": 1796278200
   },
   {
    "id": "1796276700000-4978",
@@ -485,11 +440,14 @@
    "strike": 9200.0,
    "spot": 9237.0,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 62.0, SMA RSI 57.3) \u2192 CE",
-   "checked": 1796277900
+   "checked": 1796278200
   }
  ],
  "seq": 4978,
  "log": [
+  "03 Dec 11:40  OPT RSI X: 0 new triggers, 0 entered",
+  "03 Dec 11:40  OPT RSI: 0 entered, 2 triggers still watched",
+  "03 Dec 11:40  BSE 29DEC 4100 CE: Trailing SL at 147.95 (OPT RSI)",
   "03 Dec 11:35  OPT RSI X: 0 new triggers, 0 entered",
   "03 Dec 11:35  OPT RSI: 0 entered, 2 triggers still watched",
   "03 Dec 11:30  OPT RSI X: 0 new triggers, 0 entered",
@@ -786,13 +744,10 @@
   "02 Dec 10:20  OPT RSI X: 0 new triggers, 0 entered",
   "02 Dec 10:20  OPT RSI: 0 entered, 3 triggers still watched",
   "02 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
-  "02 Dec 10:15  OPT RSI: 1 entered, 3 triggers still watched",
-  "02 Dec 10:15  KEI 29DEC 3800 PE: OPT RSI BUY 175 at 134.65 (10:15, RSI Daily bearish \u2192 PE 15m Higher high), SL 120.0",
-  "02 Dec 10:15  HA CE/PE alert (15m/30m/1H candles ending 10:15, 40 of 40 checked): NIFTY 08DEC 25600 PE 1H, BANKNIFTY 29DEC 63400 PE 1H, PAGEIND 29DEC 31500 PE 1H, DIXON 29DEC 13250 PE 15m, ULTRACEMCO 29DEC 12400 PE 1H, ABB 29DEC 7400 CE 1H, INDIGO 29DEC 5550 PE 1H, MCX 29DEC 3950 CE 1H, MCX 29DEC 3950 PE 15m, KAYNES 29DEC 2700 PE 1H, ENRIN 29DEC 3300 PE 30m, TVSMOTOR 29DEC 4450 CE 30m, BRITANNIA 29DEC 4900 PE 1H, LTM 29DEC 4300 PE 1H, TITAN 29DEC 4600 PE 1H, APLAPOLLO 29DEC 1600 PE 15m",
-  "02 Dec 10:10  OPT RSI X: 0 new triggers, 0 entered"
+  "02 Dec 10:15  OPT RSI: 1 entered, 3 triggers still watched"
  ],
- "page_run": 1796277937154,
- "updated": 1796277937154,
+ "page_run": 1796278252966,
+ "updated": 1796278252966,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -813,10 +768,10 @@
  },
  "summary_day": "2026-12-02",
  "opt_checked": {
-  "NIFTY CE": 1796277937,
-  "NIFTY PE": 1796277937,
-  "BANKNIFTY CE": 1796277937,
-  "BANKNIFTY PE": 1796277937
+  "NIFTY CE": 1796278252,
+  "NIFTY PE": 1796278252,
+  "BANKNIFTY CE": 1796278252,
+  "BANKNIFTY PE": 1796278252
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -1149,7 +1104,7 @@
      "2H"
     ],
     "since": 1796272537.925,
-    "checked": 1796277937,
+    "checked": 1796278252,
     "status": "watching"
    },
    "ABCAPITAL|CE": {
@@ -1182,7 +1137,7 @@
      "2H"
     ],
     "since": 1796272846.491,
-    "checked": 1796277937,
+    "checked": 1796278252,
     "status": "watching"
    },
    "PGEL|CE": {
@@ -1326,7 +1281,9 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H",
+     "Daily"
     ],
     "since": 1796276441.434,
     "checked": 0,

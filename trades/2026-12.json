@@ -3510,5 +3510,46 @@
   "strike": 13250.0,
   "frame": "2H",
   "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.4, SMA RSI 54.7) \u2192 CE"
+ },
+ {
+  "id": "1796275800000-4972",
+  "symbol": "BSE 29DEC 4100 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 152.25,
+  "exit": 147.95,
+  "entry_time": 1796275800000,
+  "exit_time": 1796278200000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 133.5,
+  "tp": null,
+  "high": 164.55,
+  "low": 147.95,
+  "nifty": -0.18,
+  "strategies": [
+   "RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796274341788,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -860.0,
+  "charges": 117.39,
+  "net": -977.39,
+  "underlying": "BSE",
+  "expiry": "2026-12-29",
+  "strike": 4100.0,
+  "why": "RSI 2H/4H bullish \u2192 CE 15m Higher high"
  }
 ]
