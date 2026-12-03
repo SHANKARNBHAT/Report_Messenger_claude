@@ -3007,5 +3007,42 @@
   "strike": 4850.0,
   "frame": "Daily",
   "why": "Daily SMA 14 cross bullish at the candle's open (RSI 51.1, SMA RSI 53.6) \u2192 CE"
+ },
+ {
+  "id": "1796102743459-4904",
+  "symbol": "KALYANKJIL",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1350,
+  "entry": 693.95,
+  "exit": 711.25,
+  "entry_time": 1796102743459,
+  "exit_time": 1796269800000,
+  "reason": "TSL after target",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": true,
+  "carried": true,
+  "sl": 659.35,
+  "tp": 714.75,
+  "high": 722.4,
+  "low": 690.65,
+  "nifty": -0.89,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796102743459,
+   "price": 693.95
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": 23355.0,
+  "charges": 586.99,
+  "net": 22768.01
  }
 ]
