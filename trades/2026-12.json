@@ -2968,5 +2968,44 @@
   "strike": 25750.0,
   "frame": "4H",
   "why": "4H SMA 14 cross bullish at the candle's open (RSI 58.3, SMA RSI 63.6) \u2192 CE"
+ },
+ {
+  "id": "1796269500000-4956",
+  "symbol": "BRITANNIA 29DEC 4850 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 149.9,
+  "exit": 147.5,
+  "entry_time": 1796269500000,
+  "exit_time": 1796269800000,
+  "reason": "Stop loss",
+  "source": "Auto OPT RSI X Daily",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 147.5,
+  "tp": 154.4,
+  "high": 149.9,
+  "low": 147.5,
+  "nifty": 0.5,
+  "strategies": [
+   "Daily SMA 14 cross bullish at the candle's open (RSI 51.1, SMA RSI 53.6) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 53.58,
+  "gross": -300.0,
+  "charges": 90.83,
+  "net": -390.83,
+  "underlying": "BRITANNIA",
+  "expiry": "2026-12-29",
+  "strike": 4850.0,
+  "frame": "Daily",
+  "why": "Daily SMA 14 cross bullish at the candle's open (RSI 51.1, SMA RSI 53.6) \u2192 CE"
  }
 ]
