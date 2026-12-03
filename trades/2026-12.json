@@ -3789,5 +3789,85 @@
   "strike": 13000.0,
   "frame": "4H",
   "why": "4H SMA 14 cross bearish at the candle's close (RSI 48.4, SMA RSI 55.6) \u2192 PE"
+ },
+ {
+  "id": "1796276700000-4977",
+  "symbol": "RADICO 29DEC 4650 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 187.0,
+  "exit": 154.95,
+  "entry_time": 1796276700000,
+  "exit_time": 1796285880000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 127.35,
+  "tp": null,
+  "high": 192.1,
+  "low": 154.95,
+  "nifty": -0.13,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's close (RSI 54.1, SMA RSI 51.1) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 51.1,
+  "gross": -4807.5,
+  "charges": 104.17,
+  "net": -4911.67,
+  "underlying": "RADICO",
+  "expiry": "2026-12-29",
+  "strike": 4650.0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's close (RSI 54.1, SMA RSI 51.1) \u2192 CE"
+ },
+ {
+  "id": "1796283900000-4980",
+  "symbol": "LTM 29DEC 4200 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 166.15,
+  "exit": 160.0,
+  "entry_time": 1796283900000,
+  "exit_time": 1796286000000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 151.6,
+  "tp": null,
+  "high": 166.15,
+  "low": 160.0,
+  "nifty": -0.44,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796272537925,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -922.5,
+  "charges": 104.23,
+  "net": -1026.73,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4200.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
