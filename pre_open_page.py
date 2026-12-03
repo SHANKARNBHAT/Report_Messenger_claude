@@ -590,6 +590,126 @@ def ha_at_level(stock: str, sid: int, tf: str, row: dict, now: datetime, new: li
             "Also near": ", ".join(n for _, _, n, _ in sorted(near)[1:])}
 
 
+def todays_bars(df: pd.DataFrame, tf: str, ids: dict) -> dict[str, list] | None:
+    """Today's bars of the table's stocks for chart_bars on `tf`, read from Dhan in groups (None, with the error
+    shown, when Dhan fails)."""
+    groups: dict[str, list] = {}
+    try:
+        for s in df["Stock"]:
+            if s in ids:
+                groups.setdefault(past_of(s, ids[s])[0], []).append((s, ids[s]))
+    except dhan_data.DhanError as e:
+        st.error(str(e))
+        return None
+    new = {}
+    for since, part in groups.items():
+        # Daily before 3:30: the last finished candle is yesterday's, in the saved file; no fetch.
+        if TF_MINUTES[tf] or since < po.today() or cs.bucket(None).endswith("closed"):
+            new |= recent_bars(part, since, TF_MINUTES[tf])
+    return new
+
+
+SETUP_TAB = "POC SETUPS"
+SETUP_PERIODS = ("1Y", "6M", "3M", "Monthly")  # the priority: the Yearly POC first
+SETUP_SMA = 50
+
+
+def poc_setup(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list) -> dict | None:
+    """The stock's last finished `tf` candle as a POC setup: below a SETUP_PERIODS POC and crossing above the
+    SMA 50 or a strong green HA candle (long), or above one and crossing below the SMA 50 or a strong red HA
+    candle (short); None when neither."""
+    bars = [b for b in chart_bars(stock, sid, tf, new) if candle_end(b[0], tf) <= now]
+    if len(bars) < SETUP_SMA + 1:
+        return None
+    closes = pd.Series([b[4] for b in bars])
+    sma = closes.rolling(SETUP_SMA).mean()
+    close, prev, s_now, s_prev = closes.iloc[-1], closes.iloc[-2], sma.iloc[-1], sma.iloc[-2]
+    t, o, h, l, c = heikin_ashi(bars)[-1]
+    strong = h > l and abs(c - o) >= HA_BODY * (h - l)
+    pocs = {p: row.get(f"{p} POC") for p in SETUP_PERIODS}
+    pocs = {p: v for p, v in pocs.items() if v is not None and not pd.isna(v) and v}
+    for long in (True, False):
+        side = [p for p, v in pocs.items() if (close < v if long else close > v)]
+        if not side:
+            continue
+        crossed = prev <= s_prev and close > s_now if long else prev >= s_prev and close < s_now
+        ha = strong and (c > o) == long
+        if not (crossed or ha):
+            continue
+        top = side[0]
+        return {"Side": "🟢 Long" if long else "🔴 Short", "Priority": SHORT_PERIODS[top],
+                "_rank": SETUP_PERIODS.index(top), "_both": crossed and ha, "_n": -len(side),
+                "Below / above POCs": " ".join(SHORT_PERIODS[p] for p in side),
+                "Trigger": " + ".join(x for x, on in ((f"SMA {SETUP_SMA} {'▲' if long else '▼'}", crossed),
+                                                      (f"strong {'green' if long else 'red'} HA", ha)) if on),
+                "POC": pocs[top], "From POC %": round((close / pocs[top] - 1) * 100, 2), "Close": close,
+                f"SMA {SETUP_SMA}": round(s_now, 2),
+                "Candle": datetime.fromtimestamp(t, dhan_data.IST).strftime("%d %b" if tf == "D" else "%d %b %H:%M")}
+    return None
+
+
+def show_poc_setups(df: pd.DataFrame, profile: dict, key: str) -> None:
+    """POC SETUPS tab: longs below the Yearly / 6M / Quarterly / Monthly POC that cross above the SMA 50 or print
+    a strong green HA candle, shorts above them crossing below the SMA 50 or a strong red HA candle; the Yearly
+    first, then 6M, Quarterly and Monthly."""
+    c1, c2 = st.columns([3, 2])
+    tf = c1.segmented_control("Timeframe", list(TABS), default="D", format_func=lambda t: TABS[t],
+                              key=f"pre-open-setup-tf-{key}") or "D"
+    side = c2.segmented_control("Show", ["All", "🟢 Long", "🔴 Short"], default="All",
+                                key=f"pre-open-setup-side-{key}") or "All"
+    ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
+    rows, failed = [], []
+    with st.spinner(f"Reading today's {TABS[tf]} candles from Dhan (once per candle)..."):
+        new = todays_bars(df, tf, ids)
+        if new is None:
+            return
+        for stock, op in zip(df["Stock"], df["Open"]):
+            if stock not in ids:
+                continue
+            try:
+                got = poc_setup(stock, ids[stock], tf, profile.get(stock) or {}, now, new.get(stock, []))
+            except dhan_data.DhanError:
+                failed.append(stock)
+                continue
+            if got and (side == "All" or got["Side"] == side):
+                rows.append({"Stock": stock, **got, "Open": op})
+    if failed:
+        st.caption(f"No {TABS[tf]} candles from Dhan for {len(failed)}: {', '.join(failed)}.")
+    if not rows:
+        st.info(f"No stock below / above a Yearly, 6M, Quarterly or Monthly POC with a {TABS[tf]} SMA {SETUP_SMA} "
+                "cross or a strong HA candle on the last finished candle.")
+    else:
+        table = pd.DataFrame(rows)
+        # Longs, then shorts; within each the Yearly POC first, then 6M, 3M, Monthly; both triggers, then the
+        # most POCs on that side, then the nearest to the POC.
+        table = table.assign(_short=table["Side"] != "🟢 Long", _a=table["From POC %"].abs(), _b=~table["_both"])
+        table = (table.sort_values(["_short", "_rank", "_b", "_n", "_a"])
+                 .drop(columns=[c for c in table.columns if c.startswith("_")]).reset_index(drop=True))
+        longs = int((table["Side"] == "🟢 Long").sum())
+        st.caption(f"{len(table)} stock(s) · {longs} long, {len(table) - longs} short · last finished {TABS[tf]} "
+                   "candle · Yearly POC first, then 6M, Quarterly, Monthly")
+        picked = st.dataframe(
+            chart_links(table, tf).style.map(lambda v: colour("▲" if "Long" in str(v) else "▼" if "Short" in str(v) else ""),
+                                             subset=["Side"])
+            .format({"POC": "{:.2f}", "From POC %": "{:+.2f}", "Close": "{:.2f}", f"SMA {SETUP_SMA}": "{:.2f}",
+                     "Open": "{:.2f}"}, na_rep=""),
+            hide_index=True, width="stretch", height=min(600, 40 + 35 * len(table)), key=f"pre-open-setup-{key}-{tf}",
+            on_select="rerun", selection_mode="single-row", column_config=STOCK_LINK)
+        if picked.selection.rows:
+            show_chart(list(table["Stock"]), profile, dict(zip(df["Stock"], df["Open"])), f"setup-{key}",
+                       stock=table.loc[picked.selection.rows[0], "Stock"], start_tf=tf,
+                       levels=list(SETUP_PERIODS))
+        else:
+            st.caption("Tap a row (the box at its left) to see the stock's chart here.")
+    st.caption(f"Long: the last finished {TABS[tf]} candle closed below a Yearly / 6M / Quarterly / Monthly POC and "
+               f"crossed above the SMA {SETUP_SMA} (the candle before closed at or below it) or is a strong green "
+               f"Heikin Ashi candle (body at least {HA_BODY:.0%} of its range). Short: closed above a POC and crossed "
+               f"below the SMA {SETUP_SMA} or a strong red HA candle. Priority: the longest period's POC it is "
+               "below (long) / above (short); Below / above POCs: all of them; POC and From POC %: the priority "
+               "POC. Within a priority: both triggers first, then the most POCs, then the nearest. Daily: "
+               "yesterday's candle until 3:30 PM. Candles from Dhan; refresh to update.")
+
+
 def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
     """HA AT LEVELS tab: the stocks whose last finished HA candle on the chosen timeframe is a strong green one
     near a POC, VAL or the period's Low, or a strong red one near a VAH, POC or the period's High."""
@@ -601,19 +721,9 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
     ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
     rows, failed = [], []
     with st.spinner(f"Reading today's {TABS[tf]} candles from Dhan (once per candle)..."):
-        stocks = [(s, ids[s]) for s in df["Stock"] if s in ids]
-        groups: dict[str, list] = {}
-        try:
-            for s, i in stocks:
-                groups.setdefault(past_of(s, i)[0], []).append((s, i))
-        except dhan_data.DhanError as e:
-            st.error(str(e))
+        new = todays_bars(df, tf, ids)
+        if new is None:
             return
-        new = {}
-        for since, part in groups.items():
-            # Daily before 3:30: the last finished candle is yesterday's, in the saved file; no fetch.
-            if TF_MINUTES[tf] or since < po.today() or cs.bucket(None).endswith("closed"):
-                new |= recent_bars(part, since, TF_MINUTES[tf])
         for stock, op in zip(df["Stock"], df["Open"]):
             if stock not in ids:
                 continue
@@ -1294,7 +1404,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [RULES_TAB, CPR_TAB, PRED_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
+    extra = [RULES_TAB, CPR_TAB, PRED_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                 if SHOW_SMA_TABS else [])
     tabs = st.tabs(sma_tabs + extra)
@@ -1312,6 +1422,13 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         show_cpr(df, key, day or po.today())
     with named[PRED_TAB]:
         show_predictions(key)
+    with named[SETUP_TAB]:
+        if stamp:
+            st.caption(stamp)
+        if profile:
+            show_poc_setups(df, profile, key)
+        else:
+            st.info("Could not load the volume profile levels.")
     with named[HA_TAB]:
         if stamp:
             st.caption(stamp)
