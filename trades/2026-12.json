@@ -3430,5 +3430,46 @@
   "gross": -32655.5,
   "charges": 465.6,
   "net": -33121.1
+ },
+ {
+  "id": "1796272200000-4971",
+  "symbol": "TITAN 29DEC 4550 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 88.0,
+  "exit": 91.35,
+  "entry_time": 1796272200000,
+  "exit_time": 1796276340000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 76.05,
+  "tp": null,
+  "high": 103.1,
+  "low": 85.75,
+  "nifty": -0.21,
+  "strategies": [
+   "RSI 2H bearish \u2192 PE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796269546560,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 586.25,
+  "charges": 84.65,
+  "net": 501.6,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4550.0,
+  "why": "RSI 2H bearish \u2192 PE 15m HA solid green"
  }
 ]
