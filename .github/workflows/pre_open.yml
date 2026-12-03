@@ -17,7 +17,7 @@ concurrency:
 jobs:
   pre-open:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 110  # the 10:20 prediction (predictions.py) waits after the 9:10 save
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install pandas requests streamlit beautifulsoup4
+          pip install pandas requests streamlit beautifulsoup4 anthropic
 
       - name: Pre open
         env:
@@ -62,6 +62,38 @@ jobs:
             git push origin auto-trader-data && exit 0
             git fetch origin auto-trader-data
             git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Pre open: save"; }
+            sleep 3
+          done
+          echo "Could not save the result"
+          exit 1
+
+      - name: Predict (10:20)
+        # The AI prediction by the volume profile and CPR rules, saved to check later (predictions.py). Skipped
+        # without the ANTHROPIC_API_KEY secret; a failure here doesn't touch the morning's result.
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_PIN: ${{ secrets.DHAN_PIN }}
+          DHAN_TOTP_SECRET: ${{ secrets.DHAN_TOTP_SECRET }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "No ANTHROPIC_API_KEY secret: no prediction."; exit 0; }
+          python predictions.py data
+
+      - name: Save the prediction
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pre-open
+          git commit -q -m "Pre open prediction $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
+          # The Auto trader may have pushed meanwhile: put this on top and retry.
+          for i in 1 2 3 4 5; do
+            git push origin auto-trader-data && exit 0
+            git fetch origin auto-trader-data
+            git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Pre open prediction: save"; }
             sleep 3
           done
           echo "Could not save the result"
