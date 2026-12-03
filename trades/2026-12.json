@@ -3319,5 +3319,42 @@
   "expiry": "2026-12-29",
   "strike": 6900.0,
   "why": "RSI 2H bullish \u2192 CE 30m HA solid green"
+ },
+ {
+  "id": "1796272200000-4970",
+  "symbol": "BANKNIFTY 29DEC 63500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 994.8,
+  "exit": 959.45,
+  "entry_time": 1796272200000,
+  "exit_time": 1796273940000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 844.45,
+  "tp": null,
+  "high": 1050.0,
+  "low": 959.45,
+  "nifty": -0.16,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1060.5,
+  "charges": 115.57,
+  "net": -1176.07,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63500.0
  }
 ]
