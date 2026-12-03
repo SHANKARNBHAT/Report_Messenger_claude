@@ -167,10 +167,10 @@ CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
 # Short names on the chart's level labels, so labels of nearby levels overlap less.
+LEFT_LABELS = {"3M", "6M", "1Y"}  # labelled inside the chart's left edge; Weekly / Monthly in its right margin
 SHORT_PERIODS = {"Weekly": "W", "Monthly": "M", "3M": "Q", "6M": "6M", "1Y": "Y"}
 # The levels every chart opens with (the Levels box can add 6M or take any off).
 CHART_LEVELS = ["Weekly", "Monthly", "3M", "1Y"]
-LEFT_LABELS = {"Weekly", "Monthly"}  # labelled on the chart's left; the longer periods on its right
 LEVEL_DASH = {"POC": "solid", "VAH": "dash", "VAL": "dash", "LV top": "dot", "LV bottom": "dot"}
 
 
@@ -344,6 +344,23 @@ def period_starts(stamps: pd.Series) -> dict[str, int]:
     return starts
 
 
+def spread_labels(labels: list[dict], bottom: float, top: float, pixels: float, gap: float) -> list[dict]:
+    """The labels on the chart's y range (bottom to top, `pixels` high), each moved up just enough to sit at
+    least `gap` pixels above the one below it, so close levels' labels don't cover each other."""
+    if top <= bottom:
+        return labels
+    scale = pixels / (top - bottom)
+    out, last = [], None
+    for a in sorted((a for a in labels if bottom <= a["y"] <= top), key=lambda a: a["y"]):
+        at = (a["y"] - bottom) * scale
+        if last is not None and at < last + gap:
+            a = a | {"yshift": last + gap - at}
+            at = last + gap
+        out.append(a)
+        last = at
+    return out
+
+
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
                start_tf: str = "15m", levels: list[str] | None = None, start_candles: str = "Normal",
                feed: dict | None = None) -> None:
@@ -403,18 +420,14 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         at = starts.get(period)
         return dict(xref="x", x0=at - 0.5, x1=len(frame) - 0.5) if at else dict(xref="paper", x0=0, x1=1)
 
-    def hline(y, line, text, colour, where, period=None):
-        reach = span(period)
-        shapes.append(dict(type="line", **reach, yref="y", y0=y, y1=y, line=line))
-        x, xanchor, yanchor = {"right": (1, "left", "middle"), "top left": (0, "left", "bottom"),
-                               "top right": (1, "right", "bottom"), "bottom right": (1, "right", "top")}[where]
-        xref = "paper"
-        if where == "top left" and reach["xref"] == "x":  # labelled where the line starts
-            xref, x = "x", reach["x0"]
-        labels.append(dict(xref=xref, x=x, yref="y", y=y, text=text, showarrow=False, xanchor=xanchor,
-                           yanchor=yanchor, font=dict(size=9 if phone else 10, color=colour),
-                           # inside the plot: a light box, readable over the candles
-                           bgcolor=None if where == "right" else "rgba(255,255,255,0.8)", borderpad=1))
+    def hline(y, line, text, colour, period=None):
+        # Weekly / Monthly (and the open) labelled in the margin right of the chart, off the newest candles;
+        # Quarterly, 6M and Yearly inside its left edge (LEFT_LABELS). Spread apart below: spread_labels.
+        shapes.append(dict(type="line", **span(period), yref="y", y0=y, y1=y, line=line))
+        left = period in LEFT_LABELS
+        labels.append(dict(xref="paper", x=0 if left else 1, yref="y", y=y, text=text, showarrow=False,
+                           xanchor="left", yanchor="middle", font=dict(size=9 if phone else 10, color=colour),
+                           bgcolor="rgba(255,255,255,0.8)" if left else None, borderpad=1))
     for period in periods:
         # The POC zone (volume_profile.poc_zone): a band with a thin border (the CPR's band has none).
         zone = row.get(f"{period} POC bottom"), row.get(f"{period} POC top")
@@ -427,12 +440,10 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             value = row.get(f"{period} {lv}")
             if value is None or pd.isna(value):
                 continue
-            # Weekly and Monthly labelled on the left, Quarterly, 6M and Yearly on the right: fewer overlaps.
-            left = period in LEFT_LABELS
             hline(value, dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
                   f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}"
-                  + (f" ({zone[0]:.0f}–{zone[1]:.0f})" if lv == "POC" and zone else ""), LEVEL_COLOURS[period],
-                  "top left" if left else "top right" if phone else "right", period)
+                  + (f" ({zone[0]:.0f}–{zone[1]:.0f})" if lv == "POC" and zone and not phone else ""),
+                  LEVEL_COLOURS[period], period)
         # The chart reaches to the targets: the nearest level above and below the open.
         for up in (True, False):
             got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
@@ -452,22 +463,25 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                            fillcolor=colour, opacity=0.13, line=dict(width=0), layer="below"))
         hline(c["Pivot"], dict(color=colour, width=1, dash="dot"),
               f"{SHORT_PERIODS[period]} CPR {c['Pivot']:.0f}" + (f" ({c['Size'].lower()})" if c["Size"] else ""),
-              colour, "top left" if period in LEFT_LABELS else "top right" if phone else "right", period)
+              colour, period)
         low, high = min(low, c["Bottom"]), max(high, c["Top"])
     if op:
-        hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280", "bottom right")
-    fig.update_layout(shapes=shapes, annotations=labels)
+        hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280")
     pad = (high - low) * 0.05 or high * 0.01
+    height, margin = (480, dict(l=44, r=92, t=56, b=6)) if phone else (560, dict(l=60, r=160, t=40, b=10))
+    plot, gap = height - margin["t"] - margin["b"], 11 if phone else 13
+    fig.update_layout(shapes=shapes, annotations=[a for side in (0, 1) for a in spread_labels(
+        [a for a in labels if a["x"] == side], low - pad, high + pad, plot, gap)])
     if not phone:
-        fig.update_layout(height=560, margin=dict(l=60, r=90, t=40, b=10), xaxis_rangeslider_visible=False,
+        fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
                           yaxis=dict(range=[low - pad, high + pad], side="left"),
                           xaxis=dict(type="category", nticks=10), legend=dict(orientation="h", y=1.06),
                           title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=14)))
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
-    # On a phone: labels inside the plot, thin margins, few dates, and no drag-to-zoom, so a finger
+    # On a phone: smaller labels, thin margins, few dates, and no drag-to-zoom, so a finger
     # scrolling the page over the chart scrolls the page (the chart's tooltips still show on a tap).
     else:
-        fig.update_layout(height=480, margin=dict(l=44, r=6, t=56, b=6), xaxis_rangeslider_visible=False,
+        fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
                           yaxis=dict(range=[low - pad, high + pad], side="left", tickfont=dict(size=10),
                                      tickformat=",.0f"),
                           xaxis=dict(type="category", nticks=5, tickfont=dict(size=10), tickangle=0),
