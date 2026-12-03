@@ -3590,5 +3590,46 @@
   "strike": 6800.0,
   "frame": "2H",
   "why": "2H SMA 14 cross bullish at the candle's open (RSI 54.1, SMA RSI 55.4) \u2192 CE"
+ },
+ {
+  "id": "1796276700000-4973",
+  "symbol": "RADICO 29DEC 4650 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 187.0,
+  "exit": 173.0,
+  "entry_time": 1796276700000,
+  "exit_time": 1796279460000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 131.9,
+  "tp": null,
+  "high": 192.1,
+  "low": 171.0,
+  "nifty": -0.13,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796276441434,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2100.0,
+  "charges": 109.35,
+  "net": -2209.35,
+  "underlying": "RADICO",
+  "expiry": "2026-12-29",
+  "strike": 4650.0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
