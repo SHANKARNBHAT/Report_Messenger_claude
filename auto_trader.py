@@ -71,6 +71,7 @@ import ha_vp
 import ha_weekly
 import opt_atm
 import opt_ha_alert
+import opt_sell
 import rsi_cross
 import rsi_opt
 import telegram_alerts
@@ -230,7 +231,7 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
     qty = position["qty"]
     buy, sell = (position["entry"], price) if position["side"] == "BUY" else (price, position["entry"])
     gross = (sell - buy) * qty
-    cost = (opt_atm.charges if position.get("system") in OPTION_SYSTEMS else charges)(buy * qty, sell * qty)
+    cost = (opt_atm.charges if position.get("system") in (*OPTION_SYSTEMS, *opt_sell.BUY_OF) else charges)(buy * qty, sell * qty)
     high = max(high or position.get("high") or position["entry"], price)
     low = min(low or position.get("low") or position["entry"], price)
     trades_of(files, month_of(when_ms)).append({
@@ -245,11 +246,13 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
         "agrees": position.get("agrees"), "sma_rsi": position.get("sma_rsi"),
         "gross": round(gross, 2), "charges": round(cost, 2),
         "net": round(gross - cost, 2),
-        **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why") if position.get(k) is not None},
+        **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why", "margin", "mirror_of")
+           if position.get(k) is not None},
     })
     files.changed.add(f"trades/{month_of(when_ms)}.json")
     account["positions"].remove(position)
-    telegram_alerts.exit(trades_of(files, month_of(when_ms))[-1])
+    if position.get("system") not in opt_sell.BUY_OF:  # the paper option sells: no Telegram
+        telegram_alerts.exit(trades_of(files, month_of(when_ms))[-1])
 
 
 def alert_problem(account: dict, key: str, text: str, now: datetime) -> None:
@@ -478,6 +481,7 @@ def settle(files: Files, account: dict, now: datetime, note) -> None:
             note(f"No 30-minute RSI for the RSI exits: {exc}")
     settle_index(files, account, now, note)
     settle_options(files, account, now, note)
+    settle_sells(files, account, now, note)
     settle_vp(files, account, now, note)
     for module in (*HELD_MODULES, ha_weekly):
         settle_pure(files, account, now, note, module)
@@ -491,7 +495,7 @@ def settle(files: Files, account: dict, now: datetime, note) -> None:
                 position["protect"] = found
     for result in fs.check_positions([p for p in account["positions"]
                                       if p.get("system") not in (*INDEX_SYSTEMS, *ha_vp.SYSTEMS, *ha_pure.SYSTEMS, *ha_break.SYSTEMS,
-                                                                 *ha_weekly.SYSTEMS, *OPTION_SYSTEMS)], now, settle=False):
+                                                                 *ha_weekly.SYSTEMS, *OPTION_SYSTEMS, *opt_sell.BUY_OF)], now, settle=False):
         position = next(p for p in account["positions"] if p["id"] == result["id"])
         # A candle that went past since the last run may have come before what the bars show.
         due = (ha_exit(position, candles, now) if position.get("style") in fs.HA_EXITS
@@ -685,6 +689,70 @@ def settle_options(files: Files, account: dict, now: datetime, note) -> None:
             settle_option(files, account, position, bars, now, note)
 
 
+# --- Option selling on paper (opt_sell.py): the opposite option of each option buy, sold -------------------
+def open_sell(files: Files, account: dict, buy: dict, security_id, strike, now: datetime, note) -> None:
+    """Beside a new option buy (OPT ATM HA, OPT RSI, OPT RSI X), sell the opposite option (bullish: the PE,
+    bearish: the CE) of the same underlying, expiry and quantity, at its price at the buyer's entry."""
+    system = opt_sell.SYSTEMS.get(buy.get("system"))
+    side = opt_sell.OPPOSITE[buy["leg"].split("|")[-1].split()[-1]]
+    if not system or not security_id or not strike:
+        note(f"{buy['symbol']}: no {side} to sell beside it")
+        return
+    instrument = buy.get("instrument", "OPTIDX")
+    try:
+        bars = opt_atm.bars_of(security_id, instrument)
+    except opt_atm.dd.DhanError as exc:
+        note(f"{system} {buy['underlying']} {side}: no Dhan bars ({exc})")
+        return
+    found = opt_sell.short_entry(bars, buy["time"] // 1000)
+    if not found:
+        note(f"{system} {buy['underlying']} {side}: no price or HA high above it at {atp_time(buy['time'])}")
+        return
+    entry, sl = tick(found["entry"]), tick(found["sl"])
+    symbol = opt_ha_alert.label(buy["underlying"], buy["expiry"], strike, side)
+    why = f"sold beside {buy['symbol']} ({buy['system']}): " + (buy.get("why") or (buy.get("strategies") or [""])[0])
+    position = {
+        "id": f"{buy['id']}-S", "symbol": symbol, "side": "SELL", "lots": buy["lots"], "qty": buy["qty"],
+        "entry": entry, "sl": sl, "tp": None, "tsl": {"on": False}, "run": None, "style": "opt_sell",
+        "system": system, "stop": sl, "time": buy["time"], "status": "open", "passed": False, "high": entry,
+        "low": entry, "ltp": entry, "nifty": buy.get("nifty"), "source": f"Auto {system}",
+        "timeframes": buy.get("timeframes", []), "strategies": [why], "agrees": "—", "sma_rsi": None,
+        "first_seen": None, "leg": f"{buy['leg']}|SELL", "underlying": buy["underlying"], "instrument": instrument,
+        "security_id": int(security_id), "expiry": buy["expiry"], "strike": strike, "otm": buy.get("otm", 0),
+        "why": why, "mirror_of": buy["id"], "margin": opt_sell.margin_of(int(security_id), buy["qty"], entry),
+        **({"frame": buy["frame"]} if buy.get("frame") else {}),
+    }
+    account["positions"].append(position)
+    note(f"{symbol}: {system} SELL {position['qty']} at {entry}, SL {sl}"
+         + (f", margin ₹{position['margin']:,.0f}" if position["margin"] else ""))
+    settle_sell(files, account, position, bars, now, note)  # it may be out since
+
+
+def atp_time(ms: int) -> str:
+    return datetime.fromtimestamp(ms / 1000, fs.IST).strftime("%H:%M")
+
+
+def settle_sell(files: Files, account: dict, position: dict, bars: list, now: datetime, note) -> None:
+    result = opt_sell.replay(position, bars, now)
+    if result["status"] == "closed":
+        close(files, account, position, tick(result["exit"]), result["exit_time"], result["reason"],
+              result["high"], result["low"])
+        note(f"{position['symbol']}: {result['reason']} at {tick(result['exit'])} ({position['system']})")
+    else:
+        position.update(stop=tick(result["stop"]), high=result["high"], low=result["low"], ltp=result["ltp"])
+
+
+def settle_sells(files: Files, account: dict, now: datetime, note) -> None:
+    """The option sells (opt_sell.py), on their option's 1-minute bars from Dhan."""
+    for position in [p for p in account["positions"] if p.get("system") in opt_sell.BUY_OF]:
+        try:
+            bars = opt_atm.bars_of(position["security_id"], position.get("instrument", "OPTIDX"))
+        except opt_atm.dd.DhanError as exc:
+            note(f"{position['symbol']}: no Dhan bars ({exc})")
+            continue
+        settle_sell(files, account, position, bars, now, note)
+
+
 def enter_option_signals(files: Files, account: dict, now: datetime, trading: bool, note) -> None:
     """OPT ATM HA (opt_atm.py): buy the nearest expiry's ATM CE or PE of NIFTY and BANKNIFTY at the close
     of a 15-minute HA candle, completed since the last run, that was solid green right after a red one
@@ -746,6 +814,8 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
             note(f"{symbol}: {opt_atm.SYSTEM} BUY {qty} at {entry} ({when_entered}, solid green HA after red), "
                  f"SL {sl}")
             settle_option(files, account, position, bars, now, note)  # it may have hit its SL since
+            other = opt_sell.OPPOSITE[leg]
+            open_sell(files, account, position, legs.get(other), legs["strikes"].get(other), now, note)
 
 
 def rsi_opt_signals(dashboard: dict, signals: list[dict], note) -> list[dict]:
@@ -856,6 +926,8 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
             settle_option(files, account, position, opt_atm.bars_of(leg["id"], u["instrument"]), now, note)
         except rsi_opt.dd.DhanError as exc:  # checked next run
             note(f"{symbol}: no 1-minute bars yet ({exc})")
+        other = legs.get(opt_sell.OPPOSITE[w["leg"]]) or {}
+        open_sell(files, account, position, other.get("id"), other.get("strike"), now, note)
     if entered:
         log_alerts(files, [{"time": p["time"], "sent": int(now.timestamp() * 1000), "type": rsi_opt.SYSTEM,
                             "timeframe": p["timeframes"][0], "symbol": p["underlying"],
@@ -984,6 +1056,8 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
              f"({datetime.fromtimestamp(t['moment'], fs.IST):%H:%M}, {why}), "
              + (f"SL {sl}" if sl else "out at 3:15 PM"))
         settle_cross(files, account, position, bars, bars15, now, note)  # it may be out since
+        other = legs.get(opt_sell.OPPOSITE[leg]) or {}
+        open_sell(files, account, position, other.get("id"), other.get("strike"), now, note)
     if entered:
         log_alerts(files, [{"time": p["time"], "sent": int(now.timestamp() * 1000), "type": rsi_cross.SYSTEM,
                             "timeframe": p["frame"], "symbol": p["underlying"], "side": p["leg"].split("|")[1],
@@ -1774,11 +1848,12 @@ def main() -> None:
     if now.time() >= SESSION_CLOSE and now.weekday() < 5 and account.get("summary_day") != today:
         account["summary_day"] = today
         closed = [t for t in trades_of(files, now.strftime("%Y-%m"))
-                  if datetime.fromtimestamp(t["exit_time"] / 1000, fs.IST).date() == now.date()]
+                  if datetime.fromtimestamp(t["exit_time"] / 1000, fs.IST).date() == now.date()
+                  and t.get("system") not in opt_sell.BUY_OF]
         telegram_alerts.summary(now.strftime("%d %b"), closed, len(account["positions"]) if closed else 0)
 
     margin = sum(p["entry"] * p["qty"] * (1 if p.get("system") in OPTION_SYSTEMS else fs.MARGIN_RATE)
-                 for p in account["positions"])  # a bought option needs its whole premium
+                 for p in account["positions"] if p.get("system") not in opt_sell.BUY_OF)  # a bought option: its premium
     account["peak_margin"] = round(max(account.get("peak_margin", 0), margin), 2)
     account["updated"] = now_ms
     # The last runs' notes, newest first, shown on the Auto trader page.
