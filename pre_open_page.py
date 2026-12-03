@@ -800,12 +800,11 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     if side != "All":
         table = table[table["Agree"] > 0] if "Bull" in side else table[table["Agree"] < 0] if "Bear" in side \
             else table[table["Agree"] == 0]
-    st.caption(f"{len(table)} stock(s) · Agree: the periods saying Bullish minus those saying Bearish (+4 to −4), "
-               "the strongest first" + ("" if today else " · the market isn't open: the open only"))
-    labels = list(TARGET_PERIODS.values())
+    st.caption(f"{len(table)} stock(s) · View: on which periods (Weekly, Monthly, 3M, 6M, Yearly) the rules say "
+               "bullish, bearish or range · Agree: the bullish periods minus the bearish ones (+5 to −5), the "
+               "strongest first" + ("" if today else " · the market isn't open: the open only"))
     phone = on_phone()
-    if phone:
-        table = table[["Stock", "Agree", *labels, *[c for c in ("Gap %", "Open", "Now") if c in table]]]
+    table = table[["Stock", "View", "Agree", *[c for c in ("Gap %", "Open", "Now") if c in table]]]
     shown = table.copy()
     shown["Agree"] = shown["Agree"].map(lambda n: f"{n:+d}")
     st.dataframe(chart_links(shown).style.map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"

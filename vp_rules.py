@@ -143,6 +143,25 @@ def rules_prompt() -> str:
     return VP_RULES.replace("\n\nWrite, readable on a phone:", CPR_RULES + "\n\nWrite, readable on a phone:")
 
 
+# The periods of the VP RULES table's View and Agree (6M too; the per-period detail and the AI: TARGET_PERIODS).
+VIEW_PERIODS = {"Weekly": "Weekly", "Monthly": "Monthly", "3M": "3M", "6M": "6M", "1Y": "Yearly"}
+
+
+def view(biases: dict[str, list[str]], score: int) -> str:
+    """One sentence: on which periods the stock is bullish, bearish and in a range, the side with more first,
+    e.g. "🔴 Bearish on Weekly, Monthly · ⚪ Range on 3M, 6M, Yearly"."""
+    if not biases:
+        return ""
+    order = ["Bullish", "Bearish"] if score >= 0 else ["Bearish", "Bullish"]
+    parts = []
+    for bias in order + ["Range"]:
+        periods = biases.get(bias)
+        if periods:
+            on = "all periods" if len(periods) == len(VIEW_PERIODS) else ", ".join(periods)
+            parts.append(f"{BIAS_MARK[bias]} {bias} on {on}")
+    return " · ".join(parts)
+
+
 def rule_rows(rows: list[dict], profile: dict, cprs: dict, closes30: dict, today: bool) -> tuple[list, list]:
     """(the VP RULES table's rows, the AI's rows) of the Pre open rows (Stock, Open, Gap %, and _now: the last
     price, read when `today`): each period's volume profile rule (vp_rule) and CPR, and Agree."""
@@ -158,13 +177,11 @@ def rule_rows(rows: list[dict], profile: dict, cprs: dict, closes30: dict, today
             row["Now"] = cur
         row["Gap %"] = r["Gap %"]
         ai = dict(row)
-        score = 0
         for period, label in TARGET_PERIODS.items():
             got = vp_rule(levels, period, op, cur, closes30.get(stock, []))
             if not got:
                 row[label] = ""
                 continue
-            score += {"Bullish": 1, "Bearish": -1}.get(got["Bias"], 0)
             row[label] = f"{BIAS_MARK[got['Bias']]} {got['Short']}" + (f" → {got['Target']}" if got["Target"] else "")
             ai |= {f"{label} {lv}": levels.get(f"{period} {k}") for lv, k in
                    (("POC", "POC"), ("VAH", "VAH"), ("VAL", "VAL"), ("High", "LV top"), ("Low", "LV bottom"),
@@ -180,6 +197,13 @@ def rule_rows(rows: list[dict], profile: dict, cprs: dict, closes30: dict, today
                        f"{label} open vs CPR": cpr.where(op, c), f"{label} now vs CPR": cpr.where(price, c) if today else "",
                        f"{label} CPR relation": c["Relation"],
                        f"{label} virgin CPR": round(c["Virgin"], 2) if c["Virgin"] else ""}
+        biases = {}
+        for period, label in VIEW_PERIODS.items():
+            got = vp_rule(levels, period, op, cur, closes30.get(stock, []))
+            if got:
+                biases.setdefault(got["Bias"], []).append(label)
+        score = len(biases.get("Bullish", [])) - len(biases.get("Bearish", []))
+        row = {"Stock": stock, "View": view(biases, score)} | row
         row["Agree"] = score
         ai["Agree"] = score
         out.append(row)
