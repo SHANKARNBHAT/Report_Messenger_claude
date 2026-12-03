@@ -3044,5 +3044,44 @@
   "gross": 23355.0,
   "charges": 586.99,
   "net": 22768.01
+ },
+ {
+  "id": "1796197500000-4952",
+  "symbol": "SHREECEM 29DEC 25000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 628.55,
+  "exit": 697.65,
+  "entry_time": 1796197500000,
+  "exit_time": 1796271240000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 534.4,
+  "tp": 647.4,
+  "high": 713.1,
+  "low": 603.85,
+  "nifty": -0.94,
+  "strategies": [
+   "4H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 60.0) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 59.99,
+  "gross": 1727.5,
+  "charges": 87.58,
+  "net": 1639.92,
+  "underlying": "SHREECEM",
+  "expiry": "2026-12-29",
+  "strike": 25000.0,
+  "frame": "4H",
+  "why": "4H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 60.0) \u2192 PE"
  }
 ]
