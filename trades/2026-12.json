@@ -4027,5 +4027,46 @@
   "strike": 24500.0,
   "frame": "2H",
   "why": "2H RSI 40 cross bearish at the candle's close (RSI 37.3, SMA RSI 53.4) \u2192 PE"
+ },
+ {
+  "id": "1796288400000-4993",
+  "symbol": "KEI 29DEC 3700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 110.0,
+  "exit": 110.05,
+  "entry_time": 1796288400000,
+  "exit_time": 1796290620000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 107.05,
+  "tp": null,
+  "high": 115.4,
+  "low": 109.0,
+  "nifty": -1.11,
+  "strategies": [
+   "RSI 4H bearish \u2192 PE 15m HA doji"
+  ],
+  "first_seen": {
+   "time": 1796283348446,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 8.75,
+  "charges": 92.63,
+  "net": -83.88,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0,
+  "why": "RSI 4H bearish \u2192 PE 15m HA doji"
  }
 ]
