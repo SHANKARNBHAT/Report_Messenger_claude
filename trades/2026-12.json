@@ -6559,5 +6559,47 @@
   "otm": 0,
   "frame": "2H",
   "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE"
+ },
+ {
+  "id": "1796374800000-5026",
+  "symbol": "ALKEM 29DEC 5150 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 107.0,
+  "exit": 103.2,
+  "entry_time": 1796374800000,
+  "exit_time": 1796375760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 96.65,
+  "tp": null,
+  "high": 107.0,
+  "low": 103.2,
+  "nifty": 0.1,
+  "strategies": [
+   "RSI 2H/4H bearish \u2192 PE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1796374245877,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -475.0,
+  "charges": 77.84,
+  "net": -552.84,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5150.0,
+  "otm": 0,
+  "why": "RSI 2H/4H bearish \u2192 PE 15m HA solid green"
  }
 ]
