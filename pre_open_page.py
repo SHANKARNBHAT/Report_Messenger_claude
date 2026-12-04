@@ -319,10 +319,54 @@ def cash_feed(symbol: str) -> dict:
     day = po.today()
     bars = cash_daily(symbol, day)
     return {"tfs": ["D"], "bars": lambda tf: [tuple(b[:5]) for b in bars],
+            "marks": lambda tf: cash_trigger_marks(symbol, day) if tf == "D" else [],
             "row": cash_stocks.profile_row(symbol, bars), "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
             "note": "End of day: daily candles from Yahoo; the volume profile levels worked out from them (each "
                     "day's volume spread over its range, so coarser than the futures stocks' hourly ones)."}
 
+
+
+# --- The Technical Triggers strategies' arrows on the chart (trigger_marks.py) ----------------------------------
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def stock_trigger_marks(sid: int, tf: str, stamp: str) -> list[dict]:
+    """Where the `tf` strategies triggered on an Options stock's candles (Dhan's, with volume); again when a
+    15-minute candle finishes (`stamp`)."""
+    import trigger_marks as tm
+    hourly = tm.dhan_hourly(sid)
+    return tm.marks(tf, hourly) if tf in ("2H", "4H") else tm.marks(tf, tm.dhan_daily(sid, hourly))
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def cash_trigger_marks(symbol: str, day: str) -> list[dict]:
+    """Where the Daily and Weekly strategies triggered on a CASH page stock's daily candles (Yahoo's)."""
+    import trigger_marks as tm
+    return tm.marks("D", tm.yahoo_daily(symbol))
+
+
+TRIGGER_TFS = ("2H", "4H", "D")  # the timeframes with strategies (15m has none)
+TRIGGER_COLOURS = {True: "#16a34a", False: "#dc2626"}
+
+
+def trigger_traces(fig, frame: pd.DataFrame, x: list[str], fmt: str, found: list[dict]) -> None:
+    """The strategies' arrows on the chart: a small ▲ under the candle (bullish) or ▼ over it (bearish), the
+    Weekly ones a bit bigger with a W; the strategy's name on hover. `found`: trigger_marks.marks."""
+    at = {label: i for i, label in enumerate(x)}
+    step = (frame["h"].max() - frame["l"].min()) * 0.025
+    lows, highs = list(frame["l"]), list(frame["h"])
+    for weekly in (False, True):
+        for up in (True, False):
+            pts = [(at[k], m["name"]) for m in found if bool(m.get("weekly")) == weekly and m["up"] == up
+                   and (k := datetime.fromtimestamp(m["t"], dhan_data.IST).strftime(fmt)) in at]
+            if not pts:
+                continue
+            fig.add_scatter(
+                x=[x[i] for i, _ in pts], y=[lows[i] - step if up else highs[i] + step for i, _ in pts],
+                mode="markers+text" if weekly else "markers", text=["W"] * len(pts) if weekly else None,
+                textposition="bottom center" if up else "top center", textfont=dict(size=9, color=TRIGGER_COLOURS[up]),
+                marker=dict(symbol="triangle-up" if up else "triangle-down", size=11 if weekly else 8,
+                            color=TRIGGER_COLOURS[up], line=dict(width=0)),
+                hovertext=[name for _, name in pts], hoverinfo="text+x",
+                name=f"{'▲' if up else '▼'} {'Weekly' if weekly else 'Trigger'} {'bullish' if up else 'bearish'}")
 
 
 SPAN_PERIODS = ("Weekly", "Monthly", "3M")  # drawn from their period's start; 6M and 1Y across the whole chart
@@ -378,6 +422,11 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         c2, c4, c3 = st.columns([2, 1.6, 3])
     style = c4.segmented_control("Candles", ["Normal", "Heikin Ashi"], default=start_candles,
                                  key=f"pre-open-chart-candles-{key}") or start_candles
+    # The Technical Triggers strategies' arrows: on an Options stock's chart, or a feed that has them (CASH).
+    can_mark = ("marks" in feed) if feed else True
+    show_marks = can_mark and c4.toggle("Triggers ▲▼", value=True, key=f"pre-open-chart-marks-{key}",
+                                        help="Where the Technical Triggers RSI strategies (2H, 4H, Daily, "
+                                             "Weekly) would have triggered")
     tfs = feed["tfs"] if feed else list(CHART_TFS)
     start_tf = start_tf if start_tf in tfs else tfs[-1]
     tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
@@ -407,6 +456,14 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                                    name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
     for n, colour in CHART_SMAS.items():
         fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=SMA_WIDTHS[n]))
+    marks_note = ""
+    if show_marks and tf in TRIGGER_TFS:
+        try:
+            with st.spinner("Checking the Technical Triggers strategies on past candles..."):
+                found = feed["marks"](tf) if feed else stock_trigger_marks(sid, tf, cs.bucket(15)) if sid else []
+            trigger_traces(fig, frame, x, fmt, found)
+        except (dhan_data.DhanError, requests.RequestException, ValueError, KeyError) as e:
+            marks_note = f" Trigger arrows unavailable: {e}"
     low, high = frame["l"].min(), frame["h"].max()
     row = feed["row"] if feed else profile.get(stock) or {}
     op = opens.get(stock)
@@ -498,7 +555,11 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
-               "levels may be off the chart." + (f" {feed['note']}" if feed else ""))
+               "levels may be off the chart." + (f" {feed['note']}" if feed else "")
+               + (" ▲ / ▼: where a Technical Triggers RSI strategy would have triggered (bullish under the candle, "
+                  "bearish over it; W: the Weekly one, on its week's last candle; the name on hover), on 2H, 4H and "
+                  "Daily, the rules worked out from the candles with volume (trigger_marks.py), so one right at a "
+                  "threshold may differ from Chartink's." if show_marks else "") + marks_note)
 
 
 SHOW_SMA_TABS = False  # the SMA / RSI cross tabs (15m, 2H, 4H, Daily, Common) hidden; True shows them again
