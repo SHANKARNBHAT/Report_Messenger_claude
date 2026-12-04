@@ -22,7 +22,7 @@
    "passed": false,
    "high": 233.45,
    "low": 200.05,
-   "ltp": 215.1,
+   "ltp": 210.95,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -44,97 +44,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796364900
-  },
-  {
-   "id": "1796360400000-5003",
-   "symbol": "BANKNIFTY 29DEC 64100 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 1092.3,
-   "sl": 658.65,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT RSI",
-   "stop": 1274.0,
-   "time": 1796360400000,
-   "status": "open",
-   "passed": false,
-   "high": 1420.2,
-   "low": 1053.65,
-   "ltp": 1274.0,
-   "nifty": 0.22,
-   "source": "Auto OPT RSI 15m",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "RSI 2H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796360140000,
-    "price": null
-   },
-   "leg": "BANKNIFTY|CE",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59957,
-   "expiry": "2026-12-29",
-   "strike": 64100.0,
-   "spot": 63906.65,
-   "why": "RSI 2H bullish \u2192 CE 15m Higher high",
-   "otm": 2
-  },
-  {
-   "id": "1796360400000-5003-S",
-   "symbol": "BANKNIFTY 29DEC 63700 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 977.05,
-   "sl": 1611.05,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL RSI",
-   "stop": 861.05,
-   "time": 1796360400000,
-   "status": "open",
-   "passed": false,
-   "high": 1002.3,
-   "low": 763.05,
-   "ltp": 860.0,
-   "nifty": 0.22,
-   "source": "Auto SELL RSI",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 29DEC 64100 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY|CE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59950,
-   "expiry": "2026-12-29",
-   "strike": 63700.0,
-   "otm": 2,
-   "why": "sold beside BANKNIFTY 29DEC 64100 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
-   "mirror_of": "1796360400000-5003",
-   "margin": 214486.53
+   "checked": 1796365200
   },
   {
    "id": "1796361340710-5004",
@@ -159,7 +69,7 @@
    "status": "open",
    "passed": false,
    "high": 616.05,
-   "low": 607.2,
+   "low": 606.5,
    "nifty": 0.51,
    "source": "Auto Daily",
    "timeframes": [
@@ -201,7 +111,7 @@
    "passed": false,
    "high": 720.0,
    "low": 651.85,
-   "ltp": 720.0,
+   "ltp": 716.4,
    "nifty": 0.52,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -223,7 +133,7 @@
    "spot": 31185.0,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 45.6, SMA RSI 50.7) \u2192 PE",
    "otm": 0,
-   "checked": 1796364900
+   "checked": 1796365200
   },
   {
    "id": "1796363100000-5007-S",
@@ -290,8 +200,8 @@
    "status": "open",
    "passed": false,
    "high": 1171.0,
-   "low": 1063.3,
-   "ltp": 1063.3,
+   "low": 1020.35,
+   "ltp": 1020.35,
    "nifty": 0.52,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -313,52 +223,7 @@
    "spot": 64315.75,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 60.5, SMA RSI 57.1) \u2192 CE",
    "otm": 2,
-   "checked": 1796364900
-  },
-  {
-   "id": "1796363100000-5008-S",
-   "symbol": "BANKNIFTY 29DEC 64100 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 958.25,
-   "sl": 1208.6,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL RSI X",
-   "stop": 1025.0,
-   "time": 1796363100000,
-   "status": "open",
-   "passed": false,
-   "high": 1025.0,
-   "low": 941.65,
-   "ltp": 1025.0,
-   "nifty": 0.52,
-   "source": "Auto SELL RSI X",
-   "timeframes": [
-    "2H"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 29DEC 64500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 60.5, SMA RSI 57.1) \u2192 CE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY|CE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59961,
-   "expiry": "2026-12-29",
-   "strike": 64100.0,
-   "otm": 2,
-   "why": "sold beside BANKNIFTY 29DEC 64500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 60.5, SMA RSI 57.1) \u2192 CE",
-   "mirror_of": "1796363100000-5008",
-   "margin": 225860.25,
-   "frame": "2H"
+   "checked": 1796365200
   },
   {
    "id": "1796363100000-5009",
@@ -380,8 +245,8 @@
    "status": "open",
    "passed": false,
    "high": 172.55,
-   "low": 141.25,
-   "ltp": 142.1,
+   "low": 133.95,
+   "ltp": 134.7,
    "nifty": 0.52,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -403,7 +268,7 @@
    "spot": 25783.6,
    "why": "2H SMA 14 cross bullish at the candle's close (RSI 55.1, SMA RSI 54.7) \u2192 CE",
    "otm": 0,
-   "checked": 1796364900
+   "checked": 1796365200
   },
   {
    "id": "1796364000000-5010",
@@ -426,7 +291,7 @@
    "passed": false,
    "high": 207.75,
    "low": 190.65,
-   "ltp": 206.2,
+   "ltp": 201.95,
    "nifty": 0.52,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -471,8 +336,8 @@
    "status": "open",
    "passed": false,
    "high": 129.35,
-   "low": 120.0,
-   "ltp": 120.0,
+   "low": 117.6,
+   "ltp": 117.6,
    "nifty": 0.52,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -514,9 +379,9 @@
    "time": 1796364000000,
    "status": "open",
    "passed": false,
-   "high": 215.0,
+   "high": 216.5,
    "low": 190.0,
-   "ltp": 210.0,
+   "ltp": 216.5,
    "nifty": 0.52,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -561,8 +426,8 @@
    "status": "open",
    "passed": false,
    "high": 259.2,
-   "low": 240.0,
-   "ltp": 243.3,
+   "low": 235.75,
+   "ltp": 235.75,
    "nifty": 0.52,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -604,9 +469,9 @@
    "time": 1796364900000,
    "status": "open",
    "passed": false,
-   "high": 146.0,
-   "low": 146.0,
-   "ltp": 146.0,
+   "high": 146.1,
+   "low": 139.9,
+   "ltp": 144.75,
    "nifty": 0.25,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -651,8 +516,8 @@
    "status": "open",
    "passed": false,
    "high": 132.0,
-   "low": 132.0,
-   "ltp": 132.0,
+   "low": 127.0,
+   "ltp": 131.0,
    "nifty": 0.25,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -678,6 +543,11 @@
  ],
  "seq": 5012,
  "log": [
+  "04 Dec 11:50  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 11:50  OPT RSI: 0 entered, 1 triggers still watched",
+  "04 Dec 11:50  BANKNIFTY 29DEC 64100 PE: Trailing SL at 1025.0 (SELL RSI X)",
+  "04 Dec 11:50  BANKNIFTY 29DEC 63700 PE: Trailing SL at 861.05 (SELL RSI)",
+  "04 Dec 11:50  BANKNIFTY 29DEC 64100 CE: Trailing SL at 1274.0 (OPT RSI)",
   "04 Dec 11:45  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 11:45  OPT RSI: 1 entered, 0 triggers still watched",
   "04 Dec 11:45  KAYNES 29DEC 2750 CE: SELL RSI SELL 150 at 132.0, SL 156.8, margin \u20b9236,596",
@@ -972,15 +842,10 @@
   "03 Dec 11:40  OPT RSI X: 0 new triggers, 0 entered",
   "03 Dec 11:40  OPT RSI: 0 entered, 2 triggers still watched",
   "03 Dec 11:40  BSE 29DEC 4100 CE: Trailing SL at 147.95 (OPT RSI)",
-  "03 Dec 11:35  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 11:35  OPT RSI: 0 entered, 2 triggers still watched",
-  "03 Dec 11:30  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 11:30  OPT RSI: 0 entered, 2 triggers still watched",
-  "03 Dec 11:30  HA CE/PE alert (15m candles ending 11:30, 40 of 40 checked): TITAN 29DEC 4550 CE 15m",
-  "03 Dec 11:25  OPT RSI X: 0 new triggers, 0 entered"
+  "03 Dec 11:35  OPT RSI X: 0 new triggers, 0 entered"
  ],
- "page_run": 1796364954197,
- "updated": 1796364954197,
+ "page_run": 1796365242108,
+ "updated": 1796365242108,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1001,10 +866,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796364954,
-  "NIFTY PE": 1796364954,
-  "BANKNIFTY CE": 1796364954,
-  "BANKNIFTY PE": 1796364954
+  "NIFTY CE": 1796365242,
+  "NIFTY PE": 1796365242,
+  "BANKNIFTY CE": 1796365242,
+  "BANKNIFTY PE": 1796365242
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -1731,7 +1596,8 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796362253.361,
     "checked": 0,
@@ -1786,6 +1652,7 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
+     "4H",
      "Daily"
     ],
     "since": 1796364646.027,
@@ -1802,6 +1669,17 @@
     "since": 1796364954.197,
     "checked": 0,
     "status": "ATR 8 \u2264 100"
+   },
+   "PAGEIND|PE": {
+    "symbol": "PAGEIND",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796365242.108,
+    "checked": 1796365242,
+    "status": "watching"
    }
   }
  },
