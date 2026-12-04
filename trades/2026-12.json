@@ -5239,5 +5239,85 @@
   "why": "sold beside KEI 29DEC 3700 PE (OPT RSI): RSI 2H/4H bearish \u2192 PE 15m Higher high",
   "margin": 164263.14,
   "mirror_of": "1796362200000-5005"
+ },
+ {
+  "id": "1796360400000-5002",
+  "symbol": "NIFTY 08DEC 25650 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 196.45,
+  "exit": 241.5,
+  "entry_time": 1796360400000,
+  "exit_time": 1796364420000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 102.65,
+  "tp": null,
+  "high": 273.6,
+  "low": 189.5,
+  "nifty": 0.08,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2928.25,
+  "charges": 82.93,
+  "net": 2845.32,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-08",
+  "strike": 25650.0,
+  "otm": 0
+ },
+ {
+  "id": "1796362200000-5006",
+  "symbol": "NIFTY 08DEC 25750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 65,
+  "entry": 191.4,
+  "exit": 180.5,
+  "entry_time": 1796362200000,
+  "exit_time": 1796364420000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 136.65,
+  "tp": null,
+  "high": 203.0,
+  "low": 166.05,
+  "nifty": 0.36,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796361340000,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -708.5,
+  "charges": 75.19,
+  "net": -783.69,
+  "underlying": "NIFTY",
+  "expiry": "2026-12-08",
+  "strike": 25750.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
