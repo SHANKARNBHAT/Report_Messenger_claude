@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 136.5,
+   "ltp": 136.7,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796360460
+   "checked": 1796360700
   },
   {
    "id": "1796355900000-4997-S",
@@ -112,7 +112,7 @@
    "passed": false,
    "high": 286.15,
    "low": 230.0,
-   "ltp": 246.7,
+   "ltp": 253.75,
    "nifty": -0.22,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -155,9 +155,9 @@
    "time": 1796360400000,
    "status": "open",
    "passed": false,
-   "high": 197.4,
-   "low": 189.85,
-   "ltp": 190.55,
+   "high": 212.9,
+   "low": 189.5,
+   "ltp": 210.4,
    "nifty": 0.08,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -195,9 +195,9 @@
    "time": 1796360400000,
    "status": "open",
    "passed": false,
-   "high": 138.75,
-   "low": 131.8,
-   "ltp": 137.95,
+   "high": 139.0,
+   "low": 122.7,
+   "ltp": 124.6,
    "nifty": 0.08,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -239,9 +239,9 @@
    "time": 1796360400000,
    "status": "open",
    "passed": false,
-   "high": 1114.75,
-   "low": 1058.25,
-   "ltp": 1060.7,
+   "high": 1115.5,
+   "low": 1053.65,
+   "ltp": 1115.3,
    "nifty": 0.22,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -286,8 +286,8 @@
    "status": "open",
    "passed": false,
    "high": 1002.3,
-   "low": 958.7,
-   "ltp": 989.35,
+   "low": 953.0,
+   "ltp": 953.25,
    "nifty": 0.22,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -313,6 +313,8 @@
  ],
  "seq": 5003,
  "log": [
+  "04 Dec 10:35  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 10:35  OPT RSI: 0 entered, 3 triggers still watched",
   "04 Dec 10:31  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 10:31  OPT RSI: 1 entered, 3 triggers still watched",
   "04 Dec 10:31  BANKNIFTY 29DEC 63700 PE: SELL RSI SELL 30 at 977.05, SL 1611.05, margin \u20b9214,487",
@@ -610,12 +612,10 @@
   "03 Dec 10:15  OPT RSI: 0 entered, 2 triggers still watched",
   "03 Dec 10:15  HA CE/PE alert (15m/30m/1H candles ending 10:15, 40 of 40 checked): BOSCHLTD 29DEC 53500 CE 15m, BOSCHLTD 29DEC 53500 PE 1H, SHREECEM 29DEC 24500 PE 30m, SHREECEM 29DEC 24500 PE 1H, DIXON 29DEC 13250 CE 1H, DIXON 29DEC 13250 PE 15m, MARUTI 29DEC 13500 PE 30m, AMBER 29DEC 6800 CE 1H, OFSS 29DEC 9750 PE 30m, POLYCAB 29DEC 7600 PE 15m, GVT&D 29DEC 4400 CE 1H, HEROMOTOCO 29DEC 5300 PE 30m, KEI 29DEC 3800 PE 15m, INDIGO 29DEC 5450 PE 30m, TVSMOTOR 29DEC 4400 PE 30m, BSE 29DEC 4050 CE 1H, TITAN 29DEC 4550 PE 30m, SIEMENS 29DEC 3750 PE 30m",
   "03 Dec 10:10  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 10:10  OPT RSI: 0 entered, 2 triggers still watched",
-  "03 Dec 10:05  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 10:05  OPT RSI: 0 entered, 1 triggers still watched"
+  "03 Dec 10:10  OPT RSI: 0 entered, 2 triggers still watched"
  ],
- "page_run": 1796360467649,
- "updated": 1796360467649,
+ "page_run": 1796360745759,
+ "updated": 1796360745759,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -636,10 +636,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796360467,
-  "NIFTY PE": 1796360467,
-  "BANKNIFTY CE": 1796360467,
-  "BANKNIFTY PE": 1796360467
+  "NIFTY CE": 1796360745,
+  "NIFTY PE": 1796360745,
+  "BANKNIFTY CE": 1796360745,
+  "BANKNIFTY PE": 1796360745
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -860,7 +860,7 @@
      "4H"
     ],
     "since": 1796355948.111,
-    "checked": 1796360467,
+    "checked": 1796360745,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1088,7 +1088,7 @@
      "2H"
     ],
     "since": 1796359556.201,
-    "checked": 1796360467,
+    "checked": 1796360745,
     "status": "watching"
    },
    "TCS|CE": {
@@ -1167,7 +1167,7 @@
      "2H"
     ],
     "since": 1796359846.214,
-    "checked": 1796360467,
+    "checked": 1796360745,
     "status": "watching"
    },
    "UNIONBANK|CE": {
@@ -1236,6 +1236,28 @@
     "since": 1796360467.649,
     "checked": 0,
     "status": "ATR 4 \u2264 100"
+   },
+   "MAHABANK|CE": {
+    "symbol": "MAHABANK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796360745.759,
+    "checked": 0,
+    "status": "ATR 3 \u2264 100"
+   },
+   "PRESTIGE|CE": {
+    "symbol": "PRESTIGE",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796360745.759,
+    "checked": 0,
+    "status": "ATR 63 \u2264 100"
    }
   }
  },
