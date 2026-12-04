@@ -28,8 +28,8 @@ import candle_store as cs
 import cpr
 import pre_open as po
 import predictions
-from vp_rules import (BIAS_MARK, CPR_RULES, TARGET_PERIODS, VP_NAMES, VP_RULES, half_hours,
-                      nearest_level, rule_rows, rules_prompt, vp_rule)
+from vp_rules import (BIAS_MARK, CPR_RULES, TARGET_PERIODS, VIEW_PERIODS, VP_NAMES, VP_RULES, half_hours,
+                      nearest_level, rule_rows, rules_prompt, view, vp_rule)
 from ai_brief import render_ai_brief
 
 # Streamlit Cloud keeps imported modules in memory when it pulls new code, so a pre_open.py changed
@@ -785,6 +785,93 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
 
 
 RULES_TAB = "VP RULES"
+RULE_SMAS = (5, 20, 50)  # the VP RULES filters' daily SMAs (pre_open.py's "D SMA<n>" cells: the open vs the SMA)
+
+
+def strong_ha_daily(df: pd.DataFrame) -> dict[str, str]:
+    """{stock: "green" | "red"} for the stocks whose last finished Daily Heikin Ashi candle is strong (body at
+    least HA_BODY of its range); stocks without a strong one are left out. Daily is yesterday's until 3:30 PM."""
+    ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
+    new = todays_bars(df, "D", ids)
+    if new is None:
+        return {}
+    out = {}
+    for stock in df["Stock"]:
+        if stock not in ids:
+            continue
+        try:
+            ha = heikin_ashi(chart_bars(stock, ids[stock], "D", new.get(stock, [])))
+        except dhan_data.DhanError:
+            continue
+        done = [c for c in ha if candle_end(c[0], "D") <= now]
+        if not done:
+            continue
+        _, o, h, l, c = done[-1]
+        if h > l and abs(c - o) >= HA_BODY * (h - l):
+            out[stock] = "green" if c > o else "red"
+    return out
+
+
+def rule_filters(key: str) -> dict:
+    """The VP RULES filter checkboxes, in a panel that opens on a tap (closed, it keeps the table near the top on
+    a phone): the daily SMAs, the strong Daily HA candles and the volume profile periods that count."""
+    with st.expander("🔎 Filters"):
+        st.caption("Daily SMA (the open above it for bullish stocks, below it for bearish)")
+        cols = st.columns(len(RULE_SMAS))
+        smas = [n for n, c in zip(RULE_SMAS, cols) if c.checkbox(f"SMA {n}", key=f"pre-open-rules-sma{n}-{key}")]
+        st.caption("Strong Daily Heikin Ashi candle (the last finished one)")
+        c1, c2 = st.columns(2)
+        green = c1.checkbox("🟢 Strong HA green", key=f"pre-open-rules-hag-{key}")
+        red = c2.checkbox("🔴 Strong HA red", key=f"pre-open-rules-har-{key}")
+        st.caption("Volume profile periods that count for View, Agree and Bullish / Bearish")
+        cols = st.columns(len(VIEW_PERIODS))
+        periods = [label for label, c in zip(VIEW_PERIODS.values(), cols)
+                   if c.checkbox(label, value=True, key=f"pre-open-rules-p{label}-{key}")]
+        every = st.checkbox("Every ticked period must agree (Bullish: bullish on all of them; Bearish: bearish on "
+                            "all; Range: range on all)", key=f"pre-open-rules-every-{key}")
+    return {"smas": smas, "green": green, "red": red, "periods": periods or list(VIEW_PERIODS.values()),
+            "every": every}
+
+
+def apply_rule_filters(table: pd.DataFrame, df: pd.DataFrame, f: dict, side: str) -> pd.DataFrame:
+    """The VP RULES rows left by the filters (rule_filters) and the Show choice, with View and Agree counted over
+    the ticked periods only. A stock's side is its Agree's sign; the SMA and HA filters check it on that side."""
+    periods = f["periods"]
+    biases = table["_biases"].map(lambda b: {p: v for p, v in b.items() if p in periods})
+    agree = biases.map(lambda b: sum(v == "Bullish" for v in b.values()) - sum(v == "Bearish" for v in b.values()))
+    table = table.assign(Agree=agree, View=[view({x: [p for p in periods if b.get(p) == x]
+                                                    for x in ("Bullish", "Bearish", "Range")
+                                                    if any(v == x for v in b.values())}, a)
+                                               for b, a in zip(biases, agree)])
+    if f["every"]:
+        same = biases.map(lambda b: len(set(b.values())) == 1 and len(b) == len(periods))
+        table = table[same]
+    if side != "All":
+        table = table[table["Agree"] > 0] if "Bull" in side else table[table["Agree"] < 0] if "Bear" in side \
+            else table[table["Agree"] == 0]
+    if f["smas"]:
+        cells = df.set_index("Stock")
+        for n in f["smas"]:
+            col = f"D SMA{n}"
+            if col not in cells:
+                st.caption(f"This morning's result has no Daily SMA {n}: that filter is left out.")
+                continue
+            cell = table["Stock"].map(cells[col]).fillna("")
+            up = cell.str.contains("above|UP", regex=True)
+            down = cell.str.contains("below|DOWN", regex=True)
+            table = table[((table["Agree"] > 0) & up) | ((table["Agree"] < 0) & down)]
+    if f["green"] or f["red"]:
+        with st.spinner("Reading the Daily candles from Dhan for the Heikin Ashi filter..."):
+            ha = strong_ha_daily(df[df["Stock"].isin(table["Stock"])])
+        got = table["Stock"].map(ha).fillna("")
+        if f["green"] and f["red"]:  # each stock on its own side
+            keep = ((table["Agree"] > 0) & (got == "green")) | ((table["Agree"] < 0) & (got == "red"))
+        else:
+            keep = got == ("green" if f["green"] else "red")
+        table = table[keep].assign(HA=got[keep].map({"green": "🟢 strong", "red": "🔴 strong"}))
+    return table
+
+
 def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     """VP RULES tab: each stock's open (and last price) against the Weekly, Monthly, Quarterly and Yearly value
     areas, what the volume profile rules say (VP_RULES), and an AI prediction from those rules."""
@@ -808,17 +895,24 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     if not rows:
         st.info("No stocks.")
         return
-    table = pd.DataFrame(rows).sort_values("Agree", key=abs, ascending=False).reset_index(drop=True)
+    table = pd.DataFrame(rows)
     side = st.segmented_control("Show", ["All", "🟢 Bullish", "🔴 Bearish", "⚪ Range"], default="All",
                                 key=f"pre-open-rules-side-{key}") or "All"
-    if side != "All":
-        table = table[table["Agree"] > 0] if "Bull" in side else table[table["Agree"] < 0] if "Bear" in side \
-            else table[table["Agree"] == 0]
-    st.caption(f"{len(table)} stock(s) · View: on which periods (Weekly, Monthly, 3M, 6M, Yearly) the rules say "
-               "bullish, bearish or range · Agree: the bullish periods minus the bearish ones (+5 to −5), the "
-               "strongest first" + ("" if today else " · the market isn't open: the open only"))
+    f = rule_filters(key)
+    table = apply_rule_filters(table, df, f, side)
+    table = table.sort_values("Agree", key=abs, ascending=False, kind="stable").reset_index(drop=True)
+    n = len(f["periods"])
+    on = [f"SMA {x}" for x in f["smas"]] + (["strong HA green"] if f["green"] else []) + \
+         (["strong HA red"] if f["red"] else [])
+    st.caption(f"{len(table)} stock(s) · View: on which periods ({', '.join(f['periods'])}) the rules say "
+               f"bullish, bearish or range · Agree: the bullish periods minus the bearish ones (+{n} to −{n}), the "
+               "strongest first" + (f" · filters: {', '.join(on)}" if on else "")
+               + ("" if today else " · the market isn't open: the open only"))
+    if table.empty:
+        st.info("No stock passes all the ticked filters.")
+        return
     phone = on_phone()
-    table = table[["Stock", "View", "Agree", *[c for c in ("Gap %", "Open", "Now") if c in table]]]
+    table = table[["Stock", "View", "Agree", *[c for c in ("HA", "Gap %", "Open", "Now") if c in table]]]
     shown = table.copy()
     shown["Agree"] = shown["Agree"].map(lambda n: f"{n:+d}")
     st.dataframe(chart_links(shown).style.map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"

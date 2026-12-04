@@ -205,6 +205,8 @@ def rule_rows(rows: list[dict], profile: dict, cprs: dict, closes30: dict, today
         score = len(biases.get("Bullish", [])) - len(biases.get("Bearish", []))
         row = {"Stock": stock, "View": view(biases, score)} | row
         row["Agree"] = score
+        # Each period's bias, for the tab's period filters (they recount Agree over the ticked periods).
+        row["_biases"] = {label: bias for bias, labels in biases.items() for label in labels}
         ai["Agree"] = score
         out.append(row)
         ai_rows.append(ai)
