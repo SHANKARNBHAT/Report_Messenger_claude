@@ -94,7 +94,7 @@ def lot_costs(index: str, underlying: dict, row: pd.Series) -> None:
         "Sell: margin needed ₹": st.column_config.NumberColumn(format="localized"),
     })
     st.caption("Buying: the most you can lose is the premium paid (plus charges). Selling: the premium is "
-               "received, and Dhan blocks the margin (its margin calculator, carry forward, before any "
+               "received, and the broker blocks the margin (its margin calculator, carry forward, before any "
                "hedge benefit); the loss is not capped." + (" " + " · ".join(notes) if notes else ""))
 
 
@@ -174,9 +174,9 @@ def fetch(loader, *args):
         when = f"{at:%H:%M:%S}" if at.date() == datetime.now(dd.IST).date() else f"{at:%d %b %H:%M}"
         wait = dd.renew_wait()
         st.caption(f"⏳ Data as of {when} ({old} old): "
-                   f"Dhan is not answering right now ({reason.rstrip(')')}). "
+                   f"The data feed is not answering right now ({reason.rstrip(')')}). "
                    + (f"Please wait about {wait // 60 + 1} min for the data to refresh." if wait
-                      else "It updates by itself when Dhan is back."))
+                      else "It updates by itself when the feed is back."))
         return value
     _remember(key, value)
     return value
@@ -305,7 +305,7 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
         with col:
             st.markdown(f"**{index} {int(row['strike'])} {side.upper()}** · LTP {row.get(f'{side}_ltp')}")
             if not sid:
-                st.caption("No security id from Dhan.")
+                st.caption("No security id for this option.")
                 continue
             try:
                 ask, days_shown = LEG_TIMEFRAMES[minutes]
@@ -357,8 +357,8 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
     normal = style == "Normal"
     st.caption("Strategy entry (amber star): the first solid green HA candle (no lower wick) after a red one "
                "(the auto trader trades it on 15 minutes). SL: that candle's previous HA candle's low. Charts: the "
-               f"last {LEG_TIMEFRAMES[minutes][1]} trading days; 30 minutes and up are made from Dhan's 15-minute "
-               "candles from 9:15 AM, as Chartink's. " + SMA_NOTE)
+               f"last {LEG_TIMEFRAMES[minutes][1]} trading days; 30 minutes and up are made from the 15-minute "
+               "candles from 9:15 AM. " + SMA_NOTE)
     # First the day's opening (BOD) ATM strike: where the ATM was at the first candle, e.g. 25350
     # when the day ended at 25800; shown only when it differs from the ATM now. Then the ATM now.
     try:
@@ -373,7 +373,7 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
         if open_atm == atm:
             st.caption(f"Opening ATM ({open_day}, open {open_price:,.2f}) is the same strike, {atm:,.0f}.")
         elif abs(df.loc[j, "strike"] - open_atm) > 1e-6:
-            st.caption(f"Opening ATM {open_atm:,.0f} is not in Dhan's chain for this expiry.")
+            st.caption(f"Opening ATM {open_atm:,.0f} is not in the option chain for this expiry.")
         else:
             st.markdown(f"[⬇ Jump to Now: ATM {atm:,.0f}](#{prefix}-now)")
             st.markdown(f"##### At the open ({open_day}, {index} {open_price:,.2f}): ATM {open_atm:,.0f}")

@@ -529,7 +529,7 @@ def show_confirmation(trades: pd.DataFrame) -> None:
     left.dataframe(table("Reports"), width="stretch")
     right.dataframe(table("Timeframes"), width="stretch")
     st.caption("Market reports agree: the stock was on the Active Watchlist with the same bias when it was traded "
-               "(the COMMON tab of the Chartink dashboard). Timeframes: on how many of 2H, 4H and Daily it was "
+               "(the COMMON tab of the Technical Triggers page). Timeframes: on how many of 2H, 4H and Daily it was "
                "signalled the same way. Avg return: % of the entry price.")
 
 
@@ -841,7 +841,7 @@ def show_index_chart(trades: pd.DataFrame, positions: list[dict], symbol: str = 
     request = (instruments[symbol]["yahoo"], INDEX_CHART_RANGE)
     bars = fs.fetch_bars((request,)).get(request)
     if not isinstance(bars, list) or not bars:
-        st.caption(f"No 5-minute bars for {symbol} from Yahoo right now ({bars}).")
+        st.caption(f"No 5-minute bars for {symbol} right now ({bars}).")
         return
     rows = ha_index.candles(bars, fs.IST)
     ha, atrs = ha_index.heikin_ashi(rows), ha_index.atr(rows)
@@ -898,7 +898,7 @@ def show_index_chart(trades: pd.DataFrame, positions: list[dict], symbol: str = 
                          yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)"),
                          xaxis=dict(tickformat="%H:%M", gridcolor="rgba(128,128,128,0.10)"))
     st.plotly_chart(figure, width="stretch", key="index-chart")
-    st.caption(f"{symbol} spot, 15-minute {'Heikin Ashi' if drawn is ha else 'normal'} candles from Yahoo's 5-minute bars, with the index trades "
+    st.caption(f"{symbol} spot, 15-minute {'Heikin Ashi' if drawn is ha else 'normal'} candles from 5-minute bars, with the index trades "
                "of the day. Dotted line: each trade's stop.")
 
 
@@ -1014,7 +1014,7 @@ def main() -> None:
     chart_site_picker()
     # The strategies written out, closed by default to keep the page short.
     st.expander("ℹ️ How it works").caption(
-        f"Paper-trades the Chartink RSI signals as **RSI Daily** (RSI 2H and 4H retired on 27 Nov 2026; they and "
+        f"Paper-trades the RSI signals as **RSI Daily** (RSI 2H and 4H retired on 27 Nov 2026; they and "
         f"RSI Weekly are hidden from this page; only the entry signal's timeframe differs between them, "
         f"the SL and exits are all 2H), 1 lot, SL at the previous 2H candle (Heikin Ashi: the previous HA "
         f"candle's low / high; RSI: the candle's low / high or {fs.AUTO_SL_PCT}%, whichever is further), in its exit styles "
@@ -1032,7 +1032,7 @@ def main() -> None:
         f"**HA multi-timeframe** takes the Heikin Ashi signals of 2H, 4H and Daily (a timeframe whose previous HA candle "
         f"is a doji, body 10% of its range or less, does not count), held until the HA exit of the highest timeframe "
         f"that matched, which trails it, with an initial SL 3% from the entry. "
-        f"**HA 15m index** trades NIFTY and BANKNIFTY futures on 15-minute Heikin Ashi candles (from Yahoo 5-minute "
+        f"**HA 15m index** trades NIFTY and BANKNIFTY futures on 15-minute Heikin Ashi candles (from 5-minute "
         f"bars: a green HA candle with no lower wick after a doji or a red HA candle (closing above its body), in an SMA 20/50/200 uptrend, or the mirror for shorts), SL 1.1 x ATR(14) trailed from each 15-minute close, out at the close of the first HA doji, "
         f"squared off at 3:15 PM; a new trade once the last one closed, not twice on one candle. "
         f"A stock is traded once per side, style and strategy per day, and not at all on a day it opened further from "
@@ -1048,10 +1048,10 @@ def main() -> None:
     if top[1].button("▶ Run now", width="stretch", help="Check the positions and take new signals now"):
         if dispatch("run"):
             st.toast("Started a run: it takes about a minute. Reload then.")
-    if top[2].button("🧪 Test Chartink", width="stretch", help="Check that GitHub can read the Chartink "
+    if top[2].button("🧪 Test scans", width="stretch", help="Check that GitHub can read the "
                      "dashboard: the result shows in the Run log in about a minute"):
         if dispatch("test-chartink"):
-            st.toast("Started a Chartink test: Reload in about a minute and open the Run log.")
+            st.toast("Started a scan test: Reload in about a minute and open the Run log.")
     top[5].caption(f"[Runs on GitHub]({RUNS_URL}) · requests from here apply in about a minute.")
     live((account or {}).get("updated"))
     if account is None:
@@ -1133,7 +1133,7 @@ def main() -> None:
             column_config={"Symbol": SYMBOL_LINK, "Unrealized ₹": st.column_config.NumberColumn(format="%.2f"),
                            "ATR (D)": st.column_config.NumberColumn(
                                format="%.2f", help="Daily ATR (14) at the last close: the stocks' from the market "
-                                                   "data pipeline, the indices' from Yahoo's daily candles")},
+                                                   "data pipeline, the indices' from their daily candles")},
         )
         rows = picked.selection.rows
         if rows:

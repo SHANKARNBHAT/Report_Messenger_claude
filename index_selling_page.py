@@ -48,7 +48,7 @@ def main() -> None:
                "of the buying page (BANKNIFTY 2 out: ATM 63200 → the PE 63000 sold). Sold at the option's price at the "
                "buyer's entry. SL: the sold option's 15-minute Heikin Ashi high, trailed down to each completed "
                "candle's HA high; bought back at the SL or at 3:15 PM the same day (none carried overnight). "
-               "Margin: Dhan's margin calculator at the entry.")
+               "Margin: the broker's margin calculator at the entry.")
 
     history = atp.load_trades("trades")
     sells = history[history["System"].isin(SELL_NAMES)].copy()
@@ -68,7 +68,7 @@ def main() -> None:
     m[2].metric("Trades closed", len(sells))
     m[3].metric("Win rate", f"{100 * (sells['net'] > 0).mean():.1f}%" if len(sells) else "—")
     m[4].metric("Margin blocked now", f"₹{sum(p.get('margin') or 0 for p in positions):,.0f}",
-                help="Dhan's margin for the open sells")
+                help="The broker's margin for the open sells")
     m[5].metric("Return on margin", f"{100 * sells.loc[margins.index, 'net'].sum() / margins.mean():.1f}%"
                 if len(margins) else "—",
                 help="Net of the closed sells over the average margin one sell blocks (one position at a time)")

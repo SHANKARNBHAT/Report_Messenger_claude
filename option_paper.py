@@ -337,6 +337,6 @@ def positions_section() -> None:
             "Exit": [t["exit"] for t in closed], "Exit time": [when(t["exit_time"]) for t in closed],
             "Exit by": [t["reason"] for t in closed], "P&L ₹": [round(t["pnl"]) for t in closed],
         }), hide_index=True, width="stretch")
-    st.caption("Paper only, nothing is sent to Dhan. Checked whenever this page shows or refreshes (1-minute "
+    st.caption("Paper only, nothing is sent to the broker. Checked whenever this page shows or refreshes (1-minute "
                "candles): limit orders fill when the premium trades at or below the limit; SL / target close at "
                "their level (the SL if a candle reaches both). P&L before charges.")

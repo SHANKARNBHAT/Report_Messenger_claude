@@ -286,7 +286,7 @@ def yahoo_chart(yahoo: str, interval: str, period: str) -> dict:
     response.raise_for_status()
     result = (response.json().get("chart") or {}).get("result")
     if not result:
-        raise ValueError(f"No Yahoo Finance data for {yahoo}")
+        raise ValueError(f"No price data for {yahoo}")
     return result[0]
 
 
@@ -455,7 +455,7 @@ def load_dashboard(link: str = DEFAULT_DASHBOARD) -> tuple[dict | None, str | No
     try:
         return fetch_dashboard(link), None
     except ChartinkError as exc:
-        return None, f"Chartink: {exc}"
+        return None, f"Could not load the signals: {exc}"
 
 
 @st.cache_data(ttl=120, show_spinner=False)
@@ -829,7 +829,7 @@ def main() -> None:
     instruments = entry_instruments(set(component_value("symbols") or []))
     by_symbol = {i["symbol"]: i for i in instruments}
     allowed = high_atr_symbols()
-    with st.spinner("Loading signals from Chartink..."):
+    with st.spinner("Loading signals..."):
         dashboard, error = load_dashboard()
         signals, signals_note = signal_rows(dashboard, by_symbol) if dashboard else ([], error)
         indices = tuple(sorted(s for s, i in by_symbol.items() if is_index(i)))

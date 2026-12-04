@@ -90,7 +90,7 @@ def load_history(ids: dict[str, int], progress: Callable[[int, str], None] | Non
         frames = rsi_cross.fetch_candles()  # frame -> symbol -> (start, o, h, l, c)
     except Exception as e:
         frames = {}
-        warn(f"Chartink candles failed, so no RSI columns: {e}")
+        warn(f"2H / 4H / Daily candles failed, so no RSI columns: {e}")
     for i, (sym, sid) in enumerate(ids.items()):
         try:
             daily = [float(b[4]) for b in dhan_data.daily_candles(sid, days=HISTORY_DAYS) if before_today(b[0])]

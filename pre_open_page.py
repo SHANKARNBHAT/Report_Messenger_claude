@@ -133,7 +133,7 @@ def chart_links(frame: pd.DataFrame, tf: str = "15m") -> pd.DataFrame:
 
 # The Stock column shows the symbol out of its chart link (chart_links).
 STOCK_LINK = {"Stock": st.column_config.LinkColumn("Stock", display_text=r"[?&]symbol=([^&]+)$",
-                                                   help="Opens the chart on Chartink"),
+                                                   help="Opens the chart"),
               "Chart": st.column_config.LinkColumn("Chart", display_text="📈", width="small",
                                                    help="Opens the stock's chart with its volume profile levels "
                                                         "in a new browser tab")}
@@ -303,7 +303,7 @@ def index_feed(name: str) -> dict:
     day = po.today()
     return {"tfs": list(INDEX_TFS), "bars": lambda tf: index_bars(name, tf, stamp), "row": row,
             "cprs": cpr.read([list(b) for b in daily if cs.ist_date(b[0]) < day], date.fromisoformat(day)),
-            "note": "Candles from Dhan. Volume profile: the index's member stocks' turnover as its volume."}
+            "note": "Volume profile: the index's member stocks' turnover as its volume."}
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
@@ -321,7 +321,7 @@ def cash_feed(symbol: str) -> dict:
     return {"tfs": ["D"], "bars": lambda tf: [tuple(b[:5]) for b in bars],
             "marks": lambda tf: cash_trigger_marks(symbol, day) if tf == "D" else [],
             "row": cash_stocks.profile_row(symbol, bars), "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
-            "note": "End of day: daily candles from Yahoo; the volume profile levels worked out from them (each "
+            "note": "End of day: daily candles; the volume profile levels worked out from them (each "
                     "day's volume spread over its range, so coarser than the futures stocks' hourly ones)."}
 
 
@@ -386,6 +386,9 @@ def period_starts(stamps: pd.Series) -> dict[str, int]:
         if at > 0:
             starts[period] = at
     return starts
+
+
+HOVER_ROWS = 300  # the price grid read under the cursor: about 0.3% of the chart's height apart
 
 
 def spread_labels(labels: list[dict], bottom: float, top: float, pixels: float, gap: float) -> list[dict]:
@@ -529,6 +532,17 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     plot, gap = height - margin["t"] - margin["b"], 11 if phone else 13
     fig.update_layout(shapes=shapes, annotations=[a for side in (0, 1) for a in spread_labels(
         [a for a in labels if a["x"] == side], low - pad, high + pad, plot, gap)])
+    # The price under the cursor anywhere on the chart: an invisible grid of HOVER_ROWS prices behind the
+    # candles, read in one hover box with the candle's open / high / low / close and the SMAs, and a crosshair.
+    prices = [low - pad + (high - low + 2 * pad) * (i + 0.5) / HOVER_ROWS for i in range(HOVER_ROWS)]
+    fig.add_trace(go.Heatmap(x=x, y=prices, z=[[0] * len(x)] * HOVER_ROWS, opacity=0, showscale=False,
+                             hovertemplate="Price %{y:,.2f}<extra></extra>", showlegend=False))
+    fig.data = (fig.data[-1],) + fig.data[:-1]  # behind the candles: a candle's own box wins over it
+    fig.update_layout(hovermode="closest", hoverdistance=8, spikedistance=-1)
+    fig.update_xaxes(showspikes=True, spikemode="across", spikesnap="cursor", spikethickness=1,
+                     spikedash="dot", spikecolor="#9ca3af")
+    fig.update_yaxes(showspikes=True, spikemode="across", spikesnap="cursor", spikethickness=1,
+                     spikedash="dot", spikecolor="#9ca3af")
     if not phone:
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
                           yaxis=dict(range=[low - pad, high + pad], side="left"),
@@ -544,7 +558,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                           xaxis=dict(type="category", nticks=5, tickfont=dict(size=10), tickangle=0),
                           legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0, font=dict(size=10)),
                           title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=13), y=0.99, yanchor="top"),
-                          dragmode=False, hovermode="x")
+                          dragmode=False)
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}",
                         config={"displayModeBar": False, "scrollZoom": False})
     st.caption("POC zone: the band with a thin border around each POC (its high volume node: the prices next to "
@@ -553,13 +567,13 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                "week's / month's / quarter's / year's. Weekly, Monthly and Quarterly levels and CPRs start at "
                "their week's / month's / quarter's first candle; 6M and Yearly run across the chart. "
                "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
-               "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. Candles from Dhan; 2H / 4H "
+               "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
                "levels may be off the chart." + (f" {feed['note']}" if feed else "")
                + (" ▲ / ▼: where a Technical Triggers RSI strategy would have triggered (bullish under the candle, "
                   "bearish over it; W: the Weekly one, on its week's last candle; the name on hover), on 2H, 4H and "
                   "Daily, the rules worked out from the candles with volume (trigger_marks.py), so one right at a "
-                  "threshold may differ from Chartink's." if show_marks else "") + marks_note)
+                  "threshold may differ from other charting sites'." if show_marks else "") + marks_note)
 
 
 SHOW_SMA_TABS = False  # the SMA / RSI cross tabs (15m, 2H, 4H, Daily, Common) hidden; True shows them again
@@ -734,7 +748,7 @@ def show_poc_setups(df: pd.DataFrame, profile: dict, key: str) -> None:
                                 key=f"pre-open-setup-side-{key}") or "All"
     ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
     rows, failed = [], []
-    with st.spinner(f"Reading today's {TABS[tf]} candles from Dhan (once per candle)..."):
+    with st.spinner(f"Reading today's {TABS[tf]} candles (once per candle)..."):
         new = todays_bars(df, tf, ids)
         if new is None:
             return
@@ -749,7 +763,7 @@ def show_poc_setups(df: pd.DataFrame, profile: dict, key: str) -> None:
             if got and (side == "All" or got["Side"] == side):
                 rows.append({"Stock": stock, **got, "Open": op})
     if failed:
-        st.caption(f"No {TABS[tf]} candles from Dhan for {len(failed)}: {', '.join(failed)}.")
+        st.caption(f"No {TABS[tf]} candles for {len(failed)}: {', '.join(failed)}.")
     if not rows:
         st.info(f"No stock below / above a Yearly, 6M, Quarterly or Monthly POC with a {TABS[tf]} SMA {SETUP_SMA} "
                 "cross or a strong HA candle on the last finished candle.")
@@ -782,7 +796,7 @@ def show_poc_setups(df: pd.DataFrame, profile: dict, key: str) -> None:
                f"below the SMA {SETUP_SMA} or a strong red HA candle. Priority: the longest period's POC it is "
                "below (long) / above (short); Below / above POCs: all of them; POC and From POC %: the priority "
                "POC. Within a priority: both triggers first, then the most POCs, then the nearest. Daily: "
-               "yesterday's candle until 3:30 PM. Candles from Dhan; refresh to update.")
+               "yesterday's candle until 3:30 PM. Refresh to update.")
 
 
 def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
@@ -795,7 +809,7 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                                 key=f"pre-open-ha-side-{key}") or "All"
     ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
     rows, failed = [], []
-    with st.spinner(f"Reading today's {TABS[tf]} candles from Dhan (once per candle)..."):
+    with st.spinner(f"Reading today's {TABS[tf]} candles (once per candle)..."):
         new = todays_bars(df, tf, ids)
         if new is None:
             return
@@ -811,7 +825,7 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                 rows.append({"Stock": stock, **got, "Open": op})
     periods = " and ".join(VP_PERIODS[tf])
     if failed:
-        st.caption(f"No {TABS[tf]} candles from Dhan for {len(failed)}: {', '.join(failed)}.")
+        st.caption(f"No {TABS[tf]} candles for {len(failed)}: {', '.join(failed)}.")
     if not rows:
         st.info(f"No strong {TABS[tf]} HA candle near a {periods} level on the last finished candle.")
     else:
@@ -841,7 +855,7 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                f"within {HA_NEAR_PCT:g}% of a POC, VAL or the period's Low; red: its HA high within {HA_NEAR_PCT:g}% "
                "of a VAH, POC or the period's High. Off %: how far from the level (the nearest one; Also near: the "
                "others). Levels per timeframe: 15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. The last finished "
-               "candle: Daily is yesterday's until 3:30 PM. Candles from Dhan, 2H / 4H built from hourly bars "
+               "candle: Daily is yesterday's until 3:30 PM. 2H / 4H built from hourly bars "
                "from 9:15; refresh to update.")
 
 
@@ -922,7 +936,7 @@ def apply_rule_filters(table: pd.DataFrame, df: pd.DataFrame, f: dict, side: str
             down = cell.str.contains("below|DOWN", regex=True)
             table = table[((table["Agree"] > 0) & up) | ((table["Agree"] < 0) & down)]
     if f["green"] or f["red"]:
-        with st.spinner("Reading the Daily candles from Dhan for the Heikin Ashi filter..."):
+        with st.spinner("Reading the Daily candles for the Heikin Ashi filter..."):
             ha = strong_ha_daily(df[df["Stock"].isin(table["Stock"])])
         got = table["Stock"].map(ha).fillna("")
         if f["green"] and f["red"]:  # each stock on its own side
@@ -946,12 +960,12 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
             for s in df["Stock"]:
                 if s in ids:
                     groups.setdefault(past_of(s, ids[s])[0], []).append((s, ids[s]))
-            with st.spinner("Reading today's candles from Dhan (once per candle)..."):
+            with st.spinner("Reading today's candles (once per candle)..."):
                 for since, part in groups.items():
                     for s, bars in recent_bars(part, since, 30).items():
                         closes30[s] = half_hours([b for b in bars if cs.ist_date(b[0]) == day], now)
         except dhan_data.DhanError as e:
-            st.caption(f"No 30-minute candles from Dhan ({e}): the 80% rule is left out.")
+            st.caption(f"No 30-minute candles ({e}): the 80% rule is left out.")
     rows, ai_rows = rule_rows(df.to_dict("records"), profile, cpr_all(df, day), closes30, today)
     if not rows:
         st.info("No stocks.")
@@ -1410,11 +1424,11 @@ def add_checks(df: pd.DataFrame, day: str) -> str:
         df["_bars"] = None
         return "Open = Low / High and Held: the first candle (9:15 to 9:30 on 15m) isn't finished; refresh after 9:30."
     done = (now.hour * 60 + now.minute - 9 * 60 - 15) // 15 if today else 99
-    with st.spinner("Checking the day's candles on Dhan..."):
+    with st.spinner("Checking the day's candles..."):
         bars, missing = day_bars(stocks, day, done)
     df["_bars"] = df["Stock"].map(bars)
     df["_day_done"] = not today or (now.hour, now.minute) >= (15, 30)
-    return f"No candles from Dhan for {len(missing)}: {', '.join(missing)} (?)." if missing else ""
+    return f"No candles for {len(missing)}: {', '.join(missing)} (?)." if missing else ""
 
 
 def first_candle(bars, tf: str, day_done: bool) -> tuple | None:
@@ -1629,8 +1643,8 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
                        "Holding now: the last price still is (refresh to update). "
                        f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
-                       "below the open, and how far in %." + (" Daily SMAs use Dhan's daily closes, 2H / 4H "
-                       "Chartink's candles." if tf == "D" else ""))
+                       "below the open, and how far in %." + (" Daily SMAs use the daily closes, 2H / 4H "
+                       "their own candles." if tf == "D" else ""))
     with named[CROSSES_TAB]:
         if stamp:
             st.caption(stamp)
@@ -1684,10 +1698,10 @@ def run_here() -> None:
     closes = {s: c for s, c in cache.get("closes", {}).items() if s in ids and len((c.get("rsi") or {}).get("15m") or []) > 1000}
     c1, c2, c3 = st.columns([1, 1, 2])
     if c1.button("1. Load daily history", disabled=bool(closes), width="stretch"):
-        bar = st.progress(0.0, text="Loading 2H / 4H / Daily candles from Chartink, then Dhan's daily history...")
+        bar = st.progress(0.0, text="Loading 2H / 4H / Daily candles, then the daily history...")
         try:
             closes, failed = po.load_history(ids, progress=lambda i, s: bar.progress(
-                (i + 1) / len(ids), text=f"Loading daily history from Dhan... {s} ({i + 1}/{len(ids)})"), warn=st.warning)
+                (i + 1) / len(ids), text=f"Loading daily history... {s} ({i + 1}/{len(ids)})"), warn=st.warning)
             with open(CACHE, "w", encoding="utf-8") as f:
                 json.dump({"date": po.today(), "at": datetime.now(dhan_data.IST).strftime("%H:%M:%S"), "closes": closes}, f)
             cache = load_cache()
@@ -1709,7 +1723,7 @@ def run_here() -> None:
     snap = st.session_state.get("pre_open")
     if snap and closes:
         if not snap["opens"]:
-            st.warning("Dhan has no open price from today yet: before 9:08 (or on a holiday) that's expected.")
+            st.warning("No open price from today yet: before 9:08 (or on a holiday) that's expected.")
         else:
             show(po.rows_of(closes, snap["opens"]), f"Stocks fetched here: open prices at **{snap['at']}**"
                  f"{' · daily history at **' + cache['at'] + '**' if cache.get('at') else ''}.", key="here",

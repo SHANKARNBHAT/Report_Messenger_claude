@@ -105,7 +105,7 @@ def show_common(common: list[dict], day: str, target_key: str, picked_key: str) 
                  column_config={"Price": st.column_config.NumberColumn("Price", format="%.2f"),
                                 "Symbol": st.column_config.LinkColumn(
                                     "Symbol", display_text=r"#(.+)$",
-                                    help="Opens the stock's Chartink chart with your indicators")})
+                                    help="Opens the stock's chart with your indicators")})
     st.caption("Stocks with a signal on two or more timeframes, those on all three first. Each timeframe shows "
                "its first signal's bias and time. Ticking a row shows the stock with its highest timeframe's signal.")
 
@@ -156,8 +156,8 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
                          column_config={"Price": st.column_config.NumberColumn("Price", format="%.2f"),
                                         "Symbol": st.column_config.LinkColumn(
                                             "Symbol", display_text=r"#(.+)$",
-                                            help="Opens the stock's Chartink chart with your indicators")})
-    st.caption("The Auto trader's signal log. Tap a stock name for its Chartink chart; tap a column heading to sort by it. Tick a row to show its stock "
+                                            help="Opens the stock's chart with your indicators")})
+    st.caption("The Auto trader's signal log. Tap a stock name for its chart; tap a column heading to sort by it. Tick a row to show its stock "
                "below: CE for a bullish signal, PE for a bearish one.")
     picked = st.session_state.get(picked_key)
     return picked[1] if picked and picked[0] == day else None

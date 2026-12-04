@@ -45,20 +45,20 @@ def option_charts(name: str) -> None:
     and the ATM now, as on the Option chain page (option_charts.py); redrawn every CHARTS_EVERY seconds."""
     st.divider()
     if not oc.connected():
-        st.caption("ATM CE / PE charts: Dhan is not set up in the app's secrets (see the Option chain page).")
+        st.caption("ATM CE / PE charts: the data feed is not set up in the app's secrets.")
         return
     underlying = dd.INDICES[name]
     try:
         expiry = oc.fetch(oc.load_expiries, underlying)[0]
         price, rows, at = oc.fetch(oc.load_chain, underlying, expiry)
     except (dd.DhanError, IndexError) as e:
-        st.caption(f"No {name} option chain from Dhan: {e}")
+        st.caption(f"No {name} option chain: {e}")
         return
     df = oc.regular_strikes(rows, underlying)
     if df.empty:
-        st.caption(f"Empty {name} option chain from Dhan.")
+        st.caption(f"Empty {name} option chain.")
         return
-    st.caption(f"{name} {price:,.2f} · nearest expiry {expiry} (the one the strategy trades) · Dhan, {at} IST"
+    st.caption(f"{name} {price:,.2f} · nearest expiry {expiry} (the one the strategy trades) · {at} IST"
                f" · the charts update every {CHARTS_EVERY} seconds")
     oc.atm_section(name, underlying, df, price, prefix="ix")
 
@@ -108,7 +108,7 @@ def linked(frame: pd.DataFrame, *columns: str) -> dict:
         if column in frame:
             frame[column] = frame[column].map(chartink)
             config[column] = st.column_config.LinkColumn(column, display_text=r"#(.+)$",
-                                                         help="Opens the underlying's chart on Chartink, with your indicators")
+                                                         help="Opens the underlying's chart, with your indicators")
     return config
 
 
@@ -221,7 +221,7 @@ def index_chart(name: str) -> None:
     try:
         feed = pop.index_feed(name)
     except (dd.DhanError, OSError, ValueError) as e:
-        st.error(f"No {name} candles from Dhan: {e}")
+        st.error(f"No {name} candles: {e}")
         return
     pop.show_chart([name], {}, {}, key=f"index-tab-{name}", stock=name, start_tf="15m", feed=feed)
 
@@ -318,7 +318,7 @@ def trader_body(account: dict | None, error: str) -> None:
     st.caption(f"**{opt_atm.NAME}** (NIFTY and BANKNIFTY, nearest expiry, 1 lot): buys the ATM CE or PE at the close "
                "of the Option chain page's star: a 15-minute Heikin Ashi candle that completes solid green (no "
                "lower wick) right after a red one. SL at the previous HA candle's low, moved up to each completed "
-               "HA candle's low; squared off at 3:15 PM. Prices: Dhan's 1-minute bars, LTP as of the last run.")
+               "HA candle's low; squared off at 3:15 PM. Prices: 1-minute bars, LTP as of the last run.")
     # One index for the whole page: the totals, positions, trades, the index chart and the CE / PE charts.
     name = st.segmented_control("Index", list(dd.INDICES), default="NIFTY", key="index-page-symbol") or "NIFTY"
     otm_choice(account, name)

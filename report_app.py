@@ -131,7 +131,7 @@ st.html(
 # The pages by section, as the menu shows them.
 pages = {
     "CASH": [
-        st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="chartink", default=True),
+        st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers", default=True),
         # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
         st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
     ],

@@ -144,24 +144,24 @@ def new_token() -> str:
     """Make a fresh access token with the client id, PIN and the current TOTP code, and cache it."""
     client, pin, key = secret("DHAN_CLIENT_ID"), secret("DHAN_PIN"), secret("DHAN_TOTP_SECRET")
     if not (client and pin and key):
-        raise DhanError("DHAN_CLIENT_ID, DHAN_PIN and DHAN_TOTP_SECRET are needed to make a token.")
+        raise DhanError("The data feed's login secrets are needed to make a token.")
     wait = _renew_failed.get("at", 0) + RENEW_PAUSE - time.time()
     if wait > 0:
         shared = _shared_token()  # made elsewhere in the meantime?
         if shared:
             return shared
         raise DhanError(f"{_renew_failed['message']} Next try in about {int(wait // 60) + 1} min "
-                        f"(the page waits, so as not to keep Dhan's lock on).")
+                        f"(the page waits, so as not to keep the feed's lock on).")
     try:
         code = totp(key)
     except (ValueError, binascii.Error) as e:
-        raise DhanError("DHAN_TOTP_SECRET is not a valid TOTP secret key (the letters and digits "
+        raise DhanError("The data feed's TOTP secret is not a valid TOTP key (the letters and digits "
                         "shown under the QR code).") from e
     try:
         reply = requests.post(AUTH, params={"dhanClientId": client, "pin": pin, "totp": code},
                               headers={"Accept": "application/json"}, timeout=TIMEOUT)
     except requests.RequestException as e:
-        raise DhanError(f"Dhan login did not answer: {e}") from e
+        raise DhanError(f"The data feed login did not answer: {e}") from e
     try:
         data = reply.json()
     except ValueError:
@@ -170,7 +170,7 @@ def new_token() -> str:
     if reply.status_code != 200 or not token:
         detail = (data.get("message") or data.get("errorMessage") or data.get("remarks") or data) \
             if isinstance(data, dict) and data else reply.text[:200]
-        _renew_failed.update(at=time.time(), message=f"Dhan refused a new token: {str(detail).rstrip('.')}.")
+        _renew_failed.update(at=time.time(), message=f"The data feed refused a new token: {str(detail).rstrip('.')}.")
         if "2 minutes" in str(detail) or "too many attempts" in str(detail).lower():
             # Made a moment ago somewhere else: that one is shared within a few seconds.
             for _ in range(4):
@@ -179,12 +179,12 @@ def new_token() -> str:
                     return shared
                 time.sleep(3)
             if "too many attempts" in str(detail).lower():
-                raise DhanError("Dhan is refusing new tokens for a while (Too many attempts: tokens were "
+                raise DhanError("The data feed is refusing new tokens for a while (Too many attempts: tokens were "
                                 "asked for too often). The page tries again in 3 minutes.")
-            raise DhanError("The Dhan token was just renewed somewhere else (another copy of this app, "
-                            "e.g. one running on the PC, or GitHub). Dhan keeps one token at a time and "
+            raise DhanError("The data feed token was just renewed somewhere else (another copy of this app, "
+                            "e.g. one running on the PC, or GitHub). The feed keeps one token at a time and "
                             "makes at most one every 2 minutes: refresh in 2 minutes.")
-        raise DhanError(f"Dhan did not make a token (check DHAN_PIN and DHAN_TOTP_SECRET; at most one "
+        raise DhanError(f"The data feed did not make a token (check its PIN and TOTP secrets; at most one "
                         f"token every 2 minutes): HTTP {reply.status_code} {detail}")
     _renew_failed.clear()
     _token.clear()
@@ -310,7 +310,7 @@ def credentials(fresh: bool = False) -> tuple[str, str]:
     with PIN + TOTP. fresh=True skips straight to making a new one."""
     client = secret("DHAN_CLIENT_ID")
     if not client:
-        raise DhanError("DHAN_CLIENT_ID is not set.")
+        raise DhanError("The data feed is not set up (client id missing).")
     if fresh:
         return client, new_token()
     token = _cached_token() or _shared_token() or secret("DHAN_ACCESS_TOKEN")
@@ -318,7 +318,7 @@ def credentials(fresh: bool = False) -> tuple[str, str]:
         return client, token
     if can_make_token():
         return client, new_token()
-    raise DhanError("Set DHAN_PIN and DHAN_TOTP_SECRET (or DHAN_ACCESS_TOKEN) for Dhan.")
+    raise DhanError("The data feed is not set up (PIN and TOTP secrets, or an access token).")
 
 
 def post(path: str, body: dict, _retry: bool = True) -> dict:
@@ -328,7 +328,7 @@ def post(path: str, body: dict, _retry: bool = True) -> dict:
     try:
         reply = requests.post(f"{API}{path}", json=body, headers=headers, timeout=TIMEOUT)
     except requests.RequestException as e:
-        raise DhanError(f"Dhan did not answer: {e}") from e
+        raise DhanError(f"The data feed did not answer: {e}") from e
     try:
         data = reply.json()
     except ValueError:
@@ -337,7 +337,7 @@ def post(path: str, body: dict, _retry: bool = True) -> dict:
         detail = (data.get("errorMessage") or data.get("remarks") or data.get("data")) if isinstance(data, dict) else None
         text = f"{detail} {data.get('errorCode', '') if isinstance(data, dict) else ''}".lower()
         if "806" in text or "not subscribed" in text:
-            raise DhanError(f"Dhan says the Data APIs plan is not active on this account (web.dhan.co -> "
+            raise DhanError(f"The data feed says its data plan is not active on this account ("
                             f"Trading & Data APIs; then make a new access token): {detail}")
         if reply.status_code == 401 or AUTH_ERRORS.search(text):
             if _retry:
@@ -353,8 +353,8 @@ def post(path: str, body: dict, _retry: bool = True) -> dict:
                 if can_make_token():
                     credentials(fresh=True)
                     return post(path, body, _retry=False)
-            raise DhanError(f"Dhan refused the access token (expired? it lasts 24 hours): {detail or reply.text[:200]}")
-        raise DhanError(f"Dhan {path}: HTTP {reply.status_code} {detail or reply.text[:200]}")
+            raise DhanError(f"The data feed refused the access token (expired? it lasts 24 hours): {detail or reply.text[:200]}")
+        raise DhanError(f"Data feed {path}: HTTP {reply.status_code} {detail or reply.text[:200]}")
     return data
 
 

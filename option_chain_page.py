@@ -103,7 +103,7 @@ if signal and signal["symbol"] == index:
 _chartink = "https://chartink.com/stocks-new?symbol=" + quote(index, safe="")
 # and this app's own chart (stock_chart_page.py: SMA, CPR, volume profile), in a new browser tab.
 _app_chart = f"/chart?stock={quote(index, safe='')}" + ("&kind=index" if index in dd.INDICES else "") + "&tf=15m"
-st.markdown(f"📈 **{index}** chart on Chartink: [my indicators]({_chartink}&load-snapshot={CHARTINK_SNAPSHOT})"
+st.markdown(f"📈 **{index}** chart: [my indicators]({_chartink}&load-snapshot={CHARTINK_SNAPSHOT})"
             f" · [plain]({_chartink}) · <a href=\"{_app_chart}\" target=\"_blank\">with volume profile & CPR</a>",
             unsafe_allow_html=True)
 
@@ -111,13 +111,13 @@ try:
     expiries = oc.fetch(load_expiries, index)
 except dd.DhanError as e:
     if "813" in str(e) or "Invalid SecurityId" in str(e):  # a stock NSE dropped from F&O since strike_steps.json
-        st.warning(f"Dhan lists no {index} options: NSE seems to have dropped it from F&O. It leaves this list "
+        st.warning(f"No {index} options listed: NSE seems to have dropped it from F&O. It leaves this list "
                    "when strike_steps.json is rebuilt (monthly, or run the Strike steps workflow).")
     else:
         st.error(str(e))
     st.stop()
 if not expiries:
-    st.warning(f"Dhan listed no {index} expiries.")
+    st.warning(f"No {index} expiries listed.")
     st.stop()
 
 AROUND = 5  # strikes shown each side of the ATM one
@@ -129,7 +129,7 @@ auto = top[1].toggle("Auto refresh", value=True, key="oc-auto",
 if top[2].button("↻ Refresh", width="stretch"):
     wait = dd.renew_wait()
     if wait:  # Dhan is refusing tokens: asking again would only keep its lock on
-        st.info(f"⏳ Dhan is busy right now: the page keeps showing the last data (see the \"Data as of\" "
+        st.info(f"⏳ The data feed is busy right now: the page keeps showing the last data (see the \"Data as of\" "
                 f"times). Please wait about {wait // 60 + 1} min for the data to refresh.")
     else:
         load_chain.clear()
@@ -177,10 +177,10 @@ def day_chart(resistance: float | None, support: float | None) -> None:
     try:
         bars = oc.fetch(load_underlying_bars, index, minutes)
     except dd.DhanError as e:
-        st.caption(f"No {index} candles from Dhan: {e}")
+        st.caption(f"No {index} candles: {e}")
         return
     if not bars:
-        st.caption(f"No {index} candles from Dhan.")
+        st.caption(f"No {index} candles.")
         return
     day = datetime.fromtimestamp(bars[-1][0], dd.IST).date()
     many = minutes > 15  # 2 and 4 hours: the last 40 candles, over several days
@@ -226,14 +226,14 @@ def chain_view() -> None:
         st.error(str(e))
         return
     if not rows:
-        st.warning("Empty option chain from Dhan.")
+        st.warning("Empty option chain.")
         return
     df = pd.DataFrame(rows)
     # Regular strikes only: after a dividend NSE also lists adjusted ones (e.g. 364.75 by 365).
     step = underlying["step"]
     df = df[((df["strike"] / step) - (df["strike"] / step).round()).abs() < 1e-6].reset_index(drop=True)
     if df.empty:
-        st.warning("No regular strikes in Dhan's option chain.")
+        st.warning("No regular strikes in the option chain.")
         return
     atm = dd.atm_strike(price, underlying)
     i = (df["strike"] - atm).abs().idxmin()
@@ -288,7 +288,7 @@ def chain_view() -> None:
               .map(updown, subset=["CE OI chg (L)", "CE Chg", "PE Chg", "PE OI chg (L)"])
               .format(precision=2, na_rep="–"))
     st.dataframe(styled, hide_index=True, width="stretch", height=min(35 * (len(table) + 1) + 3, 900))
-    st.caption(f"Dhan, {at} IST · expiry {expiry} · shaded: in the money · highlighted: ATM · OI and volume in lakh.")
+    st.caption(f"{at} IST · expiry {expiry} · shaded: in the money · highlighted: ATM · OI and volume in lakh.")
 
     oc.atm_section(index, underlying, df, price, prefix="oc", paper=True)
     st.divider()

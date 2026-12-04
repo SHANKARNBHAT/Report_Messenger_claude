@@ -322,7 +322,7 @@ def chart_link():
     site = st.session_state.get("charts") or MY_LAYOUT
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     if site == MY_LAYOUT and not snapshot:
-        site = "Chartink"  # no usable snapshot link
+        site = "Plain chart"  # no usable snapshot link
     if site == "TradingView":
         return site, lambda symbol: (
             "https://in.tradingview.com/chart/jGqNo1TB/?symbol=" + quote(f"NSE:{symbol}", safe="")

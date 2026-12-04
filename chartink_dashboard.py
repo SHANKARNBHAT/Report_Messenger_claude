@@ -156,6 +156,7 @@ DEFAULT_SNAPSHOT = (
     "moving-averag-chart-snapshot"
 )
 MY_LAYOUT = "My indicators"
+PLAIN_CHART = "Plain chart"
 # The chart snapshot every stock link on the OPTIONS pages opens (Pre open, Option chain, Autotrader
 # INDEX\FUTURES, Alerts log), whatever "Open charts on" says.
 OPTIONS_SNAPSHOT = DEFAULT_SNAPSHOT + "-2"
@@ -193,7 +194,7 @@ CHART_SITES = {
     MY_LAYOUT: lambda symbol, snapshot: (
         f"https://chartink.com/stocks-new?load-snapshot={snapshot}&symbol=" + quote(symbol, safe="")
     ),
-    "Chartink": lambda symbol, _: "https://chartink.com/stocks-new?symbol=" + quote(symbol, safe=""),
+    PLAIN_CHART: lambda symbol, _: "https://chartink.com/stocks-new?symbol=" + quote(symbol, safe=""),
     "TradingView": lambda symbol, _: (
         "https://in.tradingview.com/chart/?symbol=" + quote(f"NSE:{symbol}", safe="")
     ),
@@ -228,7 +229,7 @@ def timeframe_of(name: str, query: str) -> str | None:
 def widget_table(query: str, payload: dict) -> tuple[pd.DataFrame, datetime | None]:
     """One row per stock with the latest value of each widget column, and the data time."""
     if not isinstance(payload, dict):  # Chartink at times answers a bare (empty) list
-        raise ChartinkError(f"Chartink answered {type(payload).__name__} {str(payload)[:40]}, not a table")
+        raise ChartinkError(f"The scan answered {type(payload).__name__} {str(payload)[:40]}, not a table")
     if payload.get("error"):
         raise ChartinkError(str(payload["error"]))
     meta = (payload.get("metaData") or [{}])[0]
@@ -265,7 +266,7 @@ def open_dashboard(session: requests.Session, link: str) -> tuple[str, str, dict
     token = soup.find("meta", attrs={"name": "csrf-token"})
     tag = soup.find("dashboard")
     if token is None or tag is None or not tag.get(":widgets"):
-        raise ChartinkError("No widgets found. The dashboard may be private, or Chartink's page changed.")
+        raise ChartinkError("No widgets found. The dashboard may be private, or the scan page changed.")
     try:
         details = json.loads(tag.get(":dashboard") or "{}")
         details.setdefault("name", f"Dashboard {match.group(1)}")
@@ -698,7 +699,7 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> N
     site = st.session_state.get("charts") or MY_LAYOUT
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     if site == MY_LAYOUT and not snapshot:
-        site = "Chartink"  # no usable snapshot link in the sidebar
+        site = PLAIN_CHART  # no usable snapshot link in the sidebar
     config = {
         "Symbol": st.column_config.LinkColumn(
             "Symbol", display_text=r"[?&]symbol=(?:NSE%3A)?([^&]+)$",
@@ -707,7 +708,7 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> N
         "Chart": st.column_config.LinkColumn(
             "Chart", display_text="📈", width="small",
             help="Opens the stock's daily chart in this app (SMA 8 / 20 / 50, CPR, volume profile levels; end of "
-                 "day, from Yahoo) in a new browser tab"),
+                 "day) in a new browser tab"),
     }
     for column in table.columns[1:]:
         if column == "Chart":
@@ -869,7 +870,7 @@ def live_dashboard(link: str, refresh: str) -> None:
                 if not widgets:
                     hint = ' with "SHORT" in its name' if bearish else ""
                     st.info(f"No {label.split()[1].lower()} {timeframe.lower()} widget on the dashboard. "
-                            f"Add one{hint} on Chartink and it will show here.")
+                            f"Add one{hint} on the dashboard and it will show here.")
                 for widget in widgets:
                     show_widget(None, widget)
 
@@ -1002,7 +1003,7 @@ def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_pr
                "Low volume zones, outside the value area: from the VAH up to LV top (the period's high) and from the "
                "VAL down to LV bottom (its low). "
                "Weekly and Monthly are the last finished week and month; 3M, 6M and 1Y are rolling, up to the last "
-               "close. From Yahoo's 15-minute bars (60-minute before the last 60 days), in bins of 0.25% of the price, "
+               "close. From 15-minute bars (60-minute before the last 60 days), in bins of 0.25% of the price, "
                "with each bar's volume spread evenly over its range. Cash stock on NSE, so a futures chart sits apart "
                "by the premium. A blank means too little history for the period, as after a listing or demerger."
                + (" ▲ / ▼ Nearest: the closest POC, VAH or VAL of the chosen periods above / below the close, and how "
@@ -1090,7 +1091,7 @@ def main() -> None:
     st.session_state.setdefault("snapshot", DEFAULT_SNAPSHOT)
     st.sidebar.text_input(f'Chart snapshot link (for "{MY_LAYOUT}")', key="snapshot",
                           on_change=remember, args=("snapshot",))
-    st.sidebar.caption("On a Chartink chart with your indicators, click Share and paste the link here.")
+    st.sidebar.caption("On a chart with your indicators, click Share and paste the link here.")
     st.session_state.setdefault("refresh", DEFAULT_REFRESH)
     refresh = st.session_state.refresh
     st.fragment(live_dashboard, run_every=REFRESH_CHOICES[refresh])(DEFAULT_DASHBOARD, refresh)

@@ -77,7 +77,7 @@ except (OSError, sqlite3.Error, ValueError, KeyError) as e:
     st.stop()
 indices, failed = load_indices()
 if failed:
-    st.caption(f"No index ATR from Yahoo for {', '.join(failed)} right now.")
+    st.caption(f"No index ATR for {', '.join(failed)} right now.")
 data = pd.concat([data.assign(index=False, name=data["symbol"]), indices], ignore_index=True)
 
 
@@ -140,7 +140,7 @@ table = pd.DataFrame({
 st.dataframe(
     table, hide_index=True, width="stretch", height=min(35 * (len(table) + 1) + 3, 760),
     column_config={
-        "Stock": st.column_config.LinkColumn("Stock", display_text=r"#(.+)$", help="Opens the chart on Chartink"),
+        "Stock": st.column_config.LinkColumn("Stock", display_text=r"#(.+)$", help="Opens the chart"),
         "ATR ÷ interval": st.column_config.ProgressColumn(
             "ATR ÷ interval", format="%.2f", min_value=0.0, max_value=max(5.0, float(data["ratio"].max() or 5)),
             help="How many strikes the stock moves on an average day."),
@@ -149,5 +149,5 @@ st.dataframe(
     })
 st.caption("ATR: 14-day average true range of daily candles, from the market data pipeline (every weekday). "
            "Strike interval: the stock's regular option strike gap around its price, nearest expiry, from "
-           "Dhan's instrument list (refreshed monthly; adjusted strikes after dividends are ignored). "
+           "the exchange's instrument list (refreshed monthly; adjusted strikes after dividends are ignored). "
            "ATR ÷ interval: how many strikes an average day's range covers.")

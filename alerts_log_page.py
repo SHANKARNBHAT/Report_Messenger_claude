@@ -117,7 +117,7 @@ def alerts_view(shown: pd.DataFrame, key: str) -> None:
             "when": st.column_config.DatetimeColumn("Candle / signal", format="DD MMM HH:mm"),
             "type": "Alert", "timeframe": "TF", "direction": "Direction",
             "chart": st.column_config.LinkColumn("Stock", display_text=r"#(.+)$",
-                                                 help="Opens the stock's chart on Chartink, with your indicators"),
+                                                 help="Opens the stock's chart, with your indicators"),
             "option": "Option", "rule": "Rule",
             "price": st.column_config.NumberColumn("Close", help="HA alerts: the option's candle close; RSI: the stock's entry price"),
             "ltp": st.column_config.NumberColumn("LTP", help="The option's last price when the alert was sent"),

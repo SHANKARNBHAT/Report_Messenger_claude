@@ -79,10 +79,10 @@ if button_col.button("↻ Refresh now", width="stretch"):
     fetch_dashboard.clear()
 
 try:
-    with st.spinner("Loading the dashboard from Chartink..."):
+    with st.spinner("Loading the dashboard..."):
         data = fetch_dashboard(FUNDAMENTALS_DASHBOARD, FUNDAMENTALS_ROWS)
 except ChartinkError as exc:
-    st.error(f"Chartink: {exc}")
+    st.error(f"Could not load the dashboard: {exc}")
     st.stop()
 
 st.caption(f"Updated {data['fetched_at']:%d %b %Y, %H:%M:%S} IST · {FUNDAMENTALS_NOTE}")

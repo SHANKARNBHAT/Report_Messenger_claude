@@ -472,7 +472,7 @@ def settle(files: Files, account: dict, now: datetime, note) -> None:
             note(f"No 2H candles for the SMA exits: {exc}")
         longest = max((len(rows) for rows in two_hour.values()), default=0)
         if two_hour and longest < max(fs.SMA_EXITS.values()):
-            note(f"Only {longest} 2H candles from Chartink: too few for the SMA exits")
+            note(f"Only {longest} 2H candles: too few for the SMA exits")
     rsi30 = {}
     if any(p.get("system", "RSI").startswith("RSI") for p in account["positions"]):
         try:
@@ -524,7 +524,7 @@ def load_ha_signals() -> tuple[dict | None, str | None]:
     try:
         return fs.fetch_ha_signals(), None
     except fs.ChartinkError as exc:
-        return None, f"Chartink (HA scans): {exc}"
+        return None, f"HA scans: no data ({exc})"
 
 
 INDEX_SYSTEM = "HA IDX"
@@ -680,8 +680,8 @@ def settle_options(files: Files, account: dict, now: datetime, note) -> None:
             bars15 = rsi_cross.dd.candles(position["security_id"], minutes=15, days=rsi_cross.HA_DAYS[position["frame"]],
                                           instrument=position.get("instrument", "OPTSTK")) if held else None
         except opt_atm.dd.DhanError as exc:
-            note(f"{position['symbol']}: no Dhan bars ({exc})")
-            alert_problem(account, "dhan", f"Dhan: {exc} (open {position['symbol']} not checked)", now)
+            note(f"{position['symbol']}: no bars ({exc})")
+            alert_problem(account, "dhan", f"Data feed: {exc} (open {position['symbol']} not checked)", now)
             continue
         if cross:
             settle_cross(files, account, position, bars, bars15, now, note)
@@ -702,7 +702,7 @@ def open_sell(files: Files, account: dict, buy: dict, security_id, strike, now: 
     try:
         bars = opt_atm.bars_of(security_id, instrument)
     except opt_atm.dd.DhanError as exc:
-        note(f"{system} {buy['underlying']} {side}: no Dhan bars ({exc})")
+        note(f"{system} {buy['underlying']} {side}: no bars ({exc})")
         return
     found = opt_sell.short_entry(bars, buy["time"] // 1000)
     if not found:
@@ -748,7 +748,7 @@ def settle_sells(files: Files, account: dict, now: datetime, note) -> None:
         try:
             bars = opt_atm.bars_of(position["security_id"], position.get("instrument", "OPTIDX"))
         except opt_atm.dd.DhanError as exc:
-            note(f"{position['symbol']}: no Dhan bars ({exc})")
+            note(f"{position['symbol']}: no bars ({exc})")
             continue
         settle_sell(files, account, position, bars, now, note)
 
@@ -763,15 +763,15 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
         checked.update({f"{n} {leg}": until for n in opt_atm.UNDERLYINGS for leg in opt_atm.LEGS})
         return
     if not opt_atm.dd.secret("DHAN_CLIENT_ID"):
-        note(f"{opt_atm.SYSTEM}: Dhan is not set up for the runs (DHAN_* secrets), no option trades")
+        note(f"{opt_atm.SYSTEM}: the data feed is not set up for the runs, no option trades")
         return
     month = trades_of(files, now.strftime("%Y-%m"))
     for name in opt_atm.UNDERLYINGS:
         try:
             legs = opt_atm.atm_legs(name)
         except (opt_atm.dd.DhanError, IndexError) as exc:
-            note(f"{name}: no ATM option from Dhan ({exc})")
-            alert_problem(account, "dhan", f"Dhan: no ATM options, so no {opt_atm.SYSTEM} entries ({exc})", now)
+            note(f"{name}: no ATM option ({exc})")
+            alert_problem(account, "dhan", f"Data feed: no ATM options, so no {opt_atm.SYSTEM} entries ({exc})", now)
             continue
         for leg in opt_atm.LEGS:
             key = f"{name} {leg}"
@@ -780,12 +780,12 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
             if any(p.get("system") == opt_atm.SYSTEM and p.get("leg") == key for p in account["positions"]):
                 continue
             if not legs[leg]:
-                note(f"{key}: no security id for the {legs['strikes'][leg]:g} {leg} in Dhan's chain")
+                note(f"{key}: no security id for the {legs['strikes'][leg]:g} {leg} in the option chain")
                 continue
             try:
                 bars = opt_atm.bars_of(legs[leg])
             except opt_atm.dd.DhanError as exc:
-                note(f"{key}: no Dhan bars ({exc})")
+                note(f"{key}: no bars ({exc})")
                 continue
             found = opt_atm.find_entry(bars, since, until)
             if not found:
@@ -855,7 +855,7 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
     if not trading or now.time() >= rsi_opt.LAST_ENTRY or rsi_opt.SYSTEM in RETIRED:
         return
     if not rsi_opt.dd.secret("DHAN_CLIENT_ID"):
-        note(f"{rsi_opt.SYSTEM}: Dhan is not set up for the runs (DHAN_* secrets), no option trades")
+        note(f"{rsi_opt.SYSTEM}: the data feed is not set up for the runs, no option trades")
         return
     lots = {i["symbol"]: i["lot"] for i in fs.load_instruments()} | opt_atm.LOT_SIZE
     stock_expiry, entered = None, []
@@ -879,7 +879,7 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
             spot, strike, legs = opt_ha_alert.atm_options(u, expiry, otm=True)
             leg = legs.get(w["leg"])
             if not leg:
-                note(f"{rsi_opt.SYSTEM} {key}: no ATM {strike:g} {w['leg']} in Dhan's chain")
+                note(f"{rsi_opt.SYSTEM} {key}: no ATM {strike:g} {w['leg']} in the option chain")
                 continue
             strike = leg["strike"]  # BANKNIFTY: 2 strikes out of the money (dd.OTM_STEPS)
             bars = rsi_opt.dd.candles(leg["id"], minutes=15, days=rsi_opt.DAYS, instrument=u["instrument"])
@@ -955,12 +955,12 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
     if not trading or rsi_cross.SYSTEM in RETIRED or not time(9, 15) <= now.time() <= time(15, 15):
         return
     if not rsi_cross.dd.secret("DHAN_CLIENT_ID"):
-        note(f"{rsi_cross.SYSTEM}: Dhan is not set up for the runs (DHAN_* secrets), no option trades")
+        note(f"{rsi_cross.SYSTEM}: the data feed is not set up for the runs, no option trades")
         return
     try:
         candles = rsi_cross.fetch_candles()
     except Exception as exc:  # Chartink down: the next run looks again (LOOKBACK)
-        note(f"{rsi_cross.SYSTEM}: no Chartink candles ({exc})")
+        note(f"{rsi_cross.SYSTEM}: no candles ({exc})")
         return
     until = now.timestamp()
     since = until - rsi_cross.LOOKBACK.total_seconds()
@@ -1009,7 +1009,7 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
             spot, strike, legs = opt_ha_alert.atm_options(u, expiry, otm=True)
             option = legs.get(leg)
             if not option:
-                finish(f"no ATM {strike:g} {leg} in Dhan's chain")
+                finish(f"no ATM {strike:g} {leg} in the option chain")
                 continue
             strike = option["strike"]  # BANKNIFTY: 2 strikes out of the money (dd.OTM_STEPS)
             bars = opt_atm.bars_of(option["id"], u["instrument"])
@@ -1536,7 +1536,7 @@ def test_chartink(note) -> None:
     """Fetch the dashboard and the 5-minute bars from here (GitHub), and note what came back."""
     dashboard, error = fs.load_dashboard()
     if not dashboard:
-        note(f"Chartink test FAILED: {error}")
+        note(f"Scan test FAILED: {error}")
         return
     counts = {}
     for widget in dashboard["widgets"]:
@@ -1562,7 +1562,7 @@ def test_chartink(note) -> None:
         bars = f"5-minute bars for {len(fs.fetch_price_bars(fs.DEFAULT_DASHBOARD))} stocks"
     except fs.ChartinkError as exc:
         bars = f"5-minute bars FAILED ({exc})"
-    note(f"Chartink test OK: {len(dashboard['widgets'])} widgets; signals "
+    note(f"Scan test OK: {len(dashboard['widgets'])} widgets; signals "
          + ", ".join(f"{tf.replace(' HOUR', 'H').title()} {n}" for tf, n in counts.items())
          + "; exit lists " + ", ".join(f"{name} {n}" for name, n in exits.items()) + f"; {bars}; {ha}"
          + (f"; widgets with errors: {', '.join(failed)}" if failed else ""))
