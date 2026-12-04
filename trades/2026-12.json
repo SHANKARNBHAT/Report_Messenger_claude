@@ -6435,5 +6435,47 @@
   "why": "sold beside NIFTY 08DEC 25700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 52.6, SMA RSI 54.6) \u2192 PE",
   "margin": 185015.88,
   "mirror_of": "1796370300000-5018"
+ },
+ {
+  "id": "1796370300000-5020-S",
+  "symbol": "ALKEM 29DEC 5150 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 126.6,
+  "exit": 126.9,
+  "entry_time": 1796370300000,
+  "exit_time": 1796372460000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 127.55,
+  "tp": null,
+  "high": 126.92,
+  "low": 124.0,
+  "nifty": 0.26,
+  "strategies": [
+   "sold beside ALKEM 29DEC 5150 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 47.0, SMA RSI 49.6) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -37.5,
+  "charges": 84.55,
+  "net": -122.05,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5150.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside ALKEM 29DEC 5150 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 47.0, SMA RSI 49.6) \u2192 PE",
+  "margin": 117713.88,
+  "mirror_of": "1796370300000-5020"
  }
 ]
