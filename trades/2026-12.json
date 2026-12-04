@@ -6519,5 +6519,45 @@
   "why": "sold beside KEI 29DEC 3700 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 38.9, SMA RSI 40.4) \u2192 PE",
   "margin": 164276.0,
   "mirror_of": "1796370300000-5022"
+ },
+ {
+  "id": "1796355900000-4997",
+  "symbol": "AMBER 29DEC 6700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 229.95,
+  "exit": 205.9,
+  "entry_time": 1796355900000,
+  "exit_time": 1796374380000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 183.35,
+  "tp": null,
+  "high": 233.45,
+  "low": 200.05,
+  "nifty": -0.22,
+  "strategies": [
+   "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 53.94,
+  "gross": -2405.0,
+  "charges": 96.84,
+  "net": -2501.84,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6700.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE"
  }
 ]
