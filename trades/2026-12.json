@@ -4866,5 +4866,45 @@
   "why": "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE",
   "margin": 191448.42,
   "mirror_of": "1796355900000-4996"
+ },
+ {
+  "id": "1796355900000-4996",
+  "symbol": "OFSS 29DEC 9500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 381.95,
+  "exit": 373.1,
+  "entry_time": 1796355900000,
+  "exit_time": 1796357280000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 373.1,
+  "tp": null,
+  "high": 440.0,
+  "low": 373.1,
+  "nifty": -0.22,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 49.44,
+  "gross": -885.0,
+  "charges": 135.61,
+  "net": -1020.61,
+  "underlying": "OFSS",
+  "expiry": "2026-12-29",
+  "strike": 9500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE"
  }
 ]
