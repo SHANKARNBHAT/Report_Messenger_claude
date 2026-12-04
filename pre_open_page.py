@@ -1589,7 +1589,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         else:
             st.info("Could not load the volume profile levels.")
     with named[VOLUME_PROFILE_TAB]:
-        # The Chartink Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
+        # The Technical Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
         show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
                             link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
     if SHOW_SMA_TABS:

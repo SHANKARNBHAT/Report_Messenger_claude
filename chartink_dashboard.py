@@ -9,7 +9,7 @@ comes from Chartink, but for the VOLUME PROFILE tab, which shows a file the repo
 pipeline writes. The COMMON tab also compares the futures stocks with the lists of the
 Fundamentals dashboard (FUNDAMENTALS_DASHBOARD).
 
-Shown as the "Chartink Triggers" page of report_app.py.
+Shown as the "Technical Triggers" page of report_app.py.
 """
 
 from __future__ import annotations
@@ -820,10 +820,10 @@ def common_stocks(widgets: list[dict]) -> pd.DataFrame:
 def live_dashboard(link: str, refresh: str) -> None:
     """Runs again by itself every `refresh` (see main)."""
     try:
-        with st.spinner("Loading the dashboard from Chartink..."):
+        with st.spinner("Loading the Technical dashboard..."):
             data = fetch_dashboard(link)
     except ChartinkError as exc:
-        st.error(f"Chartink: {exc}")
+        st.error(f"Technical: {exc}")
         return
 
     charts_col, refresh_col, button_col = st.columns([2.2, 1, 1], vertical_alignment="bottom")
@@ -877,14 +877,14 @@ def live_dashboard(link: str, refresh: str) -> None:
 def show_common(widgets: list[dict]) -> None:
     """COMMON tab: futures stocks on the Fundamentals lists, stocks on the Cash Active Watchlist,
     then stocks across timeframes per strategy."""
-    st.subheader("🔗 Common between Chartink Triggers and Fundamentals")
+    st.subheader("🔗 Common between Technical Triggers and Fundamentals")
     try:
         fundamentals = fetch_dashboard(FUNDAMENTALS_DASHBOARD, FUNDAMENTALS_ROWS)["widgets"]
     except ChartinkError as exc:
-        st.error(f"Chartink (Fundamentals dashboard): {exc}")
+        st.error(f"Technical (Fundamentals dashboard): {exc}")
     else:
         matches = fundamentals_matches(widgets, fundamentals)
-        st.caption(f"{len(matches)} futures stock(s) with a Chartink trigger now that are also on an institutional "
+        st.caption(f"{len(matches)} futures stock(s) with a Technical trigger now that are also on an institutional "
                    "list of the Fundamentals page (the breakout scan alone does not count), in one table per list, "
                    "strongest first: each stock under the strongest list it is on, with a ✅ under every list it is on.")
         placed = pd.Series(False, index=matches.index)
@@ -906,25 +906,25 @@ def show_common(widgets: list[dict]) -> None:
             st.markdown(f"**Other lists** · {int((~placed).sum())} stock(s)")
             show_table(matches[~placed], ticks)
 
-    st.subheader("🔗 Common between Chartink and CASH")
+    st.subheader("🔗 Common between Technical and CASH")
     watchlists, errors = fetch_watchlists(cash=True)
     for error in errors:
         st.warning(error)
     matches = watchlist_matches(widgets, watchlists)
-    st.caption(f"{len(matches)} stock(s) on this Chartink dashboard that are also on the Active Watchlist of the "
-               "Cash Market reports. Agrees: the report's bias matches every Chartink signal.")
+    st.caption(f"{len(matches)} stock(s) on the Technical dashboard that are also on the Active Watchlist of the "
+               "Cash Market reports. Agrees: the report's bias matches every Technical signal.")
     if matches.empty:
-        st.info("No stock is on both the Chartink dashboard and the Cash Active Watchlist right now.")
+        st.info("No stock is on both the Technical dashboard and the Cash Active Watchlist right now.")
     else:
         show_table(matches)
 
-    show_common_triggers("🔁 Common RSI triggers across Chartink timeframes", widgets)
+    show_common_triggers("🔁 Common RSI triggers across Technical timeframes", widgets)
     try:
         ha_widgets = fetch_dashboard(HA_DASHBOARD)["widgets"]
     except ChartinkError as exc:
-        st.error(f"Chartink (Heikin Ashi dashboard): {exc}")
+        st.error(f"Technical (Heikin Ashi dashboard): {exc}")
         return
-    show_common_triggers("🔁 Common Heikin Ashi triggers across Chartink timeframes", ha_widgets)
+    show_common_triggers("🔁 Common Heikin Ashi triggers across Technical timeframes", ha_widgets)
 
 
 def show_common_triggers(title: str, widgets: list[dict]) -> None:
@@ -1013,7 +1013,7 @@ def show_ha_trend() -> None:
     """HA TREND tab: the F&O stocks whose Daily or Weekly Heikin Ashi trend just turned, then every one
     with a strong Heikin Ashi candle on 2H, 4H, Daily or Weekly."""
     try:
-        with st.spinner("Loading the Heikin Ashi candles from Chartink..."):
+        with st.spinner("Loading the Heikin Ashi candles (Technical)..."):
             found = cached_ha_trend()
     except (requests.RequestException, ValueError, ChartinkError) as exc:
         st.error(f"Could not load the Heikin Ashi candles: {exc}")
@@ -1060,7 +1060,7 @@ def show_ha_trend() -> None:
                "candle (today's after 3:30 PM, this week's after Friday 3:30 PM). Daily since / Weekly since: the "
                f"candles of that colour in a row so far, 1 the first (a {HA_TREND_HISTORY} may be more). Bullish or "
                "Bearish with a side chosen: only stocks with none the other way. F&O stocks, NIFTY and BANKNIFTY, "
-               "from Chartink.")
+               "from Technical.")
 
 
 @st.cache_data(ttl=50, show_spinner=False)
@@ -1085,7 +1085,7 @@ def show_widget(icon: str | None, widget: dict) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Chartink Triggers", page_icon="📊", layout="wide",
+    st.set_page_config(page_title="Technical Triggers", page_icon="📊", layout="wide",
                        initial_sidebar_state="collapsed")
     st.session_state.setdefault("snapshot", DEFAULT_SNAPSHOT)
     st.sidebar.text_input(f'Chart snapshot link (for "{MY_LAYOUT}")', key="snapshot",

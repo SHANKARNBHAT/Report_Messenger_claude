@@ -1,8 +1,8 @@
 """
-Entry point of the dashboard. Three menus at the top, CASH (Chartink Triggers, Fundamentals),
+Entry point of the dashboard. Three menus at the top, CASH (Technical Triggers, Fundamentals),
 FUTURES (Futures simulator, Auto trader) and OPTIONS (Pre open, Option chain, Auto Options Buying,
 Alerts log), switch between:
-  * Chartink Triggers   chartink_dashboard.py: live results of a Chartink dashboard (opens first)
+  * Technical Triggers  chartink_dashboard.py: live results of a Chartink dashboard (opens first)
   * (Market reports      reports_page.py: Futures and Cash reports from the pipeline; off
     the menu for now, see the commented line in `pages`)
   * Fundamentals        fundamentals_page.py: stocks institutions are buying (long term)
@@ -131,7 +131,7 @@ st.html(
 # The pages by section, as the menu shows them.
 pages = {
     "CASH": [
-        st.Page("chartink_dashboard.py", title="Chartink Triggers", icon="📊", url_path="chartink", default=True),
+        st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="chartink", default=True),
         # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
         st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
     ],

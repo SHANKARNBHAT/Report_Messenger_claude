@@ -157,7 +157,7 @@ def breakouts_table() -> pd.DataFrame:
 phone = bool(re.search(r"Mobi|Android|iPhone", st.context.headers.get("User-Agent", "")))
 all_quarters = not phone or st.toggle("Show all 8 quarters", help=f"On a phone the tables show the holding up to "
                                       f"{PHONE_QUARTERS} quarters ago, to keep them narrow.")
-# Short names for the lists (as on the Chartink Triggers page), the full name on each tab's table.
+# Short names for the lists (as on the Technical Triggers page), the full name on each tab's table.
 SHORT = {name: short for name, _, short in FUNDAMENTALS_LEVELS} | {BREAKOUT_WIDGET: "RSI scan"}
 tabs = st.tabs([f"{BREAKOUT_MARK} Breakouts"] * bool(breakout) + [SHORT.get(w["name"], w["name"]) for w in widgets])
 if breakout:
