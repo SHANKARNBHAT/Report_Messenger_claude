@@ -4824,5 +4824,47 @@
   "why": "sold beside TATAELXSI 29DEC 3850 PE (OPT RSI X): 4H RSI 40 cross bearish at the candle's close (RSI 40.0, SMA RSI 54.5) \u2192 PE",
   "margin": 91047.16,
   "mirror_of": "1796355900000-4999"
+ },
+ {
+  "id": "1796355900000-4996-S",
+  "symbol": "OFSS 29DEC 9500 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 100,
+  "entry": 291.55,
+  "exit": 298.6,
+  "entry_time": 1796355900000,
+  "exit_time": 1796357100000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 308.8,
+  "tp": null,
+  "high": 298.61,
+  "low": 270.1,
+  "nifty": -0.22,
+  "strategies": [
+   "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -705.0,
+  "charges": 116.29,
+  "net": -821.29,
+  "underlying": "OFSS",
+  "expiry": "2026-12-29",
+  "strike": 9500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE",
+  "margin": 191448.42,
+  "mirror_of": "1796355900000-4996"
  }
 ]

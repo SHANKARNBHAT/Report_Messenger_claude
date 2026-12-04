@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 157.9,
+   "ltp": 151.0,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -66,8 +66,8 @@
    "status": "open",
    "passed": false,
    "high": 440.0,
-   "low": 377.65,
-   "ltp": 381.0,
+   "low": 374.15,
+   "ltp": 374.15,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -89,52 +89,7 @@
    "spot": 9567.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE",
    "otm": 0,
-   "checked": 1796356860
-  },
-  {
-   "id": "1796355900000-4996-S",
-   "symbol": "OFSS 29DEC 9500 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 100,
-   "entry": 291.55,
-   "sl": 308.8,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL RSI X",
-   "stop": 298.6,
-   "time": 1796355900000,
-   "status": "open",
-   "passed": false,
-   "high": 298.4,
-   "low": 270.1,
-   "ltp": 291.55,
-   "nifty": -0.22,
-   "source": "Auto SELL RSI X",
-   "timeframes": [
-    "2H"
-   ],
-   "strategies": [
-    "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "OFSS|CE|SELL",
-   "underlying": "OFSS",
-   "instrument": "OPTSTK",
-   "security_id": 140462,
-   "expiry": "2026-12-29",
-   "strike": 9500.0,
-   "otm": 0,
-   "why": "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE",
-   "mirror_of": "1796355900000-4996",
-   "margin": 191448.42,
-   "frame": "2H"
+   "checked": 1796357100
   },
   {
    "id": "1796355900000-4997",
@@ -179,7 +134,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796356860
+   "checked": 1796357100
   },
   {
    "id": "1796355900000-4997-S",
@@ -202,7 +157,7 @@
    "passed": false,
    "high": 286.15,
    "low": 251.3,
-   "ltp": 262.3,
+   "ltp": 262.0,
    "nifty": -0.22,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -229,6 +184,10 @@
  ],
  "seq": 4999,
  "log": [
+  "04 Dec 09:35  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 09:35  OPT RSI: 0 entered, 3 triggers still watched",
+  "04 Dec 09:35  HA CE/PE alert (15m candles ending 09:30, 40 of 40 checked): DIXON 29DEC 12750 PE 15m",
+  "04 Dec 09:35  OFSS 29DEC 9500 PE: Trailing SL at 298.6 (SELL RSI X)",
   "04 Dec 09:31  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 09:31  OPT RSI: 0 entered, 3 triggers still watched",
   "04 Dec 09:31  HA CE/PE alert (15m candles ending 09:30, 33 of 40 checked): POWERINDIA 29DEC 32000 PE 15m, BAJAJ-AUTO 29DEC 10100 PE 15m, ABB 29DEC 7400 PE 15m, GVT&D 29DEC 4300 PE 15m, BRITANNIA 29DEC 4900 CE 15m, ENRIN 29DEC 3350 PE 15m",
@@ -524,14 +483,10 @@
   "03 Dec 09:20  NIFTY 08DEC 25750 CE: OPT RSI X BUY 65 at 205.55 (09:15, 4H SMA 14 cross bullish at the candle's open (RSI 58.3, SMA RSI 63.6) \u2192 CE), SL 146.9",
   "03 Dec 09:20  PERSISTENT 29DEC 6200 CE: TSL after target at 251.3 (OPT RSI X)",
   "03 Dec 09:20  PERSISTENT 29DEC 6200 CE: OPT RSI X BUY 125 at 241.7 (09:15, 4H SMA 14 cross bullish at the candle's open (RSI 56.4, SMA RSI 59.7) \u2192 CE), SL 211.15",
-  "03 Dec 09:20  DIXON 29DEC 13250 CE: OPT RSI X BUY 50 at 450.05 (09:15, 2H SMA 14 cross bullish at the candle's open (RSI 54.4, SMA RSI 54.7) \u2192 CE), SL 416.45",
-  "03 Dec 09:20  BSE 29DEC 4050 CE: OPT RSI X BUY 200 at 160.15 (09:15, 2H SMA 14 cross bullish at the candle's open (RSI 58.4, SMA RSI 63.4) \u2192 CE), SL 129.7",
-  "03 Dec 09:20  MCX 29DEC 4000 CE: OPT RSI X BUY 225 at 156.0 (09:15, 2H SMA 14 cross bullish at the candle's open (RSI 67.2, SMA RSI 71.8) \u2192 CE), SL 130.55",
-  "03 Dec 09:20  CUMMINSIND 29DEC 4400 CE: OPT RSI X BUY 200 at 118.95 (09:15, 2H RSI 60 cross bullish at the candle's open (RSI 62.8, SMA RSI 58.0) \u2192 CE), SL 88.75",
-  "03 Dec 09:20  EICHERMOT 29DEC 8100 CE: OPT RSI X BUY 100 at 255.5 (09:15, 2H SMA 14 cross bullish at the candle's open (RSI 54.9, SMA RSI 54.7) \u2192 CE), SL 224.5"
+  "03 Dec 09:20  DIXON 29DEC 13250 CE: OPT RSI X BUY 50 at 450.05 (09:15, 2H SMA 14 cross bullish at the candle's open (RSI 54.4, SMA RSI 54.7) \u2192 CE), SL 416.45"
  ],
- "page_run": 1796356860575,
- "updated": 1796356860575,
+ "page_run": 1796357156259,
+ "updated": 1796357156259,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -552,10 +507,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796356860,
-  "NIFTY PE": 1796356860,
-  "BANKNIFTY CE": 1796356860,
-  "BANKNIFTY PE": 1796356860
+  "NIFTY CE": 1796357156,
+  "NIFTY PE": 1796357156,
+  "BANKNIFTY CE": 1796357156,
+  "BANKNIFTY PE": 1796357156
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -696,7 +651,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796356860,
+    "checked": 1796357156,
     "status": "watching"
    },
    "GODREJCP|CE": {
@@ -774,7 +729,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796356860,
+    "checked": 1796357156,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -885,7 +840,7 @@
      "4H"
     ],
     "since": 1796356860.575,
-    "checked": 1796356860,
+    "checked": 1796357156,
     "status": "watching"
    },
    "IREDA|CE": {
@@ -893,11 +848,23 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796356860.575,
     "checked": 0,
     "status": "ATR 6 \u2264 100"
+   },
+   "WIPRO|CE": {
+    "symbol": "WIPRO",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796357156.259,
+    "checked": 0,
+    "status": "ATR 5 \u2264 100"
    }
   }
  },
@@ -1282,8 +1249,15 @@
    "APLAPOLLO",
    "RADICO",
    "TORNTPHARM",
-   "SIEMENS"
+   "SIEMENS",
+   "BOSCHLTD",
+   "SHREECEM",
+   "SOLARINDS",
+   "DIXON",
+   "MARUTI",
+   "KAYNES",
+   "INDIGO"
   ],
-  "complete": false
+  "complete": true
  }
 }
