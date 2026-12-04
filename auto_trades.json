@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 147.25,
+   "ltp": 148.8,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -67,7 +67,7 @@
    "passed": false,
    "high": 231.2,
    "low": 200.05,
-   "ltp": 205.0,
+   "ltp": 206.25,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796358000
+   "checked": 1796358300
   },
   {
    "id": "1796355900000-4997-S",
@@ -156,8 +156,8 @@
    "status": "open",
    "passed": false,
    "high": 162.7,
-   "low": 156.0,
-   "ltp": 156.1,
+   "low": 150.0,
+   "ltp": 151.55,
    "nifty": -0.06,
    "source": "Auto OPT RSI 30m",
    "timeframes": [
@@ -201,9 +201,9 @@
    "time": 1796357700000,
    "status": "open",
    "passed": false,
-   "high": 143.25,
+   "high": 146.0,
    "low": 138.15,
-   "ltp": 138.15,
+   "ltp": 145.15,
    "nifty": -0.06,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -229,6 +229,8 @@
  ],
  "seq": 5000,
  "log": [
+  "04 Dec 09:55  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 09:55  OPT RSI: 0 entered, 2 triggers still watched",
   "04 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 09:50  OPT RSI: 0 entered, 2 triggers still watched",
   "04 Dec 09:45  OPT RSI X: 0 new triggers, 0 entered",
@@ -526,12 +528,10 @@
   "03 Dec 09:31  OPT RSI X: 0 new triggers, 0 entered",
   "03 Dec 09:31  OPT RSI: 2 entered, 1 triggers still watched",
   "03 Dec 09:31  NIFTY 08DEC 25750 CE: OPT RSI BUY 65 at 211.75 (09:30, RSI 2H bullish \u2192 CE 15m HA solid green), SL 146.9",
-  "03 Dec 09:31  SIEMENS 29DEC 3800 CE: OPT RSI BUY 175 at 123.65 (09:30, RSI Daily bullish \u2192 CE 15m Higher high), SL 101.05",
-  "03 Dec 09:31  HA CE/PE alert (15m candles ending 09:30, 40 of 40 checked): NIFTY 08DEC 25800 CE 15m, AMBER 29DEC 6900 CE 15m, ULTRACEMCO 29DEC 12300 PE 15m, GVT&D 29DEC 4400 CE 15m, HEROMOTOCO 29DEC 5350 CE 15m, CUMMINSIND 29DEC 4400 CE 15m",
-  "03 Dec 09:31  NIFTY 08DEC 25800 CE: OPT ATM HA BUY 65 at 184.45 (09:30, solid green HA after red), SL 127.4"
+  "03 Dec 09:31  SIEMENS 29DEC 3800 CE: OPT RSI BUY 175 at 123.65 (09:30, RSI Daily bullish \u2192 CE 15m Higher high), SL 101.05"
  ],
- "page_run": 1796358056647,
- "updated": 1796358056647,
+ "page_run": 1796358335097,
+ "updated": 1796358335097,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -552,10 +552,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796358056,
-  "NIFTY PE": 1796358056,
-  "BANKNIFTY CE": 1796358056,
-  "BANKNIFTY PE": 1796358056
+  "NIFTY CE": 1796358335,
+  "NIFTY PE": 1796358335,
+  "BANKNIFTY CE": 1796358335,
+  "BANKNIFTY PE": 1796358335
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -696,7 +696,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796358056,
+    "checked": 1796358335,
     "status": "watching"
    },
    "GODREJCP|CE": {
@@ -774,7 +774,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796358056,
+    "checked": 1796358335,
     "status": "watching"
    },
    "INOXWIND|PE": {
