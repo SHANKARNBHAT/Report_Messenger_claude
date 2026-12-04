@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 151.4,
+   "ltp": 147.05,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -67,7 +67,7 @@
    "passed": false,
    "high": 233.45,
    "low": 200.05,
-   "ltp": 219.35,
+   "ltp": 221.9,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796359500
+   "checked": 1796359800
   },
   {
    "id": "1796355900000-4997-S",
@@ -139,6 +139,8 @@
  ],
  "seq": 5001,
  "log": [
+  "04 Dec 10:20  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 10:20  OPT RSI: 0 entered, 3 triggers still watched",
   "04 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 10:15  OPT RSI: 0 entered, 2 triggers still watched",
   "04 Dec 10:15  HA CE/PE alert (15m/30m/1H candles ending 10:15, 40 of 40 checked): POWERINDIA 29DEC 32000 PE 1H, FORCEMOT 29DEC 22750 PE 1H, PAGEIND 29DEC 31000 PE 1H, DIXON 29DEC 12750 PE 1H, AMBER 29DEC 6700 PE 15m, OFSS 29DEC 9500 PE 30m, BAJAJ-AUTO 29DEC 10000 PE 1H, PERSISTENT 29DEC 6200 CE 1H, ABB 29DEC 7300 PE 1H, GVT&D 29DEC 4300 PE 1H, HEROMOTOCO 29DEC 5300 PE 1H, ENRIN 29DEC 3350 PE 1H, CUMMINSIND 29DEC 4300 PE 1H, LTM 29DEC 4300 CE 1H, HAL 29DEC 5500 PE 1H, TATAELXSI 29DEC 3850 CE 1H, SIEMENS 29DEC 3700 PE 1H",
@@ -436,12 +438,10 @@
   "03 Dec 09:55  OPT RSI X: 0 new triggers, 0 entered",
   "03 Dec 09:55  OPT RSI: 0 entered, 1 triggers still watched",
   "03 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 09:50  OPT RSI: 0 entered, 1 triggers still watched",
-  "03 Dec 09:50  LICHSGFIN: Stop loss at 591.0 (Hold \u00b7 trail)",
-  "03 Dec 09:50  NIFTY 08DEC 25750 CE: Trailing SL at 167.4 (OPT RSI)"
+  "03 Dec 09:50  OPT RSI: 0 entered, 1 triggers still watched"
  ],
- "page_run": 1796359556201,
- "updated": 1796359556201,
+ "page_run": 1796359846214,
+ "updated": 1796359846214,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -462,10 +462,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796359556,
-  "NIFTY PE": 1796359556,
-  "BANKNIFTY CE": 1796359556,
-  "BANKNIFTY PE": 1796359556
+  "NIFTY CE": 1796359846,
+  "NIFTY PE": 1796359846,
+  "BANKNIFTY CE": 1796359846,
+  "BANKNIFTY PE": 1796359846
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -685,7 +685,7 @@
      "4H"
     ],
     "since": 1796355948.111,
-    "checked": 1796359556,
+    "checked": 1796359846,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -874,7 +874,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796359556.201,
     "checked": 0,
@@ -897,7 +898,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796359556.201,
     "checked": 0,
@@ -911,7 +913,7 @@
      "2H"
     ],
     "since": 1796359556.201,
-    "checked": 1796359556,
+    "checked": 1796359846,
     "status": "watching"
    },
    "TCS|CE": {
@@ -924,6 +926,72 @@
     "since": 1796359556.201,
     "checked": 0,
     "status": "ATR 79 \u2264 100"
+   },
+   "BANKBARODA|CE": {
+    "symbol": "BANKBARODA",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796359846.214,
+    "checked": 0,
+    "status": "ATR 7 \u2264 100"
+   },
+   "KOTAKBANK|CE": {
+    "symbol": "KOTAKBANK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796359846.214,
+    "checked": 0,
+    "status": "ATR 11 \u2264 100"
+   },
+   "PNB|CE": {
+    "symbol": "PNB",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796359846.214,
+    "checked": 0,
+    "status": "ATR 5 \u2264 100"
+   },
+   "SBIN|CE": {
+    "symbol": "SBIN",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796359846.214,
+    "checked": 0,
+    "status": "ATR 27 \u2264 100"
+   },
+   "PAYTM|PE": {
+    "symbol": "PAYTM",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796359846.214,
+    "checked": 0,
+    "status": "ATR 71 \u2264 100"
+   },
+   "POLYCAB|PE": {
+    "symbol": "POLYCAB",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796359846.214,
+    "checked": 1796359846,
+    "status": "watching"
    }
   }
  },
