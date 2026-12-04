@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 138.5,
+   "ltp": 152.0,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -67,7 +67,7 @@
    "passed": false,
    "high": 233.45,
    "low": 200.05,
-   "ltp": 230.15,
+   "ltp": 216.2,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796358900
+   "checked": 1796359200
   },
   {
    "id": "1796355900000-4997-S",
@@ -112,7 +112,7 @@
    "passed": false,
    "high": 286.15,
    "low": 230.0,
-   "ltp": 230.05,
+   "ltp": 250.85,
    "nifty": -0.22,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -135,54 +135,13 @@
    "mirror_of": "1796355900000-4997",
    "margin": 185637.53,
    "frame": "2H"
-  },
-  {
-   "id": "1796358600000-5001-S",
-   "symbol": "DIXON 29DEC 12750 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 50,
-   "entry": 474.2,
-   "sl": 517.3,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL RSI",
-   "stop": 517.3,
-   "time": 1796358600000,
-   "status": "open",
-   "passed": false,
-   "high": 514.75,
-   "low": 467.8,
-   "ltp": 508.2,
-   "nifty": -0.52,
-   "source": "Auto SELL RSI",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "sold beside DIXON 29DEC 12750 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "DIXON|CE|SELL",
-   "underlying": "DIXON",
-   "instrument": "OPTSTK",
-   "security_id": 88010,
-   "expiry": "2026-12-29",
-   "strike": 12750.0,
-   "otm": 0,
-   "why": "sold beside DIXON 29DEC 12750 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
-   "mirror_of": "1796358600000-5001",
-   "margin": 135441.84
   }
  ],
  "seq": 5001,
  "log": [
+  "04 Dec 10:10  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 10:10  OPT RSI: 0 entered, 1 triggers still watched",
+  "04 Dec 10:10  DIXON 29DEC 12750 PE: SL at 517.3 (SELL RSI)",
   "04 Dec 10:05  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 10:05  OPT RSI: 0 entered, 1 triggers still watched",
   "04 Dec 10:05  TATAELXSI 29DEC 3850 PE: Trailing SL at 151.95 (SELL RSI)",
@@ -479,13 +438,10 @@
   "03 Dec 09:50  NIFTY 08DEC 25750 CE: Trailing SL at 167.4 (OPT RSI)",
   "03 Dec 09:50  SIEMENS 29DEC 3800 CE: Trailing SL at 110.5 (OPT RSI)",
   "03 Dec 09:50  NIFTY 08DEC 25800 CE: Trailing SL at 144.15 (OPT ATM HA)",
-  "03 Dec 09:50  EICHERMOT 29DEC 8100 CE: SL at 224.5 (OPT RSI X)",
-  "03 Dec 09:45  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 09:45  OPT RSI: 1 entered, 1 triggers still watched",
-  "03 Dec 09:45  AMBER 29DEC 6900 CE: OPT RSI BUY 100 at 255.6 (09:45, RSI 2H bullish \u2192 CE 30m HA solid green), SL 193.2"
+  "03 Dec 09:50  EICHERMOT 29DEC 8100 CE: SL at 224.5 (OPT RSI X)"
  ],
- "page_run": 1796358943652,
- "updated": 1796358943652,
+ "page_run": 1796359251274,
+ "updated": 1796359251274,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -506,10 +462,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796358943,
-  "NIFTY PE": 1796358943,
-  "BANKNIFTY CE": 1796358943,
-  "BANKNIFTY PE": 1796358943
+  "NIFTY CE": 1796359251,
+  "NIFTY PE": 1796359251,
+  "BANKNIFTY CE": 1796359251,
+  "BANKNIFTY PE": 1796359251
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -725,10 +681,11 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796355948.111,
-    "checked": 1796358943,
+    "checked": 1796359251,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -899,6 +856,17 @@
     "since": 1796358649.099,
     "checked": 0,
     "status": "ATR 33 \u2264 100"
+   },
+   "INDUSTOWER|PE": {
+    "symbol": "INDUSTOWER",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796359251.274,
+    "checked": 0,
+    "status": "ATR 8 \u2264 100"
    }
   }
  },

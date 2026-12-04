@@ -5031,5 +5031,46 @@
   "why": "sold beside TATAELXSI 29DEC 3850 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 30m Higher high",
   "margin": 107880.75,
   "mirror_of": "1796357700000-5000"
+ },
+ {
+  "id": "1796358600000-5001-S",
+  "symbol": "DIXON 29DEC 12750 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 50,
+  "entry": 474.2,
+  "exit": 517.3,
+  "entry_time": 1796358600000,
+  "exit_time": 1796358960000,
+  "reason": "SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 517.3,
+  "tp": null,
+  "high": 517.3,
+  "low": 467.8,
+  "nifty": -0.52,
+  "strategies": [
+   "sold beside DIXON 29DEC 12750 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2155.0,
+  "charges": 104.09,
+  "net": -2259.09,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 12750.0,
+  "otm": 0,
+  "why": "sold beside DIXON 29DEC 12750 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
+  "margin": 135441.84,
+  "mirror_of": "1796358600000-5001"
  }
 ]
