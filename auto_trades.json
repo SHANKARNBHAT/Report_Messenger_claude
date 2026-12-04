@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 136.7,
+   "ltp": 142.0,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -89,52 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796360700
-  },
-  {
-   "id": "1796355900000-4997-S",
-   "symbol": "AMBER 29DEC 6700 CE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 100,
-   "entry": 286.15,
-   "sl": 302.0,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL RSI X",
-   "stop": 257.35,
-   "time": 1796355900000,
-   "status": "open",
-   "passed": false,
-   "high": 286.15,
-   "low": 230.0,
-   "ltp": 253.75,
-   "nifty": -0.22,
-   "source": "Auto SELL RSI X",
-   "timeframes": [
-    "2H"
-   ],
-   "strategies": [
-    "sold beside AMBER 29DEC 6700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "AMBER|PE|SELL",
-   "underlying": "AMBER",
-   "instrument": "OPTSTK",
-   "security_id": 70012,
-   "expiry": "2026-12-29",
-   "strike": 6700.0,
-   "otm": 0,
-   "why": "sold beside AMBER 29DEC 6700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
-   "mirror_of": "1796355900000-4997",
-   "margin": 185637.53,
-   "frame": "2H"
+   "checked": 1796361000
   },
   {
    "id": "1796360400000-5002",
@@ -155,9 +110,9 @@
    "time": 1796360400000,
    "status": "open",
    "passed": false,
-   "high": 212.9,
+   "high": 247.9,
    "low": 189.5,
-   "ltp": 210.4,
+   "ltp": 242.75,
    "nifty": 0.08,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -196,8 +151,8 @@
    "status": "open",
    "passed": false,
    "high": 139.0,
-   "low": 122.7,
-   "ltp": 124.6,
+   "low": 103.7,
+   "ltp": 105.2,
    "nifty": 0.08,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -239,9 +194,9 @@
    "time": 1796360400000,
    "status": "open",
    "passed": false,
-   "high": 1115.5,
+   "high": 1259.75,
    "low": 1053.65,
-   "ltp": 1115.3,
+   "ltp": 1243.85,
    "nifty": 0.22,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -286,8 +241,8 @@
    "status": "open",
    "passed": false,
    "high": 1002.3,
-   "low": 953.0,
-   "ltp": 953.25,
+   "low": 846.3,
+   "ltp": 854.1,
    "nifty": 0.22,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -313,6 +268,9 @@
  ],
  "seq": 5003,
  "log": [
+  "04 Dec 10:40  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 10:40  OPT RSI: 0 entered, 3 triggers still watched",
+  "04 Dec 10:40  AMBER 29DEC 6700 CE: Trailing SL at 257.35 (SELL RSI X)",
   "04 Dec 10:35  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 10:35  OPT RSI: 0 entered, 3 triggers still watched",
   "04 Dec 10:31  OPT RSI X: 0 new triggers, 0 entered",
@@ -609,13 +567,10 @@
   "03 Dec 10:20  OPT RSI: 0 entered, 2 triggers still watched",
   "03 Dec 10:20  AMBER 29DEC 6900 CE: Trailing SL at 240.35 (OPT RSI)",
   "03 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 10:15  OPT RSI: 0 entered, 2 triggers still watched",
-  "03 Dec 10:15  HA CE/PE alert (15m/30m/1H candles ending 10:15, 40 of 40 checked): BOSCHLTD 29DEC 53500 CE 15m, BOSCHLTD 29DEC 53500 PE 1H, SHREECEM 29DEC 24500 PE 30m, SHREECEM 29DEC 24500 PE 1H, DIXON 29DEC 13250 CE 1H, DIXON 29DEC 13250 PE 15m, MARUTI 29DEC 13500 PE 30m, AMBER 29DEC 6800 CE 1H, OFSS 29DEC 9750 PE 30m, POLYCAB 29DEC 7600 PE 15m, GVT&D 29DEC 4400 CE 1H, HEROMOTOCO 29DEC 5300 PE 30m, KEI 29DEC 3800 PE 15m, INDIGO 29DEC 5450 PE 30m, TVSMOTOR 29DEC 4400 PE 30m, BSE 29DEC 4050 CE 1H, TITAN 29DEC 4550 PE 30m, SIEMENS 29DEC 3750 PE 30m",
-  "03 Dec 10:10  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 10:10  OPT RSI: 0 entered, 2 triggers still watched"
+  "03 Dec 10:15  OPT RSI: 0 entered, 2 triggers still watched"
  ],
- "page_run": 1796360745759,
- "updated": 1796360745759,
+ "page_run": 1796361043463,
+ "updated": 1796361043463,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -636,10 +591,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796360745,
-  "NIFTY PE": 1796360745,
-  "BANKNIFTY CE": 1796360745,
-  "BANKNIFTY PE": 1796360745
+  "NIFTY CE": 1796361043,
+  "NIFTY PE": 1796361043,
+  "BANKNIFTY CE": 1796361043,
+  "BANKNIFTY PE": 1796361043
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -860,7 +815,7 @@
      "4H"
     ],
     "since": 1796355948.111,
-    "checked": 1796360745,
+    "checked": 1796361043,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1088,7 +1043,7 @@
      "2H"
     ],
     "since": 1796359556.201,
-    "checked": 1796360745,
+    "checked": 1796361043,
     "status": "watching"
    },
    "TCS|CE": {
@@ -1131,7 +1086,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796359846.214,
     "checked": 0,
@@ -1167,7 +1123,7 @@
      "2H"
     ],
     "since": 1796359846.214,
-    "checked": 1796360745,
+    "checked": 1796361043,
     "status": "watching"
    },
    "UNIONBANK|CE": {
@@ -1258,6 +1214,50 @@
     "since": 1796360745.759,
     "checked": 0,
     "status": "ATR 63 \u2264 100"
+   },
+   "INDIANB|CE": {
+    "symbol": "INDIANB",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796361043.463,
+    "checked": 0,
+    "status": "ATR 23 \u2264 100"
+   },
+   "OIL|PE": {
+    "symbol": "OIL",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796361043.463,
+    "checked": 0,
+    "status": "ATR 9 \u2264 100"
+   },
+   "RVNL|PE": {
+    "symbol": "RVNL",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796361043.463,
+    "checked": 0,
+    "status": "ATR 6 \u2264 100"
+   },
+   "MUTHOOTFIN|PE": {
+    "symbol": "MUTHOOTFIN",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796361043.463,
+    "checked": 0,
+    "status": "ATR 86 \u2264 100"
    }
   }
  },

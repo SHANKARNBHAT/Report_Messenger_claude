@@ -5072,5 +5072,47 @@
   "why": "sold beside DIXON 29DEC 12750 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 135441.84,
   "mirror_of": "1796358600000-5001"
+ },
+ {
+  "id": "1796355900000-4997-S",
+  "symbol": "AMBER 29DEC 6700 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 100,
+  "entry": 286.15,
+  "exit": 257.35,
+  "entry_time": 1796355900000,
+  "exit_time": 1796360940000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 302.0,
+  "tp": null,
+  "high": 286.15,
+  "low": 230.0,
+  "nifty": -0.22,
+  "strategies": [
+   "sold beside AMBER 29DEC 6700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2880.0,
+  "charges": 113.42,
+  "net": 2766.58,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6700.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside AMBER 29DEC 6700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
+  "margin": 185637.53,
+  "mirror_of": "1796355900000-4997"
  }
 ]
