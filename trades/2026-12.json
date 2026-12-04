@@ -6601,5 +6601,46 @@
   "strike": 5150.0,
   "otm": 0,
   "why": "RSI 2H/4H bearish \u2192 PE 15m HA solid green"
+ },
+ {
+  "id": "1796374800000-5026-S",
+  "symbol": "ALKEM 29DEC 5150 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 123.45,
+  "exit": 125.85,
+  "entry_time": 1796374800000,
+  "exit_time": 1796376720000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 133.55,
+  "tp": null,
+  "high": 125.85,
+  "low": 123.45,
+  "nifty": 0.1,
+  "strategies": [
+   "sold beside ALKEM 29DEC 5150 PE (OPT RSI): RSI 2H/4H bearish \u2192 PE 15m HA solid green"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -300.0,
+  "charges": 83.74,
+  "net": -383.74,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5150.0,
+  "otm": 0,
+  "why": "sold beside ALKEM 29DEC 5150 PE (OPT RSI): RSI 2H/4H bearish \u2192 PE 15m HA solid green",
+  "margin": 117700.09,
+  "mirror_of": "1796374800000-5026"
  }
 ]
