@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 143.0,
+   "ltp": 141.5,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796361300
+   "checked": 1796361600
   },
   {
    "id": "1796360400000-5002",
@@ -110,9 +110,9 @@
    "time": 1796360400000,
    "status": "open",
    "passed": false,
-   "high": 260.75,
+   "high": 273.6,
    "low": 189.5,
-   "ltp": 250.8,
+   "ltp": 260.65,
    "nifty": 0.08,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -151,8 +151,8 @@
    "status": "open",
    "passed": false,
    "high": 139.0,
-   "low": 96.75,
-   "ltp": 98.6,
+   "low": 85.1,
+   "ltp": 91.8,
    "nifty": 0.08,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -194,9 +194,9 @@
    "time": 1796360400000,
    "status": "open",
    "passed": false,
-   "high": 1272.05,
+   "high": 1420.2,
    "low": 1053.65,
-   "ltp": 1265.0,
+   "ltp": 1396.7,
    "nifty": 0.22,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -241,8 +241,8 @@
    "status": "open",
    "passed": false,
    "high": 1002.3,
-   "low": 835.0,
-   "ltp": 835.95,
+   "low": 763.05,
+   "ltp": 783.75,
    "nifty": 0.22,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -312,6 +312,8 @@
  ],
  "seq": 5004,
  "log": [
+  "04 Dec 10:50  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 10:50  OPT RSI: 0 entered, 4 triggers still watched",
   "04 Dec 10:45  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 10:45  OPT RSI: 0 entered, 4 triggers still watched",
   "04 Dec 10:45  LICHSGFIN: RSI Daily BUY 1000 at 616.05, SL 587.0 (DAILY; trail)",
@@ -609,12 +611,10 @@
   "03 Dec 10:26  OPT RSI X: 0 new triggers, 0 entered",
   "03 Dec 10:26  OPT RSI: 0 entered, 2 triggers still watched",
   "03 Dec 10:25  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 10:25  OPT RSI: 0 entered, 2 triggers still watched",
-  "03 Dec 10:25  CUMMINSIND 29DEC 4400 CE: no Dhan bars (Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
-  "03 Dec 10:20  OPT RSI X: 0 new triggers, 0 entered"
+  "03 Dec 10:25  OPT RSI: 0 entered, 2 triggers still watched"
  ],
- "page_run": 1796361340710,
- "updated": 1796361340710,
+ "page_run": 1796361643373,
+ "updated": 1796361643373,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -635,10 +635,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796361340,
-  "NIFTY PE": 1796361340,
-  "BANKNIFTY CE": 1796361340,
-  "BANKNIFTY PE": 1796361340
+  "NIFTY CE": 1796361643,
+  "NIFTY PE": 1796361643,
+  "BANKNIFTY CE": 1796361643,
+  "BANKNIFTY PE": 1796361643
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -859,7 +859,7 @@
      "4H"
     ],
     "since": 1796355948.111,
-    "checked": 1796361340,
+    "checked": 1796361643,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -1088,7 +1088,7 @@
      "2H"
     ],
     "since": 1796359556.201,
-    "checked": 1796361340,
+    "checked": 1796361643,
     "status": "watching"
    },
    "TCS|CE": {
@@ -1168,7 +1168,7 @@
      "2H"
     ],
     "since": 1796359846.214,
-    "checked": 1796361340,
+    "checked": 1796361643,
     "status": "watching"
    },
    "UNIONBANK|CE": {
@@ -1187,6 +1187,7 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
+     "2H",
      "4H"
     ],
     "since": 1796360140.529,
@@ -1323,8 +1324,19 @@
      "2H"
     ],
     "since": 1796361340,
-    "checked": 1796361340,
+    "checked": 1796361643,
     "status": "watching"
+   },
+   "FEDERALBNK|CE": {
+    "symbol": "FEDERALBNK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796361643.373,
+    "checked": 0,
+    "status": "ATR 11 \u2264 100"
    }
   }
  },
