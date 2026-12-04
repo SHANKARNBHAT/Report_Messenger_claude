@@ -4906,5 +4906,130 @@
   "otm": 0,
   "frame": "2H",
   "why": "2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE"
+ },
+ {
+  "id": "1796357700000-5000",
+  "symbol": "TATAELXSI 29DEC 3850 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 162.0,
+  "exit": 145.85,
+  "entry_time": 1796357700000,
+  "exit_time": 1796358660000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 30m",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 108.7,
+  "tp": null,
+  "high": 162.7,
+  "low": 145.85,
+  "nifty": -0.06,
+  "strategies": [
+   "RSI 2H/4H bullish \u2192 CE 30m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796356860575,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2018.75,
+  "charges": 91.11,
+  "net": -2109.86,
+  "underlying": "TATAELXSI",
+  "expiry": "2026-12-29",
+  "strike": 3850.0,
+  "otm": 0,
+  "why": "RSI 2H/4H bullish \u2192 CE 30m Higher high"
+ },
+ {
+  "id": "1796358600000-5001",
+  "symbol": "DIXON 29DEC 12750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 464.55,
+  "exit": 434.15,
+  "entry_time": 1796358600000,
+  "exit_time": 1796358840000,
+  "reason": "SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 434.15,
+  "tp": null,
+  "high": 474.1,
+  "low": 434.15,
+  "nifty": -0.52,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796355948111,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1520.0,
+  "charges": 99.09,
+  "net": -1619.09,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 12750.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796357700000-5000-S",
+  "symbol": "TATAELXSI 29DEC 3850 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 139.6,
+  "exit": 151.95,
+  "entry_time": 1796357700000,
+  "exit_time": 1796358660000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 188.3,
+  "tp": null,
+  "high": 151.95,
+  "low": 138.15,
+  "nifty": -0.06,
+  "strategies": [
+   "sold beside TATAELXSI 29DEC 3850 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 30m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1543.75,
+  "charges": 89.05,
+  "net": -1632.8,
+  "underlying": "TATAELXSI",
+  "expiry": "2026-12-29",
+  "strike": 3850.0,
+  "otm": 0,
+  "why": "sold beside TATAELXSI 29DEC 3850 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 30m Higher high",
+  "margin": 107880.75,
+  "mirror_of": "1796357700000-5000"
  }
 ]
