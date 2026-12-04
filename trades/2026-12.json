@@ -5855,5 +5855,88 @@
   "why": "sold beside PAGEIND 29DEC 31000 PE (OPT RSI): RSI 4H bearish \u2192 PE 15m Higher high",
   "margin": 135651.7,
   "mirror_of": "1796365800000-5014"
+ },
+ {
+  "id": "1796364000000-5011",
+  "symbol": "POLYCAB 29DEC 7400 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 190.0,
+  "exit": 230.85,
+  "entry_time": 1796364000000,
+  "exit_time": 1796370120000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 182.6,
+  "tp": null,
+  "high": 246.0,
+  "low": 190.0,
+  "nifty": 0.52,
+  "strategies": [
+   "RSI 2H/4H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796359846214,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 5106.25,
+  "charges": 113.0,
+  "net": 4993.25,
+  "underlying": "POLYCAB",
+  "expiry": "2026-12-29",
+  "strike": 7400.0,
+  "otm": 0,
+  "why": "RSI 2H/4H bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1796364000000-5011-S",
+  "symbol": "POLYCAB 29DEC 7400 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 259.2,
+  "exit": 223.0,
+  "entry_time": 1796364000000,
+  "exit_time": 1796370120000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 265.65,
+  "tp": null,
+  "high": 259.2,
+  "low": 210.3,
+  "nifty": 0.52,
+  "strategies": [
+   "sold beside POLYCAB 29DEC 7400 PE (OPT RSI): RSI 2H/4H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 4525.0,
+  "charges": 121.62,
+  "net": 4403.38,
+  "underlying": "POLYCAB",
+  "expiry": "2026-12-29",
+  "strike": 7400.0,
+  "otm": 0,
+  "why": "sold beside POLYCAB 29DEC 7400 PE (OPT RSI): RSI 2H/4H bearish \u2192 PE 15m Higher high",
+  "margin": 202682.75,
+  "mirror_of": "1796364000000-5011"
  }
 ]
