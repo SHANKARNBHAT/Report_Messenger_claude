@@ -6477,5 +6477,47 @@
   "why": "sold beside ALKEM 29DEC 5150 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 47.0, SMA RSI 49.6) \u2192 PE",
   "margin": 117713.88,
   "mirror_of": "1796370300000-5020"
+ },
+ {
+  "id": "1796370300000-5022-S",
+  "symbol": "KEI 29DEC 3700 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 175,
+  "entry": 138.0,
+  "exit": 134.9,
+  "entry_time": 1796370300000,
+  "exit_time": 1796372820000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 143.0,
+  "tp": null,
+  "high": 139.35,
+  "low": 129.2,
+  "nifty": 0.26,
+  "strategies": [
+   "sold beside KEI 29DEC 3700 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 38.9, SMA RSI 40.4) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 542.5,
+  "charges": 103.93,
+  "net": 438.57,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0,
+  "otm": 0,
+  "frame": "4H",
+  "why": "sold beside KEI 29DEC 3700 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 38.9, SMA RSI 40.4) \u2192 PE",
+  "margin": 164276.0,
+  "mirror_of": "1796370300000-5022"
  }
 ]
