@@ -5938,5 +5938,45 @@
   "why": "sold beside POLYCAB 29DEC 7400 PE (OPT RSI): RSI 2H/4H bearish \u2192 PE 15m Higher high",
   "margin": 202682.75,
   "mirror_of": "1796364000000-5011"
+ },
+ {
+  "id": "1796370300000-5023",
+  "symbol": "ULTRACEMCO 29DEC 11900 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 210.7,
+  "exit": 218.05,
+  "entry_time": 1796370300000,
+  "exit_time": 1796370360000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 181.75,
+  "tp": 217.0,
+  "high": 221.95,
+  "low": 210.7,
+  "nifty": 0.26,
+  "strategies": [
+   "4H RSI 40 cross bearish at the candle's close (RSI 35.7, SMA RSI 53.2) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 53.21,
+  "gross": 367.5,
+  "charges": 72.76,
+  "net": 294.74,
+  "underlying": "ULTRACEMCO",
+  "expiry": "2026-12-29",
+  "strike": 11900.0,
+  "otm": 0,
+  "frame": "4H",
+  "why": "4H RSI 40 cross bearish at the candle's close (RSI 35.7, SMA RSI 53.2) \u2192 PE"
  }
 ]
