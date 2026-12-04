@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 155.7,
+   "ltp": 155.4,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -67,7 +67,7 @@
    "passed": false,
    "high": 440.0,
    "low": 379.4,
-   "ltp": 392.65,
+   "ltp": 397.4,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 9567.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE",
    "otm": 0,
-   "checked": 1796356200
+   "checked": 1796356500
   },
   {
    "id": "1796355900000-4996-S",
@@ -112,7 +112,7 @@
    "passed": false,
    "high": 291.55,
    "low": 270.1,
-   "ltp": 285.25,
+   "ltp": 290.0,
    "nifty": -0.22,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -155,9 +155,9 @@
    "time": 1796355900000,
    "status": "open",
    "passed": false,
-   "high": 230.05,
-   "low": 229.95,
-   "ltp": 230.05,
+   "high": 231.2,
+   "low": 215.9,
+   "ltp": 216.6,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -179,7 +179,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796356200
+   "checked": 1796356500
   },
   {
    "id": "1796355900000-4997-S",
@@ -201,8 +201,8 @@
    "status": "open",
    "passed": false,
    "high": 286.15,
-   "low": 286.15,
-   "ltp": 286.15,
+   "low": 251.3,
+   "ltp": 251.3,
    "nifty": -0.22,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -229,6 +229,8 @@
  ],
  "seq": 4999,
  "log": [
+  "04 Dec 09:25  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 09:25  OPT RSI: 0 entered, 2 triggers still watched",
   "04 Dec 09:20  OPT RSI X: 8 new triggers, 4 entered",
   "04 Dec 09:20  TATAELXSI 29DEC 3850 CE: SL at 113.45 (SELL RSI X)",
   "04 Dec 09:20  TATAELXSI 29DEC 3850 CE: SELL RSI X SELL 125 at 113.35, SL 113.45, margin \u20b991,047",
@@ -526,12 +528,10 @@
   "03 Dec 09:15  POLYCAB 29DEC 7600 CE: OPT RSI X BUY 125 at 232.0 (09:15, Daily SMA 14 cross bullish at the candle's open (RSI 45.1, SMA RSI 41.6) \u2192 CE), SL 199.55",
   "03 Dec 09:15  BRITANNIA 29DEC 4850 CE: OPT RSI X BUY 125 at 149.9 (09:15, Daily SMA 14 cross bullish at the candle's open (RSI 51.1, SMA RSI 53.6) \u2192 CE), SL 147.5",
   "03 Dec 09:15  BRITANNIA 29DEC 4850 PE: OPT RSI X BUY 125 at 104.85 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 49.7, SMA RSI 53.5) \u2192 PE), SL 103.3",
-  "03 Dec 09:15  LTM 29DEC 4300 CE: OPT RSI X BUY 150 at 149.95 (09:15, Daily SMA 14 cross bullish at the candle's open (RSI 50.6, SMA RSI 50.9) \u2192 CE), SL 131.9",
-  "03 Dec 09:15  OPT RSI: 0 entered, 2 triggers still watched",
-  "02 Dec 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 40 of 40 checked): BANKNIFTY 29DEC 63600 PE 15m, POWERINDIA 29DEC 32500 PE 15m, AMBER 29DEC 6700 PE 30m, KAYNES 29DEC 2700 CE 1H, KAYNES 29DEC 2700 PE 15m, ENRIN 29DEC 3300 CE 2H, ENRIN 29DEC 3300 PE 15m, RADICO 29DEC 4600 CE 2H, RADICO 29DEC 4600 PE 15m, SIEMENS 29DEC 3750 CE 2H"
+  "03 Dec 09:15  LTM 29DEC 4300 CE: OPT RSI X BUY 150 at 149.95 (09:15, Daily SMA 14 cross bullish at the candle's open (RSI 50.6, SMA RSI 50.9) \u2192 CE), SL 131.9"
  ],
- "page_run": 1796356246692,
- "updated": 1796356246692,
+ "page_run": 1796356543171,
+ "updated": 1796356543171,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -552,10 +552,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796356246,
-  "NIFTY PE": 1796356246,
-  "BANKNIFTY CE": 1796356246,
-  "BANKNIFTY PE": 1796356246
+  "NIFTY CE": 1796356543,
+  "NIFTY PE": 1796356543,
+  "BANKNIFTY CE": 1796356543,
+  "BANKNIFTY PE": 1796356543
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -696,7 +696,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796356246,
+    "checked": 1796356543,
     "status": "watching"
    },
    "GODREJCP|CE": {
@@ -774,7 +774,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796356246,
+    "checked": 1796356543,
     "status": "watching"
    },
    "INOXWIND|PE": {
