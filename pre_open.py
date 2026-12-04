@@ -51,13 +51,14 @@ GIVE_UP = dtime(9, 40)  # no stock traded today by then: a holiday
 
 def stock_ids() -> dict[str, int]:
     """The stocks to check: the Option chain page's, the F&O stocks whose latest daily ATR (14) is above
-    opt_ha_alert.MIN_ATR rupees (all F&O stocks if the ATRs can't be read)."""
+    opt_ha_alert.MIN_ATR rupees or above MIN_ATR_STEPS strike intervals (opt_ha_alert.tradable; all F&O stocks
+    if the ATRs can't be read)."""
     import sqlite3
 
     import requests
 
     import strike_steps
-    from opt_ha_alert import MIN_ATR
+    from opt_ha_alert import strike_steps_saved, tradable
 
     with open(IDS_FILE, encoding="utf-8") as f:
         ids = {k: int(v) for k, v in json.load(f)["ids"].items()}
@@ -66,7 +67,8 @@ def stock_ids() -> dict[str, int]:
     except (sqlite3.Error, OSError, requests.RequestException) as e:
         print(f"No ATRs ({e}): checking all {len(ids)} F&O stocks.")
         return ids
-    return {s: i for s, i in ids.items() if (atrs.get(s) or 0) > MIN_ATR}
+    steps = strike_steps_saved()
+    return {s: i for s, i in ids.items() if tradable(atrs.get(s), steps.get(s))}
 
 
 def now() -> datetime:

@@ -1,5 +1,5 @@
 """
-Option chain page: the NIFTY, BANKNIFTY or an F&O stock (daily ATR above ₹100, opt_ha_alert.MIN_ATR)'s option chain from Dhan (dhan_data.py), the ATM strike and
+Option chain page: the NIFTY, BANKNIFTY or an F&O stock (opt_ha_alert.tradable: daily ATR above ₹100 or 3.5× its strike interval)'s option chain from Dhan (dhan_data.py), the ATM strike and
 5 strikes each side of it, with OI, volume, IV and premium changes; and below it the ATM call and put
 on 15-minute to 4-hour candles, flagging the planned strategy's entry candle (the first
 solid green HA candle, no lower wick, after a red one). At the top, a table of the recent RSI 2H / 4H / Daily
@@ -58,7 +58,7 @@ def load_underlyings(min_atr: float) -> tuple[dict[str, dict], str | None]:
         frame, _, _ = strike_steps.fno_atr()
     except Exception as e:  # no database or strike intervals: the indices only
         return out, f"Could not read the F&O ATR data ({e}): indices only."
-    picked = frame[frame["atr_14"] > min_atr].dropna(subset=["dhan_id"]).sort_values("atr_14", ascending=False)
+    picked = frame[[opt_ha_alert.tradable(a, s, min_atr) for a, s in zip(frame["atr_14"], frame["step"])]].dropna(subset=["dhan_id"]).sort_values("atr_14", ascending=False)
     for row in picked.itertuples():
         out[row.symbol] = {**dd.stock(row.symbol, row.dhan_id, row.step),
                            "label": f"{row.symbol} · ATR ₹{row.atr_14:,.0f}",
@@ -90,8 +90,8 @@ if missing:
 signal = signal_options.picker(UNDERLYINGS, "oc-underlying")
 index = st.selectbox("Index / stock", list(UNDERLYINGS), index=0, key="oc-underlying",
                      format_func=lambda n: UNDERLYINGS[n]["label"],
-                     help=f"NIFTY, BANKNIFTY and the {len(UNDERLYINGS) - len(dd.INDICES)} F&O stocks whose daily "
-                          f"ATR (14) is above ₹{MIN_ATR:g}, biggest first (as the HA CE / PE alerts and OPT RSI).")
+                     help=f"NIFTY, BANKNIFTY and the {len(UNDERLYINGS) - len(dd.INDICES)} F&O stocks whose "
+                          f"{opt_ha_alert.ATR_RULE}, biggest ATR first (as the HA CE / PE alerts and OPT RSI).")
 underlying = UNDERLYINGS[index]
 if signal and signal["symbol"] == index:
     bullish = signal["bias"] == "Bullish"

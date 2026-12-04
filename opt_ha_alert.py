@@ -41,7 +41,26 @@ HERE = Path(__file__).parent
 DOJI = 0.10  # an HA doji: body at most this share of its high-low range ...
 DOJI_WICK = 0.10  # ... and both its upper and lower wicks longer than this share of the body
 TICK = 0.05  # a "no lower wick" normal candle: low at most a tick under its open
-MIN_ATR = 100  # stocks only with a daily ATR (14) above this many rupees (the indices always)
+MIN_ATR = 100  # stocks with a daily ATR (14) above this many rupees (the indices always) ...
+MIN_ATR_STEPS = 3.5  # ... or above this many strike intervals (tradable: either one)
+ATR_RULE = f"daily ATR (14) above ₹{MIN_ATR:g} or above {MIN_ATR_STEPS:g}× its strike interval"
+
+
+def strike_steps_saved() -> dict[str, float]:
+    """The F&O stocks' option strike intervals (strike_steps.json); {} when missing."""
+    try:
+        with open(HERE / "strike_steps.json", encoding="utf-8") as f:
+            return json.load(f)["steps"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def tradable(atr: float | None, step: float | None, min_atr: float = MIN_ATR) -> bool:
+    """A stock's options are worth trading: its daily ATR (14) above `min_atr` rupees, or above MIN_ATR_STEPS
+    strike intervals."""
+    if not atr:
+        return False
+    return atr > min_atr or bool(step) and atr / step > MIN_ATR_STEPS
 
 
 def window_start(ts: int, minutes: int) -> int:
@@ -150,8 +169,8 @@ def turned(bars: list[tuple], minutes: int, end: int, now: float) -> dict | None
 
 
 def underlyings(min_atr: float = MIN_ATR) -> list[dict]:
-    """NIFTY, BANKNIFTY, then the F&O stocks with a daily ATR (14) above `min_atr` rupees, biggest first
-    (each with its ATR and ATR / strike ratio)."""
+    """NIFTY, BANKNIFTY, then the F&O stocks with a daily ATR (14) above `min_atr` rupees or above MIN_ATR_STEPS
+    strike intervals (tradable), biggest ATR first (each with its ATR and ATR / strike ratio)."""
     out = [{**u, "ratio": None, "atr": None} for u in dd.INDICES.values()]
     with open(HERE / "strike_steps.json", encoding="utf-8") as f:
         saved = json.load(f)
@@ -160,7 +179,7 @@ def underlyings(min_atr: float = MIN_ATR) -> list[dict]:
     stocks = []
     for symbol, atr in rows:
         symbol = symbol.removesuffix(".NS")
-        if symbol in steps and symbol in ids and atr > min_atr:
+        if symbol in steps and symbol in ids and tradable(atr, steps[symbol], min_atr):
             stocks.append({**dd.stock(symbol, ids[symbol], steps[symbol]), "ratio": atr / steps[symbol], "atr": atr})
     return out + sorted(stocks, key=lambda u: -u["atr"])
 

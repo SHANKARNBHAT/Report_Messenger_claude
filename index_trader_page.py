@@ -124,7 +124,7 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
     ATM CE / PE once its 15m / 30m candle agrees. Totals, open positions, today's watched triggers, trades."""
     st.divider()
     st.subheader("OPT RSI · RSI trigger, confirmed on the ATM option")
-    st.caption(f"An F&O stock with a daily ATR above ₹{rsi_opt.MIN_ATR}, or NIFTY / BANKNIFTY, on the RSI 2H, 4H or Daily scans today: bullish → its ATM CE, bearish → its ATM PE. "
+    st.caption(f"An F&O stock with a {rsi_opt.oha.ATR_RULE}, or NIFTY / BANKNIFTY, on the RSI 2H, 4H or Daily scans today: bullish → its ATM CE, bearish → its ATM PE. "
                "Bought (1 lot) at the close of the option's first 15m or 30m candle after the trigger that is a strong HA "
                "candle (as the HA CE / PE alerts) or a green candle with a higher high. SL the previous HA candle's low, "
                "trailed to each 15-minute HA low; squared off at 3:15 PM. Same-day triggers only, one entry per side a day.")
@@ -162,7 +162,7 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
     the ATM CE / PE. Totals, open positions, today's triggers, trades, by timeframe and days to expiry."""
     st.divider()
     st.subheader(f"{rsi_cross.SYSTEM} · stock RSI / SMA 14 cross, straight into the ATM option")
-    st.caption(f"NIFTY, BANKNIFTY and F&O stocks with a daily ATR above ₹{rsi_cross.MIN_ATR}, on their own 2H, 4H or Daily candle. "
+    st.caption(f"NIFTY, BANKNIFTY and F&O stocks with a {rsi_cross.oha.ATR_RULE}, on their own 2H, 4H or Daily candle. "
                "CE: SMA 14 of the RSI 14 above 40, and the previous candle closed at or below the price's SMA 14 (or RSI 60) "
                "while this one is above it. PE: the mirror (SMA of RSI below 60; below the SMA 14, or RSI under 40). "
                "Bought (1 lot) at the candle's open if it opens past the level, else at its close (a close after 3 PM: "

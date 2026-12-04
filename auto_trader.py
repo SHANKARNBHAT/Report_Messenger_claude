@@ -845,11 +845,12 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
     first = {(v["symbol"], v["timeframe"], v["bias"]): v["time"] / 1000 for v in seen.values()
              if isinstance(v, dict) and v.get("time")}
     until = int(now.timestamp())
-    atr = rsi_opt.atrs()
+    atr, steps = rsi_opt.atrs(), opt_ha_alert.strike_steps_saved()
     for key, t in rsi_opt.triggers(signals, first).items():
-        low = t["symbol"] not in rsi_opt.dd.INDICES and atr.get(t["symbol"], 0) <= rsi_opt.MIN_ATR
+        low = t["symbol"] not in rsi_opt.dd.INDICES and not opt_ha_alert.tradable(atr.get(t["symbol"]), steps.get(t["symbol"]))
         w = watch.setdefault(key, {**t, "since": t["since"] or until, "checked": 0,
-                                   "status": f"ATR {atr.get(t['symbol'], 0):.0f} ≤ {rsi_opt.MIN_ATR}" if low else "watching"})
+                                   "status": f"ATR {atr.get(t['symbol'], 0):.0f}: ≤ {rsi_opt.MIN_ATR} and ≤ "
+                                             f"{opt_ha_alert.MIN_ATR_STEPS:g}× strike" if low else "watching"})
         w["timeframes"] = sorted(set(w["timeframes"]) | set(t["timeframes"]))
     if not trading or now.time() >= rsi_opt.LAST_ENTRY or rsi_opt.SYSTEM in RETIRED:
         return
@@ -963,11 +964,11 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
         return
     until = now.timestamp()
     since = until - rsi_cross.LOOKBACK.total_seconds()
-    atr = rsi_opt.atrs()
+    atr, steps = rsi_opt.atrs(), opt_ha_alert.strike_steps_saved()
     found = []
     for frame, rows in candles.items():
         for symbol, series in rows.items():
-            if symbol not in rsi_cross.dd.INDICES and atr.get(symbol, 0) <= rsi_cross.MIN_ATR:
+            if symbol not in rsi_cross.dd.INDICES and not opt_ha_alert.tradable(atr.get(symbol), steps.get(symbol)):
                 continue
             for t in rsi_cross.triggers(frame, series, since, until):
                 leg = rsi_opt.leg_of(t["bias"])
