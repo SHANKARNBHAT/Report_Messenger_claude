@@ -22,7 +22,7 @@
    "passed": false,
    "high": 175.65,
    "low": 135.95,
-   "ltp": 147.05,
+   "ltp": 143.45,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796359800
+   "checked": 1796360100
   },
   {
    "id": "1796355900000-4997-S",
@@ -112,7 +112,7 @@
    "passed": false,
    "high": 286.15,
    "low": 230.0,
-   "ltp": 250.85,
+   "ltp": 243.35,
    "nifty": -0.22,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -139,6 +139,8 @@
  ],
  "seq": 5001,
  "log": [
+  "04 Dec 10:25  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 10:25  OPT RSI: 0 entered, 4 triggers still watched",
   "04 Dec 10:20  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 10:20  OPT RSI: 0 entered, 3 triggers still watched",
   "04 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
@@ -436,12 +438,10 @@
   "03 Dec 10:00  HA CE/PE alert (15m candles ending 10:00, 40 of 40 checked): BANKNIFTY 29DEC 63500 PE 15m, FORCEMOT 29DEC 22500 PE 15m, SHREECEM 29DEC 24500 PE 15m, MARUTI 29DEC 13500 PE 15m, EICHERMOT 29DEC 8100 PE 15m, INDIGO 29DEC 5450 PE 15m, TITAN 29DEC 4550 PE 15m, TATAELXSI 29DEC 3800 PE 15m",
   "03 Dec 10:00  BANKNIFTY 29DEC 63500 PE: OPT ATM HA BUY 30 at 994.8 (10:00, solid green HA after red), SL 844.45",
   "03 Dec 09:55  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 09:55  OPT RSI: 0 entered, 1 triggers still watched",
-  "03 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 09:50  OPT RSI: 0 entered, 1 triggers still watched"
+  "03 Dec 09:55  OPT RSI: 0 entered, 1 triggers still watched"
  ],
- "page_run": 1796359846214,
- "updated": 1796359846214,
+ "page_run": 1796360140529,
+ "updated": 1796360140529,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -462,10 +462,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796359846,
-  "NIFTY PE": 1796359846,
-  "BANKNIFTY CE": 1796359846,
-  "BANKNIFTY PE": 1796359846
+  "NIFTY CE": 1796360140,
+  "NIFTY PE": 1796360140,
+  "BANKNIFTY CE": 1796360140,
+  "BANKNIFTY PE": 1796360140
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -685,7 +685,7 @@
      "4H"
     ],
     "since": 1796355948.111,
-    "checked": 1796359846,
+    "checked": 1796360140,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -913,7 +913,7 @@
      "2H"
     ],
     "since": 1796359556.201,
-    "checked": 1796359846,
+    "checked": 1796360140,
     "status": "watching"
    },
    "TCS|CE": {
@@ -921,6 +921,7 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
+     "2H",
      "4H"
     ],
     "since": 1796359556.201,
@@ -990,7 +991,40 @@
      "2H"
     ],
     "since": 1796359846.214,
-    "checked": 1796359846,
+    "checked": 1796360140,
+    "status": "watching"
+   },
+   "UNIONBANK|CE": {
+    "symbol": "UNIONBANK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796360140.529,
+    "checked": 0,
+    "status": "ATR 6 \u2264 100"
+   },
+   "IDFCFIRSTB|CE": {
+    "symbol": "IDFCFIRSTB",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1796360140.529,
+    "checked": 0,
+    "status": "ATR 2 \u2264 100"
+   },
+   "BANKNIFTY|CE": {
+    "symbol": "BANKNIFTY",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1796360140,
+    "checked": 1796360140,
     "status": "watching"
    }
   }
