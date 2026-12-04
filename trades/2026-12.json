@@ -5568,5 +5568,130 @@
   "why": "sold beside BANKNIFTY 29DEC 64500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 60.5, SMA RSI 57.1) \u2192 CE",
   "margin": 225860.25,
   "mirror_of": "1796363100000-5008"
+ },
+ {
+  "id": "1796364000000-5010",
+  "symbol": "LTM 29DEC 4200 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 195.3,
+  "exit": 200.0,
+  "entry_time": 1796364000000,
+  "exit_time": 1796366880000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 189.0,
+  "tp": null,
+  "high": 209.0,
+  "low": 190.65,
+  "nifty": 0.52,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA doji"
+  ],
+  "first_seen": {
+   "time": 1796359556201,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 705.0,
+  "charges": 117.66,
+  "net": 587.34,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4200.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA doji"
+ },
+ {
+  "id": "1796365800000-5014",
+  "symbol": "PAGEIND 29DEC 31000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 20,
+  "entry": 723.15,
+  "exit": 696.85,
+  "entry_time": 1796365800000,
+  "exit_time": 1796366760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 660.6,
+  "tp": null,
+  "high": 723.15,
+  "low": 696.85,
+  "nifty": 0.29,
+  "strategies": [
+   "RSI 4H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796365242108,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -526.0,
+  "charges": 80.31,
+  "net": -606.31,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 31000.0,
+  "otm": 0,
+  "why": "RSI 4H bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1796364000000-5010-S",
+  "symbol": "LTM 29DEC 4200 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 150,
+  "entry": 129.35,
+  "exit": 123.45,
+  "entry_time": 1796364000000,
+  "exit_time": 1796366880000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 130.0,
+  "tp": null,
+  "high": 129.35,
+  "low": 117.6,
+  "nifty": 0.52,
+  "strategies": [
+   "sold beside LTM 29DEC 4200 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m HA doji"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 885.0,
+  "charges": 92.58,
+  "net": 792.42,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4200.0,
+  "otm": 0,
+  "why": "sold beside LTM 29DEC 4200 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m HA doji",
+  "margin": 128860.09,
+  "mirror_of": "1796364000000-5010"
  }
 ]
