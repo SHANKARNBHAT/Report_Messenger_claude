@@ -2,59 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1796355900000-4994",
-   "symbol": "KEI 29DEC 3700 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 175,
-   "entry": 134.4,
-   "sl": 112.55,
-   "tp": 138.45,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 2.0,
-    "step": 0.65
-   },
-   "style": "opt_ha",
-   "system": "OPT RSI X",
-   "stop": 112.55,
-   "time": 1796355900000,
-   "status": "open",
-   "passed": false,
-   "high": 134.4,
-   "low": 134.4,
-   "ltp": 134.4,
-   "nifty": -0.15,
-   "source": "Auto OPT RSI X Daily",
-   "timeframes": [
-    "Daily"
-   ],
-   "frame": "Daily",
-   "strategies": [
-    "Daily RSI 40 cross bearish at the candle's close (RSI 39.0, SMA RSI 38.1) \u2192 PE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": 38.14,
-   "first_seen": null,
-   "leg": "KEI|PE",
-   "underlying": "KEI",
-   "instrument": "OPTSTK",
-   "security_id": 107682,
-   "expiry": "2026-12-29",
-   "strike": 3700.0,
-   "spot": 3706.2,
-   "why": "Daily RSI 40 cross bearish at the candle's close (RSI 39.0, SMA RSI 38.1) \u2192 PE",
-   "otm": 0,
-   "checked": 1796355948,
-   "protect": {
-    "atr": 50.95,
-    "cost": 0.64,
-    "since": 1796355900000
-   }
-  },
-  {
    "id": "1796355900000-4994-S",
    "symbol": "KEI 29DEC 3700 CE",
    "side": "SELL",
@@ -74,8 +21,8 @@
    "status": "open",
    "passed": false,
    "high": 175.65,
-   "low": 175.65,
-   "ltp": 175.65,
+   "low": 135.95,
+   "ltp": 155.7,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -100,66 +47,58 @@
    "frame": "Daily"
   },
   {
-   "id": "1796355900000-4995",
-   "symbol": "TATAELXSI 29DEC 3800 PE",
+   "id": "1796355900000-4996",
+   "symbol": "OFSS 29DEC 9500 CE",
    "side": "BUY",
    "lots": 1,
-   "qty": 125,
-   "entry": 142.05,
-   "sl": 139.9,
-   "tp": 146.3,
+   "qty": 100,
+   "entry": 381.95,
+   "sl": 373.1,
+   "tp": null,
    "tsl": {
     "on": false
    },
-   "run": {
-    "trail": 2.15,
-    "step": 0.7
-   },
+   "run": null,
    "style": "opt_ha",
    "system": "OPT RSI X",
-   "stop": 139.9,
+   "stop": 373.1,
    "time": 1796355900000,
    "status": "open",
    "passed": false,
-   "high": 142.05,
-   "low": 142.05,
-   "ltp": 142.05,
-   "nifty": -0.15,
-   "source": "Auto OPT RSI X Daily",
+   "high": 440.0,
+   "low": 379.4,
+   "ltp": 392.65,
+   "nifty": -0.22,
+   "source": "Auto OPT RSI X 2H",
    "timeframes": [
-    "Daily"
+    "2H"
    ],
-   "frame": "Daily",
+   "frame": "2H",
    "strategies": [
-    "Daily SMA 14 cross bearish at the candle's close (RSI 47.5, SMA RSI 55.3) \u2192 PE"
+    "2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE"
    ],
    "agrees": "\u2014",
-   "sma_rsi": 55.31,
+   "sma_rsi": 49.44,
    "first_seen": null,
-   "leg": "TATAELXSI|PE",
-   "underlying": "TATAELXSI",
+   "leg": "OFSS|CE",
+   "underlying": "OFSS",
    "instrument": "OPTSTK",
-   "security_id": 146994,
+   "security_id": 140460,
    "expiry": "2026-12-29",
-   "strike": 3800.0,
-   "spot": 3811.0,
-   "why": "Daily SMA 14 cross bearish at the candle's close (RSI 47.5, SMA RSI 55.3) \u2192 PE",
+   "strike": 9500.0,
+   "spot": 9567.0,
+   "why": "2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE",
    "otm": 0,
-   "checked": 1796355948,
-   "protect": {
-    "atr": 41.89,
-    "cost": 0.76,
-    "since": 1796355900000
-   }
+   "checked": 1796356200
   },
   {
-   "id": "1796355900000-4995-S",
-   "symbol": "TATAELXSI 29DEC 3800 CE",
+   "id": "1796355900000-4996-S",
+   "symbol": "OFSS 29DEC 9500 PE",
    "side": "SELL",
    "lots": 1,
-   "qty": 125,
-   "entry": 131.4,
-   "sl": 134.15,
+   "qty": 100,
+   "entry": 291.55,
+   "sl": 308.8,
    "tp": null,
    "tsl": {
     "on": false
@@ -167,39 +106,146 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL RSI X",
-   "stop": 134.15,
+   "stop": 308.8,
    "time": 1796355900000,
    "status": "open",
    "passed": false,
-   "high": 131.4,
-   "low": 131.4,
-   "ltp": 131.4,
-   "nifty": -0.15,
+   "high": 291.55,
+   "low": 270.1,
+   "ltp": 285.25,
+   "nifty": -0.22,
    "source": "Auto SELL RSI X",
    "timeframes": [
-    "Daily"
+    "2H"
    ],
    "strategies": [
-    "sold beside TATAELXSI 29DEC 3800 PE (OPT RSI X): Daily SMA 14 cross bearish at the candle's close (RSI 47.5, SMA RSI 55.3) \u2192 PE"
+    "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE"
    ],
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "TATAELXSI|PE|SELL",
-   "underlying": "TATAELXSI",
+   "leg": "OFSS|CE|SELL",
+   "underlying": "OFSS",
    "instrument": "OPTSTK",
-   "security_id": 146993,
+   "security_id": 140462,
    "expiry": "2026-12-29",
-   "strike": 3800.0,
+   "strike": 9500.0,
    "otm": 0,
-   "why": "sold beside TATAELXSI 29DEC 3800 PE (OPT RSI X): Daily SMA 14 cross bearish at the candle's close (RSI 47.5, SMA RSI 55.3) \u2192 PE",
-   "mirror_of": "1796355900000-4995",
-   "margin": 96227.38,
-   "frame": "Daily"
+   "why": "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE",
+   "mirror_of": "1796355900000-4996",
+   "margin": 191448.42,
+   "frame": "2H"
+  },
+  {
+   "id": "1796355900000-4997",
+   "symbol": "AMBER 29DEC 6700 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 100,
+   "entry": 229.95,
+   "sl": 183.35,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 183.35,
+   "time": 1796355900000,
+   "status": "open",
+   "passed": false,
+   "high": 230.05,
+   "low": 229.95,
+   "ltp": 230.05,
+   "nifty": -0.22,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 53.94,
+   "first_seen": null,
+   "leg": "AMBER|PE",
+   "underlying": "AMBER",
+   "instrument": "OPTSTK",
+   "security_id": 70013,
+   "expiry": "2026-12-29",
+   "strike": 6700.0,
+   "spot": 6703.5,
+   "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
+   "otm": 0,
+   "checked": 1796356200
+  },
+  {
+   "id": "1796355900000-4997-S",
+   "symbol": "AMBER 29DEC 6700 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 100,
+   "entry": 286.15,
+   "sl": 302.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 302.0,
+   "time": 1796355900000,
+   "status": "open",
+   "passed": false,
+   "high": 286.15,
+   "low": 286.15,
+   "ltp": 286.15,
+   "nifty": -0.22,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "2H"
+   ],
+   "strategies": [
+    "sold beside AMBER 29DEC 6700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "AMBER|PE|SELL",
+   "underlying": "AMBER",
+   "instrument": "OPTSTK",
+   "security_id": 70012,
+   "expiry": "2026-12-29",
+   "strike": 6700.0,
+   "otm": 0,
+   "why": "sold beside AMBER 29DEC 6700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
+   "mirror_of": "1796355900000-4997",
+   "margin": 185637.53,
+   "frame": "2H"
   }
  ],
- "seq": 4995,
+ "seq": 4999,
  "log": [
+  "04 Dec 09:20  OPT RSI X: 8 new triggers, 4 entered",
+  "04 Dec 09:20  TATAELXSI 29DEC 3850 CE: SL at 113.45 (SELL RSI X)",
+  "04 Dec 09:20  TATAELXSI 29DEC 3850 CE: SELL RSI X SELL 125 at 113.35, SL 113.45, margin \u20b991,047",
+  "04 Dec 09:20  TATAELXSI 29DEC 3850 PE: Stop loss at 162.7 (OPT RSI X)",
+  "04 Dec 09:20  TATAELXSI 29DEC 3850 PE: OPT RSI X BUY 125 at 165.2 (09:15, 4H RSI 40 cross bearish at the candle's close (RSI 40.0, SMA RSI 54.5) \u2192 PE), SL 162.7",
+  "04 Dec 09:20  EICHERMOT 29DEC 8100 PE: SL at 184.95 (SELL RSI X)",
+  "04 Dec 09:20  EICHERMOT 29DEC 8100 PE: SELL RSI X SELL 100 at 170.6, SL 183.45, margin \u20b9132,793",
+  "04 Dec 09:20  EICHERMOT 29DEC 8100 CE: Stop loss at 238.6 (OPT RSI X)",
+  "04 Dec 09:20  EICHERMOT 29DEC 8100 CE: OPT RSI X BUY 100 at 242.25 (09:15, 4H SMA 14 cross bullish at the candle's close (RSI 60.2, SMA RSI 61.9) \u2192 CE), SL 238.6",
+  "04 Dec 09:20  AMBER 29DEC 6700 CE: SELL RSI X SELL 100 at 286.15, SL 302.0, margin \u20b9185,638",
+  "04 Dec 09:20  AMBER 29DEC 6700 PE: OPT RSI X BUY 100 at 229.95 (09:15, 2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE), SL 183.35",
+  "04 Dec 09:20  OFSS 29DEC 9500 PE: SELL RSI X SELL 100 at 291.55, SL 308.8, margin \u20b9191,448",
+  "04 Dec 09:20  OFSS 29DEC 9500 CE: OPT RSI X BUY 100 at 381.95 (09:15, 2H SMA 14 cross bullish at the candle's open (RSI 49.8, SMA RSI 49.4) \u2192 CE), SL 373.1",
+  "04 Dec 09:20  OPT RSI: 0 entered, 2 triggers still watched",
+  "04 Dec 09:20  TATAELXSI 29DEC 3800 CE: SL at 148.4 (SELL RSI X)",
+  "04 Dec 09:20  TATAELXSI 29DEC 3800 PE: Stop loss at 139.9 (OPT RSI X)",
+  "04 Dec 09:20  KEI 29DEC 3700 PE: TSL after target at 134.0 (OPT RSI X)",
   "04 Dec 09:15  OPT RSI X: 7 new triggers, 2 entered",
   "04 Dec 09:15  TATAELXSI 29DEC 3800 CE: SELL RSI X SELL 125 at 131.4, SL 134.15, margin \u20b996,227",
   "04 Dec 09:15  TATAELXSI 29DEC 3800 PE: OPT RSI X BUY 125 at 142.05 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 47.5, SMA RSI 55.3) \u2192 PE), SL 139.9",
@@ -482,27 +528,10 @@
   "03 Dec 09:15  BRITANNIA 29DEC 4850 PE: OPT RSI X BUY 125 at 104.85 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 49.7, SMA RSI 53.5) \u2192 PE), SL 103.3",
   "03 Dec 09:15  LTM 29DEC 4300 CE: OPT RSI X BUY 150 at 149.95 (09:15, Daily SMA 14 cross bullish at the candle's open (RSI 50.6, SMA RSI 50.9) \u2192 CE), SL 131.9",
   "03 Dec 09:15  OPT RSI: 0 entered, 2 triggers still watched",
-  "02 Dec 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 40 of 40 checked): BANKNIFTY 29DEC 63600 PE 15m, POWERINDIA 29DEC 32500 PE 15m, AMBER 29DEC 6700 PE 30m, KAYNES 29DEC 2700 CE 1H, KAYNES 29DEC 2700 PE 15m, ENRIN 29DEC 3300 CE 2H, ENRIN 29DEC 3300 PE 15m, RADICO 29DEC 4600 CE 2H, RADICO 29DEC 4600 PE 15m, SIEMENS 29DEC 3750 CE 2H",
-  "02 Dec 15:15  EICHERMOT 29DEC 8100 CE: 3:15 PM square-off at 224.35 (OPT RSI X)",
-  "02 Dec 15:15  ULTRACEMCO 29DEC 12400 PE: 3:15 PM square-off at 302.75 (OPT RSI X)",
-  "02 Dec 15:15  SIEMENS 29DEC 3700 CE: 3:15 PM square-off at 149.25 (OPT RSI X)",
-  "02 Dec 15:15  SIEMENS 29DEC 3700 CE: 3:15 PM square-off at 149.25 (OPT RSI)",
-  "02 Dec 15:15  POLYCAB 29DEC 7500 PE: 3:15 PM square-off at 203.8 (OPT RSI X)",
-  "02 Dec 15:15  PERSISTENT 29DEC 6200 PE: 3:15 PM square-off at 212.65 (OPT RSI X)",
-  "02 Dec 15:15  TITAN 29DEC 4600 PE: 3:15 PM square-off at 110.1 (OPT RSI X)",
-  "02 Dec 15:15  LTM 29DEC 4300 PE: 3:15 PM square-off at 197.0 (OPT RSI X)",
-  "02 Dec 15:10  OPT RSI X: 0 new triggers, 0 entered",
-  "02 Dec 15:05  OPT RSI X: 0 new triggers, 0 entered",
-  "02 Dec 15:00  OPT RSI X: 0 new triggers, 0 entered",
-  "02 Dec 15:00  HA CE/PE alert (15m candles ending 15:00, 40 of 40 checked): DIVISLAB 29DEC 12400 PE 15m",
-  "02 Dec 14:55  OPT RSI X: 0 new triggers, 0 entered",
-  "02 Dec 14:55  OPT RSI: 0 entered, 1 triggers still watched",
-  "02 Dec 14:50  OPT RSI X: 0 new triggers, 0 entered",
-  "02 Dec 14:50  OPT RSI: 0 entered, 1 triggers still watched",
-  "02 Dec 14:50  SHREECEM 29DEC 25000 CE: SL at 670.95 (OPT RSI)"
+  "02 Dec 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 40 of 40 checked): BANKNIFTY 29DEC 63600 PE 15m, POWERINDIA 29DEC 32500 PE 15m, AMBER 29DEC 6700 PE 30m, KAYNES 29DEC 2700 CE 1H, KAYNES 29DEC 2700 PE 15m, ENRIN 29DEC 3300 CE 2H, ENRIN 29DEC 3300 PE 15m, RADICO 29DEC 4600 CE 2H, RADICO 29DEC 4600 PE 15m, SIEMENS 29DEC 3750 CE 2H"
  ],
- "page_run": 1796355948111,
- "updated": 1796355948111,
+ "page_run": 1796356246692,
+ "updated": 1796356246692,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -523,10 +552,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796355948,
-  "NIFTY PE": 1796355948,
-  "BANKNIFTY CE": 1796355948,
-  "BANKNIFTY PE": 1796355948
+  "NIFTY CE": 1796356246,
+  "NIFTY PE": 1796356246,
+  "BANKNIFTY CE": 1796356246,
+  "BANKNIFTY PE": 1796356246
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -667,7 +696,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796355948,
+    "checked": 1796356246,
     "status": "watching"
    },
    "GODREJCP|CE": {
@@ -745,7 +774,7 @@
      "2H"
     ],
     "since": 1796355948.111,
-    "checked": 1796355948,
+    "checked": 1796356246,
     "status": "watching"
    },
    "INOXWIND|PE": {
@@ -935,6 +964,102 @@
     "rsi": 60.06,
     "sma_rsi": 63.47,
     "status": "gap up: skipped"
+   },
+   {
+    "symbol": "OFSS",
+    "leg": "CE",
+    "frame": "2H",
+    "bias": "Bullish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1796355900,
+    "rsi": 49.82,
+    "sma_rsi": 49.44,
+    "status": "entered"
+   },
+   {
+    "symbol": "AMBER",
+    "leg": "PE",
+    "frame": "2H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1796355900,
+    "rsi": 51.54,
+    "sma_rsi": 53.94,
+    "status": "entered"
+   },
+   {
+    "symbol": "GVT&D",
+    "leg": "PE",
+    "frame": "2H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1796355900,
+    "rsi": 51.23,
+    "sma_rsi": 56.89,
+    "status": "gap down: skipped"
+   },
+   {
+    "symbol": "APLAPOLLO",
+    "leg": "PE",
+    "frame": "2H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1796355900,
+    "rsi": 34.71,
+    "sma_rsi": 32.78,
+    "status": "no option price at the trigger"
+   },
+   {
+    "symbol": "INDIGO",
+    "leg": "CE",
+    "frame": "2H",
+    "bias": "Bullish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1796355900,
+    "rsi": 55.92,
+    "sma_rsi": 48.2,
+    "status": "gap up: skipped"
+   },
+   {
+    "symbol": "EICHERMOT",
+    "leg": "CE",
+    "frame": "4H",
+    "bias": "Bullish",
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1796355900,
+    "rsi": 60.19,
+    "sma_rsi": 61.92,
+    "status": "entered"
+   },
+   {
+    "symbol": "TATAELXSI",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "close",
+    "rule": "RSI 40",
+    "moment": 1796355900,
+    "rsi": 39.99,
+    "sma_rsi": 54.53,
+    "status": "entered"
+   },
+   {
+    "symbol": "INDIGO",
+    "leg": "CE",
+    "frame": "4H",
+    "bias": "Bullish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1796355900,
+    "rsi": 56.08,
+    "sma_rsi": 55.19,
+    "status": "gap up: skipped"
    }
   ],
   "done": {
@@ -1085,7 +1210,15 @@
    "ALKEM|PE|Daily|1796355900": "2026-12-04",
    "TATAELXSI|PE|Daily|1796355900": "2026-12-04",
    "OFSS|PE|Daily|1796355900": "2026-12-04",
-   "INDIGO|CE|Daily|1796355900": "2026-12-04"
+   "INDIGO|CE|Daily|1796355900": "2026-12-04",
+   "OFSS|CE|2H|1796355900": "2026-12-04",
+   "AMBER|PE|2H|1796355900": "2026-12-04",
+   "GVT&D|PE|2H|1796355900": "2026-12-04",
+   "APLAPOLLO|PE|2H|1796355900": "2026-12-04",
+   "INDIGO|CE|2H|1796355900": "2026-12-04",
+   "EICHERMOT|CE|4H|1796355900": "2026-12-04",
+   "TATAELXSI|PE|4H|1796355900": "2026-12-04",
+   "INDIGO|CE|4H|1796355900": "2026-12-04"
   }
  },
  "opt_ha_alert": {
