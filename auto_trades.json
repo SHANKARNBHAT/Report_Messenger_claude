@@ -21,8 +21,8 @@
    "status": "open",
    "passed": false,
    "high": 175.65,
-   "low": 135.9,
-   "ltp": 135.9,
+   "low": 135.0,
+   "ltp": 135.45,
    "nifty": -0.15,
    "source": "Auto SELL RSI X",
    "timeframes": [
@@ -67,7 +67,7 @@
    "passed": false,
    "high": 233.45,
    "low": 200.05,
-   "ltp": 221.9,
+   "ltp": 218.0,
    "nifty": -0.22,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -89,7 +89,7 @@
    "spot": 6703.5,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.5, SMA RSI 53.9) \u2192 PE",
    "otm": 0,
-   "checked": 1796362200
+   "checked": 1796362500
   },
   {
    "id": "1796360400000-5002",
@@ -112,7 +112,7 @@
    "passed": false,
    "high": 273.6,
    "low": 189.5,
-   "ltp": 255.15,
+   "ltp": 230.4,
    "nifty": 0.08,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -152,7 +152,7 @@
    "passed": false,
    "high": 139.0,
    "low": 85.1,
-   "ltp": 95.25,
+   "ltp": 107.05,
    "nifty": 0.08,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -196,7 +196,7 @@
    "passed": false,
    "high": 1420.2,
    "low": 1053.65,
-   "ltp": 1374.0,
+   "ltp": 1280.4,
    "nifty": 0.22,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -242,7 +242,7 @@
    "passed": false,
    "high": 1002.3,
    "low": 763.05,
-   "ltp": 796.1,
+   "ltp": 844.2,
    "nifty": 0.22,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -328,9 +328,9 @@
    "time": 1796362200000,
    "status": "open",
    "passed": false,
-   "high": 137.65,
+   "high": 143.0,
    "low": 137.65,
-   "ltp": 137.65,
+   "ltp": 142.5,
    "nifty": 0.36,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -374,9 +374,9 @@
    "time": 1796362200000,
    "status": "open",
    "passed": false,
-   "high": 135.9,
-   "low": 135.9,
-   "ltp": 135.9,
+   "high": 137.65,
+   "low": 135.0,
+   "ltp": 135.45,
    "nifty": 0.36,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -418,9 +418,9 @@
    "time": 1796362200000,
    "status": "open",
    "passed": false,
-   "high": 191.4,
-   "low": 191.4,
-   "ltp": 191.4,
+   "high": 194.8,
+   "low": 166.05,
+   "ltp": 169.95,
    "nifty": 0.36,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -464,9 +464,9 @@
    "time": 1796362200000,
    "status": "open",
    "passed": false,
-   "high": 132.05,
-   "low": 132.05,
-   "ltp": 132.05,
+   "high": 150.35,
+   "low": 128.85,
+   "ltp": 147.25,
    "nifty": 0.36,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -492,6 +492,8 @@
  ],
  "seq": 5006,
  "log": [
+  "04 Dec 11:05  OPT RSI X: 0 new triggers, 0 entered",
+  "04 Dec 11:05  OPT RSI: 0 entered, 2 triggers still watched",
   "04 Dec 11:00  OPT RSI X: 0 new triggers, 0 entered",
   "04 Dec 11:00  OPT RSI: 2 entered, 2 triggers still watched",
   "04 Dec 11:00  NIFTY 08DEC 25750 PE: SELL RSI SELL 65 at 132.05, SL 200.55, margin \u20b9191,115",
@@ -789,12 +791,10 @@
   "03 Dec 10:45  HA CE/PE alert: SOLARINDS: Dhan /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.",
   "03 Dec 10:40  OPT RSI X: 0 new triggers, 0 entered",
   "03 Dec 10:40  OPT RSI: 0 entered, 3 triggers still watched",
-  "03 Dec 10:35  OPT RSI X: 0 new triggers, 0 entered",
-  "03 Dec 10:35  OPT RSI: 0 entered, 3 triggers still watched",
-  "03 Dec 10:35  UPL: Stop loss at 546.5 (Hold \u00b7 trail)"
+  "03 Dec 10:35  OPT RSI X: 0 new triggers, 0 entered"
  ],
- "page_run": 1796362253361,
- "updated": 1796362253361,
+ "page_run": 1796362544834,
+ "updated": 1796362544834,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -815,10 +815,10 @@
  },
  "summary_day": "2026-12-03",
  "opt_checked": {
-  "NIFTY CE": 1796362253,
-  "NIFTY PE": 1796362253,
-  "BANKNIFTY CE": 1796362253,
-  "BANKNIFTY PE": 1796362253
+  "NIFTY CE": 1796362544,
+  "NIFTY PE": 1796362544,
+  "BANKNIFTY CE": 1796362544,
+  "BANKNIFTY PE": 1796362544
  },
  "alerted": {
   "dhan": "2026-12-03"
@@ -924,7 +924,8 @@
     "bias": "Bullish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1796355948.111,
     "checked": 0,
@@ -1269,7 +1270,7 @@
      "2H"
     ],
     "since": 1796359556.201,
-    "checked": 1796362253,
+    "checked": 1796362544,
     "status": "watching"
    },
    "TCS|CE": {
@@ -1324,7 +1325,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1796359846.214,
     "checked": 0,
@@ -1350,7 +1352,7 @@
      "4H"
     ],
     "since": 1796359846.214,
-    "checked": 1796362253,
+    "checked": 1796362544,
     "status": "watching"
    },
    "UNIONBANK|CE": {
