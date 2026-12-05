@@ -157,6 +157,8 @@ DEFAULT_SNAPSHOT = (
 )
 MY_LAYOUT = "My indicators"
 PLAIN_CHART = "Plain chart"
+DM_CHARTS = "DM Charts"
+DM_CHARTS_TF = "D"  # the timeframe DM Charts opens on: minutes (15, 60, 120, 240) or D
 # The chart snapshot every stock link on the OPTIONS pages opens (Pre open, Option chain, Autotrader
 # INDEX\FUTURES, Alerts log), whatever "Open charts on" says.
 OPTIONS_SNAPSHOT = DEFAULT_SNAPSHOT + "-2"
@@ -195,9 +197,9 @@ CHART_SITES = {
         f"https://chartink.com/stocks-new?load-snapshot={snapshot}&symbol=" + quote(symbol, safe="")
     ),
     PLAIN_CHART: lambda symbol, _: "https://chartink.com/stocks-new?symbol=" + quote(symbol, safe=""),
-    "TradingView": lambda symbol, _: (
-        "https://in.tradingview.com/chart/?symbol=" + quote(f"NSE:{symbol}", safe="")
-    ),
+    # DM Charts: NSE symbols as they are (M&M, BAJAJ-AUTO), tf in minutes or D; the symbol last, as the tables'
+    # link text is read from its end.
+    DM_CHARTS: lambda symbol, _: f"https://dmcharts.com/chart/?tf={DM_CHARTS_TF}&symbol=" + quote(symbol, safe=""),
 }
 
 
@@ -697,6 +699,7 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> N
     """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
     replaces the default one; `link`: symbol -> its chart link, instead of the "Open charts on" choice."""
     site = st.session_state.get("charts") or MY_LAYOUT
+    site = site if site in CHART_SITES else MY_LAYOUT  # e.g. TradingView, before DM Charts replaced it
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     if site == MY_LAYOUT and not snapshot:
         site = PLAIN_CHART  # no usable snapshot link in the sidebar

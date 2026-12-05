@@ -861,6 +861,136 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
 
 RULES_TAB = "VP RULES"
 RULE_SMAS = (5, 20, 50)  # the VP RULES filters' daily SMAs (pre_open.py's "D SMA<n>" cells: the open vs the SMA)
+# VP RULES' Bullish list, per timeframe: the volume profile periods whose VAL the candle must be near (no 2-year
+# profile in the levels file yet, so Daily uses 3M, 6M and 1Y), how near (%), and the SMA / RSI rule.
+BULL_PERIODS = {"15m": ("Weekly", "Monthly"), "2H": ("Monthly", "3M", "6M"), "4H": ("Monthly", "3M", "6M"),
+                "D": ("3M", "6M", "1Y")}
+BULL_NEAR_PCT = {"15m": 0.5, "2H": 1.0, "4H": 1.0, "D": 2.0}
+BULL_SMA = 14           # the close crosses above the SMA 14
+BULL_RSI_SMA = 14       # the SMA 14 of the RSI 14 ...
+BULL_RSI_MIN = 40       # ... above 40
+
+
+def bull_at_val(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list, back: int) -> dict | None:
+    """The stock as a `tf` Bullish: one of the last `back` finished candles closed above the SMA 14 (the candle
+    before at or below it), that candle reached within BULL_NEAR_PCT of a BULL_PERIODS VAL, and the SMA 14 of the
+    RSI 14 is above 40 on the last finished candle; None when not."""
+    bars = [b for b in chart_bars(stock, sid, tf, new) if candle_end(b[0], tf) <= now]
+    if len(bars) < BULL_SMA + 2:
+        return None
+    closes = pd.Series([b[4] for b in bars], dtype=float)
+    sma = closes.rolling(BULL_SMA).mean()
+    rsi_sma = pd.Series([x if x is not None else float("nan") for x in po.rsi(list(closes))],
+                        dtype=float).rolling(BULL_RSI_SMA).mean()
+    if pd.isna(rsi_sma.iloc[-1]) or rsi_sma.iloc[-1] <= BULL_RSI_MIN:
+        return None
+    vals = {p: row.get(f"{p} VAL") for p in BULL_PERIODS[tf]}
+    vals = {p: v for p, v in vals.items() if v is not None and not pd.isna(v) and v}
+    pct = BULL_NEAR_PCT[tf] / 100
+    for i in range(len(bars) - 1, max(len(bars) - 1 - back, BULL_SMA), -1):
+        if not (closes[i - 1] <= sma[i - 1] and closes[i] > sma[i]):
+            continue
+        t, _, h, l, c = bars[i][:5]
+        near = sorted((min(abs(l / v - 1), abs(h / v - 1)) if not l <= v <= h else 0.0, p, v)
+                      for p, v in vals.items() if l <= v * (1 + pct) and h >= v * (1 - pct))
+        if not near:
+            continue
+        _, period, value = near[0]
+        return {"Near VAL": " ".join(SHORT_PERIODS[p] for _, p, _ in near), "VAL": value,
+                "From VAL %": round((c / value - 1) * 100, 2), "Close": c, f"SMA {BULL_SMA}": round(sma[i], 2),
+                "RSI SMA": round(rsi_sma.iloc[-1], 1),
+                "Crossed": datetime.fromtimestamp(t, dhan_data.IST).strftime("%d %b" if tf == "D" else "%d %b %H:%M")}
+    return None
+
+
+# VP RULES' Bearish list, per timeframe: (the lower volume profile, the higher ones). The lower profile's value
+# area must be near (BULL_NEAR_PCT) a higher one's VAH, then the close crosses below the lower profile's VAL or Low.
+# Daily: the session before the candle's, built from 15-minute bars with volume (daily_profiles).
+BEAR_PERIODS = {"15m": ("Daily", ("Monthly",)), "2H": ("Weekly", ("Monthly", "3M", "6M")),
+                "4H": ("Weekly", ("Monthly", "3M", "6M")), "D": ("Weekly", ("3M", "6M", "1Y"))}
+SHORT_PERIODS.setdefault("Daily", "D")
+
+
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def daily_profiles(sid: int, today: str) -> dict[str, dict]:
+    """{session date: its volume profile levels (volume_profile.levels)} of a stock's sessions in the last week
+    before `today`, from Dhan's 15-minute bars with volume ({} when Dhan fails)."""
+    import volume_profile
+    for attempt in range(4):
+        try:
+            bars = dhan_data.candles(sid, 15, days=8, instrument="EQUITY", segment="NSE_EQ")
+            break
+        except dhan_data.DhanError as e:
+            if "429" not in str(e) or attempt == 3:
+                return {}
+            time.sleep(1 + attempt)
+    frame = pd.DataFrame(bars, columns=["t", "open", "high", "low", "close", "volume"])
+    frame["day"] = frame["t"].map(cs.ist_date)
+    out = {}
+    for day, part in frame[frame["day"] < today].groupby("day"):
+        got = volume_profile.levels(part)
+        if got:
+            out[day] = got
+    return out
+
+
+def bear_at_vah(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list, back: int) -> dict | None:
+    """The stock as a `tf` Bearish: the lower BEAR_PERIODS profile's value area is within BULL_NEAR_PCT of a
+    higher one's VAH, and one of the last `back` finished candles closed below the lower profile's VAL or Low (the
+    candle before at or above it); None when not."""
+    bars = [b for b in chart_bars(stock, sid, tf, new) if candle_end(b[0], tf) <= now]
+    if len(bars) < 2:
+        return None
+    lower, highers = BEAR_PERIODS[tf]
+    pct = BULL_NEAR_PCT[tf] / 100
+    days = daily_profiles(sid, po.today()) if lower == "Daily" else {}
+    for i in range(len(bars) - 1, max(len(bars) - 1 - back, 0), -1):
+        if lower == "Daily":  # the session before the candle's
+            before = [d for d in days if d < cs.ist_date(bars[i][0])]
+            low_vp = days[max(before)] if before else None
+        else:
+            low_vp = {lv: row.get(f"{lower} {lv}") for lv in ("VAH", "VAL", "LV bottom")}
+        if not low_vp or any(low_vp.get(lv) is None or pd.isna(low_vp.get(lv)) for lv in ("VAH", "VAL", "LV bottom")):
+            continue
+        at = [p for p in highers if row.get(f"{p} VAH") and not pd.isna(row.get(f"{p} VAH"))
+              and low_vp["VAL"] * (1 - pct) <= row[f"{p} VAH"] <= low_vp["VAH"] * (1 + pct)]
+        if not at:
+            continue
+        prev, close = bars[i - 1][4], bars[i][4]
+        crossed = [(name, low_vp[lv]) for lv, name in (("VAL", "VAL"), ("LV bottom", "Low"))
+                   if prev >= low_vp[lv] > close]
+        if not crossed:
+            continue
+        name, level = crossed[0]
+        return {"Lower VP": SHORT_PERIODS[lower], "At VAH of": " ".join(SHORT_PERIODS[p] for p in at),
+                "VAH": row[f"{at[0]} VAH"], "Crossed below": " + ".join(n for n, _ in crossed), "Level": level,
+                "From level %": round((close / level - 1) * 100, 2), "Close": close,
+                "Crossed": datetime.fromtimestamp(bars[i][0], dhan_data.IST).strftime("%d %b" if tf == "D" else "%d %b %H:%M")}
+    return None
+
+
+def side_rows(df: pd.DataFrame, profile: dict, tf: str, back: int, bull: bool) -> pd.DataFrame | None:
+    """{Stock + the rule's columns} of the stocks that pass bull_at_val (bull) or bear_at_vah on `tf` (None
+    when Dhan fails)."""
+    rule = bull_at_val if bull else bear_at_vah
+    ids, now = po.stock_ids(), datetime.now(dhan_data.IST)
+    with st.spinner(f"Reading today's {TABS[tf]} candles (once per candle)..."):
+        new = todays_bars(df, tf, ids)
+        if new is None:
+            return None
+        rows = []
+        for stock in df["Stock"]:
+            if stock not in ids:
+                continue
+            try:
+                got = rule(stock, ids[stock], tf, profile.get(stock) or {}, now, new.get(stock, []), back)
+            except dhan_data.DhanError:
+                continue
+            if got:
+                rows.append({"Stock": stock, **got})
+    return pd.DataFrame(rows)
+
+
 
 
 def strong_ha_daily(df: pd.DataFrame) -> dict[str, str]:
@@ -973,9 +1103,25 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     table = pd.DataFrame(rows)
     side = st.segmented_control("Show", ["All", "🟢 Bullish", "🔴 Bearish", "⚪ Range"], default="All",
                                 key=f"pre-open-rules-side-{key}") or "All"
+    bull = None
+    if side in ("🟢 Bullish", "🔴 Bearish"):  # by timeframe: bull_at_val / bear_at_vah
+        c1, c2 = st.columns([3, 2])
+        tf = c1.segmented_control("Timeframe", list(TABS), default="15m", format_func=lambda t: TABS[t],
+                                  key=f"pre-open-rules-bull-tf-{key}") or "15m"
+        back = int(c2.number_input("Crossed in the last N candles", 1, 10, 1, key=f"pre-open-rules-bull-n-{key}"))
+        bull = side_rows(df, profile, tf, back, side == "🟢 Bullish")
+        if bull is None:
+            return
     f = rule_filters(key)
-    table = apply_rule_filters(table, df, f, side)
-    table = table.sort_values("Agree", key=abs, ascending=False, kind="stable").reset_index(drop=True)
+    if bull is not None:  # the Filters' periods still set View / Agree; their SMA / HA / every filters are off here
+        table = apply_rule_filters(table, df, {**f, "smas": [], "green": False, "red": False, "every": False}, "All")
+        table = table.merge(bull, on="Stock") if not bull.empty else table.iloc[0:0]
+        if not table.empty:
+            table = table.sort_values("From VAL %" if "From VAL %" in table else "From level %", key=abs,
+                                      kind="stable").reset_index(drop=True)
+    else:
+        table = apply_rule_filters(table, df, f, side)
+        table = table.sort_values("Agree", key=abs, ascending=False, kind="stable").reset_index(drop=True)
     n = len(f["periods"])
     on = [f"SMA {x}" for x in f["smas"]] + (["strong HA green"] if f["green"] else []) + \
          (["strong HA red"] if f["red"] else [])
@@ -983,17 +1129,38 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
                f"bullish, bearish or range · Agree: the bullish periods minus the bearish ones (+{n} to −{n}), the "
                "strongest first" + (f" · filters: {', '.join(on)}" if on else "")
                + ("" if today else " · the market isn't open: the open only"))
+    if bull is not None and side == "🔴 Bearish":
+        lower, highers = BEAR_PERIODS[tf]
+        st.caption(f"🔴 Bearish on {TABS[tf]}: the {lower} volume profile's value area (VAL to VAH, "
+                   f"± {BULL_NEAR_PCT[tf]:g}%) holds the {' / '.join(highers)} VAH, and a candle (one of the last "
+                   f"{back} finished) closed below the {lower} VAL or Low (the candle before at or above it)."
+                   + (" Daily profile: the session before the candle's, from 15-minute bars with volume."
+                      if lower == "Daily" else " Weekly: last week's.") +
+                   " Nearest to the level first. The Filters panel's SMA / HA / every-period boxes don't apply here.")
+    elif bull is not None:
+        st.caption(f"🟢 Bullish on {TABS[tf]}: a candle (one of the last {back} finished) reached within "
+                   f"{BULL_NEAR_PCT[tf]:g}% of the {' / '.join(BULL_PERIODS[tf])} VAL and closed above the SMA "
+                   f"{BULL_SMA} (the candle before closed at or below it), and the SMA {BULL_RSI_SMA} of the RSI 14 is "
+                   f"above {BULL_RSI_MIN} on the last finished candle. Nearest to the VAL first. Daily: yesterday's "
+                   "candle until 3:30 PM. The Filters panel's SMA / HA / every-period boxes don't apply here.")
     if table.empty:
-        st.info("No stock passes all the ticked filters.")
+        st.info("No stock passes all the ticked filters." if bull is None else
+                f"No stock passes the {TABS[tf]} {side[2:]} rule now.")
         return
     phone = on_phone()
-    table = table[["Stock", "View", "Agree", *[c for c in ("HA", "Gap %", "Open", "Now") if c in table]]]
+    bull_cols = [c for c in ("Near VAL", "VAL", "From VAL %", "Lower VP", "At VAH of", "VAH", "Crossed below",
+                             "Level", "From level %", "Close", f"SMA {BULL_SMA}", "RSI SMA", "Crossed")
+                 if bull is not None and c in table]
+    table = table[["Stock", *bull_cols, "View", "Agree", *[c for c in ("HA", "Gap %", "Open", "Now") if c in table]]]
     shown = table.copy()
     shown["Agree"] = shown["Agree"].map(lambda n: f"{n:+d}")
     st.dataframe(chart_links(shown).style.map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
                                                   else "color: #dc2626; font-weight: 600" if v.startswith("-") else "",
                                                   subset=["Agree"])
-                 .format({"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"}, na_rep=""),
+                 .format({c: f for c, f in {"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}", "VAL": "{:.2f}",
+                                            "From VAL %": "{:+.2f}", "Close": "{:.2f}", f"SMA {BULL_SMA}": "{:.2f}",
+                                            "RSI SMA": "{:.1f}", "VAH": "{:.2f}", "Level": "{:.2f}",
+                                            "From level %": "{:+.2f}"}.items() if c in shown}, na_rep=""),
                  hide_index=True, width="stretch", height=min(700, 40 + 35 * len(shown)),
                  key=f"pre-open-rules-{key}",
                  column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(

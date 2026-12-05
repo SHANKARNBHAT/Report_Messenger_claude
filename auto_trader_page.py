@@ -217,7 +217,7 @@ def chart_link(symbol: str) -> str:
 
 
 def chart_site_picker() -> None:
-    """Where the Symbol links open (My layout, Chartink or TradingView): the same choice as on the
+    """Where the Symbol links open (My indicators, Plain chart or DM Charts): the same choice as on the
     Chartink dashboard page, kept across the pages."""
     st.radio("Open charts on", list(CHART_SITES), key="charts", horizontal=True,
              on_change=remember, args=("charts",))

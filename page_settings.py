@@ -12,9 +12,17 @@ def remember(key):
     st.session_state[f"_kept_{key}"] = st.session_state[key]
 
 
+# Choices that no longer exist, dropped instead of restored (a radio can't show them): the "Open charts on"
+# sites before they were renamed (Chartink -> Plain chart) or replaced (TradingView -> DM Charts).
+RETIRED = {"charts": {"Chartink", "TradingView"}}
+
+
 def restore(keys):
     for key in keys:
         kept = f"_kept_{key}"
+        if st.session_state.get(kept) in RETIRED.get(key, ()):
+            del st.session_state[kept]
+            st.session_state.pop(key, None)
         if kept in st.session_state:
             # Written back every run, even when unchanged: only a value set this
             # run is sent to the browser, which forgot it when the page was left.
