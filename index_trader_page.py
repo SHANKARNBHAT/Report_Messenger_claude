@@ -21,6 +21,7 @@ import streamlit as st
 import auto_trader_page as atp
 import dhan_data as dd
 import opt_atm
+import opt_stk
 import rsi_cross
 import rsi_opt
 import option_charts as oc
@@ -301,12 +302,20 @@ def main() -> None:
     top[2].caption(f"[Runs on GitHub]({atp.RUNS_URL}) · the same account and runs as the Auto trader tab. "
                    f"Last run {atp.when((account or {}).get('updated'))}.")
     atp.live((account or {}).get("updated"))
-    trader, *charts = st.tabs(["🤖 Autotrader"] + [f"📈 {n}" for n in dd.INDICES])
+    trader, stocks_tab, results_tab, *charts = st.tabs(["🤖 Autotrader", "📊 Stocks", "🏆 Stock results"]
+                                                       + [f"📈 {n}" for n in dd.INDICES])
     for tab, index in zip(charts, dd.INDICES):
         with tab:
             index_chart(index)
     with trader:
         trader_body(account, error)
+    with stocks_tab:
+        if account is None:
+            st.info(error)
+        else:
+            stocks_body(account)
+    with results_tab:
+        stock_results()
 
 
 def trader_body(account: dict | None, error: str) -> None:
@@ -354,6 +363,238 @@ def trader_body(account: dict | None, error: str) -> None:
                                         Exited=retired["exit_time"].map(atp.when))
                          [["Exited", "symbol", "System", "side", "qty", "entry", "exit", "reason", "net", "Entered"]],
                          hide_index=True, width="stretch")
+
+
+# --- Stocks: OPT STK HA, the NIFTY tab's rule on the ATM CE / PE of the stocks picked --------------------------
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def stock_names() -> list[str]:
+    return [u["name"] for u in opt_stk.stocks()]
+
+
+def stock_choice(account: dict) -> list[str]:
+    """The stocks OPT STK HA trades: picked here, saved by an Auto trader run (action "stk-ha")."""
+    saved = account.get("stk_ha_stocks") or []
+    names = stock_names()
+    pending = st.session_state.get("stk-pending")
+    with st.form("stk-pick"):
+        picked = st.multiselect(f"Stocks to auto trade ({len(names)} F&O option stocks)", names,
+                                default=[n for n in (pending if pending is not None else saved) if n in names],
+                                placeholder="Choose stocks")
+        go_ = st.form_submit_button("💾 Save the stocks", type="primary")
+    if go_ and picked != saved:
+        if atp.dispatch("stk-ha", ",".join(picked)):
+            st.session_state["stk-pending"] = picked
+            st.toast("Saved by a run in about a minute; reload then. Trades from the next run on.")
+    if pending is not None and pending != saved:
+        st.caption(f"Saving {len(pending)} stock(s): the run takes about a minute (reload to see it).")
+    st.caption(f"Trading now: **{', '.join(saved) or 'none'}**. Each run checks every stock picked (about 4 "
+               "seconds each, the option chain's limit), so a long list makes the runs slower.")
+    return saved
+
+
+def stocks_body(account: dict) -> None:
+    """The Stocks tab: the stocks to trade, OPT STK HA's open positions and closed trades, and a stock's CE / PE
+    charts."""
+    st.caption(f"**{opt_stk.NAME}**: the NIFTY tab's rule on each picked stock's ATM CE and PE (this month's "
+               "expiry; the next month's from 5 days before it), 1 lot: bought at the close of a 15-minute Heikin "
+               "Ashi candle that completes solid green (no lower wick) right after a red one. SL at the previous HA "
+               "candle's low, moved up to each completed HA candle's low; squared off at 3:15 PM, no entries from "
+               "3 PM.")
+    saved = stock_choice(account)
+    history = atp.load_trades("trades")
+    trades = history[history["System"] == opt_stk.SYSTEM]
+    positions = [p for p in account["positions"] if p.get("system") == opt_stk.SYSTEM]
+
+    def unrealized(p):
+        return None if p.get("ltp") is None else round((p["ltp"] - p["entry"]) * p["qty"], 2)
+
+    today = datetime.now(dd.IST).date()
+    stats = st.columns(5)
+    stats[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}")
+    stats[1].metric("Today (closed)", f"₹{trades.loc[trades['Date'] == today, 'net'].sum():,.0f}")
+    stats[2].metric("Open P&L", f"₹{sum(v for v in map(unrealized, positions) if v is not None):,.0f}")
+    stats[3].metric("Trades closed", len(trades))
+    stats[4].metric("Win rate", f"{100 * (trades['net'] > 0).mean():.1f}%" if len(trades) else "—")
+    st.markdown(f"**Open ({len(positions)})**")
+    if positions:
+        table = pd.DataFrame([{"Option": p["symbol"], "Qty": p["qty"], "Entry": p["entry"], "LTP": p.get("ltp"),
+                               "Initial SL": p["sl"], "Trailing SL": p.get("stop"), "Unrealized ₹": unrealized(p),
+                               "Entered": atp.when(p["time"])} for p in positions])
+        picked = st.dataframe(table, hide_index=True, width="stretch", on_select="rerun",
+                              selection_mode="single-row", key="stk-open")
+        if picked.selection.rows:
+            position = positions[picked.selection.rows[0]]
+            label = atp.REQUESTS["exit"]
+            if st.button(f"{label}: {position['symbol']}", key=f"stk-exit-{position['id']}"):
+                if atp.dispatch("exit", position["id"]):
+                    st.toast(f"Sent: {label} for {position['symbol']}. Applies in about a minute; Reload then.")
+        else:
+            st.caption("Select a row to exit it now. LTP: as of the last run.")
+    else:
+        st.caption("None open.")
+    if not trades.empty:
+        by_stock = trades.assign(Stock=trades["symbol"].astype(str).str.split().str[0])
+        left, right = st.columns([3, 2])
+        with left:
+            st.markdown("**Closed trades**")
+            st.dataframe(trades.assign(Exited=trades["exit_time"].map(atp.when), Entered=trades["entry_time"].map(atp.when))
+                         [["Exited", "symbol", "qty", "entry", "exit", "sl", "reason", "gross", "charges", "net", "Entered"]]
+                         .sort_values("Exited", ascending=False),
+                         hide_index=True, width="stretch")
+        with right:
+            st.markdown("**By stock**")
+            st.dataframe(by_stock.groupby("Stock").agg(Trades=("net", "size"), Won=("net", lambda x: int((x > 0).sum())),
+                                                       Net=("net", "sum")).sort_values("Net", ascending=False)
+                         .round(0), width="stretch")
+    else:
+        st.caption("No closed stock option trades yet.")
+
+    st.divider()
+    names = saved or stock_names()
+    if not oc.connected():
+        st.caption("ATM CE / PE charts: the data feed is not set up in the app's secrets.")
+        return
+    name = st.selectbox("CE / PE charts of", names, key="stk-chart-stock")
+    stock_option_charts(name)
+
+
+@st.fragment(run_every=CHARTS_EVERY)
+def stock_option_charts(name: str) -> None:
+    """A stock's ATM CE / PE charts (the expiry OPT STK HA trades), as the NIFTY tab's."""
+    import rsi_opt
+    underlying = rsi_opt.underlying(name)
+    if underlying is None:
+        st.caption(f"No strike data for {name}.")
+        return
+    try:
+        expiries = oc.fetch(oc.load_expiries, underlying)
+        expiry = rsi_cross.pick_expiry(expiries, datetime.now(dd.IST).date(), "OPTSTK")
+        price, rows, at = oc.fetch(oc.load_chain, underlying, expiry)
+    except (dd.DhanError, IndexError) as e:
+        st.caption(f"No {name} option chain: {e}")
+        return
+    df = oc.regular_strikes(rows, underlying)
+    if df.empty:
+        st.caption(f"Empty {name} option chain.")
+        return
+    st.caption(f"{name} {price:,.2f} · expiry {expiry} (the one the strategy trades) · {at} IST"
+               f" · the charts update every {CHARTS_EVERY} seconds")
+    oc.atm_section(name, underlying, df, price, prefix="stk")
+
+
+# --- Stock results: the same rule replayed over a session on every stock, the top gainers and losers -----------
+RESULT_TOP = 10
+
+
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def stock_row(name: str, day: str | None, stamp: str) -> dict | None:
+    """opt_stk.stock_result of one stock as a row (`day`: that session, None the last one); None when its data
+    isn't there. `stamp` (the 15-minute candle) works it out again when a candle finishes."""
+    import rsi_opt
+    now = datetime.now(dd.IST)
+    u = rsi_opt.underlying(name)
+    lot = {i["symbol"]: i["lot"] for i in fs.load_instruments()}.get(name)
+    if u is None or not lot:
+        return None
+    try:
+        expiry = opt_stk.expiry_of(u, now.date(), stock_expiry_cache())
+        got = opt_stk.stock_result(u, expiry, lot, now, datetime.fromisoformat(day).date() if day else None)
+    except (dd.DhanError, IndexError, ValueError, KeyError, StopIteration):
+        return None
+    row = {"Stock": name, "Session": got["day"].isoformat(), "Strike": got["strike"], "Lot": lot}
+    net_all = 0.0
+    for leg in opt_stk.LEGS:
+        trades = got[leg]
+        net = sum((t["exit"] - t["entry"]) * lot - opt_atm.charges(t["entry"] * lot, t["exit"] * lot) for t in trades)
+        row[f"{leg} trades"] = len(trades)
+        row[f"{leg} won"] = sum(t["exit"] > t["entry"] for t in trades)
+        row[f"{leg} net ₹"] = round(net)
+        row[f"{leg} %"] = round(sum(t["exit"] / t["entry"] - 1 for t in trades) * 100, 1) if trades else None
+        row[f"_{leg}"] = trades
+        net_all += net
+    row["Net ₹"] = round(net_all)
+    row["Open"] = sum(t["reason"] == "open" for leg in opt_stk.LEGS for t in got[leg])
+    return row
+
+
+@st.cache_resource(ttl=6 * 3600)
+def stock_expiry_cache() -> dict:
+    """The stock option expiry, asked once for all the stocks (opt_stk.expiry_of)."""
+    return {}
+
+
+def scan_results(day: str | None, stamp: str) -> tuple[list[dict], list[str]]:
+    """stock_row of every stock, with a progress bar, and the stocks without data."""
+    names = stock_names()
+    bar = st.progress(0.0, text="Replaying the rule on each stock's CE and PE...")
+    rows, failed = [], []
+    for k, name in enumerate(names):
+        bar.progress((k + 1) / len(names), text=f"{name} ({k + 1}/{len(names)})")
+        row = stock_row(name, day, stamp)
+        (rows.append(row) if row else failed.append(name))
+    bar.empty()
+    return rows, failed
+
+
+def stock_results() -> None:
+    """The Stock results tab: every stock's opening-ATM CE and PE with the NIFTY tab's rule replayed over a
+    session, the top gainers and losers by net rupees (1 lot)."""
+    import candle_store as cs
+    st.caption("Each F&O option stock's CE and PE at the session's opening ATM strike (the expiry OPT STK HA "
+               "trades), with the rule replayed over the session: bought at the close of each 15-minute HA candle "
+               "that completes solid green after a red one, out at the trailing HA-low SL or 3:15 PM, then the "
+               "next one, 1 lot. Net ₹ after charges. A replay of the rule, not trades made.")
+    c1, c2 = st.columns([2, 3])
+    back = c1.selectbox("Session", [0, 1, 2, 3], format_func=lambda n: "The last one" if n == 0 else f"{n} back",
+                        key="stk-res-day", help="The 1-minute option bars go back 4 days")
+    if not c2.toggle("Run the scan (about 8 minutes the first time, the option chains are rate limited; kept 15 minutes)", key="stk-res-run"):
+        st.info("Turn on the scan to see the top gainers and losers.")
+        return
+    day = None
+    if back:
+        days = sorted({datetime.fromtimestamp(b[0], dd.IST).date().isoformat()
+                       for b in dd.underlying_candles(dd.NIFTY, minutes=15, days=8)})
+        if len(days) <= back:
+            st.info("Not that many sessions in the data.")
+            return
+        day = days[-1 - back]
+    rows, failed = scan_results(day, cs.bucket(15))
+    if failed:
+        st.caption(f"No data for {len(failed)}: {', '.join(failed)}")
+    if not rows:
+        st.info("No results.")
+        return
+    table = pd.DataFrame(rows).sort_values("Net ₹", ascending=False).reset_index(drop=True)
+    st.caption(f"Session {table['Session'].iloc[0]} · {len(table)} stocks · "
+               f"{int((table['Net ₹'] > 0).sum())} up, {int((table['Net ₹'] < 0).sum())} down, "
+               f"{int((table[['CE trades', 'PE trades']].sum(axis=1) == 0).sum())} without a trade · net "
+               f"₹{table['Net ₹'].sum():,.0f}")
+    shown = ["Stock", "Net ₹", "CE trades", "CE won", "CE net ₹", "CE %", "PE trades", "PE won", "PE net ₹", "PE %",
+             "Strike", "Lot", "Open"]
+    fmt = {c: st.column_config.NumberColumn(c, format="localized") for c in ("Net ₹", "CE net ₹", "PE net ₹")}
+    left, right = st.columns(2)
+    with left:
+        st.markdown(f"**🟢 Top gainers**")
+        st.dataframe(table[table["Net ₹"] > 0].head(RESULT_TOP)[shown], hide_index=True, width="stretch",
+                     column_config=fmt)
+    with right:
+        st.markdown(f"**🔴 Top losers**")
+        st.dataframe(table[table["Net ₹"] < 0].sort_values("Net ₹").head(RESULT_TOP)[shown], hide_index=True,
+                     width="stretch", column_config=fmt)
+    with st.expander(f"All {len(table)} stocks"):
+        st.dataframe(table[shown], hide_index=True, width="stretch", column_config=fmt)
+    pick = st.selectbox("Trades of", table["Stock"], key="stk-res-pick")
+    one = table[table["Stock"] == pick].iloc[0]
+    trades = [{"Leg": leg, "In": datetime.fromtimestamp(t["in"], dd.IST).strftime("%H:%M"), "Entry": t["entry"],
+               "SL": round(t["sl"], 2), "Out": datetime.fromtimestamp(t["out"], dd.IST).strftime("%H:%M") if t["out"] else "",
+               "Exit": t["exit"], "Why": t["reason"], "Points": round(t["exit"] - t["entry"], 2)}
+              for leg in opt_stk.LEGS for t in one[f"_{leg}"]]
+    if trades:
+        st.dataframe(pd.DataFrame(trades).sort_values("In"), hide_index=True, width="stretch")
+    else:
+        st.caption(f"No trades on {pick}'s CE or PE that session.")
+    st.caption(f"Open: trades still open at the time of the scan (valued at the last price). %: the sum of each "
+               f"trade's change on its premium. Strike: the ATM at the session's open. Lot sizes from the F&O list.")
 
 
 if __name__ == "__main__":

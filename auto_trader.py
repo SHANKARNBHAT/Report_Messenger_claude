@@ -71,6 +71,7 @@ import ha_vp
 import ha_weekly
 import opt_atm
 import opt_ha_alert
+import opt_stk
 import opt_sell
 import rsi_cross
 import rsi_opt
@@ -96,7 +97,7 @@ LAST_ENTRY = time(15, 0)  # no new trades after this, ahead of the 3:15 PM squar
 SESSION_CLOSE = time(15, 30)
 PAGE_QUIET = 12  # minutes: scheduled runs skip while the page started a run this recently
 ACTIONS = ["run", "trail", "untrail", "exit", "unattended-on", "unattended-off", "test-chartink", "test-telegram",
-           "rsi-today", "ha-today", "otm"]
+           "rsi-today", "ha-today", "otm", "stk-ha"]
 
 
 def tick(price: float) -> float:
@@ -533,7 +534,7 @@ INDEX_SYSTEM = "HA IDX"
 INDEX_SYSTEMS = {INDEX_SYSTEM: "trend", "HA IDX PURE": "pure", ha_break.INDEX_SYSTEM: "break"}
 # The held HA strategies of 2H, 4H and Daily candles: HA PURE (30-minute trail, doji exit), HA BRK.
 HELD_MODULES = (ha_pure, ha_break)
-OPTION_SYSTEMS = (opt_atm.SYSTEM, rsi_opt.SYSTEM, rsi_cross.SYSTEM)  # bought options: premium as margin, option charges, Dhan bars
+OPTION_SYSTEMS = (opt_atm.SYSTEM, rsi_opt.SYSTEM, rsi_cross.SYSTEM, opt_stk.SYSTEM)  # bought options: premium as margin, option charges, Dhan bars
 # Retired on 18 Nov 2026 for their losses: no new trades. Their open positions still close on their own
 # exits, and their trades are kept; the page hides them (auto_trader_page.RETIRED_SYSTEMS).
 RETIRED = {"HA PURE 2H", "HA PURE Daily", "HA BRK 2H", "HA BRK 4H", "HA BRK Daily", "HA VP", "HA VP TRAIL",
@@ -816,6 +817,83 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
             settle_option(files, account, position, bars, now, note)  # it may have hit its SL since
             other = opt_sell.OPPOSITE[leg]
             open_sell(files, account, position, legs.get(other), legs["strikes"].get(other), now, note)
+
+
+def enter_stock_options(files: Files, account: dict, now: datetime, trading: bool, note) -> None:
+    """OPT STK HA (opt_stk.py): OPT ATM HA's rule on the ATM CE and PE of the stocks picked on the Auto Options
+    Buying page (account["stk_ha_stocks"]): bought at the close of a 15-minute HA candle, completed since the last
+    run, that was solid green right after a red one; one position at a time in each leg, one entry per candle."""
+    picked = account.get("stk_ha_stocks") or []
+    checked = account.setdefault("stk_checked", {})
+    until = int(now.timestamp())
+    if not picked or not trading or now.time() >= opt_atm.LAST_ENTRY or opt_stk.SYSTEM in RETIRED:
+        checked.update({f"{n} {leg}": until for n in picked for leg in opt_stk.LEGS})
+        return
+    if not opt_atm.dd.secret("DHAN_CLIENT_ID"):
+        note(f"{opt_stk.SYSTEM}: the data feed is not set up for the runs, no option trades")
+        return
+    month = trades_of(files, now.strftime("%Y-%m"))
+    lots = {i["symbol"]: i["lot"] for i in fs.load_instruments()}
+    expiries: dict = {}
+    entered = 0
+    for name in picked:
+        u = rsi_opt.underlying(name)
+        held = {p.get("leg") for p in account["positions"] if p.get("system") == opt_stk.SYSTEM}
+        if u is None or u["instrument"] != "OPTSTK":
+            note(f"{opt_stk.SYSTEM} {name}: no strike data, skipped")
+            continue
+        if all(f"{name} {leg}" in held for leg in opt_stk.LEGS):
+            continue
+        try:
+            expiry = opt_stk.expiry_of(u, now.date(), expiries)
+            spot, strike, legs = opt_ha_alert.atm_options(u, expiry)
+        except (opt_atm.dd.DhanError, IndexError, ValueError, KeyError) as exc:
+            note(f"{opt_stk.SYSTEM} {name}: no ATM option ({exc})")
+            if "token" in str(exc).lower():
+                break
+            continue
+        for leg in opt_stk.LEGS:
+            key = f"{name} {leg}"
+            since = max(checked.get(key, 0), until - int(opt_atm.LOOKBACK.total_seconds()))
+            checked[key] = until
+            if key in held or not legs.get(leg):
+                continue
+            try:
+                bars = opt_stk.retry(opt_atm.bars_of, legs[leg]["id"], "OPTSTK")
+            except opt_atm.dd.DhanError as exc:
+                note(f"{key}: no bars ({exc})")
+                continue
+            found = opt_atm.find_entry(bars, since, until)
+            if not found:
+                continue
+            if any(t.get("system") == opt_stk.SYSTEM and t["symbol"].startswith(f"{name} ")
+                   and t["symbol"].endswith(f" {leg}") and opt_atm.candle_start(t["entry_time"] // 1000 - 60) == found["candle"] for t in month):
+                continue  # already traded on this candle
+            entry, sl = tick(found["entry"]), tick(found["sl"])
+            lot = lots.get(name)
+            if not lot or not 0 < sl < entry:
+                note(f"{key}: {'no lot size' if not lot else f'SL {sl} not below the entry {entry}'}, skipped")
+                continue
+            strike_now = legs[leg]["strike"]
+            symbol = opt_ha_alert.label(name, expiry, strike_now, leg)
+            account["seq"] += 1
+            position = {
+                "id": f"{found['time'] * 1000}-{account['seq']}", "symbol": symbol, "side": "BUY", "lots": LOTS,
+                "qty": LOTS * lot, "entry": entry, "sl": sl, "tp": None, "tsl": {"on": False}, "run": None,
+                "style": "opt_ha", "system": opt_stk.SYSTEM, "stop": sl, "time": found["time"] * 1000,
+                "status": "open", "passed": False, "high": entry, "low": entry, "ltp": entry, "nifty": fs.nifty_change(),
+                "source": f"Auto {opt_stk.SYSTEM} 15m", "timeframes": ["15 MIN"], "strategies": [opt_stk.NAME],
+                "agrees": "—", "sma_rsi": None, "first_seen": None, "leg": key, "underlying": name,
+                "instrument": "OPTSTK", "security_id": int(legs[leg]["id"]), "expiry": expiry, "strike": strike_now,
+                "spot": spot,
+            }
+            account["positions"].append(position)
+            entered += 1
+            telegram_alerts.entry(position)
+            note(f"{symbol}: {opt_stk.SYSTEM} BUY {position['qty']} at {entry} "
+                 f"({datetime.fromtimestamp(found['time'], fs.IST):%H:%M}, solid green HA after red), SL {sl}")
+            settle_option(files, account, position, bars, now, note)  # it may have hit its SL since
+    note(f"{opt_stk.SYSTEM}: {len(picked)} stocks checked, {entered} entered")
 
 
 def rsi_opt_signals(dashboard: dict, signals: list[dict], note) -> list[dict]:
@@ -1798,6 +1876,13 @@ def main() -> None:
                  f"{index} options: bought at the money")
         else:
             note(f"otm: not understood: {args.position!r} (INDEX=strikes, 0 to {opt_atm.dd.MAX_OTM})")
+    elif args.action == "stk-ha":
+        known = {u["name"] for u in opt_stk.stocks()}
+        wanted = [n.strip() for n in args.position.split(",") if n.strip()]
+        account["stk_ha_stocks"] = [n for n in wanted if n in known]
+        unknown = [n for n in wanted if n not in known]
+        note(f"{opt_stk.SYSTEM}: trading {', '.join(account['stk_ha_stocks']) or 'no stocks'}"
+             + (f" (not F&O option stocks, left out: {', '.join(unknown)})" if unknown else ""))
     elif args.action == "test-chartink":
         test_chartink(note)
     elif args.action == "rsi-today":
@@ -1824,6 +1909,7 @@ def main() -> None:
         trading = not args.scheduled or account.get("unattended", True)
         enter_index_signals(files, account, seen, now, trading, note)
         enter_option_signals(files, account, now, trading, note)
+        enter_stock_options(files, account, now, trading, note)
         alert_option_ha(files, account, now, note)
         enter_vp_signals(files, account, seen, now, trading, note)
         for module in HELD_MODULES:
