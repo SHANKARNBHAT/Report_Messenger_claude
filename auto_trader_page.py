@@ -223,7 +223,7 @@ def chart_site_picker() -> None:
              on_change=remember, args=("charts",))
 
 
-SYMBOL_LINK = st.column_config.LinkColumn("Symbol", display_text=r"symbol=(?:NSE%3A)?([^&]+)$",
+SYMBOL_LINK = st.column_config.LinkColumn("Symbol", display_text=r"symbol=(?:NSE%3A|nse:)?([^&]+)$",
                                           help="Opens the chart")
 
 

@@ -158,7 +158,7 @@ DEFAULT_SNAPSHOT = (
 MY_LAYOUT = "My indicators"
 PLAIN_CHART = "Plain chart"
 DM_CHARTS = "DM Charts"
-DM_CHARTS_TF = "D"  # the timeframe DM Charts opens on: minutes (15, 60, 120, 240) or D
+DM_CHARTS_TF = "15"  # the timeframe DM Charts opens on: minutes (15, 60, 120, 240) or D
 # The chart snapshot every stock link on the OPTIONS pages opens (Pre open, Option chain, Autotrader
 # INDEX\FUTURES, Alerts log), whatever "Open charts on" says.
 OPTIONS_SNAPSHOT = DEFAULT_SNAPSHOT + "-2"
@@ -197,9 +197,9 @@ CHART_SITES = {
         f"https://chartink.com/stocks-new?load-snapshot={snapshot}&symbol=" + quote(symbol, safe="")
     ),
     PLAIN_CHART: lambda symbol, _: "https://chartink.com/stocks-new?symbol=" + quote(symbol, safe=""),
-    # DM Charts: NSE symbols as they are (M&M, BAJAJ-AUTO), tf in minutes or D; the symbol last, as the tables'
-    # link text is read from its end.
-    DM_CHARTS: lambda symbol, _: f"https://dmcharts.com/chart/?tf={DM_CHARTS_TF}&symbol=" + quote(symbol, safe=""),
+    # DM Charts: nse:<NSE symbol> (M&M, BAJAJ-AUTO) opens the chart straight away, tf in minutes or D; the symbol
+    # last, as the tables' link text is read from its end (the nse: left out of it).
+    DM_CHARTS: lambda symbol, _: f"https://dmcharts.com/chart/?tf={DM_CHARTS_TF}&symbol=nse:" + quote(symbol, safe=""),
 }
 
 
@@ -705,7 +705,7 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> N
         site = PLAIN_CHART  # no usable snapshot link in the sidebar
     config = {
         "Symbol": st.column_config.LinkColumn(
-            "Symbol", display_text=r"[?&]symbol=(?:NSE%3A)?([^&]+)$",
+            "Symbol", display_text=r"[?&]symbol=(?:NSE%3A|nse:)?([^&]+)$",
             help="Opens the chart" + (" with your indicators" if site == MY_LAYOUT else f" on {site}"),
         ),
         "Chart": st.column_config.LinkColumn(

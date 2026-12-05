@@ -148,6 +148,9 @@ pages = {
                 url_path="auto-index-selling"),
         st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
     ],
+    "COMMODITIES": [
+        st.Page("commodities_page.py", title="Commodities", icon="🌍", url_path="commodities"),
+    ],
 }
 # Switched off (app_switch.py): only the "App is off" page, unless this browser is unlocked.
 app_switch.gate()

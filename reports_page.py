@@ -374,7 +374,7 @@ def render_report(filename):
             table[symbol_column] = table[symbol_column].map(link)
             column_config[symbol_column] = st.column_config.LinkColumn(
                 symbol_column,
-                display_text=r"[?&]symbol=(?:NSE%3A)?([^&]+)$",
+                display_text=r"[?&]symbol=(?:NSE%3A|nse:)?([^&]+)$",
                 help="Opens the chart"
                 + (" with your indicators" if site == MY_LAYOUT else f" on {site}"),
             )
