@@ -1110,25 +1110,33 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
         st.info("No stocks.")
         return
     table = pd.DataFrame(rows)
-    side = st.segmented_control("Show", ["All", "🟢 Bullish", "🔴 Bearish", "⚪ Range"], default="All",
+    side = st.segmented_control("Show", ["🟢 Bullish", "🔴 Bearish", "⚪ Range", "All"], default="All",
                                 key=f"pre-open-rules-side-{key}") or "All"
     bull = None
-    if side in ("🟢 Bullish", "🔴 Bearish"):  # by timeframe: vp_break
+    if side != "⚪ Range":  # by timeframe: vp_break (All: the Bullish and Bearish triggers, then the Range stocks)
         c1, c2 = st.columns([3, 2])
         tf = c1.segmented_control("Timeframe", [ALL_TF, *TABS], default=ALL_TF,
                                   format_func=lambda t: TABS.get(t, t), key=f"pre-open-rules-bull-tf-{key}") or ALL_TF
         back = int(c2.number_input("Crossed in the last N candles", 1, 10, 1, key=f"pre-open-rules-bull-n-{key}"))
-        bull = side_rows(df, profile, tf, back, side == "🟢 Bullish")
-        if bull is None:
-            return
+        parts = []
+        for name in (("🟢 Bullish", "🔴 Bearish") if side == "All" else (side,)):
+            got = side_rows(df, profile, tf, back, name == "🟢 Bullish")
+            if got is None:
+                return
+            parts.append(got.assign(Signal=name) if side == "All" else got)
+        bull = pd.concat(parts, ignore_index=True)
     f = rule_filters(key)
     if bull is not None:  # the Filters' periods still set View / Agree; their SMA / HA / every filters are off here
-        table = apply_rule_filters(table, df, {**f, "smas": [], "green": False, "red": False, "every": False}, "All")
+        base = table
+        table = apply_rule_filters(base, df, {**f, "smas": [], "green": False, "red": False, "every": False}, "All")
         table = table.merge(bull, on="Stock") if not bull.empty else table.iloc[0:0]
         if not table.empty:  # the latest trigger first, then the nearest to its level
             table = table.assign(_a=table["From level %"].abs()).sort_values(["_t", "_a"], ascending=[False, True],
                                                                               kind="stable")
             table = table.drop(columns=["_t", "_a"]).reset_index(drop=True)
+        if side == "All":  # then the Range stocks (the Range filter, with the Filters panel)
+            rng = apply_rule_filters(base, df, f, "⚪ Range").assign(Signal="⚪ Range")
+            table = pd.concat([table, rng], ignore_index=True)
     else:
         table = apply_rule_filters(table, df, f, side)
         table = table.sort_values("Agree", key=abs, ascending=False, kind="stable").reset_index(drop=True)
@@ -1142,25 +1150,33 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     if bull is not None:
         up = side == "🟢 Bullish"
         which = list(TABS) if tf == ALL_TF else [tf]
-        st.caption(f"{side} ({'every timeframe, a row per trigger' if tf == ALL_TF else TABS[tf]}): the lower volume "
-                   f"profile's value area (VAL to VAH, ± the near %) holds a higher profile's {'VAL' if up else 'VAH'}, "
-                   f"and a candle (one of the last {back} finished) closed {'above' if up else 'below'} the lower "
-                   f"profile's {'VAH or High' if up else 'VAL or Low'} (the candle before on the other side). "
+        rule = (f"the lower volume profile's value area (VAL to VAH, ± the near %) holds a higher profile's VAL, and "
+                f"a candle (one of the last {back} finished) closed above the lower profile's VAH or High" if up else
+                f"the lower volume profile's value area (VAL to VAH, ± the near %) holds a higher profile's VAH, and "
+                f"a candle (one of the last {back} finished) closed below the lower profile's VAL or Low") \
+            if side != "All" else \
+            (f"🟢 Bullish: a lower profile at a higher profile's VAL and a close above the lower VAH or High; "
+             f"🔴 Bearish: at a higher VAH and a close below the lower VAL or Low (one of the last {back} candles); "
+             "then ⚪ Range: the old Range filter (Agree 0, with the Filters panel)")
+        st.caption(f"{side} ({'every timeframe, a row per trigger' if tf == ALL_TF else TABS[tf]}): {rule} "
+                   "(the candle before on the other side). "
                    + " · ".join(f"{TABS[t]}: {BREAK_PERIODS[t][0]} at {' / '.join(BREAK_PERIODS[t][1])}, "
                                 f"{BREAK_NEAR_PCT[t]:g}%" for t in which)
                    + ". Daily profile: the session before the candle's; Weekly: last week's. The latest trigger "
-                   "first. The Filters panel's SMA / HA / every-period boxes don't apply here.")
+                   "first. The Filters panel's SMA / HA / every-period boxes don't apply to the triggers.")
     if table.empty:
         st.info("No stock passes all the ticked filters." if bull is None else
                 f"No stock passes the {TABS.get(tf, 'every timeframe') if tf != ALL_TF else 'any timeframe'} "
-                f"{side[2:]} rule now.")
+                + ("Bullish, Bearish or Range rule now." if side == "All" else f"{side[2:]} rule now."))
         return
     phone = on_phone()
-    bull_cols = [c for c in ("Timeframe", "Lower VP", "At VAL of", "At VAH of", "VAL", "VAH", "Crossed above",
+    bull_cols = [c for c in ("Signal", "Timeframe", "Lower VP", "At VAL of", "At VAH of", "VAL", "VAH", "Crossed above",
                              "Crossed below", "Level", "From level %", "Close", "Crossed")
                  if bull is not None and c in table]
     table = table[["Stock", *bull_cols, "View", "Agree", *[c for c in ("HA", "Gap %", "Open", "Now") if c in table]]]
     shown = table.copy()
+    text = [c for c in shown if shown[c].dtype == object]  # All mixes trigger rows and Range rows: blank, not None
+    shown[text] = shown[text].fillna("")
     shown["Agree"] = shown["Agree"].map(lambda n: f"{n:+d}")
     st.dataframe(chart_links(shown).style.map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
                                                   else "color: #dc2626; font-weight: 600" if v.startswith("-") else "",
