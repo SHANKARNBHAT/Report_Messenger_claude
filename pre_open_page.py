@@ -914,6 +914,9 @@ RULE_SMAS = (5, 20, 50)  # the VP RULES filters' daily SMAs (pre_open.py's "D SM
 BREAK_PERIODS = {"15m": ("Daily", ("Monthly",)), "2H": ("Weekly", ("Monthly", "3M", "6M")),
                  "4H": ("Weekly", ("Monthly", "3M", "6M")), "D": ("Weekly", ("3M", "6M", "1Y"))}
 BREAK_NEAR_PCT = {"15m": 0.5, "2H": 1.0, "4H": 1.0, "D": 2.0}
+# And on any timeframe: the close crossing above the 3M, 6M or 1Y VAH (Bullish) / below their VAL (Bearish).
+BIG_PERIODS = ("1Y", "6M", "3M")
+RULE_NEAR, RULE_BIG = "Value area break", "3M / 6M / 1Y cross"
 ALL_TF = "All"
 SHORT_PERIODS.setdefault("Daily", "D")
 
@@ -942,9 +945,11 @@ def daily_profiles(sid: int, today: str) -> dict[str, dict]:
 
 
 def vp_break(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list, back: int, bull: bool) -> dict | None:
-    """The stock as a `tf` Bullish (bull) / Bearish: the lower BREAK_PERIODS profile's value area is within
-    BREAK_NEAR_PCT of a higher one's VAL (bull) / VAH, and one of the last `back` finished candles closed above the
-    lower VAH or High (bull) / below its VAL or Low, the candle before on the other side; None when not."""
+    """The stock as a `tf` Bullish (bull) / Bearish, on one of the last `back` finished candles (the candle before
+    on the other side), by either rule (its "Rule"): RULE_NEAR, the lower BREAK_PERIODS profile's value area is
+    within BREAK_NEAR_PCT of a higher one's VAL (bull) / VAH, and the candle closed above the lower VAH or High
+    (bull) / below its VAL or Low; RULE_BIG, the candle closed above a 3M, 6M or 1Y VAH (bull) / below its VAL.
+    None when neither."""
     bars = [b for b in chart_bars(stock, sid, tf, new) if candle_end(b[0], tf) <= now]
     if len(bars) < 2:
         return None
@@ -959,24 +964,32 @@ def vp_break(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list,
             low_vp = days[max(before)] if before else None
         else:
             low_vp = {lv: row.get(f"{lower} {lv}") for lv in ("VAH", "VAL", "LV top", "LV bottom")}
-        if not low_vp or any(low_vp.get(lv) is None or pd.isna(low_vp.get(lv)) for lv in ("VAH", "VAL")):
-            continue
-        at = [p for p in highers if row.get(f"{p} {edge}") and not pd.isna(row.get(f"{p} {edge}"))
-              and low_vp["VAL"] * (1 - pct) <= row[f"{p} {edge}"] <= low_vp["VAH"] * (1 + pct)]
-        if not at:
-            continue
         prev, close = bars[i - 1][4], bars[i][4]
-        crossed = [(name, low_vp[lv]) for lv, name in breaks
-                   if low_vp.get(lv) is not None and not pd.isna(low_vp[lv])
-                   and (prev <= low_vp[lv] < close if bull else prev >= low_vp[lv] > close)]
-        if not crossed:
-            continue
-        name, level = crossed[0]
-        return {"Lower VP": SHORT_PERIODS[lower], f"At {edge} of": " ".join(SHORT_PERIODS[p] for p in at),
-                edge: row[f"{at[0]} {edge}"], "Crossed " + ("above" if bull else "below"): " + ".join(n for n, _ in crossed),
-                "Level": level, "From level %": round((close / level - 1) * 100, 2), "Close": close,
-                "Crossed": datetime.fromtimestamp(bars[i][0], dhan_data.IST).strftime("%d %b" if tf == "D" else "%d %b %H:%M"),
-                "_t": bars[i][0]}
+        when = datetime.fromtimestamp(bars[i][0], dhan_data.IST).strftime("%d %b" if tf == "D" else "%d %b %H:%M")
+        at, crossed = [], []
+        if low_vp and not any(low_vp.get(lv) is None or pd.isna(low_vp.get(lv)) for lv in ("VAH", "VAL")):
+            at = [p for p in highers if row.get(f"{p} {edge}") and not pd.isna(row.get(f"{p} {edge}"))
+                  and low_vp["VAL"] * (1 - pct) <= row[f"{p} {edge}"] <= low_vp["VAH"] * (1 + pct)]
+            crossed = [(name, low_vp[lv]) for lv, name in breaks
+                       if low_vp.get(lv) is not None and not pd.isna(low_vp[lv])
+                       and (prev <= low_vp[lv] < close if bull else prev >= low_vp[lv] > close)]
+        if at and crossed:  # RULE_NEAR
+            name, level = crossed[0]
+            return {"Rule": RULE_NEAR, "Lower VP": SHORT_PERIODS[lower],
+                    f"At {edge} of": " ".join(SHORT_PERIODS[p] for p in at), edge: row[f"{at[0]} {edge}"],
+                    "Crossed " + ("above" if bull else "below"): " + ".join(n for n, _ in crossed),
+                    "Level": level, "From level %": round((close / level - 1) * 100, 2), "Close": close,
+                    "Crossed": when, "_t": bars[i][0]}
+        big_edge = "VAH" if bull else "VAL"  # RULE_BIG
+        big = [(f"{p} {big_edge}", row[f"{p} {big_edge}"]) for p in BIG_PERIODS
+               if row.get(f"{p} {big_edge}") and not pd.isna(row.get(f"{p} {big_edge}"))
+               and (prev <= row[f"{p} {big_edge}"] < close if bull else prev >= row[f"{p} {big_edge}"] > close)]
+        if big:
+            level = big[0][1]
+            return {"Rule": RULE_BIG, "Lower VP": "", f"At {edge} of": "", edge: None,
+                    "Crossed " + ("above" if bull else "below"): " + ".join(n for n, _ in big),
+                    "Level": level, "From level %": round((close / level - 1) * 100, 2), "Close": close,
+                    "Crossed": when, "_t": bars[i][0]}
     return None
 
 
@@ -1151,12 +1164,15 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
         up = side == "🟢 Bullish"
         which = list(TABS) if tf == ALL_TF else [tf]
         rule = (f"the lower volume profile's value area (VAL to VAH, ± the near %) holds a higher profile's VAL, and "
-                f"a candle (one of the last {back} finished) closed above the lower profile's VAH or High" if up else
+                f"a candle (one of the last {back} finished) closed above the lower profile's VAH or High; or "
+                f"({RULE_BIG}) the candle closed above the 3M, 6M or 1Y VAH" if up else
                 f"the lower volume profile's value area (VAL to VAH, ± the near %) holds a higher profile's VAH, and "
-                f"a candle (one of the last {back} finished) closed below the lower profile's VAL or Low") \
+                f"a candle (one of the last {back} finished) closed below the lower profile's VAL or Low; or "
+                f"({RULE_BIG}) the candle closed below the 3M, 6M or 1Y VAL") \
             if side != "All" else \
-            (f"🟢 Bullish: a lower profile at a higher profile's VAL and a close above the lower VAH or High; "
-             f"🔴 Bearish: at a higher VAH and a close below the lower VAL or Low (one of the last {back} candles); "
+            (f"🟢 Bullish: a lower profile at a higher profile's VAL and a close above the lower VAH or High, or a "
+             f"close above the 3M / 6M / 1Y VAH; 🔴 Bearish: at a higher VAH and a close below the lower VAL or Low, "
+             f"or a close below the 3M / 6M / 1Y VAL (one of the last {back} candles); "
              "then ⚪ Range: the old Range filter (Agree 0, with the Filters panel)")
         st.caption(f"{side} ({'every timeframe, a row per trigger' if tf == ALL_TF else TABS[tf]}): {rule} "
                    "(the candle before on the other side). "
@@ -1170,7 +1186,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
                 + ("Bullish, Bearish or Range rule now." if side == "All" else f"{side[2:]} rule now."))
         return
     phone = on_phone()
-    bull_cols = [c for c in ("Signal", "Timeframe", "Lower VP", "At VAL of", "At VAH of", "VAL", "VAH", "Crossed above",
+    bull_cols = [c for c in ("Signal", "Timeframe", "Rule", "Lower VP", "At VAL of", "At VAH of", "VAL", "VAH", "Crossed above",
                              "Crossed below", "Level", "From level %", "Close", "Crossed")
                  if bull is not None and c in table]
     table = table[["Stock", *bull_cols, "View", "Agree", *[c for c in ("HA", "Gap %", "Open", "Now") if c in table]]]
