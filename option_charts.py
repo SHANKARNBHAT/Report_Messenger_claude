@@ -340,6 +340,22 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
             st.caption("The newest candle (top) may still be forming.")
 
 
+CANDLE_STYLES = ("Heikin Ashi", "Normal")
+
+
+def candle_choice(prefix: str, where: str) -> bool:
+    """The Heikin Ashi / Normal switch right above a pair of CE / PE charts (True: Normal). Each pair has its own
+    switch, all kept on one choice: changing one changes the others (at the next run, which the change starts)."""
+    shared, key = f"{prefix}-leg-candles", f"{prefix}-leg-candles-{where}"
+    st.session_state[key] = st.session_state.get(shared, CANDLE_STYLES[0])
+
+    def keep():
+        st.session_state[shared] = st.session_state[key] or st.session_state.get(shared, CANDLE_STYLES[0])
+    st.segmented_control("Chart candles", CANDLE_STYLES, key=key, on_change=keep,
+                         help="The table and the stars stay Heikin Ashi (the strategy's)")
+    return st.session_state.get(shared, CANDLE_STYLES[0]) == "Normal"
+
+
 def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, prefix: str,
                 paper: bool = False) -> None:
     """The heading with the Heikin Ashi / normal switch, then the CE and PE charts at the day's opening
@@ -347,14 +363,10 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
     `prefix` keeps the widget keys of each page apart."""
     atm = dd.atm_strike(price, underlying)
     i = (df["strike"] - atm).abs().idxmin()
-    head = st.columns([2, 3, 2])
+    head = st.columns([2, 3])
     minutes = head[1].segmented_control("Timeframe", list(LEG_TIMEFRAMES), default=15, format_func=tf_label,
                                         key=f"{prefix}-leg-tf") or 15
     head[0].subheader(f"ATM CE / PE, {tf_label(minutes)} candles")
-    style = head[2].segmented_control("Chart candles", ["Heikin Ashi", "Normal"], default="Heikin Ashi",
-                                      key=f"{prefix}-leg-candles",
-                                      help="The table and the stars stay Heikin Ashi (the strategy's)")
-    normal = style == "Normal"
     st.caption("Strategy entry (amber star): the first solid green HA candle (no lower wick) after a red one "
                "(the auto trader trades it on 15 minutes). SL: that candle's previous HA candle's low. Charts: the "
                f"last {LEG_TIMEFRAMES[minutes][1]} trading days; 30 minutes and up are made from the 15-minute "
@@ -377,10 +389,12 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
         else:
             st.markdown(f"[⬇ Jump to Now: ATM {atm:,.0f}](#{prefix}-now)")
             st.markdown(f"##### At the open ({open_day}, {index} {open_price:,.2f}): ATM {open_atm:,.0f}")
-            leg_charts(index, underlying, df.loc[j], key=f"{prefix}-open", normal=normal, minutes=minutes,
+            leg_charts(index, underlying, df.loc[j], key=f"{prefix}-open", normal=candle_choice(prefix, "open"),
+                       minutes=minutes,
                        paper=paper)
 
     st.markdown(f'<div id="{prefix}-now"></div>', unsafe_allow_html=True)  # the jump link's target
     st.markdown(f"##### Now: ATM {atm:,.0f}")
     lot_costs(index, underlying, df.loc[i])
-    leg_charts(index, underlying, df.loc[i], key=f"{prefix}-now", normal=normal, minutes=minutes, paper=paper)
+    leg_charts(index, underlying, df.loc[i], key=f"{prefix}-now", normal=candle_choice(prefix, "now"), minutes=minutes,
+               paper=paper)

@@ -169,11 +169,13 @@ def load_underlying_bars(name: str, minutes: int) -> list[tuple]:
 
 
 def day_chart(resistance: float | None, support: float | None) -> None:
-    """The index or stock's latest trading day in normal candles (Dhan), with the max call OI
+    """The index or stock's latest trading day in normal or Heikin Ashi candles (Dhan), with the max call OI
     (resistance) and max put OI (support) strikes as lines, and the SMA 8, 14 and 50 of the close."""
-    head = st.columns([3, 2])
+    head = st.columns([3, 2.4, 1.6])
     minutes = head[1].segmented_control("Candles", list(DAY_TIMEFRAMES), default=5, format_func=oc.tf_label,
                                         key="oc-day-minutes") or 5
+    style = head[2].segmented_control("Chart candles", oc.CANDLE_STYLES, default="Normal",
+                                      key="oc-day-candles") or "Normal"
     try:
         bars = oc.fetch(load_underlying_bars, index, minutes)
     except dd.DhanError as e:
@@ -186,9 +188,12 @@ def day_chart(resistance: float | None, support: float | None) -> None:
     many = minutes > 15  # 2 and 4 hours: the last 40 candles, over several days
     # The SMAs are worked out over all the bars loaded, so the lines start at the chart's left edge.
     smas = {length: oc.sma([b[4] for b in bars], length) for length in oc.SMAS}
+    # Heikin Ashi: worked out over all the bars loaded too; the SMAs and the heading stay on the normal candles.
+    drawn = ([(c["start"], c["open"], c["high"], c["low"], c["close"]) for c in dd.heikin_ashi(bars)]
+             if style == "Heikin Ashi" else bars)
     keep = (list(range(len(bars)))[-40:] if many
             else [k for k, b in enumerate(bars) if datetime.fromtimestamp(b[0], dd.IST).date() == day])
-    bars = [bars[k] for k in keep]
+    bars, drawn = [bars[k] for k in keep], [drawn[k] for k in keep]
     first = datetime.fromtimestamp(bars[0][0], dd.IST).date()
     span = f"{first:%d %b} to " if many else ""
     head[0].markdown(f"**{index} · {span}{day:%a %d %b}** · open {bars[0][1]:,.2f}"
@@ -196,15 +201,15 @@ def day_chart(resistance: float | None, support: float | None) -> None:
     times = [datetime.fromtimestamp(b[0], dd.IST).strftime("%d %b" if minutes == 1440 else "%d %b %H:%M") if many
              else datetime.fromtimestamp(b[0], dd.IST).replace(tzinfo=None) for b in bars]
     figure = go.Figure(go.Candlestick(
-        x=times, open=[b[1] for b in bars], high=[b[2] for b in bars], low=[b[3] for b in bars],
-        close=[b[4] for b in bars], name=index,
+        x=times, open=[b[1] for b in drawn], high=[b[2] for b in drawn], low=[b[3] for b in drawn],
+        close=[b[4] for b in drawn], name=f"{index} HA" if style == "Heikin Ashi" else index,
         increasing=dict(line=dict(color=CANDLE_UP, width=1), fillcolor=CANDLE_UP),
         decreasing=dict(line=dict(color=CANDLE_DOWN, width=1), fillcolor=CANDLE_DOWN)))
     for length, color in oc.SMAS.items():
         figure.add_trace(go.Scatter(
             x=times, y=[smas[length][k] for k in keep], mode="lines", name=f"SMA {length}",
             line=dict(color=color, width=1.3), hovertemplate=f"SMA {length} %{{y:,.2f}}<extra></extra>"))
-    low, high = min(b[3] for b in bars), max(b[2] for b in bars)
+    low, high = min(b[3] for b in drawn), max(b[2] for b in drawn)
     for level, label, color in ((resistance, "Max call OI", CANDLE_DOWN), (support, "Max put OI", CANDLE_UP)):
         # Only a level near the day's range: a far one would squash the candles.
         if level and low - (high - low) <= level <= high + (high - low):
@@ -214,8 +219,9 @@ def day_chart(resistance: float | None, support: float | None) -> None:
                          xaxis=dict(rangeslider_visible=False, gridcolor="rgba(128,128,128,0.10)",
                                     **({"type": "category", "nticks": 8} if many else {"tickformat": "%H:%M"})),
                          yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)", side="right"))
-    st.plotly_chart(figure, width="stretch", key=f"oc-day-{index}-{minutes}", config={"displayModeBar": False})
-    st.caption("Lines: SMA 8 (blue), SMA 14 (pink) and SMA 50 (brown) of the close.")
+    st.plotly_chart(figure, width="stretch", key=f"oc-day-{index}-{minutes}-{style}", config={"displayModeBar": False})
+    st.caption("Lines: SMA 8 (blue), SMA 14 (pink) and SMA 50 (brown) of the normal candles' close."
+               + (" The open, high and low above are the normal candles'." if style == "Heikin Ashi" else ""))
 
 
 @st.fragment(run_every=15 if auto else None)
