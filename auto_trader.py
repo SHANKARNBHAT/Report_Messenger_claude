@@ -97,7 +97,7 @@ LAST_ENTRY = time(15, 0)  # no new trades after this, ahead of the 3:15 PM squar
 SESSION_CLOSE = time(15, 30)
 PAGE_QUIET = 12  # minutes: scheduled runs skip while the page started a run this recently
 ACTIONS = ["run", "trail", "untrail", "exit", "unattended-on", "unattended-off", "test-chartink", "test-telegram",
-           "rsi-today", "ha-today", "otm", "stk-ha"]
+           "rsi-today", "ha-today", "otm", "stk-ha", "stk-vp"]
 
 
 def tick(price: float) -> float:
@@ -675,6 +675,15 @@ def settle_options(files: Files, account: dict, now: datetime, note) -> None:
     (and an OPT RSI X 4H / Daily one on its 15-minute bars for the HA trail)."""
     for position in [p for p in account["positions"] if p.get("system") in OPTION_SYSTEMS]:
         cross = position.get("system") == rsi_cross.SYSTEM
+        if position.get("system") == opt_stk.SYSTEM and position.get("frame") in ("2H", "4H", "D"):
+            try:
+                bars15 = opt_stk.retry(opt_atm.dd.candles, position["security_id"], minutes=15,
+                                       days=opt_stk.TF_DAYS[position["frame"]], instrument="OPTSTK")
+            except opt_atm.dd.DhanError as exc:
+                note(f"{position['symbol']}: no bars ({exc})")
+                continue
+            settle_stk_tf(files, account, position, bars15, now, note)
+            continue
         held = cross  # every OPT RSI X trade trails its option's HA low (2H too, since 29 Nov 2026)
         try:
             bars = opt_atm.bars_of(position["security_id"], position.get("instrument", "OPTIDX"))
@@ -838,7 +847,8 @@ def enter_stock_options(files: Files, account: dict, now: datetime, trading: boo
     entered = 0
     for name in picked:
         u = rsi_opt.underlying(name)
-        held = {p.get("leg") for p in account["positions"] if p.get("system") == opt_stk.SYSTEM}
+        held = {f"{p.get('underlying')} {p['symbol'].split()[-1]}" for p in account["positions"]
+                if p.get("system") == opt_stk.SYSTEM}  # either path's: a stock's CE / PE held once
         if u is None or u["instrument"] != "OPTSTK":
             note(f"{opt_stk.SYSTEM} {name}: no strike data, skipped")
             continue
@@ -894,6 +904,111 @@ def enter_stock_options(files: Files, account: dict, now: datetime, trading: boo
                  f"({datetime.fromtimestamp(found['time'], fs.IST):%H:%M}, solid green HA after red), SL {sl}")
             settle_option(files, account, position, bars, now, note)  # it may have hit its SL since
     note(f"{opt_stk.SYSTEM}: {len(picked)} stocks checked, {entered} entered")
+
+
+def enter_vp_stock_options(files: Files, account: dict, now: datetime, trading: bool, note) -> None:
+    """OPT STK HA on the Pre open VP RULES triggers (opt_stk.vp_triggers): once a 15-minute candle, today's
+    Bullish / Bearish breaks of every stock are found and watched (account["stk_vp"]["watch"]), each with the
+    ATM CE (Bullish) or PE (Bearish) of that moment; a watched one is bought at the first solid green HA candle
+    after a red one on its own timeframe's option candles (opt_stk.find_tf_entry; 15m: opt_atm.find_entry),
+    completed at or after the trigger. Each trigger once a day; off with account["stk_vp_on"] False."""
+    import candle_store as cs
+    today = now.date().isoformat()
+    state = account.setdefault("stk_vp", {})
+    if state.get("day") != today:
+        state.clear()
+        state.update(day=today, watch={}, scanned="")
+    if not account.get("stk_vp_on", True) or not trading or opt_stk.SYSTEM in RETIRED:
+        return
+    if not opt_atm.dd.secret("DHAN_CLIENT_ID"):
+        return
+    until = int(now.timestamp())
+    watch = state["watch"]
+    expiries: dict = {}
+    if state.get("scanned") != cs.bucket(15) and now.time() < opt_atm.LAST_ENTRY:
+        state["scanned"] = cs.bucket(15)
+        found = opt_stk.vp_triggers(now, note)
+        fresh = [t for t in found if f"{t['stock']}|{t['tf']}|{t['leg']}" not in watch]
+        for t in fresh:
+            u = rsi_opt.underlying(t["stock"])
+            key = f"{t['stock']}|{t['tf']}|{t['leg']}"
+            item = {**t, "status": "watching", "seen": until}
+            try:
+                expiry = opt_stk.expiry_of(u, now.date(), expiries)
+                spot, _, legs = opt_ha_alert.atm_options(u, expiry)
+                leg = legs[t["leg"]]
+                item.update(expiry=expiry, spot=spot, strike=leg["strike"], id=leg["id"])
+            except (opt_atm.dd.DhanError, IndexError, ValueError, KeyError, TypeError) as exc:
+                item.update(status=f"no option ({exc})")
+            watch[key] = item
+        note(f"{opt_stk.SYSTEM} Pre open: {len(found)} triggers today, {len(fresh)} new")
+    lots = {i["symbol"]: i["lot"] for i in fs.load_instruments()}
+    entered = 0
+    for key, w in watch.items():
+        if w["status"] != "watching":
+            continue
+        if w["tf"] != "D" and now.time() >= opt_atm.LAST_ENTRY:
+            w["status"] = "no entry by 3 PM"
+            continue
+        if any(p.get("system") == opt_stk.SYSTEM and p.get("underlying") == w["stock"]
+               and p["symbol"].endswith(f" {w['leg']}") for p in account["positions"]):
+            continue  # that stock's CE / PE already held (by another trigger or the picked list)
+        try:
+            if w["tf"] == "15m":
+                bars = opt_stk.retry(opt_atm.bars_of, w["id"], "OPTSTK")
+                got = opt_atm.find_entry(bars, w["time"] - 1, until)
+            else:
+                bars = opt_stk.retry(opt_atm.dd.candles, w["id"], minutes=15, days=opt_stk.TF_DAYS[w["tf"]],
+                                     instrument="OPTSTK")
+                got = opt_stk.find_tf_entry(bars, w["tf"], w["time"] - 1, until)
+        except opt_atm.dd.DhanError as exc:
+            note(f"{key}: no option bars ({exc})")
+            continue
+        if not got:
+            if w["tf"] == "D" and until - w["time"] > 24 * 3600:
+                w["status"] = "no entry"
+            continue
+        entry, sl = tick(got["entry"]), tick(got["sl"])
+        lot = lots.get(w["stock"])
+        if not lot or not 0 < sl < entry:
+            w["status"] = "no lot size" if not lot else f"SL {sl} not below the entry {entry}"
+            continue
+        symbol = opt_ha_alert.label(w["stock"], w["expiry"], w["strike"], w["leg"])
+        account["seq"] += 1
+        position = {
+            "id": f"{got['time'] * 1000}-{account['seq']}", "symbol": symbol, "side": "BUY", "lots": LOTS,
+            "qty": LOTS * lot, "entry": entry, "sl": sl, "tp": None, "tsl": {"on": False}, "run": None,
+            "style": "opt_ha", "system": opt_stk.SYSTEM, "stop": sl, "time": got["time"] * 1000,
+            "status": "open", "passed": False, "high": entry, "low": entry, "ltp": entry, "nifty": fs.nifty_change(),
+            "source": f"Auto {opt_stk.SYSTEM} Pre open {w['tf']}", "timeframes": [w["tf"]],
+            "strategies": [w["why"]], "agrees": "—", "sma_rsi": None, "first_seen": None,
+            "leg": key, "underlying": w["stock"], "instrument": "OPTSTK", "security_id": int(w["id"]),
+            "expiry": w["expiry"], "strike": w["strike"], "spot": w.get("spot"), "frame": w["tf"], "why": w["why"],
+        }
+        account["positions"].append(position)
+        w["status"] = "entered"
+        entered += 1
+        telegram_alerts.entry(position)
+        note(f"{symbol}: {opt_stk.SYSTEM} BUY {position['qty']} at {entry} "
+             f"({datetime.fromtimestamp(got['time'], fs.IST):%d %b %H:%M}, {w['why']}), SL {sl}")
+        if w["tf"] == "15m":
+            settle_option(files, account, position, bars, now, note)
+        else:
+            settle_stk_tf(files, account, position, bars, now, note)
+    waiting = sum(w["status"] == "watching" for w in watch.values())
+    note(f"{opt_stk.SYSTEM} Pre open: {entered} entered, {waiting} triggers watched")
+
+
+def settle_stk_tf(files: Files, account: dict, position: dict, bars15: list, now: datetime, note) -> None:
+    """Close an OPT STK HA Pre open position of 2H / 4H / Daily (opt_stk.step_tf) at its SL or square-off, else
+    move its SL."""
+    result = opt_stk.step_tf(position, bars15, now)
+    if result["status"] == "closed":
+        close(files, account, position, tick(result["exit"]), result["exit_time"], result["reason"],
+              result["high"], result["low"])
+        note(f"{position['symbol']}: {result['reason']} at {tick(result['exit'])} ({position['system']} {position['frame']})")
+    else:
+        position.update(stop=tick(result["stop"]), high=result["high"], low=result["low"], ltp=result["ltp"])
 
 
 def rsi_opt_signals(dashboard: dict, signals: list[dict], note) -> list[dict]:
@@ -1876,6 +1991,9 @@ def main() -> None:
                  f"{index} options: bought at the money")
         else:
             note(f"otm: not understood: {args.position!r} (INDEX=strikes, 0 to {opt_atm.dd.MAX_OTM})")
+    elif args.action == "stk-vp":
+        account["stk_vp_on"] = args.position.strip().lower() != "off"
+        note(f"{opt_stk.SYSTEM}: the Pre open VP RULES triggers " + ("traded" if account["stk_vp_on"] else "not traded"))
     elif args.action == "stk-ha":
         known = {u["name"] for u in opt_stk.stocks()}
         wanted = [n.strip() for n in args.position.split(",") if n.strip()]
@@ -1910,6 +2028,10 @@ def main() -> None:
         enter_index_signals(files, account, seen, now, trading, note)
         enter_option_signals(files, account, now, trading, note)
         enter_stock_options(files, account, now, trading, note)
+        try:
+            enter_vp_stock_options(files, account, now, trading, note)
+        except Exception as exc:  # the other strategies' run goes on
+            note(f"{opt_stk.SYSTEM} Pre open: {type(exc).__name__}: {exc}")
         alert_option_ha(files, account, now, note)
         enter_vp_signals(files, account, seen, now, trading, note)
         for module in HELD_MODULES:

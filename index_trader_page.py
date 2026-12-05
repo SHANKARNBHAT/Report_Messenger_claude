@@ -401,6 +401,7 @@ def stocks_body(account: dict) -> None:
                "candle's low, moved up to each completed HA candle's low; squared off at 3:15 PM, no entries from "
                "3 PM.")
     saved = stock_choice(account)
+    pre_open_triggers(account)
     history = atp.load_trades("trades")
     trades = history[history["System"] == opt_stk.SYSTEM]
     positions = [p for p in account["positions"] if p.get("system") == opt_stk.SYSTEM]
@@ -417,9 +418,10 @@ def stocks_body(account: dict) -> None:
     stats[4].metric("Win rate", f"{100 * (trades['net'] > 0).mean():.1f}%" if len(trades) else "—")
     st.markdown(f"**Open ({len(positions)})**")
     if positions:
-        table = pd.DataFrame([{"Option": p["symbol"], "Qty": p["qty"], "Entry": p["entry"], "LTP": p.get("ltp"),
+        table = pd.DataFrame([{"Option": p["symbol"], "From": f"Pre open {p['frame']}" if p.get("frame") else "Picked",
+                               "Qty": p["qty"], "Entry": p["entry"], "LTP": p.get("ltp"),
                                "Initial SL": p["sl"], "Trailing SL": p.get("stop"), "Unrealized ₹": unrealized(p),
-                               "Entered": atp.when(p["time"])} for p in positions])
+                               "Entered": atp.when(p["time"]), "Why": p.get("why", "")} for p in positions])
         picked = st.dataframe(table, hide_index=True, width="stretch", on_select="rerun",
                               selection_mode="single-row", key="stk-open")
         if picked.selection.rows:
@@ -437,8 +439,10 @@ def stocks_body(account: dict) -> None:
         left, right = st.columns([3, 2])
         with left:
             st.markdown("**Closed trades**")
-            st.dataframe(trades.assign(Exited=trades["exit_time"].map(atp.when), Entered=trades["entry_time"].map(atp.when))
-                         [["Exited", "symbol", "qty", "entry", "exit", "sl", "reason", "gross", "charges", "net", "Entered"]]
+            frame = trades["frame"] if "frame" in trades else pd.Series("", index=trades.index)
+            st.dataframe(trades.assign(Exited=trades["exit_time"].map(atp.when), Entered=trades["entry_time"].map(atp.when),
+                                       From=frame.map(lambda f: f"Pre open {f}" if isinstance(f, str) and f else "Picked"))
+                         [["Exited", "symbol", "From", "qty", "entry", "exit", "sl", "reason", "gross", "charges", "net", "Entered"]]
                          .sort_values("Exited", ascending=False),
                          hide_index=True, width="stretch")
         with right:
@@ -456,6 +460,37 @@ def stocks_body(account: dict) -> None:
         return
     name = st.selectbox("CE / PE charts of", names, key="stk-chart-stock")
     stock_option_charts(name)
+
+
+def pre_open_triggers(account: dict) -> None:
+    """The switch for trading the Pre open VP RULES triggers (saved by a run, action "stk-vp"), and today's
+    triggers with what became of them (account["stk_vp"]["watch"])."""
+    on = account.get("stk_vp_on", True)
+
+    def changed():
+        want = st.session_state[f"stk-vp-{on}"]
+        if atp.dispatch("stk-vp", "on" if want else "off"):
+            st.toast("Saved by a run in about a minute; reload then.")
+    st.toggle("Also trade the Pre open VP RULES triggers (Bullish → CE, Bearish → PE, on the trigger's timeframe)",
+              value=on, key=f"stk-vp-{on}", on_change=changed)
+    st.caption("Once every 15-minute candle the runs find each stock's VP RULES Bullish / Bearish break of today "
+               "(Daily: yesterday's candle) on 15m, 2H, 4H and Daily, and take that moment's ATM CE (Bullish) or PE "
+               "(Bearish). It is bought at the first Heikin Ashi candle of the option on the same timeframe that "
+               "completes solid green right after a red one, at or after the trigger; SL: the previous HA candle's "
+               "low, trailed to each completed HA candle's low. 15m and 2H: squared off at 3:15 PM, no entries "
+               "from 3 PM; 4H and Daily: held to the SL or the day before expiry. A stock's CE / PE is held once.")
+    state = account.get("stk_vp") or {}
+    watch = state.get("watch") or {}
+    if state.get("day") != datetime.now(dd.IST).date().isoformat() or not watch:
+        st.caption("No Pre open triggers today yet.")
+        return
+    rows = [{"Stock": w["stock"], "Timeframe": w["tf"], "Leg": w["leg"], "Strike": w.get("strike"),
+             "Triggered": datetime.fromtimestamp(w["time"], dd.IST).strftime("%d %b %H:%M"), "Status": w["status"],
+             "Why": w["why"]} for w in watch.values()]
+    with st.expander(f"Today's Pre open triggers ({len(rows)}: "
+                     f"{sum(r['Status'] == 'entered' for r in rows)} entered, "
+                     f"{sum(r['Status'] == 'watching' for r in rows)} watched)"):
+        st.dataframe(pd.DataFrame(rows).sort_values("Triggered", ascending=False), hide_index=True, width="stretch")
 
 
 @st.fragment(run_every=CHARTS_EVERY)
