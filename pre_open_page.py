@@ -440,124 +440,170 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                                  key=f"pre-open-chart-cpr-{key}")
     sid = None if feed else po.stock_ids().get(stock)
     try:
-        bars = feed["bars"](tf) if feed else chart_bars(stock, sid, tf) if sid else []
-    except (dhan_data.DhanError, requests.RequestException) as e:
-        st.error(str(e))
-        return
-    if not bars:
-        st.info(f"No {TABS[tf]} candles for {stock}.")
-        return
-    frame = pd.DataFrame(bars, columns=["t", "o", "h", "l", "c"])
-    for n in CHART_SMAS:  # on the normal closes, whichever candles are drawn
-        frame[f"sma{n}"] = frame["c"].rolling(n).mean()
-    if style == "Heikin Ashi":
-        frame[["o", "h", "l", "c"]] = [list(b[1:]) for b in heikin_ashi(bars)]
-    frame = frame.tail(CHART_TFS[tf][3])
-    fmt = "%d %b" if tf == "D" else "%d %b %H:%M"
-    x = [datetime.fromtimestamp(t, dhan_data.IST).strftime(fmt) for t in frame["t"]]
-    fig = go.Figure(go.Candlestick(x=x, open=frame["o"], high=frame["h"], low=frame["l"], close=frame["c"],
-                                   name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
-    for n, colour in CHART_SMAS.items():
-        fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=SMA_WIDTHS[n]))
-    marks_note = ""
-    if show_marks and tf in TRIGGER_TFS:
-        try:
-            with st.spinner("Checking the Technical Triggers strategies on past candles..."):
-                found = feed["marks"](tf) if feed else stock_trigger_marks(sid, tf, cs.bucket(15)) if sid else []
-            trigger_traces(fig, frame, x, fmt, found)
-        except (dhan_data.DhanError, requests.RequestException, ValueError, KeyError) as e:
-            marks_note = f" Trigger arrows unavailable: {e}"
-    low, high = frame["l"].min(), frame["h"].max()
-    row = feed["row"] if feed else profile.get(stock) or {}
-    op = opens.get(stock)
-    # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
-    shapes, labels = [], []
-    starts = period_starts(frame["t"])
-
-    def span(period=None):
-        """The x reference and ends of a period's line or band: from its first candle on the chart to the right
-        edge (period_starts), or the whole width."""
-        at = starts.get(period)
-        return dict(xref="x", x0=at - 0.5, x1=len(frame) - 0.5) if at else dict(xref="paper", x0=0, x1=1)
-
-    def hline(y, line, text, colour, period=None):
-        # Weekly / Monthly (and the open) labelled in the margin right of the chart, off the newest candles;
-        # Quarterly, 6M and Yearly inside its left edge (LEFT_LABELS). Spread apart below: spread_labels.
-        shapes.append(dict(type="line", **span(period), yref="y", y0=y, y1=y, line=line))
-        left = period in LEFT_LABELS
-        labels.append(dict(xref="paper", x=0 if left else 1, yref="y", y=y, text=text, showarrow=False,
-                           xanchor="left", yanchor="middle", font=dict(size=9 if phone else 10, color=colour),
-                           bgcolor="rgba(255,255,255,0.8)" if left else None, borderpad=1))
-    for period in periods:
-        # The POC zone (volume_profile.poc_zone): a band with a thin border (the CPR's band has none).
-        zone = row.get(f"{period} POC bottom"), row.get(f"{period} POC top")
-        zone = zone if all(v is not None and not pd.isna(v) for v in zone) and zone[1] > zone[0] else None
-        if zone:
-            shapes.append(dict(type="rect", **span(period), yref="y", y0=zone[0], y1=zone[1],
-                               fillcolor=LEVEL_COLOURS[period], opacity=0.09, layer="below",
-                               line=dict(color=LEVEL_COLOURS[period], width=1)))
-        for lv, dash in LEVEL_DASH.items():
-            value = row.get(f"{period} {lv}")
-            if value is None or pd.isna(value):
-                continue
-            hline(value, dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
-                  f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}"
-                  + (f" ({zone[0]:.0f}–{zone[1]:.0f})" if lv == "POC" and zone and not phone else ""),
-                  LEVEL_COLOURS[period], period)
-        # The chart reaches to the targets: the nearest level above and below the open.
-        for up in (True, False):
-            got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
-            if got and not pd.isna(got[1]):
-                low, high = min(low, got[1]), max(high, got[1])
-    # CPR: a shaded band from BC to TC with the pivot dotted, in the period's colour, labelled on its side.
-    try:
         cprs = feed["cprs"] if feed else cpr_of(stock, sid, po.today()) if sid and cpr_periods else {}
     except dhan_data.DhanError:
         cprs = {}
-    for period in cpr_periods:
-        c = cprs.get(period)
-        if not c:
-            continue
-        colour = LEVEL_COLOURS[period]
-        shapes.append(dict(type="rect", **span(period), yref="y", y0=c["Bottom"], y1=c["Top"],
-                           fillcolor=colour, opacity=0.13, line=dict(width=0), layer="below"))
-        hline(c["Pivot"], dict(color=colour, width=1, dash="dot"),
-              f"{SHORT_PERIODS[period]} CPR {c['Pivot']:.0f}" + (f" ({c['Size'].lower()})" if c["Size"] else ""),
-              colour, period)
-        low, high = min(low, c["Bottom"]), max(high, c["Top"])
-    if op:
-        hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280")
-    pad = (high - low) * 0.05 or high * 0.01
-    height, margin = (480, dict(l=44, r=92, t=56, b=6)) if phone else (560, dict(l=60, r=160, t=40, b=10))
-    plot, gap = height - margin["t"] - margin["b"], 11 if phone else 13
-    fig.update_layout(shapes=shapes, annotations=[a for side in (0, 1) for a in spread_labels(
-        [a for a in labels if a["x"] == side], low - pad, high + pad, plot, gap)])
-    # The price under the cursor anywhere on the chart: an invisible grid of HOVER_ROWS prices behind the
-    # candles, read in one hover box with the candle's open / high / low / close and the SMAs, and a crosshair.
-    prices = [low - pad + (high - low + 2 * pad) * (i + 0.5) / HOVER_ROWS for i in range(HOVER_ROWS)]
-    fig.add_trace(go.Heatmap(x=x, y=prices, z=[[0] * len(x)] * HOVER_ROWS, opacity=0, showscale=False,
-                             hovertemplate="Price %{y:,.2f}<extra></extra>", showlegend=False))
-    fig.data = (fig.data[-1],) + fig.data[:-1]  # behind the candles: a candle's own box wins over it
+    row = feed["row"] if feed else profile.get(stock) or {}
+    op = opens.get(stock)
+
+    def build(tf):
+        """(the `tf` chart, its y range, a note on the trigger arrows); None when there are no candles."""
+        bars = feed["bars"](tf) if feed else chart_bars(stock, sid, tf) if sid else []
+        if not bars:
+            return None
+        frame = pd.DataFrame(bars, columns=["t", "o", "h", "l", "c"])
+        for n in CHART_SMAS:  # on the normal closes, whichever candles are drawn
+            frame[f"sma{n}"] = frame["c"].rolling(n).mean()
+        if style == "Heikin Ashi":
+            frame[["o", "h", "l", "c"]] = [list(b[1:]) for b in heikin_ashi(bars)]
+        frame = frame.tail(CHART_TFS[tf][3])
+        fmt = "%d %b" if tf == "D" else "%d %b %H:%M"
+        x = [datetime.fromtimestamp(t, dhan_data.IST).strftime(fmt) for t in frame["t"]]
+        fig = go.Figure(go.Candlestick(x=x, open=frame["o"], high=frame["h"], low=frame["l"], close=frame["c"],
+                                       name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
+        for n, colour in CHART_SMAS.items():
+            fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=SMA_WIDTHS[n]))
+        marks_note = ""
+        if show_marks and tf in TRIGGER_TFS:
+            try:
+                with st.spinner("Checking the Technical Triggers strategies on past candles..."):
+                    found = feed["marks"](tf) if feed else stock_trigger_marks(sid, tf, cs.bucket(15)) if sid else []
+                trigger_traces(fig, frame, x, fmt, found)
+            except (dhan_data.DhanError, requests.RequestException, ValueError, KeyError) as e:
+                marks_note = f" Trigger arrows unavailable: {e}"
+        low, high = frame["l"].min(), frame["h"].max()
+        # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
+        shapes, labels = [], []
+        starts = period_starts(frame["t"])
+
+        def span(period=None):
+            """The x reference and ends of a period's line or band: from its first candle on the chart to the right
+            edge (period_starts), or the whole width."""
+            at = starts.get(period)
+            return dict(xref="x", x0=at - 0.5, x1=len(frame) - 0.5) if at else dict(xref="paper", x0=0, x1=1)
+
+        def hline(y, line, text, colour, period=None):
+            # Weekly / Monthly (and the open) labelled in the margin right of the chart, off the newest candles;
+            # Quarterly, 6M and Yearly inside its left edge (LEFT_LABELS). Spread apart below: spread_labels.
+            shapes.append(dict(type="line", **span(period), yref="y", y0=y, y1=y, line=line))
+            left = period in LEFT_LABELS
+            labels.append(dict(xref="paper", x=0 if left else 1, yref="y", y=y, text=text, showarrow=False,
+                               xanchor="left", yanchor="middle", font=dict(size=9 if phone else 10, color=colour),
+                               bgcolor="rgba(255,255,255,0.8)" if left else None, borderpad=1))
+        for period in periods:
+            # The POC zone (volume_profile.poc_zone): a band with a thin border (the CPR's band has none).
+            zone = row.get(f"{period} POC bottom"), row.get(f"{period} POC top")
+            zone = zone if all(v is not None and not pd.isna(v) for v in zone) and zone[1] > zone[0] else None
+            if zone:
+                shapes.append(dict(type="rect", **span(period), yref="y", y0=zone[0], y1=zone[1],
+                                   fillcolor=LEVEL_COLOURS[period], opacity=0.09, layer="below",
+                                   line=dict(color=LEVEL_COLOURS[period], width=1)))
+            for lv, dash in LEVEL_DASH.items():
+                value = row.get(f"{period} {lv}")
+                if value is None or pd.isna(value):
+                    continue
+                hline(value, dict(color=LEVEL_COLOURS[period], width=2 if lv == "POC" else 1, dash=dash),
+                      f"{SHORT_PERIODS[period]} {VP_NAMES[lv]} {value:.0f}"
+                      + (f" ({zone[0]:.0f}–{zone[1]:.0f})" if lv == "POC" and zone and not phone else ""),
+                      LEVEL_COLOURS[period], period)
+            # The chart reaches to the targets: the nearest level above and below the open.
+            for up in (True, False):
+                got = nearest_level(row, period, op or frame["c"].iloc[-1], up)
+                if got and not pd.isna(got[1]):
+                    low, high = min(low, got[1]), max(high, got[1])
+        # CPR: a shaded band from BC to TC with the pivot dotted, in the period's colour, labelled on its side.
+        for period in cpr_periods:
+            c = cprs.get(period)
+            if not c:
+                continue
+            colour = LEVEL_COLOURS[period]
+            shapes.append(dict(type="rect", **span(period), yref="y", y0=c["Bottom"], y1=c["Top"],
+                               fillcolor=colour, opacity=0.13, line=dict(width=0), layer="below"))
+            hline(c["Pivot"], dict(color=colour, width=1, dash="dot"),
+                  f"{SHORT_PERIODS[period]} CPR {c['Pivot']:.0f}" + (f" ({c['Size'].lower()})" if c["Size"] else ""),
+                  colour, period)
+            low, high = min(low, c["Bottom"]), max(high, c["Top"])
+        if op:
+            hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280")
+        pad = (high - low) * 0.05 or high * 0.01
+        plot = height - margin["t"] - margin["b"]
+        fig.update_layout(shapes=shapes, annotations=[a for side in (0, 1) for a in spread_labels(
+            [a for a in labels if a["x"] == side], low - pad, high + pad, plot, gap)])
+        # The price under the cursor anywhere on the chart: an invisible grid of HOVER_ROWS prices behind the
+        # candles, read in one hover box with the candle's open / high / low / close and the SMAs, and a crosshair.
+        prices = [low - pad + (high - low + 2 * pad) * (i + 0.5) / HOVER_ROWS for i in range(HOVER_ROWS)]
+        fig.add_trace(go.Heatmap(x=x, y=prices, z=[[0] * len(x)] * HOVER_ROWS, opacity=0, showscale=False,
+                                 hovertemplate="Price %{y:,.2f}<extra></extra>", showlegend=False))
+        fig.data = (fig.data[-1],) + fig.data[:-1]  # behind the candles: a candle's own box wins over it
+        return fig, [low - pad, high + pad], marks_note
+
+    # Every timeframe in one figure, each on its own x axis, the chosen one shown: the buttons on the chart switch
+    # between them (they work in full screen too, where the Timeframe choice above isn't).
+    height, margin = (510, dict(l=44, r=92, t=56, b=50)) if phone else (560, dict(l=60, r=160, t=70, b=10))
+    gap = 11 if phone else 13
+    built = {}
+    try:
+        for t in [tf] + [t for t in tfs if t != tf]:
+            got = build(t)
+            if got:
+                built[t] = got
+    except (dhan_data.DhanError, requests.RequestException) as e:
+        if tf not in built:
+            st.error(str(e))
+            return
+    if tf not in built:
+        st.info(f"No {TABS[tf]} candles for {stock}.")
+        return
+    order = [t for t in tfs if t in built]
+    axis = {t: "x" if k == 0 else f"x{k + 1}" for k, t in enumerate(order)}
+    fig, owner = go.Figure(), []
+    for t in order:
+        for trace in built[t][0].data:
+            trace.update(xaxis=axis[t], visible=t == tf)
+            fig.add_trace(trace)
+            owner.append(t)
+
+    def view(t):
+        """The layout of timeframe `t`: its shapes on its x axis, its labels, y range and title."""
+        part = built[t][0].layout
+        shapes = [dict(sh.to_plotly_json(), xref=axis[t] if sh.xref == "x" else sh.xref) for sh in part.shapes]
+        return {"shapes": shapes, "annotations": [a.to_plotly_json() for a in part.annotations],
+                "yaxis.range": built[t][1], "title.text": f"{stock} · {TABS[t]}",
+                **{f"xaxis{'' if axis[o] == 'x' else axis[o][1:]}.visible": o == t for o in order}}
+
+    spikes = dict(showspikes=True, spikemode="across", spikesnap="cursor", spikethickness=1, spikedash="dot",
+                  spikecolor="#9ca3af")
+    xstyle = (dict(type="category", nticks=5, tickfont=dict(size=10), tickangle=0) if phone
+              else dict(type="category", nticks=10)) | spikes | dict(rangeslider=dict(visible=False), automargin=True)
+    first = view(tf)
+    fig.update_layout(**{f"xaxis{'' if axis[t] == 'x' else axis[t][1:]}": dict(
+        xstyle, visible=t == tf, anchor="y", **({} if axis[t] == "x" else {"overlaying": "x"})) for t in order})
+    fig.update_layout(shapes=first["shapes"], annotations=first["annotations"])
+    if len(order) > 1:
+        fig.update_layout(updatemenus=[dict(
+            type="buttons", direction="right", showactive=True, active=order.index(tf),
+            # Phone: under the dates (the legend wraps over the top); desktop: right of the title, left of the tools.
+            x=0.5 if phone else 0.35, xanchor="center" if phone else "left", y=0 if phone else 1.13,
+            yanchor="top" if phone else "bottom", pad=dict(t=26 if phone else 0, b=0, l=0, r=0),
+            font=dict(size=10 if phone else 11), bgcolor="#f3f4f6",
+            buttons=[dict(label=TABS[t], method="update",
+                          args=[{"visible": [o == t for o in owner]}, view(t)]) for t in order])])
     fig.update_layout(hovermode="closest", hoverdistance=8, spikedistance=-1)
-    fig.update_xaxes(showspikes=True, spikemode="across", spikesnap="cursor", spikethickness=1,
-                     spikedash="dot", spikecolor="#9ca3af")
-    fig.update_yaxes(showspikes=True, spikemode="across", spikesnap="cursor", spikethickness=1,
-                     spikedash="dot", spikecolor="#9ca3af")
+    marks_note = built[tf][2]
     if not phone:
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
-                          yaxis=dict(range=[low - pad, high + pad], side="left"),
-                          xaxis=dict(type="category", nticks=10), legend=dict(orientation="h", y=1.06),
-                          title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=14)))
+                          yaxis=dict(range=first["yaxis.range"], side="left") | spikes,
+                          legend=dict(orientation="h", y=1.06),
+                          title=dict(text=first["title.text"], font=dict(size=14)))
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
     # On a phone: smaller labels, thin margins, few dates, and no drag-to-zoom, so a finger
     # scrolling the page over the chart scrolls the page (the chart's tooltips still show on a tap).
     else:
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
-                          yaxis=dict(range=[low - pad, high + pad], side="left", tickfont=dict(size=10),
-                                     tickformat=",.0f"),
-                          xaxis=dict(type="category", nticks=5, tickfont=dict(size=10), tickangle=0),
+                          yaxis=dict(range=first["yaxis.range"], side="left", tickfont=dict(size=10),
+                                     tickformat=",.0f") | spikes,
                           legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0, font=dict(size=10)),
-                          title=dict(text=f"{stock} · {TABS[tf]}", font=dict(size=13), y=0.99, yanchor="top"),
+                          title=dict(text=first["title.text"], font=dict(size=13), y=0.99, yanchor="top"),
                           dragmode=False)
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}",
                         config={"displayModeBar": False, "scrollZoom": False})
