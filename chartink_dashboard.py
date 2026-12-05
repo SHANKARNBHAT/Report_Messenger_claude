@@ -159,6 +159,8 @@ MY_LAYOUT = "My indicators"
 PLAIN_CHART = "Plain chart"
 DM_CHARTS = "DM Charts"
 DM_CHARTS_TF = "15"  # the timeframe DM Charts opens on: minutes (15, 60, 120, 240) or D
+# The timeframe tabs' DM Charts links open that tab's chart (the others DM_CHARTS_TF).
+DM_CHARTS_TABS = {"2 HOUR": "120", "4 HOUR": "240", "DAILY": "D", "WEEKLY": "W"}
 # The chart snapshot every stock link on the OPTIONS pages opens (Pre open, Option chain, Autotrader
 # INDEX\FUTURES, Alerts log), whatever "Open charts on" says.
 OPTIONS_SNAPSHOT = DEFAULT_SNAPSHOT + "-2"
@@ -191,6 +193,13 @@ HA_TREND_CANDLES = 3
 HA_TREND_HISTORY = 40
 HA_TREND_UNITS = {"DAILY": ("day", "days"), "WEEKLY": ("week", "weeks")}
 DAY_CLOSE = time(15, 30)
+
+
+def dm_chart(symbol: str, tf: str = DM_CHARTS_TF) -> str:
+    """A stock's DM Charts link on `tf` (minutes or D / W)."""
+    return f"https://dmcharts.com/chart/?tf={tf}&symbol=nse:" + quote(symbol, safe="")
+
+
 # Chart site -> link to a stock's chart on it, given the snapshot's name.
 CHART_SITES = {
     MY_LAYOUT: lambda symbol, snapshot: (
@@ -199,7 +208,7 @@ CHART_SITES = {
     PLAIN_CHART: lambda symbol, _: "https://chartink.com/stocks-new?symbol=" + quote(symbol, safe=""),
     # DM Charts: nse:<NSE symbol> (M&M, BAJAJ-AUTO) opens the chart straight away, tf in minutes or D; the symbol
     # last, as the tables' link text is read from its end (the nse: left out of it).
-    DM_CHARTS: lambda symbol, _: f"https://dmcharts.com/chart/?tf={DM_CHARTS_TF}&symbol=nse:" + quote(symbol, safe=""),
+    DM_CHARTS: lambda symbol, _: dm_chart(symbol),
 }
 
 
@@ -695,10 +704,11 @@ def fetch_volume_profile() -> dict:
 # ---------------------------------------------------------------------------
 # Page
 # ---------------------------------------------------------------------------
-def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> None:
+def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab: str | None = None) -> None:
     """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
-    replaces the default one; `link`: symbol -> its chart link, instead of the "Open charts on" choice."""
-    site = st.session_state.get("charts") or MY_LAYOUT
+    replaces the default one; `link`: symbol -> its chart link, instead of the "Open charts on" choice;
+    `tab`: the timeframe tab it is on (DM Charts opens that timeframe)."""
+    site = st.session_state.get("charts") or DM_CHARTS
     site = site if site in CHART_SITES else MY_LAYOUT  # e.g. TradingView, before DM Charts replaced it
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     if site == MY_LAYOUT and not snapshot:
@@ -721,6 +731,8 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None) -> N
         elif pd.api.types.is_float_dtype(table[column]):
             config[column] = st.column_config.NumberColumn(column, format="%.2f")
     config |= columns or {}
+    if link is None and site == DM_CHARTS and tab in DM_CHARTS_TABS:
+        link = lambda s: dm_chart(s, DM_CHARTS_TABS[tab])
     if link is None:
         site_link = CHART_SITES[site]
         link = lambda s: site_link(s, snapshot and snapshot.group(1))
@@ -875,7 +887,7 @@ def live_dashboard(link: str, refresh: str) -> None:
                     st.info(f"No {label.split()[1].lower()} {timeframe.lower()} widget on the dashboard. "
                             f"Add one{hint} on the dashboard and it will show here.")
                 for widget in widgets:
-                    show_widget(None, widget)
+                    show_widget(None, widget, timeframe)
 
 
 def show_common(widgets: list[dict]) -> None:
@@ -1072,7 +1084,7 @@ def cached_ha_trend() -> dict[str, dict]:
     return fetch_ha_trend()
 
 
-def show_widget(icon: str | None, widget: dict) -> None:
+def show_widget(icon: str | None, widget: dict, tab: str | None = None) -> None:
     """One widget's results: its name, stock count and data time, then the table."""
     if icon:
         st.subheader(f"{icon} {widget['name']}")
@@ -1085,7 +1097,7 @@ def show_widget(icon: str | None, widget: dict) -> None:
     if table.empty:
         st.info("No stocks match this scan right now.")
     else:
-        show_table(table)
+        show_table(table, tab=tab)
 
 
 def main() -> None:

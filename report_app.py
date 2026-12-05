@@ -57,6 +57,7 @@ from page_settings import restore  # noqa: E402
 
 # Choices made on one page, kept while another page is open (see page_settings.py).
 restore(["segment", "refresh", "charts", "snapshot", "atr-min-ratio", "atr-search"])
+st.session_state.setdefault("charts", "DM Charts")  # "Open charts on" starts on DM Charts (chartink_dashboard.DM_CHARTS)
 
 # A second sideways scrollbar above every table, moving with the table's own at the bottom:
 # Streamlit's tables only have the bottom one. Checked every second, as tables come and go.
