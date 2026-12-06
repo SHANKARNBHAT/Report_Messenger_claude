@@ -218,8 +218,9 @@ def day_chart(resistance: float | None, support: float | None) -> None:
     figure.update_layout(height=380, margin=dict(l=4, r=4, t=4, b=4), showlegend=False, hovermode="x", dragmode="pan",
                          xaxis=dict(rangeslider_visible=False, gridcolor="rgba(128,128,128,0.10)",
                                     **({"type": "category", "nticks": 8} if many else {"tickformat": "%H:%M"})),
-                         yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)", side="right"))
-    st.plotly_chart(figure, width="stretch", key=f"oc-day-{index}-{minutes}-{style}", config={"displayModeBar": False})
+                         yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)", side="right", fixedrange=True))
+    st.plotly_chart(figure, width="stretch", key=f"oc-day-{index}-{minutes}-{style}",
+                    config={"displayModeBar": False, "scrollZoom": True})
     st.caption("Lines: SMA 8 (blue), SMA 14 (pink) and SMA 50 (brown) of the normal candles' close."
                + (" The open, high and low above are the normal candles'." if style == "Heikin Ashi" else ""))
 

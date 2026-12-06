@@ -92,6 +92,79 @@ st.html(
       };
       setInterval(() => document.querySelectorAll('[data-testid="stDataFrame"]').forEach(attach), 1000);
     }
+
+    // Candle charts: the price axis fits and centres the candles in view when the chart opens, when its
+    // timeframe buttons switch, and after every pan or mouse-wheel zoom of the dates (as TradingView does).
+    // Streamlit's Plotly isn't reachable from here, so the same version is loaded once for its relayout.
+    if (!window.chartAutoscale) {
+      window.chartAutoscale = true;
+      const loadPlotly = () => window.plotlyLoading || (window.plotlyLoading = new Promise((ok, fail) => {
+        if (window.Plotly) return ok(window.Plotly);
+        const s = document.createElement("script");
+        s.src = "https://cdn.plot.ly/plotly-4.1.1.min.js";
+        s.onload = () => ok(window.Plotly);
+        s.onerror = fail;
+        document.head.appendChild(s);
+      }));
+      const fit = (gd, names) => {
+        const full = gd._fullLayout, changes = {};
+        if (!full) return;
+        for (const name of names) {
+          const xa = full[name];
+          if (!xa || !xa.range) continue;
+          let a = xa.r2l(xa.range[0]), b = xa.r2l(xa.range[1]);
+          const traces = (gd._fullData || []).filter(
+            (t) => t.visible === true && t.type === "candlestick" && (t.xaxis || "x") === xa._id);
+          if (!traces.length) continue;
+          // Kept within the candles: a pan or zoom past the first or last candle is moved back.
+          let first = Infinity, last = -Infinity;
+          for (const t of traces) {
+            for (let i = 0; i < t.x.length; i++) {
+              const p = xa.d2l(t.x[i]);
+              first = Math.min(first, p);
+              last = Math.max(last, p);
+            }
+          }
+          const edge = xa.type === "category" ? 2 : (last - first) * 0.01, width = b - a;
+          const [left, right] = [first - edge, last + edge];
+          const [na, nb] = width >= right - left ? [left, right]
+            : a < left ? [left, left + width] : b > right ? [right - width, right] : [a, b];
+          if (na !== a || nb !== b) {
+            changes[name + ".range"] = [xa.l2r(na), xa.l2r(nb)];
+            [a, b] = [na, nb];
+          }
+          let lo = Infinity, hi = -Infinity, y = null;
+          for (const t of traces) {
+            y = t.yaxis || "y";
+            for (let i = 0; i < t.x.length; i++) {
+              const p = xa.d2l(t.x[i]);
+              if (p >= a - 0.5 && p <= b + 0.5 && t.low[i] != null) {
+                lo = Math.min(lo, t.low[i]);
+                hi = Math.max(hi, t.high[i]);
+              }
+            }
+          }
+          if (y && hi > lo) {
+            const pad = (hi - lo) * 0.06;
+            changes[(y === "y" ? "yaxis" : "yaxis" + y.slice(1)) + ".range"] = [lo - pad, hi + pad];
+          }
+        }
+        if (Object.keys(changes).length) loadPlotly().then((P) => P.relayout(gd, changes)).catch(() => {});
+      };
+      const shown = (gd) => Object.keys(gd._fullLayout || {}).filter(
+        (k) => /^xaxis\d*$/.test(k) && gd._fullLayout[k].visible !== false);
+      setInterval(() => document.querySelectorAll(".js-plotly-plot").forEach((gd) => {
+        if (gd.autoscaleOn || !gd.on || !(gd._fullData || []).some((t) => t.type === "candlestick")) return;
+        gd.autoscaleOn = true;
+        gd.on("plotly_relayout", (ev) => {
+          const names = [...new Set(Object.keys(ev).filter((k) => /^xaxis\d*\.(range|autorange)/.test(k))
+                                                   .map((k) => k.split(".")[0]))];
+          if (names.length) fit(gd, names);
+        });
+        gd.on("plotly_update", () => fit(gd, shown(gd)));  // a timeframe button
+        fit(gd, shown(gd));  // as it opens
+      }), 700);
+    }
     </script>
     """,
     unsafe_allow_javascript=True,

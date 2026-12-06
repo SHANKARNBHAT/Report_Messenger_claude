@@ -164,7 +164,11 @@ TARGETS_TAB = "TARGETS"
 # The TARGETS tab's chart: (Dhan bar minutes, days fetched, candle minutes to build, candles shown) per timeframe.
 CHART_TFS = {"15m": (15, 20, None, 125), "2H": (60, 90, 120, 120), "4H": (60, 90, 240, 100), "D": ("D", 500, None, 200),
              "W": ("D", 800, None, 110)}  # Weekly: grouped from the daily candles (week_bars)
-CHART_TF_NAMES = TABS | {"W": "Weekly"}  # the chart's timeframe names (TABS, the page's tabs, has no Weekly)
+CHART_TF_NAMES = TABS | {"W": "Weekly"}
+# The candles each timeframe opens with in view (the rest of CHART_TFS's are a pan to the left away), a few
+# empty candle widths right of the last.
+CHART_VIEW = {"15m": 75, "2H": 60, "4H": 50, "D": 120, "W": 80}
+CHART_VIEW_RIGHT = 2  # the chart's timeframe names (TABS, the page's tabs, has no Weekly)
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
@@ -620,8 +624,11 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     xstyle = (dict(type="category", nticks=5, tickfont=dict(size=10), tickangle=0) if phone
               else dict(type="category", nticks=10)) | spikes | dict(rangeslider=dict(visible=False), automargin=True)
     first = view(tf)
+    candles = {t: next(len(d.x) for d in built[t][0].data if d.type == "candlestick") for t in order}
     fig.update_layout(**{f"xaxis{'' if axis[t] == 'x' else axis[t][1:]}": dict(
-        xstyle, visible=t == tf, anchor="y", **({} if axis[t] == "x" else {"overlaying": "x"})) for t in order})
+        xstyle, visible=t == tf, anchor="y", range=[max(candles[t] - CHART_VIEW.get(t, candles[t]), 0) - 0.5,
+                                                    candles[t] - 0.5 + CHART_VIEW_RIGHT],
+        **({} if axis[t] == "x" else {"overlaying": "x"})) for t in order})
     fig.update_layout(shapes=first["shapes"], annotations=first["annotations"])
     if len(order) > 1:
         fig.update_layout(updatemenus=[dict(
@@ -636,10 +643,11 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     marks_note = built[tf][2]
     if not phone:
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
-                          yaxis=dict(range=first["yaxis.range"], side="left") | spikes,
+                          yaxis=dict(range=first["yaxis.range"], side="left", fixedrange=True) | spikes,
                           legend=dict(orientation="h", y=1.06),
                           title=dict(text=first["title.text"], font=dict(size=14)), dragmode="pan")
-        st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
+        # The mouse wheel zooms the dates; the price axis fits the candles in view (report_app.py's script).
+        st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}", config={"scrollZoom": True})
     # On a phone: smaller labels, thin margins, few dates, and no drag-to-zoom, so a finger
     # scrolling the page over the chart scrolls the page (the chart's tooltips still show on a tap).
     else:
