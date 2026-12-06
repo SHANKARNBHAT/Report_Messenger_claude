@@ -159,8 +159,8 @@ MY_LAYOUT = "My indicators"
 PLAIN_CHART = "Plain chart"
 DM_CHARTS = "DM Charts"
 DM_CHARTS_TF = "15"  # the timeframe DM Charts opens on: minutes (15, 60, 120, 240) or D
-# The timeframe tabs' DM Charts links open that tab's chart (the others DM_CHARTS_TF).
-DM_CHARTS_TABS = {"2 HOUR": "120", "4 HOUR": "240", "DAILY": "D", "WEEKLY": "W"}
+# The CASH pages' tables (show_table, every tab) open DM Charts on the daily chart; other pages on DM_CHARTS_TF.
+CASH_DM_CHARTS_TF = "D"
 # The chart snapshot every stock link on the OPTIONS pages opens (Pre open, Option chain, Autotrader
 # INDEX\FUTURES, Alerts log), whatever "Open charts on" says.
 OPTIONS_SNAPSHOT = DEFAULT_SNAPSHOT + "-2"
@@ -707,7 +707,7 @@ def fetch_volume_profile() -> dict:
 def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab: str | None = None) -> None:
     """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
     replaces the default one; `link`: symbol -> its chart link, instead of the "Open charts on" choice;
-    `tab`: the timeframe tab it is on (DM Charts opens that timeframe)."""
+    `tab`: the tab it is on (DM Charts opens the daily chart on every tab, CASH_DM_CHARTS_TF)."""
     site = st.session_state.get("charts") or DM_CHARTS
     site = site if site in CHART_SITES else MY_LAYOUT  # e.g. TradingView, before DM Charts replaced it
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
@@ -731,8 +731,8 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab:
         elif pd.api.types.is_float_dtype(table[column]):
             config[column] = st.column_config.NumberColumn(column, format="%.2f")
     config |= columns or {}
-    if link is None and site == DM_CHARTS and tab in DM_CHARTS_TABS:
-        link = lambda s: dm_chart(s, DM_CHARTS_TABS[tab])
+    if link is None and site == DM_CHARTS:
+        link = lambda s: dm_chart(s, CASH_DM_CHARTS_TF)
     if link is None:
         site_link = CHART_SITES[site]
         link = lambda s: site_link(s, snapshot and snapshot.group(1))
@@ -922,6 +922,7 @@ def show_common(widgets: list[dict]) -> None:
             st.markdown(f"**Other lists** · {int((~placed).sum())} stock(s)")
             show_table(matches[~placed], ticks)
 
+    show_vp_common(widgets)
     st.subheader("🔗 Common between Technical and CASH")
     watchlists, errors = fetch_watchlists(cash=True)
     for error in errors:
@@ -941,6 +942,70 @@ def show_common(widgets: list[dict]) -> None:
         st.error(f"Technical (Heikin Ashi dashboard): {exc}")
         return
     show_common_triggers("🔁 Common Heikin Ashi triggers across Technical timeframes", ha_widgets)
+
+
+# "Common between Volume Profile triggers and CASH": the Pre open VP RULES (pre_open_page.vp_break) on the Daily
+# timeframe, against the Technical triggers of these tabs only.
+VP_COMMON_TABS = ("DAILY", "WEEKLY")
+
+
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def vp_rule_triggers(back: int, hour: str) -> pd.DataFrame:
+    """The F&O stocks' Daily VP RULES triggers on one of the last `back` finished daily candles: {Symbol, VP
+    signal, VP rule, VP level, Close, Crossed}, a row per stock and side (`hour` only renews the cache)."""
+    import dhan_data
+    import pre_open as po
+    import pre_open_page as pp
+    profile, ids = pp.profile_rows(), po.stock_ids()
+    df = pd.DataFrame({"Stock": [s for s in ids if s in profile]})
+    new = pp.todays_bars(df, "D", ids) or {}
+    now, rows = datetime.now(dhan_data.IST), []
+    for stock in df["Stock"]:
+        for bull in (True, False):
+            try:
+                got = pp.vp_break(stock, ids[stock], "D", profile[stock], now, new.get(stock, []), back, bull)
+            except dhan_data.DhanError:
+                continue
+            if got:
+                rows.append({"Symbol": stock, "VP signal": MARKS["Bullish" if bull else "Bearish"],
+                             "VP rule": got["Rule"],
+                             "VP level": got.get("Crossed above") or got.get("Crossed below") or "",
+                             "Level": got["Level"], "Close": got["Close"], "Crossed": got["Crossed"]})
+    return pd.DataFrame(rows, columns=["Symbol", "VP signal", "VP rule", "VP level", "Level", "Close", "Crossed"])
+
+
+def show_vp_common(widgets: list[dict]) -> None:
+    """Stocks with a Daily VP RULES trigger (Pre open page) that also have a Technical trigger on the DAILY or
+    WEEKLY tab; Agrees: the VP side is the same as every one of those Technical signals."""
+    st.subheader("🔗 Common between Volume Profile triggers and CASH")
+    back = int(st.number_input("VP trigger in the last N daily candles", 1, 10, 1, key="vp-common-n"))
+    try:
+        with st.spinner("Reading the Daily VP RULES triggers..."):
+            vp = vp_rule_triggers(back, datetime.now().strftime("%Y-%m-%d %H"))
+    except Exception as exc:  # the volume profile file or Dhan
+        st.error(f"Volume Profile triggers: {exc}")
+        return
+    found = {symbol: {tf: sides for tf, sides in tfs.items() if tf in VP_COMMON_TABS}
+             for symbol, tfs in chartink_sides(widgets).items()}
+    rows = []
+    for _, row in vp.iterrows():
+        tech = found.get(row["Symbol"]) or {}
+        if not tech:
+            continue
+        sides = set().union(*tech.values())
+        side = "Bullish" if row["VP signal"] == MARKS["Bullish"] else "Bearish"
+        rows.append({**row.to_dict(), "Agrees": "✅ Yes" if sides == {side} else "⚠️ No",
+                     **{tf: " / ".join(MARKS[s] for s in sorted(tech.get(tf, ()), reverse=True))
+                        for tf in VP_COMMON_TABS}})
+    table = pd.DataFrame(rows, columns=[*vp.columns, "Agrees", *VP_COMMON_TABS])
+    st.caption(f"{len(table)} stock(s) with a Daily VP RULES trigger (Pre open page: value area break, 3M / 6M / 1Y "
+               f"cross or strong HA; one of the last {back} daily candles) that are also on the Technical "
+               f"{' or '.join(VP_COMMON_TABS)} tab. Agrees: the VP side matches every one of those Technical signals.")
+    if table.empty:
+        st.info("No stock has both a Daily VP trigger and a Daily / Weekly Technical trigger right now.")
+    else:
+        show_table(table.sort_values(["Agrees", "VP signal", "Symbol"], key=lambda c: c.ne("✅ Yes")
+                                     if c.name == "Agrees" else c))
 
 
 def show_common_triggers(title: str, widgets: list[dict]) -> None:

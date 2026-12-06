@@ -917,6 +917,13 @@ BREAK_NEAR_PCT = {"15m": 0.5, "2H": 1.0, "4H": 1.0, "D": 2.0}
 # And on any timeframe: the close crossing above the 3M, 6M or 1Y VAH (Bullish) / below their VAL (Bearish).
 BIG_PERIODS = ("1Y", "6M", "3M")
 RULE_NEAR, RULE_BIG = "Value area break", "3M / 6M / 1Y cross"
+# And: a new strong Heikin Ashi candle (the one before not strong of that colour). Bullish: green, wholly between
+# the Low and the VAL (above the Low, below the VAL) of one or more of the timeframe's HA_RULE_PERIODS profiles. Bearish: red, closing below the Daily
+# (the session before) and Weekly Lows while both Lows are above the Monthly, 3M, 6M and 1Y POCs (HA_BEAR_POCS).
+HA_RULE_PERIODS = {"15m": ("Daily", "Weekly", "Monthly"), "2H": ("Weekly", "Monthly", "3M"),
+                   "4H": ("Weekly", "Monthly", "3M"), "D": ("Monthly", "3M", "1Y")}
+HA_BEAR_POCS = ("Monthly", "3M", "6M", "1Y")
+RULE_HA = {True: "Strong HA between Low and VAL", False: "Strong HA below D/W Low"}
 ALL_TF = "All"
 SHORT_PERIODS.setdefault("Daily", "D")
 
@@ -948,8 +955,9 @@ def vp_break(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list,
     """The stock as a `tf` Bullish (bull) / Bearish, on one of the last `back` finished candles (the candle before
     on the other side), by either rule (its "Rule"): RULE_NEAR, the lower BREAK_PERIODS profile's value area is
     within BREAK_NEAR_PCT of a higher one's VAL (bull) / VAH, and the candle closed above the lower VAH or High
-    (bull) / below its VAL or Low; RULE_BIG, the candle closed above a 3M, 6M or 1Y VAH (bull) / below its VAL.
-    None when neither."""
+    (bull) / below its VAL or Low; RULE_BIG, the candle closed above a 3M, 6M or 1Y VAH (bull) / below its VAL;
+    RULE_HA, a new strong HA candle wholly between an HA_RULE_PERIODS profile's Low and VAL (bull, green) /
+    closing below the Daily and Weekly Lows while both are above every HA_BEAR_POCS POC (red). None when none."""
     bars = [b for b in chart_bars(stock, sid, tf, new) if candle_end(b[0], tf) <= now]
     if len(bars) < 2:
         return None
@@ -957,7 +965,12 @@ def vp_break(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list,
     pct = BREAK_NEAR_PCT[tf] / 100
     edge = "VAL" if bull else "VAH"  # of the higher profile
     breaks = (("VAH", "VAH"), ("LV top", "High")) if bull else (("VAL", "VAL"), ("LV bottom", "Low"))
-    days = daily_profiles(sid, po.today()) if lower == "Daily" else {}
+    days = daily_profiles(sid, po.today()) if not bull or "Daily" in (lower, *HA_RULE_PERIODS[tf]) else {}
+    ha = heikin_ashi(bars)
+
+    def strong(k: int) -> bool:  # a strong HA candle of the side's colour
+        _, o, h, l, c = ha[k]
+        return h > l and abs(c - o) >= HA_BODY * (h - l) and (c > o) == bull
     for i in range(len(bars) - 1, max(len(bars) - 1 - back, 0), -1):
         if lower == "Daily":  # the session before the candle's
             before = [d for d in days if d < cs.ist_date(bars[i][0])]
@@ -990,6 +1003,32 @@ def vp_break(stock: str, sid: int, tf: str, row: dict, now: datetime, new: list,
                     "Crossed " + ("above" if bull else "below"): " + ".join(n for n, _ in big),
                     "Level": level, "From level %": round((close / level - 1) * 100, 2), "Close": close,
                     "Crossed": when, "_t": bars[i][0]}
+        if strong(i) and not strong(i - 1):  # RULE_HA
+            ok = lambda v: v is not None and not pd.isna(v) and v
+            before = [d for d in days if d < cs.ist_date(bars[i][0])]
+            daily = days[max(before)] if before else {}  # the session before the candle's
+            _, _, h, l, hc = ha[i]
+            if bull:  # wholly between the Low and VAL of one (or more) HA_RULE_PERIODS profile
+                vps = {p: daily if p == "Daily" else {lv: row.get(f"{p} {lv}") for lv in ("VAL", "LV bottom")}
+                       for p in HA_RULE_PERIODS[tf]}
+                inside = [(p, vp["LV bottom"], vp["VAL"]) for p, vp in vps.items()
+                          if ok(vp.get("LV bottom")) and ok(vp.get("VAL")) and vp["LV bottom"] < l and h < vp["VAL"]]
+                if inside:
+                    level = max(lo for _, lo, _ in inside)
+                    return {"Rule": RULE_HA[bull], "Lower VP": "", f"At {edge} of": "", edge: None,
+                            "Crossed above": " / ".join(f"{SHORT_PERIODS[p]} Low {lo:g} – VAL {va:g}"
+                                                        for p, lo, va in inside),
+                            "Level": level, "From level %": round((close / level - 1) * 100, 2), "Close": close,
+                            "Crossed": when, "_t": bars[i][0]}
+            else:  # closed below the Daily and Weekly Lows, both above every HA_BEAR_POCS POC
+                lows = [daily.get("LV bottom"), row.get("Weekly LV bottom")]
+                pocs = [row.get(f"{p} POC") for p in HA_BEAR_POCS]
+                if all(ok(v) for v in lows + pocs) and min(lows) > max(pocs) and hc < min(lows):
+                    level = min(lows)
+                    return {"Rule": RULE_HA[bull], "Lower VP": "", f"At {edge} of": "", edge: None,
+                            "Crossed below": "D + W Low (above M Q 6M Y POC)",
+                            "Level": level, "From level %": round((close / level - 1) * 100, 2), "Close": close,
+                            "Crossed": when, "_t": bars[i][0]}
     return None
 
 
@@ -1165,19 +1204,24 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
         which = list(TABS) if tf == ALL_TF else [tf]
         rule = (f"the lower volume profile's value area (VAL to VAH, ± the near %) holds a higher profile's VAL, and "
                 f"a candle (one of the last {back} finished) closed above the lower profile's VAH or High; or "
-                f"({RULE_BIG}) the candle closed above the 3M, 6M or 1Y VAH" if up else
+                f"({RULE_BIG}) the candle closed above the 3M, 6M or 1Y VAH; or ({RULE_HA[True]}) it is a new strong "
+                "green Heikin Ashi candle wholly between the Low and the VAL of one of the timeframe's profiles" if up else
                 f"the lower volume profile's value area (VAL to VAH, ± the near %) holds a higher profile's VAH, and "
                 f"a candle (one of the last {back} finished) closed below the lower profile's VAL or Low; or "
-                f"({RULE_BIG}) the candle closed below the 3M, 6M or 1Y VAL") \
+                f"({RULE_BIG}) the candle closed below the 3M, 6M or 1Y VAL; or ({RULE_HA[False]}) it is a new strong "
+                "red Heikin Ashi candle closing below the Daily and Weekly Lows while both Lows are above the Monthly, "
+                "3M, 6M and 1Y POCs") \
             if side != "All" else \
             (f"🟢 Bullish: a lower profile at a higher profile's VAL and a close above the lower VAH or High, or a "
-             f"close above the 3M / 6M / 1Y VAH; 🔴 Bearish: at a higher VAH and a close below the lower VAL or Low, "
-             f"or a close below the 3M / 6M / 1Y VAL (one of the last {back} candles); "
+             f"close above the 3M / 6M / 1Y VAH, or a new strong green HA candle between a profile's Low and VAL; "
+             f"🔴 Bearish: at a higher VAH and a close below the lower VAL or Low, or a close below the 3M / 6M / 1Y "
+             f"VAL, or a new strong red HA candle closing below the Daily and Weekly Lows while both are above the "
+             f"Monthly / 3M / 6M / 1Y POCs (one of the last {back} candles); "
              "then ⚪ Range: the old Range filter (Agree 0, with the Filters panel)")
         st.caption(f"{side} ({'every timeframe, a row per trigger' if tf == ALL_TF else TABS[tf]}): {rule} "
                    "(the candle before on the other side). "
                    + " · ".join(f"{TABS[t]}: {BREAK_PERIODS[t][0]} at {' / '.join(BREAK_PERIODS[t][1])}, "
-                                f"{BREAK_NEAR_PCT[t]:g}%" for t in which)
+                                f"{BREAK_NEAR_PCT[t]:g}%, HA vs {' / '.join(HA_RULE_PERIODS[t])}" for t in which)
                    + ". Daily profile: the session before the candle's; Weekly: last week's. The latest trigger "
                    "first. The Filters panel's SMA / HA / every-period boxes don't apply to the triggers.")
     if table.empty:

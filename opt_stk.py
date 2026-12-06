@@ -230,9 +230,11 @@ def vp_triggers(now: datetime, note) -> list[dict]:
                 why = (f"VP {'Bullish' if bull else 'Bearish'} {tf}: {got['Lower VP']} at "
                        f"{got.get('At VAL of') or got.get('At VAH of')} {'VAL' if bull else 'VAH'}, crossed "
                        f"{'above' if bull else 'below'} the {got['Lower VP']} {crossed} {got['Level']:g}"
-                       if got.get("Rule") != pp.RULE_BIG else
+                       if got.get("Rule") == pp.RULE_NEAR else
                        f"VP {'Bullish' if bull else 'Bearish'} {tf}: closed {'above' if bull else 'below'} the "
-                       f"{crossed} {got['Level']:g}")
+                       f"{crossed} {got['Level']:g}" if got.get("Rule") == pp.RULE_BIG else
+                       f"VP {'Bullish' if bull else 'Bearish'} {tf}: new strong HA {'green' if bull else 'red'} "
+                       f"{'between the' if bull else 'below the'} {crossed} (nearest {got['Level']:g})")
                 out.append({"stock": stock, "tf": tf, "leg": "CE" if bull else "PE", "time": int(end.timestamp()),
                             "why": why})
     return out
