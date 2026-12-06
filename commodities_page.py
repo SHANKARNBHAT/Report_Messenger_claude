@@ -24,11 +24,14 @@ COMMODITIES = {
     "SILVER": ("DM Charts", "fxcm:XAGUSD", "Silver, $ an ounce"),
     "COPPER": ("DM Charts", "fxcm:COPPER", "Copper, $ a pound"),
 }
-TIMEFRAMES = {"15": "15m", "60": "1H", "240": "4H", "D": "Daily"}  # minutes or D, the same on both sites
+TIMEFRAMES = {"15": "15m", "120": "2H", "240": "4H", "D": "Daily"}  # minutes or D, the same on both sites
 
 st.title("🌍 Commodities")
 st.caption("International commodity prices on DM Charts (open in a new tab). Traded around the clock on weekdays, "
            "so the charts move outside Indian market hours too.")
+# A timeframe no longer offered (1H), kept from before, would be an error: back to the default.
+if st.session_state.get("commodities-tf") not in (None, *TIMEFRAMES):
+    del st.session_state["commodities-tf"]
 tf = st.segmented_control("Timeframe", list(TIMEFRAMES), default="15", format_func=TIMEFRAMES.get,
                           key="commodities-tf") or "15"
 cols = st.columns(len(COMMODITIES))

@@ -18,6 +18,9 @@ import dhan_data as dd
 import futures_simulator as fs
 
 SYSTEMS = {"RSI": "2H", "RSI 4H": "4H", "RSI Daily": "Daily"}  # the signal log's strategies, and their timeframe
+DM_TF = {"2H": "120", "4H": "240", "Daily": "D"}  # DM Charts opens on the signal's timeframe
+DM_COLUMN = st.column_config.LinkColumn("DM", display_text="📈", width="small",
+                                        help="Opens the stock on DM Charts, on the signal's timeframe")
 DAYS_BACK = 10  # calendar days searched for logged signals
 
 
@@ -87,6 +90,7 @@ def show_common(common: list[dict], day: str, target_key: str, picked_key: str) 
     table = pd.DataFrame({
         "Price": [r["signal"]["price"] for r in common],
         "Symbol": [chartink_link(r["symbol"]) for r in common],
+        "DM": [cd.dm_chart(r["symbol"], DM_TF[SYSTEMS[r["signal"]["system"]]]) for r in common],
         "On": [f"{len(r['frames'])} of {len(SYSTEMS)}" for r in common],
         "Bias": [next(iter(b)) if len(b := {s["bias"] for s in r["frames"].values()}) == 1 else "Mixed"
                  for r in common],
@@ -105,7 +109,8 @@ def show_common(common: list[dict], day: str, target_key: str, picked_key: str) 
                  column_config={"Price": st.column_config.NumberColumn("Price", format="%.2f"),
                                 "Symbol": st.column_config.LinkColumn(
                                     "Symbol", display_text=r"#(.+)$",
-                                    help="Opens the stock's chart with your indicators")})
+                                    help="Opens the stock's chart with your indicators"),
+                                "DM": DM_COLUMN})
     st.caption("Stocks with a signal on two or more timeframes, those on all three first. Each timeframe shows "
                "its first signal's bias and time. Ticking a row shows the stock with its highest timeframe's signal.")
 
@@ -139,6 +144,7 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
             table = pd.DataFrame({
                 "Price": [s["price"] for s in signals],
                 "Symbol": [chartink_link(s["symbol"]) for s in signals],
+                "DM": [cd.dm_chart(s["symbol"], DM_TF[tf]) for s in signals],
                 "Bias": [("🟢 " if s["bias"] == "Bullish" else "🔴 ") + s["bias"] for s in signals],
                 "Time": [datetime.fromtimestamp(s["time"] / 1000, dd.IST).strftime("%H:%M") for s in signals],
                 "Status": [s.get("status") or "seen" for s in signals],
@@ -156,8 +162,9 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
                          column_config={"Price": st.column_config.NumberColumn("Price", format="%.2f"),
                                         "Symbol": st.column_config.LinkColumn(
                                             "Symbol", display_text=r"#(.+)$",
-                                            help="Opens the stock's chart with your indicators")})
-    st.caption("The Auto trader's signal log. Tap a stock name for its chart; tap a column heading to sort by it. Tick a row to show its stock "
+                                            help="Opens the stock's chart with your indicators"),
+                                        "DM": DM_COLUMN})
+    st.caption("The Auto trader's signal log. Tap a stock name for its chart, 📈 for it on DM Charts; tap a column heading to sort by it. Tick a row to show its stock "
                "below: CE for a bullish signal, PE for a bearish one.")
     picked = st.session_state.get(picked_key)
     return picked[1] if picked and picked[0] == day else None
