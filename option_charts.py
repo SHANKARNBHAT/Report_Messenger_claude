@@ -287,6 +287,7 @@ def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_sh
         yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)", side="right"))
     for n in (day_starts[1:] if len(days) <= 5 else []):  # day lines only while they stay readable
         figure.add_vline(x=n - 0.5, line=dict(color="rgba(128,128,128,0.45)", width=1, dash="dot"))
+    figure.update_layout(dragmode="pan")  # dragging moves the chart
     if on_pick:
         figure.update_layout(hovermode="closest", clickmode="event+select")  # a tap picks one point
         st.plotly_chart(figure, width="stretch", key=key, config={"displayModeBar": False},

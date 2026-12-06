@@ -162,7 +162,9 @@ TARGETS_TAB = "TARGETS"
 
 
 # The TARGETS tab's chart: (Dhan bar minutes, days fetched, candle minutes to build, candles shown) per timeframe.
-CHART_TFS = {"15m": (15, 20, None, 125), "2H": (60, 90, 120, 120), "4H": (60, 90, 240, 100), "D": ("D", 500, None, 200)}
+CHART_TFS = {"15m": (15, 20, None, 125), "2H": (60, 90, 120, 120), "4H": (60, 90, 240, 100), "D": ("D", 500, None, 200),
+             "W": ("D", 800, None, 110)}  # Weekly: grouped from the daily candles (week_bars)
+CHART_TF_NAMES = TABS | {"W": "Weekly"}  # the chart's timeframe names (TABS, the page's tabs, has no Weekly)
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
@@ -248,7 +250,20 @@ def chart_bars(stock: str, sid: int, tf: str, new: list | None = None) -> list[t
         new = recent_one(stock, sid, since)
     minutes, _, build, _ = CHART_TFS[tf]
     bars = cs.combine(past, new, since)["D" if minutes == "D" else str(minutes)]
-    return group_bars(bars, build)
+    return week_bars(bars) if tf == "W" else group_bars(bars, build)
+
+
+def week_bars(bars: list) -> list[tuple]:
+    """Daily candles grouped into weekly ones (Monday to Friday), each starting at its week's first day."""
+    out, key = [], None
+    for start, o, h, l, c, *_ in bars:
+        k = datetime.fromtimestamp(start, dhan_data.IST).isocalendar()[:2]
+        if k != key:
+            out.append([start, o, h, l, c])
+            key = k
+        else:
+            out[-1][2], out[-1][3], out[-1][4] = max(out[-1][2], h), min(out[-1][3], l), c
+    return [tuple(b) for b in out]
 
 
 def group_bars(bars: list, build: int | None) -> list[tuple]:
@@ -272,12 +287,14 @@ TF_MINUTES = {"15m": 15, "2H": 120, "4H": 240, "D": None}
 
 
 # --- Charts of other than the Options stocks (stock_chart_page.py) ------------------------------------------
-INDEX_TFS = {"15m": (15, 20), "2H": (60, 90), "4H": (60, 90), "D": ("D", 800)}  # Dhan bars: kind, days
+INDEX_TFS = {"15m": (15, 20), "2H": (60, 90), "4H": (60, 90), "D": ("D", 800), "W": ("D", 800)}  # Dhan bars: kind, days
 
 
 @st.cache_data(ttl=15 * 60, show_spinner=False)
 def index_bars(name: str, tf: str, stamp: str) -> list[tuple]:
     """NIFTY / BANKNIFTY candles on `tf` from Dhan, today's included (again when a 15m candle finishes: `stamp`)."""
+    if tf == "W":
+        return week_bars(index_bars(name, "D", stamp))
     idx = dhan_data.INDICES[name]
     minutes, days = INDEX_TFS[tf]
     if minutes == "D":
@@ -312,17 +329,44 @@ def cash_daily(symbol: str, day: str) -> list[tuple]:
     return cash_stocks.daily_bars(symbol)
 
 
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def cash_hourly(symbol: str, stamp: str) -> list[tuple]:
+    """(start, open, high, low, close) hourly candles of an NSE stock from Yahoo, the last 3 months, 9:15 to
+    15:15 ([] when Yahoo has none); again every 15 minutes (`stamp`)."""
+    import volume_profile as vp
+    reply = requests.get(vp.YAHOO_CHART_URL.format(quote(f"{symbol}.NS", safe="")),
+                         params={"interval": "60m", "range": "3mo"}, headers=vp.HEADERS, timeout=30)
+    if reply.status_code == 404:
+        return []
+    reply.raise_for_status()
+    result = (reply.json()["chart"]["result"] or [None])[0]
+    if not result or not result.get("timestamp"):
+        return []
+    q = result["indicators"]["quote"][0]
+    rows = zip(result["timestamp"], q["open"], q["high"], q["low"], q["close"])
+    return [(int(t), o, h, l, c) for t, o, h, l, c in rows if None not in (o, h, l, c)]
+
+
+def cash_bars(symbol: str, tf: str, daily: list) -> list[tuple]:
+    """A CASH stock's candles on `tf`: 2H / 4H grouped from Yahoo's hourly ones, Daily, or Weekly from the daily."""
+    if tf in ("2H", "4H"):
+        return group_bars(cash_hourly(symbol, cs.bucket(15)), CHART_TFS[tf][2])
+    bars = [tuple(b[:5]) for b in daily]
+    return week_bars(bars) if tf == "W" else bars
+
+
 def cash_feed(symbol: str) -> dict:
     """The chart's data of a CASH page stock, end of day only and not from Dhan (cash_stocks.py): Yahoo's daily
     candles, the volume profile levels and CPRs from them."""
     import cash_stocks
     day = po.today()
     bars = cash_daily(symbol, day)
-    return {"tfs": ["D"], "bars": lambda tf: [tuple(b[:5]) for b in bars],
+    return {"tfs": ["2H", "4H", "D", "W"], "bars": lambda tf: cash_bars(symbol, tf, bars),
             "marks": lambda tf: cash_trigger_marks(symbol, day) if tf == "D" else [],
             "row": cash_stocks.profile_row(symbol, bars), "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
-            "note": "End of day: daily candles; the volume profile levels worked out from them (each "
-                    "day's volume spread over its range, so coarser than the futures stocks' hourly ones)."}
+            "note": "Yahoo's candles: 2H / 4H from its hourly ones (the last 3 months), Weekly from the daily; the "
+                    "volume profile levels worked out from the daily candles (each day's volume spread over its "
+                    "range, so coarser than the futures stocks' hourly ones)."}
 
 
 
@@ -433,7 +477,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     tfs = feed["tfs"] if feed else list(CHART_TFS)
     start_tf = start_tf if start_tf in tfs else tfs[-1]
     tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
-                              format_func=lambda t: TABS[t]) or start_tf
+                              format_func=lambda t: CHART_TF_NAMES[t]) or start_tf
     periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
                              key=f"pre-open-chart-levels-{key}")
     cpr_periods = c3.multiselect("CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
@@ -457,7 +501,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         if style == "Heikin Ashi":
             frame[["o", "h", "l", "c"]] = [list(b[1:]) for b in heikin_ashi(bars)]
         frame = frame.tail(CHART_TFS[tf][3])
-        fmt = "%d %b" if tf == "D" else "%d %b %H:%M"
+        fmt = "%d %b %y" if tf == "W" else "%d %b" if tf == "D" else "%d %b %H:%M"
         x = [datetime.fromtimestamp(t, dhan_data.IST).strftime(fmt) for t in frame["t"]]
         fig = go.Figure(go.Candlestick(x=x, open=frame["o"], high=frame["h"], low=frame["l"], close=frame["c"],
                                        name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
@@ -552,7 +596,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             st.error(str(e))
             return
     if tf not in built:
-        st.info(f"No {TABS[tf]} candles for {stock}.")
+        st.info(f"No {CHART_TF_NAMES[tf]} candles for {stock}.")
         return
     order = [t for t in tfs if t in built]
     axis = {t: "x" if k == 0 else f"x{k + 1}" for k, t in enumerate(order)}
@@ -568,7 +612,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         part = built[t][0].layout
         shapes = [dict(sh.to_plotly_json(), xref=axis[t] if sh.xref == "x" else sh.xref) for sh in part.shapes]
         return {"shapes": shapes, "annotations": [a.to_plotly_json() for a in part.annotations],
-                "yaxis.range": built[t][1], "title.text": f"{stock} · {TABS[t]}",
+                "yaxis.range": built[t][1], "title.text": f"{stock} · {CHART_TF_NAMES[t]}",
                 **{f"xaxis{'' if axis[o] == 'x' else axis[o][1:]}.visible": o == t for o in order}}
 
     spikes = dict(showspikes=True, spikemode="across", spikesnap="cursor", spikethickness=1, spikedash="dot",
@@ -586,7 +630,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             x=0.5 if phone else 0.35, xanchor="center" if phone else "left", y=0 if phone else 1.13,
             yanchor="top" if phone else "bottom", pad=dict(t=26 if phone else 0, b=0, l=0, r=0),
             font=dict(size=10 if phone else 11), bgcolor="#f3f4f6",
-            buttons=[dict(label=TABS[t], method="update",
+            buttons=[dict(label=CHART_TF_NAMES[t], method="update",
                           args=[{"visible": [o == t for o in owner]}, view(t)]) for t in order])])
     fig.update_layout(hovermode="closest", hoverdistance=8, spikedistance=-1)
     marks_note = built[tf][2]
@@ -594,7 +638,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
                           yaxis=dict(range=first["yaxis.range"], side="left") | spikes,
                           legend=dict(orientation="h", y=1.06),
-                          title=dict(text=first["title.text"], font=dict(size=14)))
+                          title=dict(text=first["title.text"], font=dict(size=14)), dragmode="pan")
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}")
     # On a phone: smaller labels, thin margins, few dates, and no drag-to-zoom, so a finger
     # scrolling the page over the chart scrolls the page (the chart's tooltips still show on a tap).

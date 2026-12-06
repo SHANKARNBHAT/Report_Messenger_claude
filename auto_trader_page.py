@@ -895,7 +895,7 @@ def show_index_chart(trades: pd.DataFrame, positions: list[dict], symbol: str = 
 
     figure.update_layout(height=440, margin=dict(l=8, r=8, t=8, b=8), xaxis_rangeslider_visible=False,
                          legend=dict(orientation="h", yanchor="bottom", y=1.01, x=0), hovermode="closest",
-                         yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)"),
+                         dragmode="pan", yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)"),
                          xaxis=dict(tickformat="%H:%M", gridcolor="rgba(128,128,128,0.10)"))
     st.plotly_chart(figure, width="stretch", key="index-chart")
     st.caption(f"{symbol} spot, 15-minute {'Heikin Ashi' if drawn is ha else 'normal'} candles from 5-minute bars, with the index trades "

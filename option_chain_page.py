@@ -215,7 +215,7 @@ def day_chart(resistance: float | None, support: float | None) -> None:
         if level and low - (high - low) <= level <= high + (high - low):
             figure.add_hline(y=level, line=dict(color=color, width=1, dash="dash"),
                              annotation_text=f"{label} {level:,.0f}", annotation_position="top left")
-    figure.update_layout(height=380, margin=dict(l=4, r=4, t=4, b=4), showlegend=False, hovermode="x",
+    figure.update_layout(height=380, margin=dict(l=4, r=4, t=4, b=4), showlegend=False, hovermode="x", dragmode="pan",
                          xaxis=dict(rangeslider_visible=False, gridcolor="rgba(128,128,128,0.10)",
                                     **({"type": "category", "nticks": 8} if many else {"tickformat": "%H:%M"})),
                          yaxis=dict(tickformat=",.0f", gridcolor="rgba(128,128,128,0.15)", side="right"))
