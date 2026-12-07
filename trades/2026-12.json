@@ -8166,5 +8166,45 @@
   "why": "sold beside KAYNES 29DEC 2750 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 41.8, SMA RSI 33.8) \u2192 PE",
   "margin": 198370.5,
   "mirror_of": "1796615100000-5034"
+ },
+ {
+  "id": "1796615100000-5047",
+  "symbol": "GVT&D 29DEC 4200 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 158.95,
+  "exit": 162.1,
+  "entry_time": 1796615100000,
+  "exit_time": 1796617920000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X Daily",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 129.25,
+  "tp": 163.7,
+  "high": 165.0,
+  "low": 135.0,
+  "nifty": 0.15,
+  "strategies": [
+   "Daily SMA 14 cross bearish at the candle's close (RSI 51.1, SMA RSI 54.5) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 54.49,
+  "gross": 393.75,
+  "charges": 94.83,
+  "net": 298.92,
+  "underlying": "GVT&D",
+  "expiry": "2026-12-29",
+  "strike": 4200.0,
+  "otm": 0,
+  "frame": "Daily",
+  "why": "Daily SMA 14 cross bearish at the candle's close (RSI 51.1, SMA RSI 54.5) \u2192 PE"
  }
 ]
