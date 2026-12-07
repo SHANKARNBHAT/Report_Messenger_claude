@@ -11200,5 +11200,79 @@
   "strike": 10200.0,
   "otm": 0,
   "why": "RSI 2H bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1796622300000-5082",
+  "symbol": "SHREECEM 29DEC 24000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 529.55,
+  "exit": 560.7,
+  "entry_time": 1796622300000,
+  "exit_time": 1796628060000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 473.3,
+  "tp": null,
+  "high": 592.7,
+  "low": 514.6,
+  "nifty": 0.3,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 778.75,
+  "charges": 79.92,
+  "net": 698.83,
+  "underlying": "SHREECEM",
+  "expiry": "2026-12-29",
+  "strike": 24000.0
+ },
+ {
+  "id": "1796627700000-5127",
+  "symbol": "SOLARINDS 29DEC 20000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 680.0,
+  "exit": 660.0,
+  "entry_time": 1796627700000,
+  "exit_time": 1796628660000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 647.75,
+  "tp": null,
+  "high": 683.35,
+  "low": 660.0,
+  "nifty": 0.25,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1000.0,
+  "charges": 125.49,
+  "net": -1125.49,
+  "underlying": "SOLARINDS",
+  "expiry": "2026-12-29",
+  "strike": 20000.0
  }
 ]
