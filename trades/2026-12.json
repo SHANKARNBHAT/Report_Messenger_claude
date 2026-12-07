@@ -9116,5 +9116,46 @@
   "strike": 3060.0,
   "frame": "15m",
   "why": "VP Bullish 15m: D at M VAL, crossed above the D VAH + High 3036.07"
+ },
+ {
+  "id": "1796616900000-5060-S",
+  "symbol": "TATAELXSI 29DEC 4100 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 173.35,
+  "exit": 169.95,
+  "entry_time": 1796616900000,
+  "exit_time": 1796620800000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 300.0,
+  "tp": null,
+  "high": 174.6,
+  "low": 135.35,
+  "nifty": 0.18,
+  "strategies": [
+   "sold beside TATAELXSI 29DEC 4100 CE (OPT RSI): RSI 2H/4H/Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 425.0,
+  "charges": 98.13,
+  "net": 326.87,
+  "underlying": "TATAELXSI",
+  "expiry": "2026-12-29",
+  "strike": 4100.0,
+  "otm": 0,
+  "why": "sold beside TATAELXSI 29DEC 4100 CE (OPT RSI): RSI 2H/4H/Daily bullish \u2192 CE 15m Higher high",
+  "margin": 133433.4,
+  "mirror_of": "1796616900000-5060"
  }
 ]
