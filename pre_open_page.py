@@ -9,6 +9,7 @@ from the page, for a morning the workflow missed.
 
 from __future__ import annotations
 
+import numbers
 import importlib
 import json
 import os
@@ -129,6 +130,12 @@ def chart_links(frame: pd.DataFrame, tf: str = "15m") -> pd.DataFrame:
         out.insert(out.columns.get_loc("Stock") + 1, "Chart",
                    frame["Stock"].map(lambda s: f"{CHART_PAGE}?stock={quote(s, safe='')}&tf={tf}"))
     return out
+
+
+def num_fmt(spec: str):
+    """A Styler formatter: `spec` for a number, other cells as they are (a blank stays blank instead of crashing)."""
+    return lambda v: spec.format(v) if isinstance(v, numbers.Real) and not isinstance(v, bool) and v == v else (
+        "" if v is None or v != v else v)
 
 
 # The Stock column shows the symbol out of its chart link (chart_links).
@@ -1295,7 +1302,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     st.dataframe(chart_links(shown).style.map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
                                                   else "color: #dc2626; font-weight: 600" if v.startswith("-") else "",
                                                   subset=["Agree"])
-                 .format({c: f for c, f in {"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}", "VAL": "{:.2f}",
+                 .format({c: num_fmt(f) for c, f in {"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}", "VAL": "{:.2f}",
                                             "VAH": "{:.2f}", "Level": "{:.2f}", "From level %": "{:+.2f}",
                                             "Close": "{:.2f}"}.items() if c in shown}, na_rep=""),
                  hide_index=True, width="stretch", height=min(700, 40 + 35 * len(shown)),
@@ -1392,8 +1399,8 @@ def show_cpr(df: pd.DataFrame, key: str, day: str) -> None:
     st.dataframe(chart_links(shown).style.map(
                      lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
                      else "color: #dc2626; font-weight: 600" if v.startswith("-") else "", subset=["Agree"])
-                 .format({"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"} |
-                         {c: "{:.2f}" for c in shown if c.endswith("width %")}, na_rep=""),
+                 .format({c: num_fmt(f) for c, f in ({"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}"} |
+                         {c: "{:.2f}" for c in shown if c.endswith("width %")}).items()}, na_rep=""),
                  hide_index=True, width="stretch", height=min(700, 40 + 35 * len(shown)), key=f"pre-open-cpr-{key}",
                  column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(
                      "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
