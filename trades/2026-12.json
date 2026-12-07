@@ -8206,5 +8206,84 @@
   "otm": 0,
   "frame": "Daily",
   "why": "Daily SMA 14 cross bearish at the candle's close (RSI 51.1, SMA RSI 54.5) \u2192 PE"
+ },
+ {
+  "id": "1796616900000-5059",
+  "symbol": "LTM 29DEC 4500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 200.0,
+  "exit": 166.6,
+  "entry_time": 1796616900000,
+  "exit_time": 1796618760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 84.55,
+  "tp": null,
+  "high": 207.0,
+  "low": 166.6,
+  "nifty": 0.18,
+  "strategies": [
+   "RSI 2H/4H/Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796616024756,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -5010.0,
+  "charges": 108.38,
+  "net": -5118.38,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4500.0,
+  "otm": 0,
+  "why": "RSI 2H/4H/Daily bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796617800000-5063",
+  "symbol": "SOLARINDS 29DEC 20000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 728.85,
+  "exit": 665.75,
+  "entry_time": 1796617800000,
+  "exit_time": 1796618700000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 665.75,
+  "tp": null,
+  "high": 728.85,
+  "low": 665.75,
+  "nifty": 0.1,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -3155.0,
+  "charges": 127.13,
+  "net": -3282.13,
+  "underlying": "SOLARINDS",
+  "expiry": "2026-12-29",
+  "strike": 20000.0
  }
 ]
