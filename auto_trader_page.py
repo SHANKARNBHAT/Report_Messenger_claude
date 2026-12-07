@@ -46,7 +46,8 @@ if Path(ha_index.__file__).stat().st_mtime > getattr(ha_index, "_loaded_at", 0):
     ha_index = importlib.reload(ha_index)
     ha_index._loaded_at = Path(ha_index.__file__).stat().st_mtime
 
-from chartink_dashboard import CHART_SITES, MY_LAYOUT
+import chart_choice
+from chartink_dashboard import CHART_SITES, HEATCHARTING, MY_LAYOUT, heat_chart
 from page_settings import remember
 
 GITHUB_OWNER, GITHUB_REPO = "SHANKARNBHAT", "Report_Messenger_Claude"
@@ -211,16 +212,18 @@ def dispatch(action: str, position: str = "") -> bool:
 
 def chart_link(symbol: str) -> str:
     """Link to the stock's chart on the site picked on the Chartink dashboard page."""
+    site = st.session_state.get("charts") or MY_LAYOUT
+    if site == HEATCHARTING:  # its links need the stock's id, not a SYMBOL template
+        return heat_chart(symbol)
     links = fs.chart_links()
-    link = links.get(st.session_state.get("charts") or MY_LAYOUT) or next(iter(links.values()))
+    link = links.get(site) or next(iter(links.values()))
     return link.replace("SYMBOL", quote(symbol, safe=""))
 
 
 def chart_site_picker() -> None:
-    """Where the Symbol links open (My indicators, Plain chart or DM Charts): the same choice as on the
-    Chartink dashboard page, kept across the pages."""
-    st.radio("Open charts on", list(CHART_SITES), key="charts", horizontal=True,
-             on_change=remember, args=("charts",))
+    """Where the Symbol links open (Chartink, DM Charts or HeatCharting): the same choice as on the
+    Chartink dashboard page, kept across the pages; Save keeps it for later visits."""
+    chart_choice.picker("auto")
 
 
 SYMBOL_LINK = st.column_config.LinkColumn("Symbol", display_text=r"symbol=(?:NSE%3A|nse:)?([^&]+)$",

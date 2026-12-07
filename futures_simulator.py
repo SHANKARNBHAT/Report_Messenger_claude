@@ -802,7 +802,7 @@ def chart_links() -> dict[str, str]:
     """
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
     return {site: link("SYMBOL", snapshot.group(1) if snapshot else None)
-            for site, link in CHART_SITES.items() if snapshot or site != MY_LAYOUT}
+            for site, link in CHART_SITES.items() if site != "HeatCharting"}  # HeatCharting: by id, no template
 
 
 def component_value(name: str):

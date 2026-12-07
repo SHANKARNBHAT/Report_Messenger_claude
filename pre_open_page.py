@@ -517,7 +517,9 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                 with st.spinner("Checking the Technical Triggers strategies on past candles..."):
                     found = feed["marks"](tf) if feed else stock_trigger_marks(sid, tf, cs.bucket(15)) if sid else []
                 trigger_traces(fig, frame, x, fmt, found)
-            except (dhan_data.DhanError, requests.RequestException, ValueError, KeyError) as e:
+            # Any failure: the arrows are extra, the chart shows without them. (A DhanError raised after the app
+            # reloaded dhan_data is a new class that `except dhan_data.DhanError` here may not match.)
+            except Exception as e:
                 marks_note = f" Trigger arrows unavailable: {e}"
         low, high = frame["l"].min(), frame["h"].max()
         # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).

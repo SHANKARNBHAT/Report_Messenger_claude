@@ -8,6 +8,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
+import chart_choice
 from chartink_dashboard import CHART_SITES, DEFAULT_SNAPSHOT, MY_LAYOUT
 from page_settings import remember
 
@@ -322,8 +323,6 @@ def chart_link():
     site = st.session_state.get("charts") or MY_LAYOUT
     site = site if site in CHART_SITES else MY_LAYOUT  # e.g. TradingView, before DM Charts replaced it
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
-    if site == MY_LAYOUT and not snapshot:
-        site = "Plain chart"  # no usable snapshot link
     return site, lambda symbol: CHART_SITES[site](symbol, snapshot and snapshot.group(1))
 
 
@@ -408,8 +407,7 @@ st.sidebar.caption(
     "needed to start the workflow."
 )
 st.session_state.setdefault("snapshot", DEFAULT_SNAPSHOT)
-st.radio("Open charts on", list(CHART_SITES), key="charts", horizontal=True,
-         on_change=remember, args=("charts",))
+chart_choice.picker("reports")
 
 tabs = st.tabs(list(reports.keys()))
 

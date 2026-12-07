@@ -80,8 +80,11 @@ def stock(name: str, security_id: int, step: float) -> dict:
 TIMEOUT = 15
 
 
-class DhanError(RuntimeError):
-    pass
+# Kept when the app reloads this module (report_app._reload_changed): a new class would no longer match the
+# `except dhan_data.DhanError` of modules holding the old one, and the error would crash the page.
+if "DhanError" not in globals():
+    class DhanError(RuntimeError):
+        pass
 
 
 AUTH = "https://auth.dhan.co/app/generateAccessToken"

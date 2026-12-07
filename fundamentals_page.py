@@ -23,6 +23,7 @@ if Path(chartink_dashboard.__file__).stat().st_mtime > getattr(chartink_dashboar
     chartink_dashboard = importlib.reload(chartink_dashboard)
     chartink_dashboard._loaded_at = Path(chartink_dashboard.__file__).stat().st_mtime
 
+import chart_choice
 from chartink_dashboard import (BREAKOUT_MARK, BREAKOUT_WIDGET, CHART_SITES, DEFAULT_SNAPSHOT, FUNDAMENTALS_DASHBOARD,
                                 FUNDAMENTALS_LEVELS, FUNDAMENTALS_ROWS, ChartinkError, fetch_dashboard, show_table,
                                 show_widget)
@@ -71,10 +72,10 @@ st.caption(
     "three weeks after the quarter ends, so these lists change slowly."
 )
 
-st.session_state.setdefault("snapshot", DEFAULT_SNAPSHOT)  # for "My indicators"
+st.session_state.setdefault("snapshot", DEFAULT_SNAPSHOT)  # for "Chartink"
 charts_col, button_col = st.columns([3, 1], vertical_alignment="bottom")
-charts_col.radio("Open charts on", list(CHART_SITES), key="charts", horizontal=True,
-                 on_change=remember, args=("charts",))
+with charts_col:
+    chart_choice.picker("fundamentals")
 if button_col.button("↻ Refresh now", width="stretch"):
     fetch_dashboard.clear()
 

@@ -26,6 +26,7 @@ import requests
 import streamlit as st
 from bs4 import BeautifulSoup
 
+import chart_choice
 from page_settings import remember
 
 try:
@@ -155,9 +156,12 @@ DEFAULT_SNAPSHOT = (
     "simple-moving-average-pivot-s2-pivot-copy-pivot-simple-moving-average-volume-weighted-"
     "moving-averag-chart-snapshot"
 )
-MY_LAYOUT = "My indicators"
-PLAIN_CHART = "Plain chart"
+MY_LAYOUT = "Chartink"  # with your indicators (the snapshot), or plain when there is no snapshot
+PLAIN_CHART = "Plain chart"  # retired from the choices (page_settings.RENAMED): Chartink without a snapshot
 DM_CHARTS = "DM Charts"
+HEATCHARTING = "HeatCharting"
+# Each NSE stock's Dhan security id (nse_ids.py writes it): HeatCharting's chart links use it.
+NSE_IDS_FILE = "nse_equity_ids.json"
 DM_CHARTS_TF = "15"  # the timeframe DM Charts opens on: minutes (15, 60, 120, 240) or D
 # The CASH pages' tables (show_table, every tab) open DM Charts on the daily chart; other pages on DM_CHARTS_TF.
 CASH_DM_CHARTS_TF = "D"
@@ -200,15 +204,33 @@ def dm_chart(symbol: str, tf: str = DM_CHARTS_TF) -> str:
     return f"https://dmcharts.com/chart/?tf={tf}&symbol=nse:" + quote(symbol, safe="")
 
 
+@st.cache_resource(show_spinner=False)
+def nse_ids() -> dict[str, int]:
+    try:
+        return json.loads(Path(__file__).with_name(NSE_IDS_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def heat_chart(symbol: str, tf: str = DM_CHARTS_TF) -> str:
+    """A stock's HeatCharting chart (heatcharting.com/chart/IN:NSE_EQ:<Dhan security id>, as its index charts are
+    IN:IDX_I:<id>); the symbol after ?symbol= so the tables can show it. A stock without a known id: DM Charts."""
+    sid = nse_ids().get(symbol)
+    if sid is None:
+        return dm_chart(symbol, tf)
+    return f"https://heatcharting.com/chart/IN:NSE_EQ:{sid}?symbol=" + quote(symbol, safe="")
+
+
 # Chart site -> link to a stock's chart on it, given the snapshot's name.
 CHART_SITES = {
     MY_LAYOUT: lambda symbol, snapshot: (
-        f"https://chartink.com/stocks-new?load-snapshot={snapshot}&symbol=" + quote(symbol, safe="")
+        f"https://chartink.com/stocks-new?load-snapshot={snapshot}&symbol=" + quote(symbol, safe="") if snapshot
+        else "https://chartink.com/stocks-new?symbol=" + quote(symbol, safe="")
     ),
-    PLAIN_CHART: lambda symbol, _: "https://chartink.com/stocks-new?symbol=" + quote(symbol, safe=""),
     # DM Charts: nse:<NSE symbol> (M&M, BAJAJ-AUTO) opens the chart straight away, tf in minutes or D; the symbol
     # last, as the tables' link text is read from its end (the nse: left out of it).
     DM_CHARTS: lambda symbol, _: dm_chart(symbol),
+    HEATCHARTING: lambda symbol, _: heat_chart(symbol),
 }
 
 
@@ -711,12 +733,10 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab:
     site = st.session_state.get("charts") or DM_CHARTS
     site = site if site in CHART_SITES else MY_LAYOUT  # e.g. TradingView, before DM Charts replaced it
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
-    if site == MY_LAYOUT and not snapshot:
-        site = PLAIN_CHART  # no usable snapshot link in the sidebar
     config = {
         "Symbol": st.column_config.LinkColumn(
             "Symbol", display_text=r"[?&]symbol=(?:NSE%3A|nse:)?([^&]+)$",
-            help="Opens the chart" + (" with your indicators" if site == MY_LAYOUT else f" on {site}"),
+            help="Opens the chart" + (" on Chartink with your indicators" if site == MY_LAYOUT else f" on {site}"),
         ),
         "Chart": st.column_config.LinkColumn(
             "Chart", display_text="📈", width="small",
@@ -731,8 +751,8 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab:
         elif pd.api.types.is_float_dtype(table[column]):
             config[column] = st.column_config.NumberColumn(column, format="%.2f")
     config |= columns or {}
-    if link is None and site == DM_CHARTS:
-        link = lambda s: dm_chart(s, CASH_DM_CHARTS_TF)
+    if link is None and site in (DM_CHARTS, HEATCHARTING):
+        link = lambda s: (dm_chart if site == DM_CHARTS else heat_chart)(s, CASH_DM_CHARTS_TF)
     if link is None:
         site_link = CHART_SITES[site]
         link = lambda s: site_link(s, snapshot and snapshot.group(1))
@@ -843,8 +863,8 @@ def live_dashboard(link: str, refresh: str) -> None:
         return
 
     charts_col, refresh_col, button_col = st.columns([2.2, 1, 1], vertical_alignment="bottom")
-    charts_col.radio("Open charts on", list(CHART_SITES), key="charts", horizontal=True,
-                     on_change=remember, args=("charts",))
+    with charts_col:
+        chart_choice.picker("triggers")
     refresh_col.selectbox("Refresh every", list(REFRESH_CHOICES), key="refresh",
                           on_change=remember, args=("refresh",))
     if st.session_state.refresh != refresh:

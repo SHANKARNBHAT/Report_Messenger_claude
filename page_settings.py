@@ -14,12 +14,17 @@ def remember(key):
 
 # Choices that no longer exist, dropped instead of restored (a radio can't show them): the "Open charts on"
 # sites before they were renamed (Chartink -> Plain chart) or replaced (TradingView -> DM Charts).
-RETIRED = {"charts": {"Chartink", "TradingView"}}
+RETIRED = {"charts": {"TradingView"}}
+# Choices renamed or merged: the old value kept is restored as the new one ("My indicators" and "Plain chart"
+# became the one Chartink choice).
+RENAMED = {"charts": {"My indicators": "Chartink", "Plain chart": "Chartink"}}
 
 
 def restore(keys):
     for key in keys:
         kept = f"_kept_{key}"
+        if st.session_state.get(kept) in RENAMED.get(key, {}):
+            st.session_state[kept] = RENAMED[key][st.session_state[kept]]
         if st.session_state.get(kept) in RETIRED.get(key, ()):
             del st.session_state[kept]
             st.session_state.pop(key, None)
