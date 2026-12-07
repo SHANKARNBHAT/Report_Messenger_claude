@@ -12098,5 +12098,130 @@
   "otm": 0,
   "frame": "4H",
   "why": "4H SMA 14 cross bullish at the candle's close (RSI 58.2, SMA RSI 60.5) \u2192 CE"
+ },
+ {
+  "id": "1796626800000-5125",
+  "symbol": "KEI 29DEC 3700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 130.75,
+  "exit": 133.2,
+  "entry_time": 1796626800000,
+  "exit_time": 1796631840000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 122.4,
+  "tp": null,
+  "high": 138.6,
+  "low": 128.95,
+  "nifty": 0.23,
+  "strategies": [
+   "RSI 2H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796622293775,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 428.75,
+  "charges": 102.0,
+  "net": 326.75,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0,
+  "otm": 0,
+  "why": "RSI 2H bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1796631300000-5154",
+  "symbol": "PNB 29DEC 151 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 8000,
+  "entry": 6.0,
+  "exit": 5.75,
+  "entry_time": 1796631300000,
+  "exit_time": 1796631720000,
+  "reason": "SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 5.75,
+  "tp": null,
+  "high": 6.0,
+  "low": 5.75,
+  "nifty": 0.19,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796628049973,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2000.0,
+  "charges": 156.61,
+  "net": -2156.61,
+  "underlying": "PNB",
+  "expiry": "2026-12-29",
+  "strike": 151.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796626800000-5125-S",
+  "symbol": "KEI 29DEC 3700 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 175,
+  "entry": 132.55,
+  "exit": 129.9,
+  "entry_time": 1796626800000,
+  "exit_time": 1796631360000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 140.2,
+  "tp": null,
+  "high": 134.5,
+  "low": 124.45,
+  "nifty": 0.23,
+  "strategies": [
+   "sold beside KEI 29DEC 3700 PE (OPT RSI): RSI 2H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 463.75,
+  "charges": 101.72,
+  "net": 362.03,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0,
+  "otm": 0,
+  "why": "sold beside KEI 29DEC 3700 PE (OPT RSI): RSI 2H bearish \u2192 PE 15m Higher high",
+  "margin": 152867.62,
+  "mirror_of": "1796626800000-5125"
  }
 ]
