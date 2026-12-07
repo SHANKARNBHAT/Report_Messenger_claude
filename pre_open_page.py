@@ -1338,9 +1338,9 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     ai_table = ai_table[ai_table["Stock"].isin(table["Stock"])]
     ai_table = ai_table.reindex(ai_table["Agree"].abs().sort_values(ascending=False).index)
     render_ai_brief(ai_table, f"Pre open VP RULES ({day}, {'market open' if today else 'open only'})",
-                    key=f"pre-open-rules-{key}-{side}", system=rules_prompt(),
+                    key=f"pre-open-rules-{key}", system=rules_prompt(),
                     label="🤖 AI prediction (volume profile + CPR rules)",
-                    button="Predict")
+                    button="Predict", auto=True)  # once as the page opens, then kept until Predict is pressed
     st.caption("The rules: open inside value → range between VAL and VAH. Open outside value and holding "
                "(acceptance) → trend, to the period's High / Low. Open outside and back inside (rejection) → back "
                "across value, to the far edge; 80% rule (Dalton): two 30-minute candles closed back inside → high "
@@ -1456,6 +1456,20 @@ def saved_predictions(folder: str = predictions.FOLDER) -> list[str]:
         return []
 
 
+@st.cache_data(ttl=600, show_spinner=False)
+def last_failure(folder: str = predictions.FOLDER) -> dict:
+    """The newest failed prediction run (predictions.py saves errors/<day>.json), or {}."""
+    try:
+        reply = requests.get(fs.DATA_URL.format(folder + "/errors"), headers=fs.github_headers(raw=False), timeout=15)
+        if reply.status_code == 404:
+            return {}
+        reply.raise_for_status()
+        names = sorted(f["name"] for f in reply.json() if f["name"].endswith(".json"))
+        return fs.data_file(f"{folder}/errors/{names[-1]}").json() if names else {}
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        return {}
+
+
 @st.cache_data(ttl=6 * 3600, show_spinner=False)
 def saved_prediction(day: str, folder: str = predictions.FOLDER) -> dict:
     try:
@@ -1490,6 +1504,9 @@ def show_predictions(key: str) -> None:
                           "can see whether waiting for confirmation pays.")
     folder = predictions.EARLY_FOLDER if which.startswith("9:20") else predictions.FOLDER
     days = saved_predictions(folder)
+    failed = last_failure(folder)
+    if failed and (not days or failed.get("date", "") > days[0]):
+        st.warning(f"The {failed.get('at', '')} prediction of {failed.get('date')} failed: {failed.get('error')}")
     if not days:
         st.info("No saved predictions yet. From the next trading day the morning run predicts at 10:20 by the volume "
                 "profile and CPR rules and saves it here (it needs the ANTHROPIC_API_KEY secret on GitHub).")

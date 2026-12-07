@@ -78,7 +78,9 @@ def ask(table_csv: str, note: str) -> dict:
     from vp_rules import rules_prompt
 
     reply = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"]).messages.create(
-        model=MODEL, max_tokens=4000, system=rules_prompt() + FORMAT,
+        # Haiku 5.5 thinks first and the thinking counts within max_tokens: 4000 could run out before the JSON
+        # (summary + up to 40 stocks' setups) was written, and nothing was saved.
+        model=MODEL, max_tokens=16000, system=rules_prompt() + FORMAT,
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
         messages=[{"role": "user", "content": f"{note}\n\nTable (CSV):\n{table_csv}"}])
     if reply.stop_reason in ("refusal", "max_tokens"):
@@ -147,7 +149,17 @@ def make(data_dir: str, early: bool = False) -> int:
         w.writerow({k: (f"{v:.2f}" if isinstance(v, float) else v) for k, v in r.items()})
     at = now.strftime("%H:%M")
     started = time.time()
-    got = ask(out.getvalue(), f"Pre open VP RULES ({day}, prices at {at} IST, market open)." + (EARLY_NOTE if early else ""))
+    try:
+        got = ask(out.getvalue(), f"Pre open VP RULES ({day}, prices at {at} IST, market open)." + (EARLY_NOTE if early else ""))
+    except Exception as e:
+        # Kept beside the predictions (errors/<day>.json), so the PREDICTIONS tab can say why there is none: the
+        # workflow step goes on after a failure and shows green either way.
+        failed = os.path.join(os.path.dirname(path), "errors", f"{day}.json")
+        os.makedirs(os.path.dirname(failed), exist_ok=True)
+        with open(failed, "w", encoding="utf-8") as f:
+            json.dump({"date": day, "at": at, "model": MODEL, "error": f"{type(e).__name__}: {e}"[:1000]}, f)
+        print(f"Prediction failed ({e}); saved {failed}")
+        raise
     for s in got["setups"]:
         s["price"] = prices.get(s["stock"])
     os.makedirs(os.path.dirname(path), exist_ok=True)

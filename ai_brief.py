@@ -12,11 +12,14 @@ Setup (one time): Streamlit Cloud -> your app -> Settings -> Secrets, add
 from __future__ import annotations
 
 import hashlib
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import streamlit as st
 
 MODEL = "claude-haiku-5-5"   # fast and cheap; "claude-sonnet-5-5" for deeper analysis
+IST = ZoneInfo("Asia/Kolkata")
 MAX_ROWS = 40                # keeps the prompt small (cost + speed)
 
 SYSTEM_PROMPT = """You are a concise market analyst for an Indian stock/F&O trader (NSE).
@@ -61,15 +64,17 @@ def _generate_brief(table_csv: str, report_name: str, note: str, system: str = S
 
 
 def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | None = None, extra_note: str = "",
-                    system: str | None = None, label: str = "🤖 AI brief", button: str = "Generate brief") -> None:
+                    system: str | None = None, label: str = "🤖 AI brief", button: str = "Generate brief",
+                    auto: bool = False) -> None:
     """A "Generate brief" button in an expander; the brief stays shown (until the table changes) across reruns,
     e.g. when a row is tapped for its chart. `system`: the instructions instead of SYSTEM_PROMPT (e.g. a rule book
-    the brief predicts by)."""
+    the brief predicts by). `auto`: written by itself once, as the page opens (the expander open), and then kept
+    shown, whatever the table does, until the button asks for a new one (with the question typed, if any)."""
     system = system or SYSTEM_PROMPT
     if df is None or df.empty:
         return
     key = key or hashlib.md5(report_name.encode()).hexdigest()[:8]
-    with st.expander(label, expanded=False):
+    with st.expander(label, expanded=auto):
         if not api_key():
             st.caption("Add ANTHROPIC_API_KEY to the app's secrets (Streamlit → your app → Settings → Secrets) "
                        "to use the AI brief.")
@@ -79,17 +84,23 @@ def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | No
         table_csv = df.head(MAX_ROWS).to_csv(index=False, float_format="%.2f")
         state = f"ai-brief-{key}"
         current = hashlib.md5((table_csv + note + system).encode()).hexdigest()
-        if st.button(button, key=f"ai-btn-{key}", width="stretch"):
+        # Once a session, as the page opens (a failed try isn't repeated each rerun: Predict tries again).
+        first = auto and not st.session_state.get(f"{state}-tried")
+        st.session_state[f"{state}-tried"] = True
+        if st.button(button, key=f"ai-btn-{key}", width="stretch") or first:
             with st.spinner("Reading the table..."):
                 try:
-                    st.session_state[state] = (current, _generate_brief(table_csv, report_name, note, system))
+                    st.session_state[state] = (current, _generate_brief(table_csv, report_name, note, system),
+                                               datetime.now(IST).strftime("%H:%M"))
                 except ImportError:
                     st.error("The `anthropic` package is not installed (requirements.txt).")
                 except Exception as e:  # network / API errors shouldn't break the page
                     st.error(f"AI brief failed: {e}")
         saved = st.session_state.get(state)
-        if saved and saved[0] == current:
+        if saved and (auto or saved[0] == current):
             st.markdown(saved[1])
             if len(df) > MAX_ROWS:
                 st.caption(f"Based on the first {MAX_ROWS} of {len(df)} rows.")
-            st.caption(f"Written by {MODEL} from the table only; check before trading.")
+            st.caption(f"Written by {MODEL} at {saved[2] if len(saved) > 2 else '–'} from the table as it was then"
+                       f"{' (it has changed since; Predict for a new one)' if saved[0] != current else ''}; "
+                       "check before trading.")
