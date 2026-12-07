@@ -11603,5 +11603,79 @@
   "why": "sold beside EICHERMOT 29DEC 8200 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high",
   "margin": 146490.72,
   "mirror_of": "1796627700000-5131"
+ },
+ {
+  "id": "1796627700000-5130",
+  "symbol": "CANBK 29DEC 133 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6750,
+  "entry": 4.55,
+  "exit": 4.35,
+  "entry_time": 1796627700000,
+  "exit_time": 1796629560000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 4.1,
+  "tp": null,
+  "high": 4.55,
+  "low": 4.35,
+  "nifty": 0.27,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1350.0,
+  "charges": 117.07,
+  "net": -1467.07,
+  "underlying": "CANBK",
+  "expiry": "2026-12-29",
+  "strike": 133.0
+ },
+ {
+  "id": "1796628600000-5135",
+  "symbol": "PAYTM 29DEC 1720 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 725,
+  "entry": 77.75,
+  "exit": 74.25,
+  "entry_time": 1796628600000,
+  "exit_time": 1796629560000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 74.0,
+  "tp": null,
+  "high": 77.75,
+  "low": 74.25,
+  "nifty": 0.22,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2537.5,
+  "charges": 175.32,
+  "net": -2712.82,
+  "underlying": "PAYTM",
+  "expiry": "2026-12-29",
+  "strike": 1720.0
  }
 ]
