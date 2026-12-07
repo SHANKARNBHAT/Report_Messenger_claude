@@ -162,10 +162,11 @@ def marks(tf: str, bars: list) -> list[dict]:
 
 # --- Candles with volume ---------------------------------------------------------------------------------------
 
-def dhan_hourly(sid: int) -> list[tuple]:
-    """An Options stock's hourly candles with volume, INTRADAY_DAYS back, in CHUNK_DAYS requests."""
+def dhan_hourly(sid: int, start: datetime | None = None) -> list[tuple]:
+    """An Options stock's hourly candles with volume from `start`'s day 9:15 (default INTRADAY_DAYS back) up to
+    now, in CHUNK_DAYS requests."""
     now = datetime.now(IST)
-    out, start = [], now - timedelta(days=INTRADAY_DAYS)
+    out, start = [], start or now - timedelta(days=INTRADAY_DAYS)
     while start < now:
         end = min(start + timedelta(days=CHUNK_DAYS), now)
         try:
@@ -184,7 +185,12 @@ def dhan_hourly(sid: int) -> list[tuple]:
 def dhan_daily(sid: int, hourly: list[tuple]) -> list[tuple]:
     """An Options stock's daily candles with volume, DAILY_DAYS back, today's built from `hourly` when Dhan's
     daily has none yet (it comes after the close)."""
-    bars = list(dhan_data.daily_candles(sid, days=DAILY_DAYS))
+    return with_today(list(dhan_data.daily_candles(sid, days=DAILY_DAYS)), hourly)
+
+
+def with_today(bars: list[tuple], hourly: list[tuple]) -> list[tuple]:
+    """Daily `bars` plus today's candle built from `hourly` when they have none for today yet."""
+    bars = list(bars)
     today = datetime.now(IST).date()
     if hourly and (not bars or datetime.fromtimestamp(bars[-1][0], IST).date() < today):
         fine = [b for b in hourly if datetime.fromtimestamp(b[0], IST).date() == today]

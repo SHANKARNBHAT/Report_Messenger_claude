@@ -382,13 +382,38 @@ def cash_feed(symbol: str) -> dict:
 
 
 # --- The Technical Triggers strategies' arrows on the chart (trigger_marks.py) ----------------------------------
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def trigger_history(sid: int, day: str) -> tuple[list, list]:
+    """(hourly, daily) candles with volume of an Options stock before `day`, from Dhan: once a day (about 240
+    days hourly and 5 years daily, 4 requests), shared by the 2H / 4H / Daily arrows."""
+    import trigger_marks as tm
+    hourly = [b for b in tm.dhan_hourly(sid) if cs.ist_date(b[0]) < day]
+    daily = [b for b in dhan_data.daily_candles(sid, days=tm.DAILY_DAYS) if cs.ist_date(b[0]) < day]
+    return hourly, daily
+
+
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def todays_hourly(sid: int, day: str, stamp: str) -> list:
+    """Today's hourly candles with volume (one Dhan request; [] before 9:15 or when Dhan has none)."""
+    import trigger_marks as tm
+    now = datetime.now(dhan_data.IST)
+    if now.date().isoformat() != day:
+        return []
+    try:
+        return tm.dhan_hourly(sid, now.replace(hour=9, minute=15, second=0, microsecond=0))
+    except dhan_data.DhanError:
+        return []
+
+
 @st.cache_data(ttl=15 * 60, show_spinner=False)
 def stock_trigger_marks(sid: int, tf: str, stamp: str) -> list[dict]:
-    """Where the `tf` strategies triggered on an Options stock's candles (Dhan's, with volume); again when a
-    15-minute candle finishes (`stamp`)."""
+    """Where the `tf` strategies triggered on an Options stock's candles (Dhan's, with volume): the past ones
+    kept all day (trigger_history) plus today's, again when a 15-minute candle finishes (`stamp`)."""
     import trigger_marks as tm
-    hourly = tm.dhan_hourly(sid)
-    return tm.marks(tf, hourly) if tf in ("2H", "4H") else tm.marks(tf, tm.dhan_daily(sid, hourly))
+    day = po.today()
+    past_hourly, past_daily = trigger_history(sid, day)
+    hourly = past_hourly + todays_hourly(sid, day, stamp)
+    return tm.marks(tf, hourly) if tf in ("2H", "4H") else tm.marks(tf, tm.with_today(past_daily, hourly))
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
