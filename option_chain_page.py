@@ -21,6 +21,7 @@ import dhan_data as dd
 import opt_ha_alert
 import option_charts as oc
 import option_paper as op
+import option_snapshot as snap
 import signal_options
 import strike_steps
 
@@ -107,15 +108,31 @@ st.markdown(f"📈 **{index}** chart: [my indicators]({_chartink}&load-snapshot=
             f" · [plain]({_chartink}) · <a href=\"{_app_chart}\" target=\"_blank\">with volume profile & CPR</a>",
             unsafe_allow_html=True)
 
-try:
-    expiries = oc.fetch(load_expiries, index)
-except dd.DhanError as e:
-    if "813" in str(e) or "Invalid SecurityId" in str(e):  # a stock NSE dropped from F&O since strike_steps.json
-        st.warning(f"No {index} options listed: NSE seems to have dropped it from F&O. It leaves this list "
-                   "when strike_steps.json is rebuilt (monthly, or run the Strike steps workflow).")
-    else:
-        st.error(str(e))
-    st.stop()
+# Outside market hours (before 9:15, after 15:30, weekends, holidays) Dhan isn't asked: the last chain saved in
+# market hours is shown instead.
+LIVE = snap.market_open()
+saved = None if LIVE else snap.load(index)
+if not LIVE:
+    st.info("🌙 **Market closed** (opens 9:15 IST on trading days): Dhan isn't asked for data now. "
+            + (f"Showing {index}'s last saved option chain, from "
+               f"{datetime.fromisoformat(saved['at']).astimezone(dd.IST):%a %d %b %H:%M} IST."
+               if saved else f"No saved option chain for {index} yet: it is kept as the page shows it in market "
+                             "hours (every 15 min and near the close)."))
+    if not saved:
+        st.divider()
+        op.positions_section(live=False)
+        st.stop()
+    expiries = saved["expiries"] or [saved["expiry"]]
+else:
+    try:
+        expiries = oc.fetch(load_expiries, index)
+    except dd.DhanError as e:
+        if "813" in str(e) or "Invalid SecurityId" in str(e):  # a stock NSE dropped from F&O since strike_steps.json
+            st.warning(f"No {index} options listed: NSE seems to have dropped it from F&O. It leaves this list "
+                       "when strike_steps.json is rebuilt (monthly, or run the Strike steps workflow).")
+        else:
+            st.error(str(e))
+        st.stop()
 if not expiries:
     st.warning(f"No {index} expiries listed.")
     st.stop()
@@ -123,10 +140,12 @@ if not expiries:
 AROUND = 5  # strikes shown each side of the ATM one
 
 top = st.columns([3, 1, 1])
-expiry = top[0].selectbox("Expiry", expiries, index=0, key=f"oc-expiry-{index}")
-auto = top[1].toggle("Auto refresh", value=True, key="oc-auto",
-                     help="Every 15 seconds: the chain, the stock chart and the CE / PE charts")
-if top[2].button("↻ Refresh", width="stretch"):
+expiry = top[0].selectbox("Expiry", expiries, index=expiries.index(saved["expiry"]) if saved and saved["expiry"] in expiries else 0,
+                          key=f"oc-expiry-{index}", disabled=not LIVE,
+                          help=None if LIVE else "The saved chain's expiry; the others once the market opens")
+auto = LIVE and top[1].toggle("Auto refresh", value=True, key="oc-auto",
+                              help="Every 15 seconds: the chain, the stock chart and the CE / PE charts")
+if top[2].button("↻ Refresh", width="stretch", disabled=not LIVE):
     wait = dd.renew_wait()
     if wait:  # Dhan is refusing tokens: asking again would only keep its lock on
         st.info(f"⏳ The data feed is busy right now: the page keeps showing the last data (see the \"Data as of\" "
@@ -227,11 +246,16 @@ def day_chart(resistance: float | None, support: float | None) -> None:
 
 @st.fragment(run_every=15 if auto else None)
 def chain_view() -> None:
-    try:
-        price, rows, at = oc.fetch(load_chain, index, expiry)
-    except dd.DhanError as e:
-        st.error(str(e))
-        return
+    if LIVE:
+        try:
+            price, rows, at = oc.fetch(load_chain, index, expiry)
+        except dd.DhanError as e:
+            st.error(str(e))
+            return
+        snap.save(index, expiry, expiries, price, rows)
+    else:
+        price, rows = saved["price"], saved["rows"]
+        at = f"{datetime.fromisoformat(saved['at']).astimezone(dd.IST):%a %d %b %H:%M:%S} (saved)"
     if not rows:
         st.warning("Empty option chain.")
         return
@@ -253,8 +277,9 @@ def chain_view() -> None:
     m[2].metric("PCR (OI)", f"{pe_oi / ce_oi:.2f}" if ce_oi else "–")
     m[3].metric("Max call OI (resistance)", f"{df.loc[df['ce_oi'].idxmax(), 'strike']:,.0f}" if ce_oi else "–")
     m[4].metric("Max put OI (support)", f"{df.loc[df['pe_oi'].idxmax(), 'strike']:,.0f}" if pe_oi else "–")
-    day_chart(df.loc[df["ce_oi"].idxmax(), "strike"] if ce_oi else None,
-              df.loc[df["pe_oi"].idxmax(), "strike"] if pe_oi else None)
+    if LIVE:
+        day_chart(df.loc[df["ce_oi"].idxmax(), "strike"] if ce_oi else None,
+                  df.loc[df["pe_oi"].idxmax(), "strike"] if pe_oi else None)
 
     table = pd.DataFrame({
         "CE OI chg (L)": view["ce_oi_chg"].map(fmt_lakh),
@@ -297,9 +322,12 @@ def chain_view() -> None:
     st.dataframe(styled, hide_index=True, width="stretch", height=min(35 * (len(table) + 1) + 3, 900))
     st.caption(f"{at} IST · expiry {expiry} · shaded: in the money · highlighted: ATM · OI and volume in lakh.")
 
-    oc.atm_section(index, underlying, df, price, prefix="oc", paper=True)
+    if LIVE:
+        oc.atm_section(index, underlying, df, price, prefix="oc", paper=True)
+    else:
+        st.caption("The index / stock chart and the ATM CE / PE charts come back when the market opens.")
     st.divider()
-    op.positions_section()
+    op.positions_section(live=LIVE)
 
 
 chain_view()

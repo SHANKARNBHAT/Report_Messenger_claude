@@ -121,6 +121,11 @@ def on_phone() -> bool:
 CHART_PAGE = "/chart"  # stock_chart_page.py: one stock's chart on a page of its own
 
 
+def chart_url(stock: str, tf: str = "15m") -> str:
+    """This app's chart of the stock (stock_chart_page.py) on `tf`."""
+    return f"{CHART_PAGE}?stock={quote(stock, safe='')}&tf={tf}"
+
+
 def chart_links(frame: pd.DataFrame, tf: str = "15m") -> pd.DataFrame:
     """The frame with each Stock as a link to its Chartink chart, with the OPTIONS pages' snapshot
     (chartink_dashboard.OPTIONS_SNAPSHOT), and after it Chart: a link opening this app's chart of the stock
@@ -982,7 +987,7 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
         else:
             st.caption("Tap a row (the box at its left) to see the stock's chart here, in Heikin Ashi.")
         render_ai_brief(table, f"Pre open HA AT LEVELS {TABS[tf]} (strong Heikin Ashi candles at volume profile "
-                        f"{periods} levels)", key=f"pre-open-ha-{key}-{tf}")
+                        f"{periods} levels)", key=f"pre-open-ha-{key}-{tf}", link=lambda s: chart_url(s, tf))
     st.caption(f"Strong: the Heikin Ashi body is at least {HA_BODY:.0%} of the HA candle's range. Green: its HA low "
                f"within {HA_NEAR_PCT:g}% of a POC, VAL or the period's Low; red: its HA high within {HA_NEAR_PCT:g}% "
                "of a VAH, POC or the period's High. Off %: how far from the level (the nearest one; Also near: the "
@@ -1340,7 +1345,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     render_ai_brief(ai_table, f"Pre open VP RULES ({day}, {'market open' if today else 'open only'})",
                     key=f"pre-open-rules-{key}", system=rules_prompt(),
                     label="🤖 AI prediction (volume profile + CPR rules)",
-                    button="Predict", auto=True)  # once as the page opens, then kept until Predict is pressed
+                    button="Predict", auto=True, link=chart_url)  # once as the page opens, then kept until Predict is pressed
     st.caption("The rules: open inside value → range between VAL and VAH. Open outside value and holding "
                "(acceptance) → trend, to the period's High / Low. Open outside and back inside (rejection) → back "
                "across value, to the far edge; 80% rule (Dalton): two 30-minute candles closed back inside → high "
@@ -1660,7 +1665,7 @@ def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
     else:
         st.caption("Tap a row (the box at its left) to see the stock's chart here.")
     render_ai_brief(table, f"Pre open VP CROSSES {move} (volume profile levels crossed; ▲ up, ▼ down)",
-                    key=f"pre-open-crosses-{key}")
+                    key=f"pre-open-crosses-{key}", link=lambda s: chart_url(s, "2H"))
     st.caption("▲POC = crossed above the period's POC, ▼ = below; High / Low: the period's high and low (the ends of "
                "its low volume zones). At the open: from the previous close to the open; Open → now and Prev close "
                "→ now: to the last price (today only, refresh to update). Weekly and Monthly: the last finished week "

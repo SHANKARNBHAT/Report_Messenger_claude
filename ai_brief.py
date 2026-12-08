@@ -12,6 +12,7 @@ Setup (one time): Streamlit Cloud -> your app -> Settings -> Secrets, add
 from __future__ import annotations
 
 import hashlib
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -63,13 +64,23 @@ def _generate_brief(table_csv: str, report_name: str, note: str, system: str = S
     return text
 
 
+def link_names(text: str, names, link) -> str:
+    """`text` with each of `names` (whole words: BAJAJ-AUTO and M&M too) as a markdown link to `link(name)`."""
+    names = sorted({str(n) for n in names if str(n).strip()}, key=len, reverse=True)  # the longest first
+    if not names:
+        return text
+    pattern = re.compile(r"(?<![\w&\-\[])(" + "|".join(map(re.escape, names)) + r")(?![\w&\-\]])")
+    return pattern.sub(lambda m: f"[{m.group(1)}]({link(m.group(1))})", text)
+
+
 def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | None = None, extra_note: str = "",
                     system: str | None = None, label: str = "🤖 AI brief", button: str = "Generate brief",
-                    auto: bool = False) -> None:
+                    auto: bool = False, link=None) -> None:
     """A "Generate brief" button in an expander; the brief stays shown (until the table changes) across reruns,
     e.g. when a row is tapped for its chart. `system`: the instructions instead of SYSTEM_PROMPT (e.g. a rule book
     the brief predicts by). `auto`: written by itself once, as the page opens (the expander open), and then kept
-    shown, whatever the table does, until the button asks for a new one (with the question typed, if any)."""
+    shown, whatever the table does, until the button asks for a new one (with the question typed, if any).
+    `link`: symbol -> URL; the table's Stock names in the brief become links to it."""
     system = system or SYSTEM_PROMPT
     if df is None or df.empty:
         return
@@ -98,7 +109,10 @@ def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | No
                     st.error(f"AI brief failed: {e}")
         saved = st.session_state.get(state)
         if saved and (auto or saved[0] == current):
-            st.markdown(saved[1])
+            text = saved[1]
+            if link and "Stock" in df:
+                text = link_names(text, df["Stock"], link)
+            st.markdown(text)
             if len(df) > MAX_ROWS:
                 st.caption(f"Based on the first {MAX_ROWS} of {len(df)} rows.")
             st.caption(f"Written by {MODEL} at {saved[2] if len(saved) > 2 else '–'} from the table as it was then"

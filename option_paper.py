@@ -289,8 +289,9 @@ def when(ms) -> str:
     return datetime.fromtimestamp(ms / 1000, dd.IST).strftime("%d %b %H:%M") if ms else "–"
 
 
-def positions_section() -> None:
-    """Pending and open paper trades (checked now, with exit / cancel), then the closed ones and totals."""
+def positions_section(live: bool = True) -> None:
+    """Pending and open paper trades (checked now, with exit / cancel), then the closed ones and totals.
+    `live` False (market closed): not checked against Dhan, no LTP."""
     st.subheader("📝 Option paper trades")
     if st.session_state.get("paper-flash"):
         st.success(st.session_state.pop("paper-flash"))
@@ -298,7 +299,7 @@ def positions_section() -> None:
     if not rows:
         st.caption("No paper trades yet: open the 📝 Paper trade box under a CE / PE chart above.")
         return
-    ltps, problems = check_all(rows)
+    ltps, problems = check_all(rows) if live else ({}, [])
     for p in problems:
         st.caption(f"⚠️ {p}")
     live = [t for t in rows if t["status"] in ("pending", "open")]
