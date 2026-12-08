@@ -15478,5 +15478,79 @@
   "strike": 13500.0,
   "frame": "15m",
   "why": "VP Bullish 15m: closed above the 3M VAH 13559.9"
+ },
+ {
+  "id": "1796703300000-5202",
+  "symbol": "APOLLOHOSP 29DEC 9300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 210.2,
+  "exit": 196.45,
+  "entry_time": 1796703300000,
+  "exit_time": 1796704320000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 172.2,
+  "tp": null,
+  "high": 225.0,
+  "low": 196.45,
+  "nifty": 0.22,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1718.75,
+  "charges": 105.89,
+  "net": -1824.64,
+  "underlying": "APOLLOHOSP",
+  "expiry": "2026-12-29",
+  "strike": 9300.0
+ },
+ {
+  "id": "1796376039885-5027",
+  "symbol": "PNB",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 8000,
+  "entry": 149.35,
+  "exit": 152.35,
+  "entry_time": 1796376039885,
+  "exit_time": 1796704200000,
+  "reason": "TSL after target",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": true,
+  "carried": true,
+  "sl": 147.1,
+  "tp": 153.85,
+  "high": 154.74,
+  "low": 148.74,
+  "nifty": 0.16,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796376039885,
+   "price": 149.34
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": 24000.0,
+  "charges": 732.62,
+  "net": 23267.38
  }
 ]
