@@ -15985,5 +15985,47 @@
   "why": "sold beside BANKNIFTY 29DEC 64700 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 213904.73,
   "mirror_of": "1796702400000-5201"
+ },
+ {
+  "id": "1796705100000-5217",
+  "symbol": "MARUTI 29DEC 13800 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 340.15,
+  "exit": 326.6,
+  "entry_time": 1796705100000,
+  "exit_time": 1796707020000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 262.2,
+  "tp": null,
+  "high": 370.5,
+  "low": 326.6,
+  "nifty": 0.68,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796705001707,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -677.5,
+  "charges": 86.02,
+  "net": -763.52,
+  "underlying": "MARUTI",
+  "expiry": "2026-12-29",
+  "strike": 13800.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
