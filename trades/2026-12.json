@@ -15709,5 +15709,82 @@
   "why": "sold beside UPL 29DEC 560 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 159577.33,
   "mirror_of": "1796704200000-5213"
+ },
+ {
+  "id": "1796701500000-5172",
+  "symbol": "UPL 29DEC 565 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1355,
+  "entry": 22.5,
+  "exit": 19.75,
+  "entry_time": 1796701500000,
+  "exit_time": 1796705400000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 19.75,
+  "tp": null,
+  "high": 25.85,
+  "low": 19.75,
+  "nifty": 0.04,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's open (RSI 50.3, SMA RSI 49.8) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 49.77,
+  "gross": -3726.25,
+  "charges": 111.99,
+  "net": -3838.24,
+  "underlying": "UPL",
+  "expiry": "2026-12-29",
+  "strike": 565.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's open (RSI 50.3, SMA RSI 49.8) \u2192 CE"
+ },
+ {
+  "id": "1796704200000-5205",
+  "symbol": "DIXON 29DEC 13500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 466.0,
+  "exit": 425.0,
+  "entry_time": 1796704200000,
+  "exit_time": 1796706060000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 390.0,
+  "tp": null,
+  "high": 468.0,
+  "low": 420.0,
+  "nifty": 0.22,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2050.0,
+  "charges": 98.24,
+  "net": -2148.24,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 13500.0
  }
 ]
