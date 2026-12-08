@@ -21295,5 +21295,86 @@
   "why": "sold beside PHOENIXLTD 29DEC 2240 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m Higher high",
   "margin": 163823.72,
   "mirror_of": "1796717700000-5302"
+ },
+ {
+  "id": "1796717700000-5302",
+  "symbol": "PHOENIXLTD 29DEC 2240 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 350,
+  "entry": 76.5,
+  "exit": 77.2,
+  "entry_time": 1796717700000,
+  "exit_time": 1796722620000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 71.05,
+  "tp": null,
+  "high": 80.3,
+  "low": 76.5,
+  "nifty": 1.12,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796712217908,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 245.0,
+  "charges": 110.83,
+  "net": 134.17,
+  "underlying": "PHOENIXLTD",
+  "expiry": "2026-12-29",
+  "strike": 2240.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796721300000-5315",
+  "symbol": "AMBER 29DEC 7000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 328.25,
+  "exit": 312.7,
+  "entry_time": 1796721300000,
+  "exit_time": 1796722860000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 269.6,
+  "tp": null,
+  "high": 332.0,
+  "low": 312.69,
+  "nifty": 1.02,
+  "strategies": [
+   "VP Bullish 15m: closed above the 3M VAH 6961.74"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1555.0,
+  "charges": 121.66,
+  "net": -1676.66,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 7000.0,
+  "frame": "15m",
+  "why": "VP Bullish 15m: closed above the 3M VAH 6961.74"
  }
 ]
