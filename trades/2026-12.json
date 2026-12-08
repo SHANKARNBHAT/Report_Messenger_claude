@@ -20446,5 +20446,42 @@
   "why": "sold beside AMBER 29DEC 7100 CE (OPT RSI X): 2H RSI 60 cross bullish at the candle's close (RSI 72.5, SMA RSI 54.7) \u2192 CE",
   "margin": 204695.5,
   "mirror_of": "1796715900000-5291"
+ },
+ {
+  "id": "1796717700000-5300",
+  "symbol": "AXISBANK 29DEC 1430 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 625,
+  "entry": 23.75,
+  "exit": 23.5,
+  "entry_time": 1796717700000,
+  "exit_time": 1796719500000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 22.7,
+  "tp": null,
+  "high": 24.95,
+  "low": 23.5,
+  "nifty": 1.19,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -156.25,
+  "charges": 81.92,
+  "net": -238.17,
+  "underlying": "AXISBANK",
+  "expiry": "2026-12-29",
+  "strike": 1430.0
  }
 ]
