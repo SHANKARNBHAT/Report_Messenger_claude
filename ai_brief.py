@@ -54,11 +54,14 @@ def _generate_brief(table_csv: str, report_name: str, note: str, system: str = S
         user_msg += f"Context from the trader: {note}\n"
     user_msg += f"\nTable (CSV):\n{table_csv}"
     # Haiku 5.5 always thinks first, and the thinking counts within max_tokens: low effort keeps it short (and
-    # cheap); 2000 leaves room for it and the brief (asked for under 200 words).
+    # cheap), but a long rule book (VP RULES) can still think past 2000 and leave no brief at all; 16000 gives
+    # it room (only the tokens used are billed).
     resp = anthropic.Anthropic(api_key=api_key()).messages.create(
-        model=MODEL, max_tokens=2000, output_config={"effort": "low"}, system=system,
+        model=MODEL, max_tokens=16000, output_config={"effort": "low"}, system=system,
         messages=[{"role": "user", "content": user_msg}])
-    text = "".join(block.text for block in resp.content if block.type == "text")
+    text = "".join(block.text for block in resp.content if block.type == "text").strip()
+    if not text:  # raised, not returned: an empty brief isn't cached, so Predict tries again
+        raise RuntimeError(f"no answer from {MODEL} (stopped: {resp.stop_reason}); press the button to try again")
     if resp.stop_reason == "max_tokens":
         text += "\n\n_(cut short)_"
     return text
