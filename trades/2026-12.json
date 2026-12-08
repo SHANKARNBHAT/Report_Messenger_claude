@@ -20206,5 +20206,46 @@
   "strike": 2640.0,
   "frame": "15m",
   "why": "VP Bullish 15m: D at M VAL, crossed above the D VAH 2631.8"
+ },
+ {
+  "id": "1796714100000-5276-S",
+  "symbol": "GVT&D 29DEC 4200 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 134.35,
+  "exit": 134.1,
+  "entry_time": 1796714100000,
+  "exit_time": 1796718600000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 165.4,
+  "tp": null,
+  "high": 138.8,
+  "low": 127.0,
+  "nifty": 0.37,
+  "strategies": [
+   "sold beside GVT&D 29DEC 4200 CE (OPT RSI): RSI 2H bullish \u2192 CE 30m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 31.25,
+  "charges": 86.8,
+  "net": -55.55,
+  "underlying": "GVT&D",
+  "expiry": "2026-12-29",
+  "strike": 4200.0,
+  "otm": 0,
+  "why": "sold beside GVT&D 29DEC 4200 CE (OPT RSI): RSI 2H bullish \u2192 CE 30m Higher high",
+  "margin": 139149.03,
+  "mirror_of": "1796714100000-5276"
  }
 ]
