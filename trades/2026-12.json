@@ -22244,5 +22244,42 @@
   "why": "sold beside PHOENIXLTD 29DEC 2260 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 54.4, SMA RSI 44.5) \u2192 CE",
   "margin": 170574.69,
   "mirror_of": "1796708700000-5245"
+ },
+ {
+  "id": "1796627006331-5124",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 607.65,
+  "exit": 603.65,
+  "entry_time": 1796627006331,
+  "exit_time": 1796724000000,
+  "reason": "2H close past SMA 20",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma20",
+  "passed": false,
+  "carried": false,
+  "sl": 595.8,
+  "tp": null,
+  "high": 617.05,
+  "low": 603.35,
+  "nifty": 0.23,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796627006331,
+   "price": 607.65
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -4000.0,
+  "charges": 387.33,
+  "net": -4387.33
  }
 ]

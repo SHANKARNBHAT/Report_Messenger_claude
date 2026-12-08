@@ -263,47 +263,6 @@
    }
   },
   {
-   "id": "1796627006331-5124",
-   "symbol": "LICHSGFIN",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 1000,
-   "entry": 607.65,
-   "sl": 595.8,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "sma20",
-   "system": "RSI Weekly",
-   "stop": 595.8,
-   "time": 1796627006331,
-   "status": "open",
-   "passed": false,
-   "high": 617.05,
-   "low": 603.35,
-   "nifty": 0.23,
-   "source": "Auto Weekly",
-   "timeframes": [
-    "WEEKLY"
-   ],
-   "strategies": [
-    "WEEKLY RSI BULLISH"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1796627006331,
-    "price": 607.65
-   },
-   "protect": {
-    "atr": 20.01,
-    "cost": 0.44,
-    "since": 1796627006331
-   }
-  },
-  {
    "id": "1796638500000-5169",
    "symbol": "BOSCHLTD 29DEC 56500 CE",
    "side": "BUY",
@@ -318,13 +277,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 522.95,
+   "stop": 918.5,
    "time": 1796638500000,
    "status": "open",
    "passed": false,
    "high": 2023.5,
    "low": 1425.1,
-   "ltp": 1537.1,
+   "ltp": 1517.95,
    "nifty": 0.04,
    "source": "Auto OPT STK HA Pre open D",
    "timeframes": [
@@ -361,13 +320,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 90.0,
+   "stop": 151.35,
    "time": 1796638500000,
    "status": "open",
    "passed": false,
    "high": 286.85,
    "low": 151.6,
-   "ltp": 240.9,
+   "ltp": 226.1,
    "nifty": 0.04,
    "source": "Auto OPT STK HA Pre open D",
    "timeframes": [
@@ -404,13 +363,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 44.95,
+   "stop": 69.9,
    "time": 1796638500000,
    "status": "open",
    "passed": false,
    "high": 130.45,
    "low": 74.4,
-   "ltp": 112.7,
+   "ltp": 108.05,
    "nifty": 0.04,
    "source": "Auto OPT STK HA Pre open D",
    "timeframes": [
@@ -456,7 +415,7 @@
    "passed": false,
    "high": 136.8,
    "low": 125.85,
-   "ltp": 129.0,
+   "ltp": 130.2,
    "nifty": 0.35,
    "source": "Auto OPT RSI X 4H",
    "timeframes": [
@@ -478,7 +437,7 @@
    "spot": 3328.2,
    "why": "4H SMA 14 cross bullish at the candle's close (RSI 62.0, SMA RSI 68.5) \u2192 CE",
    "otm": 0,
-   "checked": 1796723739,
+   "checked": 1796724065,
    "protect": {
     "atr": 60.66,
     "cost": 0.64,
@@ -500,13 +459,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 58.0,
+   "stop": 94.55,
    "time": 1796715900000,
    "status": "open",
    "passed": false,
    "high": 157.45,
    "low": 131.5,
-   "ltp": 136.45,
+   "ltp": 136.5,
    "nifty": 0.25,
    "source": "Auto OPT STK HA Pre open 4H",
    "timeframes": [
@@ -543,13 +502,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 149.55,
+   "stop": 199.8,
    "time": 1796715900000,
    "status": "open",
    "passed": false,
    "high": 269.2,
    "low": 228.75,
-   "ltp": 238.15,
+   "ltp": 238.5,
    "nifty": 0.25,
    "source": "Auto OPT STK HA Pre open 4H",
    "timeframes": [
@@ -574,6 +533,7 @@
  ],
  "seq": 5315,
  "log": [
+  "08 Dec 15:31  LICHSGFIN: 2H close past SMA 20 at 603.65 (Hold \u00b7 2H SMA 20 exit)",
   "08 Dec 15:25  OPT STK HA Pre open: 0 entered, 15 triggers watched",
   "08 Dec 15:21  OPT STK HA Pre open: 0 entered, 15 triggers watched",
   "08 Dec 15:15  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 55 of 55 checked): PAGEIND 29DEC 32000 PE 15m, SOLARINDS 29DEC 20000 PE 1H, OFSS 29DEC 9750 PE 2H, GVT&D 29DEC 4200 CE 3H, INDIGO 29DEC 5650 PE 15m, BRITANNIA 29DEC 4950 PE 1H, KEI 29DEC 3900 PE 15m, HAL 29DEC 5500 PE 1H, APLAPOLLO 29DEC 1560 CE 2H, PHOENIXLTD 29DEC 2240 PE 15m, GLENMARK 29DEC 2980 CE 30m, GRASIM 29DEC 3100 PE 1H, AXISBANK 29DEC 1430 PE 2H, LICHSGFIN 29DEC 605 PE 3H, PNB 29DEC 150 PE 15m, CANBK 29DEC 134 PE 15m",
@@ -872,11 +832,10 @@
   "08 Dec 12:01  ICICIBANK 29DEC 1670 PE: SL at 23.85 (SELL RSI)",
   "08 Dec 12:01  NIFTY 15DEC 26100 PE: Trailing SL at 163.1 (SELL RSI X)",
   "08 Dec 12:01  OFSS 29DEC 9750 PE: Trailing SL at 283.7 (SELL RSI X)",
-  "08 Dec 12:01  PAYTM 29DEC 1760 PE: Trailing SL at 58.8 (SELL RSI X)",
-  "08 Dec 12:01  SIEMENS 29DEC 3700 PE: Trailing SL at 103.1 (SELL RSI)"
+  "08 Dec 12:01  PAYTM 29DEC 1760 PE: Trailing SL at 58.8 (SELL RSI X)"
  ],
- "page_run": 1796723739457,
- "updated": 1796723739457,
+ "page_run": 1796724065195,
+ "updated": 1796724065195,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -895,7 +854,7 @@
    "entered": false
   }
  },
- "summary_day": "2026-12-07",
+ "summary_day": "2026-12-08",
  "opt_checked": {
   "NIFTY CE": 1796723739,
   "NIFTY PE": 1796723739,
