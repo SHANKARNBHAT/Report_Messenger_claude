@@ -14937,5 +14937,47 @@
   "otm": 0,
   "frame": "Daily",
   "why": "Daily SMA 14 cross bullish at the candle's open (RSI 55.5, SMA RSI 57.2) \u2192 CE"
+ },
+ {
+  "id": "1796701500000-5177-S",
+  "symbol": "HAL 29DEC 5500 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 150,
+  "entry": 156.95,
+  "exit": 153.3,
+  "entry_time": 1796701500000,
+  "exit_time": 1796702760000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 158.2,
+  "tp": null,
+  "high": 156.95,
+  "low": 116.9,
+  "nifty": 0.07,
+  "strategies": [
+   "sold beside HAL 29DEC 5500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 76.6, SMA RSI 79.2) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 547.5,
+  "charges": 102.49,
+  "net": 445.01,
+  "underlying": "HAL",
+  "expiry": "2026-12-29",
+  "strike": 5500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside HAL 29DEC 5500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 76.6, SMA RSI 79.2) \u2192 CE",
+  "margin": 155725.98,
+  "mirror_of": "1796701500000-5177"
  }
 ]
