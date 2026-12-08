@@ -19358,5 +19358,153 @@
   "why": "sold beside TITAN 29DEC 4850 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high",
   "margin": 172337.2,
   "mirror_of": "1796714100000-5278"
+ },
+ {
+  "id": "1796709600000-5251",
+  "symbol": "ICICIBANK 29DEC 1670 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 700,
+  "entry": 23.15,
+  "exit": 24.75,
+  "entry_time": 1796709600000,
+  "exit_time": 1796715840000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 21.55,
+  "tp": null,
+  "high": 26.7,
+  "low": 22.4,
+  "nifty": 0.8,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1120.0,
+  "charges": 87.57,
+  "net": 1032.43,
+  "underlying": "ICICIBANK",
+  "expiry": "2026-12-29",
+  "strike": 1670.0
+ },
+ {
+  "id": "1796713200000-5268",
+  "symbol": "MARUTI 29DEC 13800 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 290.5,
+  "exit": 284.2,
+  "entry_time": 1796713200000,
+  "exit_time": 1796715840000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 275.0,
+  "tp": null,
+  "high": 303.0,
+  "low": 278.6,
+  "nifty": 0.48,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -315.0,
+  "charges": 80.86,
+  "net": -395.86,
+  "underlying": "MARUTI",
+  "expiry": "2026-12-29",
+  "strike": 13800.0
+ },
+ {
+  "id": "1796615516710-5029",
+  "symbol": "AXISBANK",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 625,
+  "entry": 1442.5,
+  "exit": 1435.2,
+  "entry_time": 1796615516710,
+  "exit_time": 1796715900000,
+  "reason": "2H close past SMA 8",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma8",
+  "passed": false,
+  "carried": false,
+  "sl": 1420.85,
+  "tp": null,
+  "high": 1457.2,
+  "low": 1428,
+  "nifty": 0.17,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796615516710,
+   "price": 1442.5
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -4562.5,
+  "charges": 552.57,
+  "net": -5115.07
+ },
+ {
+  "id": "1796627006331-5123",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 607.65,
+  "exit": 605.4,
+  "entry_time": 1796627006331,
+  "exit_time": 1796715900000,
+  "reason": "2H close past SMA 8",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma8",
+  "passed": false,
+  "carried": false,
+  "sl": 595.8,
+  "tp": null,
+  "high": 617.05,
+  "low": 603.35,
+  "nifty": 0.23,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796627006331,
+   "price": 607.65
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -2250.0,
+  "charges": 388.25,
+  "net": -2638.25
  }
 ]
