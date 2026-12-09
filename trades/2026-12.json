@@ -26506,5 +26506,79 @@
   "why": "sold beside CANBK 29DEC 137 CE (OPT RSI X): 2H RSI 60 cross bullish at the candle's close (RSI 67.1, SMA RSI 52.0) \u2192 CE",
   "margin": 338748.75,
   "mirror_of": "1796795100000-5373"
+ },
+ {
+  "id": "1796791500000-5355",
+  "symbol": "PAGEIND 29DEC 31500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 20,
+  "entry": 534.1,
+  "exit": 595.6,
+  "entry_time": 1796791500000,
+  "exit_time": 1796800020000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 510.85,
+  "tp": null,
+  "high": 633.85,
+  "low": 529.65,
+  "nifty": 0.15,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1230.0,
+  "charges": 74.75,
+  "net": 1155.25,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 31500.0
+ },
+ {
+  "id": "1796798700000-5400",
+  "symbol": "ICICIBANK 29DEC 1670 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 700,
+  "entry": 25.95,
+  "exit": 25.0,
+  "entry_time": 1796798700000,
+  "exit_time": 1796800020000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 23.35,
+  "tp": null,
+  "high": 26.15,
+  "low": 25.0,
+  "nifty": -0.04,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -665.0,
+  "charges": 88.78,
+  "net": -753.78,
+  "underlying": "ICICIBANK",
+  "expiry": "2026-12-29",
+  "strike": 1670.0
  }
 ]
