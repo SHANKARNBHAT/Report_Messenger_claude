@@ -26231,5 +26231,121 @@
   "why": "sold beside HEROMOTOCO 29DEC 5450 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high",
   "margin": 128383.5,
   "mirror_of": "1796796000000-5390"
+ },
+ {
+  "id": "1796795100000-5370",
+  "symbol": "CANBK 29DEC 137 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6750,
+  "entry": 4.1,
+  "exit": 4.5,
+  "entry_time": 1796795100000,
+  "exit_time": 1796798760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 3.3,
+  "tp": null,
+  "high": 5.1,
+  "low": 4.1,
+  "nifty": -0.08,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796794075351,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2700.0,
+  "charges": 117.66,
+  "net": 2582.34,
+  "underlying": "CANBK",
+  "expiry": "2026-12-29",
+  "strike": 137.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796796000000-5385",
+  "symbol": "PNB 29DEC 153 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 8000,
+  "entry": 5.0,
+  "exit": 5.1,
+  "entry_time": 1796796000000,
+  "exit_time": 1796798760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 4.45,
+  "tp": null,
+  "high": 5.55,
+  "low": 4.9,
+  "nifty": -0.0,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 800.0,
+  "charges": 143.09,
+  "net": 656.91,
+  "underlying": "PNB",
+  "expiry": "2026-12-29",
+  "strike": 153.0
+ },
+ {
+  "id": "1796797800000-5395",
+  "symbol": "OFSS 29DEC 9750 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 343.95,
+  "exit": 335.95,
+  "entry_time": 1796797800000,
+  "exit_time": 1796798760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 332.85,
+  "tp": null,
+  "high": 343.95,
+  "low": 335.95,
+  "nifty": 0.04,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -800.0,
+  "charges": 126.81,
+  "net": -926.81,
+  "underlying": "OFSS",
+  "expiry": "2026-12-29",
+  "strike": 9750.0
  }
 ]
