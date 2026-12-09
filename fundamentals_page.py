@@ -24,6 +24,7 @@ if Path(chartink_dashboard.__file__).stat().st_mtime > getattr(chartink_dashboar
     chartink_dashboard._loaded_at = Path(chartink_dashboard.__file__).stat().st_mtime
 
 import chart_choice
+import nse_daily
 from chartink_dashboard import (BREAKOUT_MARK, BREAKOUT_WIDGET, CHART_SITES, DEFAULT_SNAPSHOT, FUNDAMENTALS_DASHBOARD,
                                 FUNDAMENTALS_LEVELS, FUNDAMENTALS_ROWS, ChartinkError, fetch_dashboard, show_table,
                                 show_widget)
@@ -160,14 +161,15 @@ all_quarters = not phone or st.toggle("Show all 8 quarters", help=f"On a phone t
                                       f"{PHONE_QUARTERS} quarters ago, to keep them narrow.")
 # Short names for the lists (as on the Technical Triggers page), the full name on each tab's table.
 SHORT = {name: short for name, _, short in FUNDAMENTALS_LEVELS} | {BREAKOUT_WIDGET: "RSI scan"}
-tabs = st.tabs([f"{BREAKOUT_MARK} Breakouts"] * bool(breakout) + [SHORT.get(w["name"], w["name"]) for w in widgets])
+tabs = st.tabs([f"{BREAKOUT_MARK} Breakouts"] * bool(breakout) + [SHORT.get(w["name"], w["name"]) for w in widgets]
+               + ["🤝 Bulk / block deals"])
 if breakout:
     with tabs[0]:
         st.markdown(
             f"Stocks on the **{BREAKOUT_WIDGET}** that are also on at least one institutional "
             "list, with a ✅ under each list it is on."
         )
-        table = breakouts_table()
+        table = nse_daily.add_delivery(breakouts_table())
         st.caption(f"{len(table)} stock(s) · breakout data as of {breakout['as_of']:%d %b, %H:%M} IST"
                    if breakout["as_of"] else f"{len(table)} stock(s)")
         if table.empty:
@@ -175,7 +177,8 @@ if breakout:
         else:
             show_table(table, {w["name"]: st.column_config.TextColumn(SHORT[w["name"]], help=w["name"], width="small")
                                for w in holdings if w["name"] in SHORT and w["name"] in table})
-for tab, widget in zip(tabs[bool(breakout):], widgets):
+            st.caption(nse_daily.delivery_note())
+for tab, widget in zip(tabs[bool(breakout):-1], widgets):
     with tab:
         if widget["name"] in WIDGET_NOTES:
             st.markdown(WIDGET_NOTES[widget["name"]])
@@ -185,9 +188,32 @@ for tab, widget in zip(tabs[bool(breakout):], widgets):
                 # Mark this list's stocks that are breaking out, right after the symbol.
                 table = table.copy()
                 table.insert(1, "Breakout", table["Symbol"].map(lambda s: BREAKOUT_MARK if s in breaking else ""))
+            # NSE's delivery %, after the symbol (and the breakout mark)
+            table = nse_daily.add_delivery(table, after="Breakout" if "Breakout" in table else "Symbol")
             widget = {**widget, "table": table}
         changes = change_columns(widget["table"]) if widget["table"] is not None else None
         if changes and not widget["error"] and not widget["table"].empty:
             show_groups(widget, *changes)
         else:
             show_widget(None, widget)
+        if widget["table"] is not None and "Deliv %" in widget["table"]:
+            st.caption(nse_daily.delivery_note())
+with tabs[-1]:
+    deals = nse_daily.deals()
+    listed = set().union(*(set(w["table"]["Symbol"]) for w in widgets if w["table"] is not None))
+    if deals.empty:
+        st.info("NSE's bulk / block deals couldn't be read just now (or none were reported).")
+    else:
+        mine = st.toggle("Only stocks on these lists", value=True, key="deals-mine",
+                         help="Off: every bulk / block deal NSE reported, all stocks")
+        shown = deals[deals["Symbol"].isin(listed)] if mine else deals
+        st.caption(f"{deals['Date'].iloc[0].title()} · {len(shown)} of {len(deals)} deals · biggest value first")
+        if shown.empty:
+            st.info("No bulk or block deal in the stocks on these lists that day.")
+        else:
+            show_table(shown.sort_values("Value (₹ cr)", ascending=False).reset_index(drop=True),
+                       {"Side": st.column_config.TextColumn("Side", width="small")})
+        st.caption("Bulk deal: one client trading over 0.5% of a company's shares in a day. Block deal: a single big "
+                   "trade (₹10 crore+) in the block window. NSE's list for the last trading day, published about "
+                   "6 PM. A known fund or FII buying is the signal to look for; promoters, brokers and "
+                   "arbitrage desks trade both sides.")

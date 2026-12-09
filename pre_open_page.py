@@ -2120,6 +2120,9 @@ if __name__ == "__main__":
     st.caption("The Option chain page's F&O stocks (daily ATR above ₹100) whose opening price jumps across a daily SMA (5, 14, 20, 50, 200), and whether the "
                "RSI (14) crosses 60 (or 40) on 15m, 2H, 4H and Daily. Worked out by itself every trading morning "
                "from 9:01 (open prices from 9:08); refresh the page to see it.")
+    import fii_oi
+
+    fii_oi.show(datetime.now(dhan_data.IST).date().isoformat())
 
     result = latest()
     today = po.today()
