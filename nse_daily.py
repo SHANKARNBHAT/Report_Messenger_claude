@@ -284,9 +284,10 @@ def _hot_read() -> tuple[dict, str | None]:
     return raw.json(), meta.get("sha")
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
+@st.cache_data(ttl=15 * 60, show_spinner=False)
 def hot_days() -> dict[str, dict[str, list[float]]]:
-    """{symbol: {ISO day: [delivery %, 5-day average]}} of the 🔥 days remembered ({} if it can't be read)."""
+    """{symbol: {ISO day: [delivery %, 5-day average]}} of the 🔥 days remembered ({} if it can't be read); read
+    again every 15 minutes, so days added from outside this app (a backfill) show soon."""
     try:
         return _hot_read()[0]
     except (requests.RequestException, ValueError):

@@ -552,11 +552,13 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     import plotly.graph_objects as go
 
     phone = on_phone()
+    # Timeframe and Candles on a row of their own (every button showing, Weekly too), Levels and CPR below.
     if stock is None:
-        c1, c2, c4, c3 = st.columns([2, 2, 1.6, 3])
+        c1, c2, c4 = st.columns([2, 3.2, 2])
         stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
     else:
-        c2, c4, c3 = st.columns([2, 1.6, 3])
+        c2, c4 = st.columns([3.2, 2])
+    c3, c5 = st.columns(2)
     style = c4.segmented_control("Candles", ["Normal", "Heikin Ashi"], default=start_candles,
                                  key=f"pre-open-chart-candles-{key}") or start_candles
     # The Technical Triggers strategies' arrows: on an Options stock's chart, or a feed that has them (CASH).
@@ -570,7 +572,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                               format_func=lambda t: CHART_TF_NAMES[t]) or start_tf
     periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
                              key=f"pre-open-chart-levels-{key}")
-    cpr_periods = c3.multiselect("CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
+    cpr_periods = c5.multiselect("CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
                                  key=f"pre-open-chart-cpr-{key}")
     sid = None if feed else po.stock_ids().get(stock)
     try:
