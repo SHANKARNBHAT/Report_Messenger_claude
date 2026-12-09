@@ -81,13 +81,14 @@ def delivery(today: str) -> tuple[str | None, pd.DataFrame]:
 
 
 def add_delivery(table: pd.DataFrame, key: str = "Symbol", after: str | None = None) -> pd.DataFrame:
-    """`table` with the delivery columns (delivery()) after `after` (default: `key`); as it is if NSE can't be read."""
-    if table is None or table.empty or key not in table:
+    """`table` with the delivery columns (delivery()) after `after` (default: `key`); as it is if it has them already,
+    NSE can't be read or none of its symbols is a stock NSE lists."""
+    if table is None or table.empty or key not in table or "Deliv %" in table:  # already has them
         return table
     _, frame = delivery(datetime.now(IST).date().isoformat())
-    if frame.empty:
+    if frame.empty or not table[key].isin(frame["Symbol"]).any():  # NSE can't be read, or no stocks (indices ...)
         return table
-    out = table.drop(columns=[c for c in ("Deliv", "Deliv %", "Deliv 5D avg") if c in table])
+    out = table
     merged = out.merge(frame.rename(columns={"Symbol": key}), on=key, how="left")
     where = list(out.columns).index(after or key) + 1
     cols = list(out.columns)
@@ -127,3 +128,14 @@ def deals() -> pd.DataFrame:
     both = frame.duplicated(same, keep=False)
     frame.loc[both, "Kind"] = "Block + bulk"
     return frame.drop_duplicates(same).reset_index(drop=True)
+
+
+COLUMNS = {"Deliv": st.column_config.TextColumn("Deliv", width="small",
+                                                help=f"🔥: delivery % at least {HOT:g}× its {AVG_DAYS}-day average and "
+                                                     f"{HOT_MIN:g}%+ (NSE, last trading day)"),
+           "Deliv %": st.column_config.NumberColumn("Deliv %", format="%.1f",
+                                                    help="The share of the last trading day's traded shares actually "
+                                                         "delivered (NSE)"),
+           "Deliv 5D avg": st.column_config.NumberColumn("Deliv 5D avg", format="%.1f",
+                                                         help=f"Delivery % averaged over the {AVG_DAYS} trading days "
+                                                              "before")}

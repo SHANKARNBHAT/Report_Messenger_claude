@@ -107,7 +107,7 @@ def view() -> None:
                 side = r.get(leg)
                 if side:
                     rows.append({"Time": r["time"][5:16].replace("T", " "), "Stock": r["symbol"], "Price": r["price"],
-                                 "PCR": r.get("pcr"), "Side": leg, "Strike": side["strike"], "OI (L)": _lakh(side["oi"]),
+                                 "PCR": r.get("pcr"), "Deliv %": r.get("deliv_pct"), "Side": leg, "Strike": side["strike"], "OI (L)": _lakh(side["oi"]),
                                  "At a level": ", ".join(side["at"]) or "none",
                                  "Nearest": f"{side['nearest']} ({side['nearest_pts']:+,.0f} pts)"
                                  if side.get("nearest") else "–"})

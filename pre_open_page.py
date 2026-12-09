@@ -25,6 +25,7 @@ import streamlit as st
 
 import dhan_data
 import futures_simulator as fs
+import nse_daily
 import candle_store as cs
 import cpr
 import pre_open as po
@@ -1186,8 +1187,12 @@ def rule_filters(key: str) -> dict:
                    if c.checkbox(label, value=True, key=f"pre-open-rules-p{label}-{key}")]
         every = st.checkbox("Every ticked period must agree (Bullish: bullish on all of them; Bearish: bearish on "
                             "all; Range: range on all)", key=f"pre-open-rules-every-{key}")
+        deliv = st.number_input("Delivery % at least (NSE, the last trading day; 0: any)", 0, 100, 0, step=5,
+                                key=f"pre-open-rules-deliv-{key}",
+                                help="The share of the day's traded shares actually delivered: high means real "
+                                     "buying or selling, not intraday churn")
     return {"smas": smas, "green": green, "red": red, "periods": periods or list(VIEW_PERIODS.values()),
-            "every": every}
+            "every": every, "deliv": deliv}
 
 
 def apply_rule_filters(table: pd.DataFrame, df: pd.DataFrame, f: dict, side: str) -> pd.DataFrame:
@@ -1308,8 +1313,11 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     else:
         table = apply_rule_filters(table, df, f, side)
         table = table.sort_values("Agree", key=abs, ascending=False, kind="stable").reset_index(drop=True)
+    table = nse_daily.add_delivery(table, key="Stock")  # NSE's delivery % (the last trading day)
+    if f["deliv"] and "Deliv %" in table:
+        table = table[table["Deliv %"].fillna(0) >= f["deliv"]].reset_index(drop=True)
     n = len(f["periods"])
-    on = [f"SMA {x}" for x in f["smas"]] + (["strong HA green"] if f["green"] else []) + \
+    on = [f"SMA {x}" for x in f["smas"]] + ([f"delivery ≥ {f['deliv']}%"] if f["deliv"] else []) + (["strong HA green"] if f["green"] else []) + \
          (["strong HA red"] if f["red"] else [])
     st.caption(f"{len(table)} stock(s) · View: on which periods ({', '.join(f['periods'])}) the rules say "
                f"bullish, bearish or range · Agree: the bullish periods minus the bearish ones (+{n} to −{n}), the "
@@ -1350,7 +1358,8 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     bull_cols = [c for c in ("Signal", "Timeframe", "Rule", "Lower VP", "At VAL of", "At VAH of", "VAL", "VAH", "Crossed above",
                              "Crossed below", "Level", "From level %", "Close", "Crossed")
                  if bull is not None and c in table]
-    table = table[["Stock", *bull_cols, "View", "Agree", *[c for c in ("HA", "Gap %", "Open", "Now") if c in table]]]
+    table = table[["Stock", *bull_cols, "View", "Agree",
+                   *[c for c in ("Deliv", "Deliv %", "HA", "Gap %", "Open", "Now") if c in table]]]
     shown = table.copy()
     text = [c for c in shown if shown[c].dtype == object]  # All mixes trigger rows and Range rows: blank, not None
     shown[text] = shown[text].fillna("")
@@ -1363,7 +1372,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
                                             "Close": "{:.2f}"}.items() if c in shown}, na_rep=""),
                  hide_index=True, width="stretch", height=min(700, 40 + 35 * len(shown)),
                  key=f"pre-open-rules-{key}",
-                 column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(
+                 column_config=STOCK_LINK | nse_daily.COLUMNS | ({"Stock": st.column_config.LinkColumn(
                      "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
     ai_table = pd.DataFrame(ai_rows)
     ai_table = ai_table[ai_table["Stock"].isin(table["Stock"])]

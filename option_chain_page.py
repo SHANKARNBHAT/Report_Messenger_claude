@@ -21,6 +21,7 @@ import dhan_data as dd
 import opt_ha_alert
 import option_charts as oc
 import option_paper as op
+import nse_daily
 import oi_study
 import option_snapshot as snap
 import signal_options
@@ -295,8 +296,14 @@ def oi_vs_levels(df: pd.DataFrame, atm: float, price: float) -> None:
     st.markdown("**Highest OI vs volume profile levels**")
     if LIVE and levels and sides:  # the study log (oi_study.py): market hours, stocks with levels
         ce_all, pe_all = df["ce_oi"].fillna(0).sum(), df["pe_oi"].fillna(0).sum()
+        deliv_day, deliv = nse_daily.delivery(datetime.now(dd.IST).date().isoformat())
+        mine = deliv[deliv["Symbol"] == index]
         error = oi_study.log({"symbol": index, "price": round(float(price), 2), "atm": float(atm), "step": step,
-                              "expiry": expiry, "pcr": round(float(pe_all / ce_all), 3) if ce_all else None, **sides, "levels": {k: round(v, 2) for k, v in levels.items()}},
+                              "expiry": expiry, "pcr": round(float(pe_all / ce_all), 3) if ce_all else None,
+                              "deliv_pct": float(mine["Deliv %"].iloc[0]) if not mine.empty else None,
+                              "deliv_avg": (float(mine["Deliv 5D avg"].iloc[0])
+                                            if not mine.empty and pd.notna(mine["Deliv 5D avg"].iloc[0]) else None),
+                              "deliv_day": deliv_day, **sides, "levels": {k: round(v, 2) for k, v in levels.items()}},
                              datetime.now(dd.IST))
         if error:
             st.caption(f"⚠️ {error}")

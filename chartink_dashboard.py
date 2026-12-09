@@ -280,7 +280,24 @@ def widget_table(query: str, payload: dict) -> tuple[pd.DataFrame, datetime | No
 
     updated = meta.get("lastUpdateTime")
     as_of = datetime.fromtimestamp(updated / 1000, IST) if updated else None
-    return pd.DataFrame(rows, columns=["Symbol"] + columns), as_of
+    return hide_columns(pd.DataFrame(rows, columns=["Symbol"] + columns)), as_of
+
+
+# Widget columns not shown: Chartink's delivery ones ("Delivery percentage", a custom indicator that isn't the
+# delivery %, and the high-delivery flags; NSE's figures are shown instead, nse_daily.py), and any column with no
+# values (Chartink's 1.7e308, e.g. its DPI-DS2).
+HIDDEN_COLUMNS = {"delivery percentage", "hdpae-hdf", "hdpae-hdf2", "b dol - bpd2",
+                  "dpi-ds2", "ifs-dg2", "ae&rdv-abe", "ae&rdv-abe2", "ae&rdv-cs2"}  # and the other indicator flags
+NO_VALUE = 1e300
+
+
+def hide_columns(table: pd.DataFrame) -> pd.DataFrame:
+    def empty(column: str) -> bool:
+        values = pd.to_numeric(table[column], errors="coerce").dropna()
+        return not values.empty and bool((values.abs() >= NO_VALUE).all())
+
+    drop = [c for c in table.columns[1:] if c.strip().lower() in HIDDEN_COLUMNS or empty(c)]
+    return table.drop(columns=drop)
 
 
 def open_dashboard(session: requests.Session, link: str) -> tuple[str, str, dict, list[dict]]:
@@ -730,6 +747,9 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab:
     """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
     replaces the default one; `link`: symbol -> its chart link, instead of the "Open charts on" choice;
     `tab`: the tab it is on (DM Charts opens the daily chart on every tab, CASH_DM_CHARTS_TF)."""
+    import nse_daily
+
+    table = nse_daily.add_delivery(table)  # NSE's delivery % after the Symbol (stock tables only)
     site = st.session_state.get("charts") or DM_CHARTS
     site = site if site in CHART_SITES else MY_LAYOUT  # e.g. TradingView, before DM Charts replaced it
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
@@ -750,6 +770,7 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab:
             config[column] = st.column_config.NumberColumn(column, format="localized")
         elif pd.api.types.is_float_dtype(table[column]):
             config[column] = st.column_config.NumberColumn(column, format="%.2f")
+    config |= {c: v for c, v in nse_daily.COLUMNS.items() if c in table}
     config |= columns or {}
     if link is None and site in (DM_CHARTS, HEATCHARTING):
         link = lambda s: (dm_chart if site == DM_CHARTS else heat_chart)(s, CASH_DM_CHARTS_TF)
