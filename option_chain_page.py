@@ -244,6 +244,61 @@ def day_chart(resistance: float | None, support: float | None) -> None:
                + (" The open, high and low above are the normal candles'." if style == "Heikin Ashi" else ""))
 
 
+OI_PERIODS = ("Daily", "Weekly", "Monthly", "3M", "6M", "1Y")
+OI_LEVELS = ("POC", "VAH", "VAL")
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def vp_levels(name: str, sid: int, live: bool) -> dict[str, float]:
+    """The stock's volume profile levels ("Weekly POC" ... "1Y VAL"; the stored daily file) and, in market hours,
+    the last session's ("Daily POC" ...; Dhan's 15-minute bars). {} for an index (no stored profile)."""
+    import pre_open_page as pop
+
+    try:
+        row = pop.profile_rows().get(name) or {}
+    except Exception:  # no profile file: no levels
+        row = {}
+    out = {f"{p} {lv}": row[f"{p} {lv}"] for p in OI_PERIODS for lv in OI_LEVELS if row.get(f"{p} {lv}")}
+    if live and row:
+        days = pop.daily_profiles(sid, datetime.now(dd.IST).date().isoformat())
+        if days:
+            last = days[max(days)]
+            out |= {f"Daily {lv}": last[lv] for lv in OI_LEVELS if last.get(lv)}
+    return out
+
+
+def oi_vs_levels(df: pd.DataFrame, atm: float, price: float) -> None:
+    """The highest call OI strike above the ATM and the highest put OI strike below it, each against the stock's
+    POC / VAH / VAL of every period: the ones within one strike interval of it."""
+    step = underlying["step"]
+    levels = vp_levels(index, int(underlying["id"]), LIVE)
+    rows = []
+    for side, part, col in (("CE above ATM", df[df["strike"] > atm], "ce_oi"),
+                            ("PE below ATM", df[df["strike"] < atm], "pe_oi")):
+        part = part[part[col].fillna(0) > 0]
+        if part.empty:
+            continue
+        top = part.loc[part[col].idxmax()]
+        k = float(top["strike"])
+        near = sorted(((abs(v - k), name, v) for name, v in levels.items()), key=lambda x: x[0])
+        at = [f"{name} {v:,.2f}" for d, name, v in near if d <= step]
+        rows.append({"Highest OI": side, "Strike": k, "OI (L)": fmt_lakh(top[col]),
+                     "From price %": round((k / price - 1) * 100, 2),
+                     f"At a level (within 1 strike, ₹{step:g})": ", ".join(at) or "none",
+                     "Nearest level": (f"{near[0][1]} {near[0][2]:,.2f} ({near[0][2] - k:+,.0f} pts, "
+                                       f"{abs(near[0][2] - k) / step:.1f} strikes)" if near else "–")})
+    st.markdown("**Highest OI vs volume profile levels**")
+    if not rows:
+        st.caption("No open interest beyond the ATM.")
+        return
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                 column_config={"Strike": st.column_config.NumberColumn(format="%.0f")})
+    st.caption("The strike with the most call OI above the ATM (resistance) and put OI below it (support), and the "
+               "POC / VAH / VAL of the Daily (last session" + ("" if LIVE else ", in market hours only") + "), "
+               "Weekly, Monthly, 3M, 6M and 1Y profiles within one strike interval of it."
+               + ("" if levels else f" No volume profile levels stored for {index}."))
+
+
 @st.fragment(run_every=15 if auto else None)
 def chain_view() -> None:
     if LIVE:
@@ -321,6 +376,7 @@ def chain_view() -> None:
               .format(precision=2, na_rep="–"))
     st.dataframe(styled, hide_index=True, width="stretch", height=min(35 * (len(table) + 1) + 3, 900))
     st.caption(f"{at} IST · expiry {expiry} · shaded: in the money · highlighted: ATM · OI and volume in lakh.")
+    oi_vs_levels(df, atm, price)
 
     if LIVE:
         oc.atm_section(index, underlying, df, price, prefix="oc", paper=True)
