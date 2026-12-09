@@ -231,7 +231,7 @@ OPTION_SYSTEMS = ("OPT ATM HA", "OPT RSI", "OPT RSI X")
 
 
 def show_otm_compare(history: pd.DataFrame, name: str) -> None:
-    """ATM vs out of the money: the index's option trades (OPT ATM HA, OPT RSI, OPT RSI X) by how many strikes out
+    """ATM vs out of the money: the index's OPT ATM HA trades (the RSI ones are always ATM) by how many strikes out
     they were bought (trades before the setting, 3 Dec 2026, were all at the ATM): how often the SL took them out
     at a loss, how much those lost, and the net."""
     st.divider()
@@ -264,7 +264,7 @@ def show_otm_compare(history: pd.DataFrame, name: str) -> None:
 
 
 def otm_choice(account: dict, name: str) -> None:
-    """How many strikes out of the money the index's options are bought (OPT ATM HA, OPT RSI, OPT RSI X): saved by
+    """How many strikes out of the money the index's OPT ATM HA options are bought (OPT RSI and RSI X: always ATM): saved by
     an Auto trader run (action "otm"), so it holds for every run after it."""
     saved = (account.get("otm_steps") or {}).get(name, dd.OTM_STEPS.get(name, 0))
     pending = st.session_state.get(f"otm-pending-{name}")
@@ -281,8 +281,9 @@ def otm_choice(account: dict, name: str) -> None:
 
     st.selectbox(f"{name} strike: strikes out of the money", list(range(dd.MAX_OTM + 1)), index=saved,
                  format_func=label, key=f"otm-{name}-{saved}", on_change=changed,
-                 help="For OPT ATM HA, OPT RSI and OPT RSI X on this index: 0 buys the ATM; 2 buys the CE two "
-                      "strikes above the ATM and the PE two strikes below. Open positions keep their strike.")
+                 help="For OPT ATM HA (and SELL ATM HA) on this index: 0 trades the ATM; 1 buys the CE one strike above "
+                      "the ATM and the PE one strike below. OPT RSI and OPT RSI X always trade the ATM (their trigger is "
+                      "the index's RSI). Open positions keep their strike.")
     if pending is not None and pending != saved:
         st.caption(f"Saving {label(pending)}: the run takes about a minute (reload to see it).")
 

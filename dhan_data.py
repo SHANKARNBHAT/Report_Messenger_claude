@@ -58,10 +58,11 @@ NIFTY = {"name": "NIFTY", "id": 13, "segment": "IDX_I", "step": 50, "expiry_flag
 BANKNIFTY = {"name": "BANKNIFTY", "id": 25, "segment": "IDX_I", "step": 100, "expiry_flag": "MONTH",
              "instrument": "OPTIDX"}
 INDICES = {i["name"]: i for i in (NIFTY, BANKNIFTY)}
-# Strikes out of the money the option strategies buy (OPT ATM HA, OPT RSI, OPT RSI X), by underlying; the rest at
-# the money. CE: ATM + n steps, PE: ATM - n steps. These are the defaults: the Auto Options Buying page sets
-# each index's (saved in the account as "otm_steps", put in here by each Auto trader run). BANKNIFTY 2 (3 Dec 2026:
-# its ATM premium swings too much). The HA CE / PE alerts stay on the ATM.
+# Strikes out of the money OPT ATM HA (and its SELL mirror) trades, by underlying: it reads the option's own Heikin
+# Ashi candles. The RSI strategies (OPT RSI, OPT RSI X: triggered by the index) always trade the ATM (9 Dec 2026).
+# CE: ATM + n steps, PE: ATM - n steps. These are the defaults: the Auto Options Buying page sets each index's
+# (saved in the account as "otm_steps", put in here by each Auto trader run). BANKNIFTY 2 (3 Dec 2026: its ATM
+# premium swings too much). The HA CE / PE alerts stay on the ATM.
 OTM_STEPS = {"NIFTY": 0, "BANKNIFTY": 2}
 MAX_OTM = 5
 

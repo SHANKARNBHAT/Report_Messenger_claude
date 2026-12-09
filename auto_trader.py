@@ -1069,12 +1069,12 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
                 expiry = stock_expiry
             else:
                 expiry = opt_ha_alert.nearest_expiry(opt_ha_alert.expiries(u), now.date())
-            spot, strike, legs = opt_ha_alert.atm_options(u, expiry, otm=True)
+            spot, strike, legs = opt_ha_alert.atm_options(u, expiry)  # the ATM: an RSI trigger is on the index, not the option
             leg = legs.get(w["leg"])
             if not leg:
                 note(f"{rsi_opt.SYSTEM} {key}: no ATM {strike:g} {w['leg']} in the option chain")
                 continue
-            strike = leg["strike"]  # BANKNIFTY: 2 strikes out of the money (dd.OTM_STEPS)
+            strike = leg["strike"]
             bars = rsi_opt.dd.candles(leg["id"], minutes=15, days=rsi_opt.DAYS, instrument=u["instrument"])
         except (rsi_opt.dd.DhanError, IndexError, ValueError, KeyError) as exc:
             note(f"{rsi_opt.SYSTEM} {key}: {exc}")
@@ -1108,7 +1108,7 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
             "strategies": [why], "agrees": "—", "sma_rsi": None,
             "first_seen": {"time": int(w["since"] * 1000), "price": None},
             "leg": key, "underlying": w["symbol"], "instrument": u["instrument"], "security_id": int(leg["id"]),
-            "expiry": expiry, "strike": strike, "spot": spot, "why": why, "otm": opt_atm.dd.OTM_STEPS.get(u["name"], 0),
+            "expiry": expiry, "strike": strike, "spot": spot, "why": why, "otm": 0,
         }
         account["positions"].append(position)
         w["status"] = "entered"
@@ -1199,12 +1199,12 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
             if group not in expiries:
                 expiries[group] = opt_ha_alert.expiries(u)
             expiry = rsi_cross.pick_expiry(expiries[group], now.date(), u["instrument"])
-            spot, strike, legs = opt_ha_alert.atm_options(u, expiry, otm=True)
+            spot, strike, legs = opt_ha_alert.atm_options(u, expiry)  # the ATM: an RSI trigger is on the index, not the option
             option = legs.get(leg)
             if not option:
                 finish(f"no ATM {strike:g} {leg} in the option chain")
                 continue
-            strike = option["strike"]  # BANKNIFTY: 2 strikes out of the money (dd.OTM_STEPS)
+            strike = option["strike"]
             bars = opt_atm.bars_of(option["id"], u["instrument"])
             bars15 = rsi_cross.dd.candles(option["id"], minutes=15, days=rsi_cross.HA_DAYS[t["frame"]],
                                           instrument=u["instrument"]) if held else None
@@ -1239,7 +1239,7 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
             "strategies": [why], "agrees": "—", "sma_rsi": t["sma_rsi"], "first_seen": None,
             "leg": f"{symbol}|{leg}", "underlying": symbol, "instrument": u["instrument"],
             "security_id": int(option["id"]), "expiry": expiry, "strike": strike, "spot": spot, "why": why,
-            "otm": opt_atm.dd.OTM_STEPS.get(u["name"], 0),
+            "otm": 0,  # RSI strategies: always the ATM
             "checked": at[1], **exits,
         }
         account["positions"].append(position)
