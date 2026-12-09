@@ -27890,5 +27890,42 @@
   "why": "sold beside DIXON 29DEC 12750 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 41.6, SMA RSI 53.2) \u2192 PE",
   "margin": 207264.75,
   "mirror_of": "1796802300000-5427"
+ },
+ {
+  "id": "1796802300000-5415",
+  "symbol": "TORNTPHARM 29DEC 5000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 94.25,
+  "exit": 94.5,
+  "entry_time": 1796802300000,
+  "exit_time": 1796804400000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 88.9,
+  "tp": null,
+  "high": 98.2,
+  "low": 94.25,
+  "nifty": -0.17,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 31.25,
+  "charges": 75.05,
+  "net": -43.8,
+  "underlying": "TORNTPHARM",
+  "expiry": "2026-12-29",
+  "strike": 5000.0
  }
 ]
