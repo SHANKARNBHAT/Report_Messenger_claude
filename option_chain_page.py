@@ -296,14 +296,11 @@ def oi_vs_levels(df: pd.DataFrame, atm: float, price: float) -> None:
     st.markdown("**Highest OI vs volume profile levels**")
     if LIVE and levels and sides:  # the study log (oi_study.py): market hours, stocks with levels
         ce_all, pe_all = df["ce_oi"].fillna(0).sum(), df["pe_oi"].fillna(0).sum()
-        deliv_day, deliv = nse_daily.delivery(datetime.now(dd.IST).date().isoformat())
-        mine = deliv[deliv["Symbol"] == index]
+        mine = nse_daily.delivery_of(index) or {}
         error = oi_study.log({"symbol": index, "price": round(float(price), 2), "atm": float(atm), "step": step,
                               "expiry": expiry, "pcr": round(float(pe_all / ce_all), 3) if ce_all else None,
-                              "deliv_pct": float(mine["Deliv %"].iloc[0]) if not mine.empty else None,
-                              "deliv_avg": (float(mine["Deliv 5D avg"].iloc[0])
-                                            if not mine.empty and pd.notna(mine["Deliv 5D avg"].iloc[0]) else None),
-                              "deliv_day": deliv_day, **sides, "levels": {k: round(v, 2) for k, v in levels.items()}},
+                              "deliv_pct": mine.get("pct"), "deliv_avg": mine.get("avg"),
+                              "deliv_day": mine.get("day"), **sides, "levels": {k: round(v, 2) for k, v in levels.items()}},
                              datetime.now(dd.IST))
         if error:
             st.caption(f"⚠️ {error}")
@@ -347,12 +344,23 @@ def chain_view() -> None:
     view = df.iloc[max(0, i - AROUND): i + AROUND + 1].reset_index(drop=True)
 
     ce_oi, pe_oi = df["ce_oi"].fillna(0).sum(), df["pe_oi"].fillna(0).sum()
-    m = st.columns(5)
+    m = st.columns(6)
     m[0].metric(index, f"{price:,.2f}")
     m[1].metric("ATM strike", f"{atm:,.0f}")
     m[2].metric("PCR (OI)", f"{pe_oi / ce_oi:.2f}" if ce_oi else "–")
     m[3].metric("Max call OI (resistance)", f"{df.loc[df['ce_oi'].idxmax(), 'strike']:,.0f}" if ce_oi else "–")
     m[4].metric("Max put OI (support)", f"{df.loc[df['pe_oi'].idxmax(), 'strike']:,.0f}" if pe_oi else "–")
+    try:
+        deliv = nse_daily.delivery_of(index)
+    except Exception:  # NSE unreadable: the box shows a dash
+        deliv = None
+    m[5].metric("Delivery %" + (" 🔥" if deliv and deliv["hot"] else ""), f"{deliv['pct']:.1f}%" if deliv else "–",
+                delta=f"5D avg {deliv['avg']:.1f}%" if deliv and deliv["avg"] else None, delta_color="off",
+                help="The last trading day's delivery % (NSE, about 9:40 PM): the share of traded shares actually "
+                     "delivered; for NIFTY / BANKNIFTY their stocks' together, weighted by turnover. 🔥: at least "
+                     f"{nse_daily.HOT:g}× the 5-day average and {nse_daily.HOT_MIN:g}%+ for a stock, "
+                     f"{nse_daily.INDEX_HOT:g}× for an index"
+                     + (f" ({datetime.fromisoformat(deliv['day']):%a %d %b})." if deliv else "."))
     if LIVE:
         day_chart(df.loc[df["ce_oi"].idxmax(), "strike"] if ce_oi else None,
                   df.loc[df["pe_oi"].idxmax(), "strike"] if pe_oi else None)

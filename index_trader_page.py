@@ -219,6 +219,12 @@ def index_chart(name: str) -> None:
     import pre_open_page as pop
 
     st.link_button(f"↗ Open the {name} chart in a new tab", f"{pop.CHART_PAGE}?stock={name}&kind=index&tf=15m")
+    import nse_daily
+
+    deliv = nse_daily.delivery_text(name)
+    if deliv:
+        st.caption(f"Delivery: {deliv} · its stocks' delivery % weighted by turnover (NSE); 🔥 at "
+                   f"{nse_daily.INDEX_HOT:g}× the 5-day average, marked on the chart")
     try:
         feed = pop.index_feed(name)
     except (dd.DhanError, OSError, ValueError) as e:

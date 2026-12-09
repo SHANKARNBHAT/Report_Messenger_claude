@@ -954,6 +954,17 @@ def show_on_fire() -> None:
     st.caption(f"{len(table)} stocks on fire on {datetime.fromisoformat(day):%a %d %b %Y}: delivery % at least "
                f"{nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day average and {nse_daily.HOT_MIN:g}%+ (NSE, published "
                "about 9:40 PM). Biggest jump first. Tap a stock for its chart.")
+    try:
+        indices = nse_daily.index_delivery(datetime.now(nse_daily.IST).date().isoformat())
+    except Exception:
+        indices = {}
+    if indices:
+        cols = st.columns(len(indices) + 2)
+        for col, (name, v) in zip(cols, indices.items()):
+            col.metric(f"{name} delivery" + (" 🔥" if v["hot"] else ""), f"{v['pct']:.1f}%",
+                       delta=f"5D avg {v['avg']:.1f}%" if v["avg"] else None, delta_color="off",
+                       help="Its stocks' delivery % weighted by turnover; 🔥 at "
+                            f"{nse_daily.INDEX_HOT:g}× its 5-day average")
     if table.empty:
         return
     table = table.assign(Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))

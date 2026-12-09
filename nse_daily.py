@@ -45,8 +45,9 @@ def _get(url: str) -> str | None:
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
-def bhav_full(day: date) -> dict[str, tuple[float, float]] | None:
-    """{symbol: (delivery %, close)} of the day's EQ series, or None (no file: a holiday or not published yet)."""
+def bhav_full(day: date) -> dict[str, tuple[float, float, float]] | None:
+    """{symbol: (delivery %, close, turnover ₹ lakh)} of the day's EQ series, or None (no file: a holiday or not
+    published yet)."""
     text = _get(BHAV.format(day))
     if not text or "DELIV_PER" not in text:
         return None
@@ -55,7 +56,8 @@ def bhav_full(day: date) -> dict[str, tuple[float, float]] | None:
         row = {k.strip(): (v or "").strip() for k, v in row.items() if k}
         if row.get("SERIES") == "EQ":
             try:
-                out[row["SYMBOL"]] = (float(row["DELIV_PER"]), float(row["CLOSE_PRICE"]))
+                out[row["SYMBOL"]] = (float(row["DELIV_PER"]), float(row["CLOSE_PRICE"]),
+                                      float(row["TURNOVER_LACS"]))
             except (KeyError, ValueError):  # "-": nothing delivered reported
                 continue
     return out or None
@@ -64,7 +66,7 @@ def bhav_full(day: date) -> dict[str, tuple[float, float]] | None:
 def bhav_day(day: date) -> dict[str, float] | None:
     """{symbol: delivery %} of the day's EQ series, or None (no file: a holiday or not published yet)."""
     full = bhav_full(day)
-    return {s: pct for s, (pct, _) in full.items()} if full else None
+    return {s: v[0] for s, v in full.items()} if full else None
 
 
 def on_fire() -> tuple[str | None, pd.DataFrame]:
@@ -73,10 +75,72 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
     day, frame = delivery(datetime.now(IST).date().isoformat())
     hot = frame[frame["Deliv"] == "🔥"] if day else frame.iloc[0:0]
     closes = (bhav_full(date.fromisoformat(day)) or {}) if day else {}
-    out = pd.DataFrame({"Stock": hot["Symbol"], "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
+    out = pd.DataFrame({"Stock": hot["Symbol"], "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None, None))[1]),
                         "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"]})
     out = out.assign(_x=out["Deliv %"] / out["Deliv 5D avg"]).sort_values("_x", ascending=False)
     return day, out.drop(columns="_x").reset_index(drop=True)
+
+
+# NIFTY / BANKNIFTY: an index isn't delivered, so its delivery % is its stocks' (NSE's lists), weighted by the
+# money traded in each (turnover). It moves far less than a stock's (NIFTY: 46 to 73%, median 55, May to Dec
+# 2026), so its 🔥 is INDEX_HOT times its 5-day average (about one day a month), with no minimum.
+INDEX_LISTS = {"NIFTY": BASE + "content/indices/ind_nifty50list.csv",
+               "BANKNIFTY": BASE + "content/indices/ind_niftybanklist.csv"}
+INDEX_HOT = 1.15
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def index_members(name: str) -> frozenset[str]:
+    text = _get(INDEX_LISTS[name])
+    if not text:
+        raise ValueError(f"NSE's {name} stock list could not be read")
+    return frozenset(r["Symbol"].strip() for r in csv.DictReader(io.StringIO(text)) if r.get("Symbol"))
+
+
+def index_pct(name: str, full: dict) -> float | None:
+    """The index's delivery % on a day (bhav_full): its stocks' delivered value ÷ traded value."""
+    members = index_members(name)
+    pairs = [(v[0], v[2]) for s, v in full.items() if s in members]
+    money = sum(t for _, t in pairs)
+    return round(sum(p * t for p, t in pairs) / money, 1) if money else None
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def index_delivery(today: str) -> dict[str, dict]:
+    """{NIFTY / BANKNIFTY: {"day", "pct", "avg" (the AVG_DAYS days before), "hot"}} on the last trading day with a
+    file; an index left out when NSE's files can't be read."""
+    end = date.fromisoformat(today)
+    wanted = [d for d in (end - timedelta(days=k) for k in range(AVG_DAYS * 2 + 6)) if d.weekday() < 5]
+    with ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(bhav_full, wanted))
+    days = sorted(((d, g) for d, g in zip(wanted, got) if g), key=lambda x: x[0])[-(AVG_DAYS + 1):]
+    out = {}
+    for name in INDEX_LISTS:
+        try:
+            pcts = [index_pct(name, g) for _, g in days]
+        except ValueError:
+            continue
+        if not pcts or pcts[-1] is None:
+            continue
+        past = [p for p in pcts[:-1] if p is not None]
+        avg = round(sum(past) / len(past), 1) if past else None
+        out[name] = {"day": days[-1][0].isoformat(), "pct": pcts[-1], "avg": avg,
+                     "hot": bool(avg and pcts[-1] >= INDEX_HOT * avg)}
+    return out
+
+
+def delivery_of(symbol: str) -> dict | None:
+    """{"day", "pct", "avg", "hot"} of a stock or NIFTY / BANKNIFTY on the last trading day, or None."""
+    today = datetime.now(IST).date().isoformat()
+    if symbol in INDEX_LISTS:
+        return index_delivery(today).get(symbol)
+    day, frame = delivery(today)
+    mine = frame[frame["Symbol"] == symbol]
+    if not day or mine.empty:
+        return None
+    avg = mine["Deliv 5D avg"].iloc[0]
+    return {"day": day, "pct": float(mine["Deliv %"].iloc[0]), "avg": float(avg) if pd.notna(avg) else None,
+            "hot": mine["Deliv"].iloc[0] == "🔥"}
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
@@ -115,6 +179,18 @@ def add_delivery(table: pd.DataFrame, key: str = "Symbol", after: str | None = N
     where = list(out.columns).index(after or key) + 1
     cols = list(out.columns)
     return merged[cols[:where] + ["Deliv", "Deliv %", "Deliv 5D avg"] + cols[where:]]
+
+
+def delivery_text(symbol: str) -> str | None:
+    """"72.2% 🔥 (5-day avg 43.1%) on Wed 09 Dec" for a stock or index, or None."""
+    try:
+        d = delivery_of(symbol)
+    except Exception:
+        return None
+    if not d:
+        return None
+    return (f"{d['pct']:.1f}%{' 🔥' if d['hot'] else ''}"
+            + (f" (5-day avg {d['avg']:.1f}%)" if d["avg"] else "") + f" on {date.fromisoformat(d['day']):%a %d %b}")
 
 
 def delivery_note() -> str:
@@ -246,5 +322,10 @@ def remember(day: str | None, frame: pd.DataFrame) -> None:
     if any(day in days for days in hot_days().values()):
         return  # saved already (another app process, or the backfill)
     rows = hot_rows(frame)
+    try:
+        rows |= {name: [v["pct"], v["avg"]] for name, v in index_delivery(day).items()
+                 if v["hot"] and v["day"] == day}
+    except Exception:  # the stocks are saved without the indices
+        pass
     if rows:
         save_hot({s: {day: v} for s, v in rows.items()}, f"Delivery 🔥 days: {day}")
