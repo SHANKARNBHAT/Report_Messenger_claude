@@ -455,6 +455,34 @@ def trigger_traces(fig, frame: pd.DataFrame, x: list[str], fmt: str, found: list
                 name=f"{'▲' if up else '▼'} {'Weekly' if weekly else 'Trigger'} {'bullish' if up else 'bearish'}")
 
 
+def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str) -> None:
+    """🔥 over each high-delivery day (nse_daily.hot_days: delivery % at least 1.5× its 5-day average and 40%+):
+    on its daily candle, or its first candle on 2H / 4H / 15m; the figures on hover."""
+    try:
+        hot = nse_daily.hot_days().get(stock) or {}
+    except Exception:  # the marks are extra: the chart shows without them
+        return
+    if not hot:
+        return
+    first: dict[str, int] = {}
+    span: dict[str, list[float]] = {}  # the day's high and low: where those buyers' / sellers' stops would sit
+    for i, (t, h, l) in enumerate(zip(frame["t"], frame["h"], frame["l"])):
+        d = datetime.fromtimestamp(t, dhan_data.IST).date().isoformat()
+        first.setdefault(d, i)
+        hi, lo = span.get(d, [h, l])
+        span[d] = [max(hi, h), min(lo, l)]
+    pts = sorted((first[d], d, v) for d, v in hot.items() if d in first)
+    if not pts:
+        return
+    step = (frame["h"].max() - frame["l"].min()) * 0.06
+    highs = list(frame["h"])
+    fig.add_scatter(x=[x[i] for i, _, _ in pts], y=[highs[i] + step for i, _, _ in pts], mode="text",
+                    text=["🔥"] * len(pts), textfont=dict(size=13), name="🔥 High delivery",
+                    hovertext=[f"🔥 {date.fromisoformat(d):%a %d %b %Y}<br>Delivery {p:.1f}% (5-day average {a:.1f}%)"
+                               f"<br>Day high {span[d][0]:,.2f} · low {span[d][1]:,.2f}"
+                               for _, d, (p, a) in pts], hoverinfo="text")
+
+
 SPAN_PERIODS = ("Weekly", "Monthly", "3M")  # drawn from their period's start; 6M and 1Y across the whole chart
 
 
@@ -559,6 +587,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             # reloaded dhan_data is a new class that `except dhan_data.DhanError` here may not match.)
             except Exception as e:
                 marks_note = f" Trigger arrows unavailable: {e}"
+        if tf != "W":
+            delivery_marks(fig, frame, x, stock)
         low, high = frame["l"].min(), frame["h"].max()
         # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
         shapes, labels = [], []

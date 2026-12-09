@@ -13,8 +13,10 @@ Each is loaded once and cached; a page adds delivery columns with add_delivery(t
 
 from __future__ import annotations
 
+import base64
 import csv
 import io
+import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -88,6 +90,7 @@ def add_delivery(table: pd.DataFrame, key: str = "Symbol", after: str | None = N
     _, frame = delivery(datetime.now(IST).date().isoformat())
     if frame.empty or not table[key].isin(frame["Symbol"]).any():  # NSE can't be read, or no stocks (indices ...)
         return table
+    remember(*delivery(datetime.now(IST).date().isoformat()))  # the day's 🔥 stocks, for the charts
     out = table
     merged = out.merge(frame.rename(columns={"Symbol": key}), on=key, how="left")
     where = list(out.columns).index(after or key) + 1
@@ -139,3 +142,90 @@ COLUMNS = {"Deliv": st.column_config.TextColumn("Deliv", width="small",
            "Deliv 5D avg": st.column_config.NumberColumn("Deliv 5D avg", format="%.1f",
                                                          help=f"Delivery % averaged over the {AVG_DAYS} trading days "
                                                               "before")}
+
+
+# --- The 🔥 days remembered: delivery/hot.json on the auto-trader-data branch, {symbol: {day: [delivery %, its
+# 5-day average]}}, for the charts' marks. Added once a day (the first page that reads delivery()); backfilled for
+# the months before by backfill_hot.py.
+HOT_FILE = "delivery/hot.json"
+
+
+def _hot_url() -> str:
+    import dhan_data as dd
+
+    return f"https://api.github.com/repos/{dd.SHARED_REPO}/contents/{HOT_FILE}"
+
+
+def _hot_read() -> tuple[dict, str | None]:
+    import dhan_data as dd
+
+    reply = requests.get(_hot_url(), params={"ref": dd.SHARED_BRANCH}, headers=dd._github_headers(), timeout=20)
+    if reply.status_code == 404:
+        return {}, None
+    reply.raise_for_status()
+    meta = reply.json()
+    if meta.get("content"):
+        return json.loads(base64.b64decode(meta["content"]) or b"{}"), meta.get("sha")
+    raw = requests.get(_hot_url(), params={"ref": dd.SHARED_BRANCH},
+                       headers={**dd._github_headers(), "Accept": "application/vnd.github.raw+json"}, timeout=30)
+    raw.raise_for_status()
+    return raw.json(), meta.get("sha")
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def hot_days() -> dict[str, dict[str, list[float]]]:
+    """{symbol: {ISO day: [delivery %, 5-day average]}} of the 🔥 days remembered ({} if it can't be read)."""
+    try:
+        return _hot_read()[0]
+    except (requests.RequestException, ValueError):
+        return {}
+
+
+def hot_rows(frame: pd.DataFrame) -> dict[str, list[float]]:
+    """{symbol: [delivery %, average]} of a delivery() table's 🔥 rows."""
+    hot = frame[frame["Deliv"] == "🔥"]
+    return {s: [float(p), float(a)] for s, p, a in zip(hot["Symbol"], hot["Deliv %"], hot["Deliv 5D avg"])}
+
+
+def save_hot(new: dict[str, dict[str, list[float]]], message: str) -> str | None:
+    """Merge {symbol: {day: [pct, avg]}} into HOT_FILE; an error message, or None."""
+    import dhan_data as dd
+
+    if not dd.secret("GITHUB_TOKEN"):
+        return "no GITHUB_TOKEN"
+    for _ in range(3):
+        try:
+            saved, sha = _hot_read()
+            for symbol, days in new.items():
+                saved.setdefault(symbol, {}).update(days)
+            body = {"message": message, "branch": dd.SHARED_BRANCH,
+                    "content": base64.b64encode(json.dumps(saved, separators=(",", ":"), sort_keys=True)
+                                                .encode()).decode()}
+            if sha:
+                body["sha"] = sha
+            reply = requests.put(_hot_url(), json=body, headers=dd._github_headers(), timeout=30)
+        except (requests.RequestException, ValueError) as e:
+            return str(e)
+        if reply.status_code in (200, 201):
+            hot_days.clear()
+            return None
+        if reply.status_code not in (409, 422):
+            return f"HTTP {reply.status_code}"
+    return "the file kept changing"
+
+
+@st.cache_resource
+def _remembered() -> set[str]:
+    return set()  # the days this app process has added already
+
+
+def remember(day: str | None, frame: pd.DataFrame) -> None:
+    """Add `day`'s 🔥 stocks to HOT_FILE, once a day (quietly: the page goes on if GitHub fails)."""
+    if not day or day in _remembered() or frame.empty:
+        return
+    _remembered().add(day)
+    if any(day in days for days in hot_days().values()):
+        return  # saved already (another app process, or the backfill)
+    rows = hot_rows(frame)
+    if rows:
+        save_hot({s: {day: v} for s, v in rows.items()}, f"Delivery 🔥 days: {day}")
