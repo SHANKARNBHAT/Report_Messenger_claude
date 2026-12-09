@@ -455,14 +455,34 @@ def trigger_traces(fig, frame: pd.DataFrame, x: list[str], fmt: str, found: list
                 name=f"{'▲' if up else '▼'} {'Weekly' if weekly else 'Trigger'} {'bullish' if up else 'bearish'}")
 
 
-def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str) -> None:
+def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str, weekly: bool = False) -> None:
     """🔥 over each high-delivery day (nse_daily.hot_days: delivery % at least 1.5× its 5-day average and 40%+):
-    on its daily candle, or its first candle on 2H / 4H / 15m; the figures on hover."""
+    on its daily candle, or its first candle on 2H / 4H / 15m; the figures on hover. `weekly`: one 🔥 over each
+    week's candle that had any, with every such day of the week on hover."""
     try:
         hot = nse_daily.hot_days().get(stock) or {}
     except Exception:  # the marks are extra: the chart shows without them
         return
     if not hot:
+        return
+    if weekly:
+        import bisect
+
+        starts = [datetime.fromtimestamp(t, dhan_data.IST).date().isoformat() for t in frame["t"]]
+        weeks: dict[int, list[str]] = {}
+        for d in sorted(hot):
+            i = bisect.bisect_right(starts, d) - 1  # the week candle starting on or before the day
+            if i >= 0:
+                weeks.setdefault(i, []).append(d)
+        if not weeks:
+            return
+        step = (frame["h"].max() - frame["l"].min()) * 0.06
+        highs, idx = list(frame["h"]), sorted(weeks)
+        fig.add_scatter(x=[x[i] for i in idx], y=[highs[i] + step for i in idx], mode="text",
+                        text=["🔥"] * len(idx), textfont=dict(size=13), name="🔥 High delivery",
+                        hovertext=["🔥 Week of " + x[i] + "".join(
+                            f"<br>{date.fromisoformat(d):%a %d %b}: delivery {hot[d][0]:.1f}% (5-day average "
+                            f"{hot[d][1]:.1f}%)" for d in weeks[i]) for i in idx], hoverinfo="text")
         return
     first: dict[str, int] = {}
     span: dict[str, list[float]] = {}  # the day's high and low: where those buyers' / sellers' stops would sit
@@ -587,8 +607,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             # reloaded dhan_data is a new class that `except dhan_data.DhanError` here may not match.)
             except Exception as e:
                 marks_note = f" Trigger arrows unavailable: {e}"
-        if tf != "W":
-            delivery_marks(fig, frame, x, stock)
+        delivery_marks(fig, frame, x, stock, weekly=tf == "W")
         low, high = frame["l"].min(), frame["h"].max()
         # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
         shapes, labels = [], []
