@@ -23221,5 +23221,45 @@
   "why": "sold beside UPL 29DEC 565 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's open (RSI 55.4, SMA RSI 53.6) \u2192 CE",
   "margin": 159044.81,
   "mirror_of": "1796787900000-5326"
+ },
+ {
+  "id": "1796787900000-5334",
+  "symbol": "GRASIM 29DEC 3100 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 250,
+  "entry": 55.8,
+  "exit": 56.75,
+  "entry_time": 1796787900000,
+  "exit_time": 1796788920000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X Daily",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 45.2,
+  "tp": 57.45,
+  "high": 57.95,
+  "low": 52.3,
+  "nifty": 0.16,
+  "strategies": [
+   "Daily SMA 14 cross bearish at the candle's open (RSI 51.8, SMA RSI 52.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 52.89,
+  "gross": 237.5,
+  "charges": 80.56,
+  "net": 156.94,
+  "underlying": "GRASIM",
+  "expiry": "2026-12-29",
+  "strike": 3100.0,
+  "otm": 0,
+  "frame": "Daily",
+  "why": "Daily SMA 14 cross bearish at the candle's open (RSI 51.8, SMA RSI 52.9) \u2192 PE"
  }
 ]
