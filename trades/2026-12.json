@@ -24231,5 +24231,120 @@
   "gross": -13531.25,
   "charges": 547.89,
   "net": -14079.14
+ },
+ {
+  "id": "1796791500000-5356",
+  "symbol": "DIVISLAB 29DEC 12700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 412.75,
+  "exit": 394.3,
+  "entry_time": 1796791500000,
+  "exit_time": 1796792700000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 355.0,
+  "tp": null,
+  "high": 423.25,
+  "low": 394.3,
+  "nifty": 0.15,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1845.0,
+  "charges": 141.04,
+  "net": -1986.04,
+  "underlying": "DIVISLAB",
+  "expiry": "2026-12-29",
+  "strike": 12700.0
+ },
+ {
+  "id": "1796789700000-5349-S",
+  "symbol": "PNB 29DEC 154 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 8000,
+  "entry": 4.85,
+  "exit": 5.05,
+  "entry_time": 1796789700000,
+  "exit_time": 1796792580000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 6.2,
+  "tp": null,
+  "high": 5.08,
+  "low": 4.67,
+  "nifty": 0.17,
+  "strategies": [
+   "sold beside PNB 29DEC 154 CE (OPT RSI): RSI 2H bullish \u2192 CE 30m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1600.0,
+  "charges": 139.44,
+  "net": -1739.44,
+  "underlying": "PNB",
+  "expiry": "2026-12-29",
+  "strike": 154.0,
+  "otm": 0,
+  "why": "sold beside PNB 29DEC 154 CE (OPT RSI): RSI 2H bullish \u2192 CE 30m Higher high",
+  "margin": 446298.0,
+  "mirror_of": "1796789700000-5349"
+ },
+ {
+  "id": "1796627006331-5122",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 607.65,
+  "exit": 595.8,
+  "entry_time": 1796627006331,
+  "exit_time": 1796792100000,
+  "reason": "Stop loss",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 595.8,
+  "tp": 625.9,
+  "high": 617.05,
+  "low": 595.8,
+  "nifty": 0.23,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796627006331,
+   "price": 607.65
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -11850.0,
+  "charges": 383.24,
+  "net": -12233.24
  }
 ]
