@@ -28805,5 +28805,79 @@
   "underlying": "PERSISTENT",
   "expiry": "2026-12-29",
   "strike": 6400.0
+ },
+ {
+  "id": "1796806800000-5442",
+  "symbol": "TORNTPHARM 29DEC 5000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 96.2,
+  "exit": 93.05,
+  "entry_time": 1796806800000,
+  "exit_time": 1796807580000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 93.05,
+  "tp": null,
+  "high": 96.2,
+  "low": 93.05,
+  "nifty": -0.06,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -393.75,
+  "charges": 74.81,
+  "net": -468.56,
+  "underlying": "TORNTPHARM",
+  "expiry": "2026-12-29",
+  "strike": 5000.0
+ },
+ {
+  "id": "1796806800000-5444",
+  "symbol": "LICHSGFIN 29DEC 590 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 19.9,
+  "exit": 19.6,
+  "entry_time": 1796806800000,
+  "exit_time": 1796807760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 18.2,
+  "tp": null,
+  "high": 19.9,
+  "low": 19.6,
+  "nifty": -0.08,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -300.0,
+  "charges": 93.57,
+  "net": -393.57,
+  "underlying": "LICHSGFIN",
+  "expiry": "2026-12-29",
+  "strike": 590.0
  }
 ]
