@@ -190,6 +190,7 @@ VOLUME_PROFILE_TAB = "VOLUME PROFILE"
 # finished one on Daily and Weekly (ha_trend_at). Daily and Weekly also read HA_TREND_HISTORY candles,
 # to count how long each colour run has lasted.
 HA_TREND_TAB = "HA TREND"
+FIRE_TAB = "🔥 DELIVERY"
 HA_TREND_COLUMNS = {"2 HOUR": "[0] 2 hour", "4 HOUR": "[0] 4 hour", "DAILY": "daily", "WEEKLY": "weekly"}
 HA_TREND_NAMES = {"2 HOUR": "2H", "4 HOUR": "4H", "DAILY": "Daily", "WEEKLY": "Weekly"}
 HA_TREND_RUNNING = ("2 HOUR", "4 HOUR")
@@ -904,8 +905,12 @@ def live_dashboard(link: str, refresh: str) -> None:
         names.append("OTHER")
     names.insert(1, HA_TREND_TAB)
     names.append(VOLUME_PROFILE_TAB)
+    names.append(FIRE_TAB)
     for tab, timeframe in zip(st.tabs(names), names):
         with tab:
+            if timeframe == FIRE_TAB:
+                show_on_fire()
+                continue
             if timeframe == "COMMON":
                 show_common(data["widgets"])
                 continue
@@ -929,6 +934,36 @@ def live_dashboard(link: str, refresh: str) -> None:
                             f"Add one{hint} on the dashboard and it will show here.")
                 for widget in widgets:
                     show_widget(None, widget, timeframe)
+
+
+def show_on_fire() -> None:
+    """🔥 DELIVERY tab: every NSE stock whose delivery % on the last trading day was at least 1.5× its 5-day
+    average and 40%+ (nse_daily), futures or cash, on a list or not."""
+    import nse_daily
+    from urllib.parse import quote
+
+    try:
+        with st.spinner("Reading NSE's delivery figures..."):
+            day, table = nse_daily.on_fire()
+    except Exception as e:
+        st.error(f"Could not read NSE's delivery figures: {e}")
+        return
+    if not day:
+        st.info("NSE's delivery file could not be read right now.")
+        return
+    st.caption(f"{len(table)} stocks on fire on {datetime.fromisoformat(day):%a %d %b %Y}: delivery % at least "
+               f"{nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day average and {nse_daily.HOT_MIN:g}%+ (NSE, published "
+               "about 9:40 PM). Biggest jump first. Tap a stock for its chart.")
+    if table.empty:
+        return
+    table = table.assign(Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
+    st.dataframe(table, hide_index=True, width="content", height=min(36 * (len(table) + 1) + 3, 800),
+                 column_config={"Stock": st.column_config.LinkColumn("Stock", display_text=r"stock=([^&]+)",
+                                                                     help="Opens the stock's chart"),
+                                "Price": st.column_config.NumberColumn("Price", format="%.2f",
+                                                                       help="The day's close"),
+                                "Deliv %": st.column_config.NumberColumn("🔥 Deliv %", format="%.1f%%"),
+                                "Deliv 5D avg": st.column_config.NumberColumn("5D avg", format="%.1f%%")})
 
 
 def show_common(widgets: list[dict]) -> None:

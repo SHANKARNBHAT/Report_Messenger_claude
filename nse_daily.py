@@ -44,8 +44,9 @@ def _get(url: str) -> str | None:
     return reply.text if reply.status_code == 200 else None
 
 
-def bhav_day(day: date) -> dict[str, float] | None:
-    """{symbol: delivery %} of the day's EQ series, or None (no file: a holiday or not published yet)."""
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def bhav_full(day: date) -> dict[str, tuple[float, float]] | None:
+    """{symbol: (delivery %, close)} of the day's EQ series, or None (no file: a holiday or not published yet)."""
     text = _get(BHAV.format(day))
     if not text or "DELIV_PER" not in text:
         return None
@@ -54,10 +55,28 @@ def bhav_day(day: date) -> dict[str, float] | None:
         row = {k.strip(): (v or "").strip() for k, v in row.items() if k}
         if row.get("SERIES") == "EQ":
             try:
-                out[row["SYMBOL"]] = float(row["DELIV_PER"])
+                out[row["SYMBOL"]] = (float(row["DELIV_PER"]), float(row["CLOSE_PRICE"]))
             except (KeyError, ValueError):  # "-": nothing delivered reported
                 continue
     return out or None
+
+
+def bhav_day(day: date) -> dict[str, float] | None:
+    """{symbol: delivery %} of the day's EQ series, or None (no file: a holiday or not published yet)."""
+    full = bhav_full(day)
+    return {s: pct for s, (pct, _) in full.items()} if full else None
+
+
+def on_fire() -> tuple[str | None, pd.DataFrame]:
+    """(the last trading day, every stock 🔥 that day: Stock, Price (its close), Deliv %, Deliv 5D avg), the
+    biggest jump over its average first."""
+    day, frame = delivery(datetime.now(IST).date().isoformat())
+    hot = frame[frame["Deliv"] == "🔥"] if day else frame.iloc[0:0]
+    closes = (bhav_full(date.fromisoformat(day)) or {}) if day else {}
+    out = pd.DataFrame({"Stock": hot["Symbol"], "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
+                        "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"]})
+    out = out.assign(_x=out["Deliv %"] / out["Deliv 5D avg"]).sort_values("_x", ascending=False)
+    return day, out.drop(columns="_x").reset_index(drop=True)
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
