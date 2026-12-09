@@ -27095,5 +27095,116 @@
   "why": "sold beside GVT&D 29DEC 4300 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m HA solid green",
   "margin": 141619.6,
   "mirror_of": "1796798700000-5403"
+ },
+ {
+  "id": "1796800500000-5406",
+  "symbol": "SIEMENS 29DEC 3650 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 131.15,
+  "exit": 129.0,
+  "entry_time": 1796800500000,
+  "exit_time": 1796802360000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 125.0,
+  "tp": null,
+  "high": 131.15,
+  "low": 127.45,
+  "nifty": -0.01,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -376.25,
+  "charges": 100.62,
+  "net": -476.87,
+  "underlying": "SIEMENS",
+  "expiry": "2026-12-29",
+  "strike": 3650.0
+ },
+ {
+  "id": "1796801400000-5408",
+  "symbol": "DIVISLAB 29DEC 12700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 342.25,
+  "exit": 331.0,
+  "entry_time": 1796801400000,
+  "exit_time": 1796802360000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 321.85,
+  "tp": null,
+  "high": 344.0,
+  "low": 331.0,
+  "nifty": 0.01,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1125.0,
+  "charges": 125.79,
+  "net": -1250.79,
+  "underlying": "DIVISLAB",
+  "expiry": "2026-12-29",
+  "strike": 12700.0
+ },
+ {
+  "id": "1796361340710-5004",
+  "symbol": "LICHSGFIN",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 616.05,
+  "exit": 596.0,
+  "entry_time": 1796361340710,
+  "exit_time": 1796802300000,
+  "reason": "30m RSI SMA 39.6 < 40",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 587.0,
+  "tp": 634.55,
+  "high": 617.05,
+  "low": 590.6,
+  "nifty": 0.51,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796361340710,
+   "price": 616.05
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -20050.0,
+  "charges": 383.69,
+  "net": -20433.69
  }
 ]
