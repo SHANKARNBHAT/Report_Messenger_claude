@@ -1,24 +1,25 @@
-Generated on: 2026-12-08 11:19:50
+Generated on: 2026-12-09 12:02:35
 • Market Baseline: Nifty 50 is currently Bullish (Close vs 200 SMA & SMA 20 vs SMA 50).
 
 ## bullish_overlaps
     symbol  lot_size last_close active
 ASIANPAINT       250    2621.20      -
+      CDSL       475    1441.00 ACTIVE
    DRREDDY       625    1378.30      -
    HCLTECH       400    1468.60 ACTIVE
-HEROMOTOCO       150    5751.50 ACTIVE
-      INFY       400    1183.00 ACTIVE
+HEROMOTOCO       150    5751.50      -
+      INFY       400    1183.00      -
        IOC      4875     147.79      -
         LT       175    4156.00      -
-       LTM       150    4260.80 ACTIVE
+       LTM       150    4260.80      -
 TATACONSUM       550    1125.80      -
      TECHM       600    1801.20 ACTIVE
      WIPRO      3000     196.54      -
- ZYDUSLIFE       900    1236.00      -
+ ZYDUSLIFE       900    1236.00 ACTIVE
 
 ## bearish_overlaps
   symbol  lot_size last_close active
-CROMPTON      2150     211.00 ACTIVE
+CROMPTON      2150     211.00      -
 
 ## signal_log
     symbol signal_date strategy_type    bias  lot_size
@@ -149,3 +150,21 @@ PHOENIXLTD  2026-12-08 SMA_Crossover BULLISH       350
 TATACONSUM  2026-12-08  RSI_Strategy BULLISH       550
      TITAN  2026-12-08 SMA_Crossover BULLISH       175
     VOLTAS  2026-12-08  RSI_Strategy BULLISH       375
+ADANIENSOL  2026-12-09  RSI_Strategy BEARISH       675
+ADANIPORTS  2026-12-09 SMA_Crossover BULLISH       475
+      CAMS  2026-12-09 SMA_Crossover BULLISH       825
+      CDSL  2026-12-09 SMA_Crossover BULLISH       475
+     ENRIN  2026-12-09  RSI_Strategy BULLISH       175
+     GVT&D  2026-12-09 SMA_Crossover BULLISH       125
+   HDFCAMC  2026-12-09 SMA_Crossover BULLISH       300
+       IOC  2026-12-09  RSI_Strategy BULLISH      4875
+  KPITTECH  2026-12-09  RSI_Strategy BULLISH       775
+ MOTHERSON  2026-12-09 SMA_Crossover BULLISH      6150
+NATIONALUM  2026-12-09 SMA_Crossover BEARISH      1875
+    NAUKRI  2026-12-09  RSI_Strategy BULLISH       550
+     NYKAA  2026-12-09  RSI_Strategy BULLISH      3125
+     PIIND  2026-12-09 SMA_Crossover BEARISH       175
+   POLYCAB  2026-12-09 SMA_Crossover BEARISH       125
+PREMIERENE  2026-12-09 SMA_Crossover BEARISH       650
+      SBIN  2026-12-09  RSI_Strategy BULLISH       750
+ TATAELXSI  2026-12-09  RSI_Strategy BULLISH       125
