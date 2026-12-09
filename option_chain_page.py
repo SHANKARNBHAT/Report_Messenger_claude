@@ -21,6 +21,7 @@ import dhan_data as dd
 import opt_ha_alert
 import option_charts as oc
 import option_paper as op
+import oi_study
 import option_snapshot as snap
 import signal_options
 import strike_steps
@@ -272,7 +273,7 @@ def oi_vs_levels(df: pd.DataFrame, atm: float, price: float) -> None:
     POC / VAH / VAL of every period: the ones within one strike interval of it."""
     step = underlying["step"]
     levels = vp_levels(index, int(underlying["id"]), LIVE)
-    rows = []
+    rows, sides = [], {}
     for side, part, col in (("CE above ATM", df[df["strike"] > atm], "ce_oi"),
                             ("PE below ATM", df[df["strike"] < atm], "pe_oi")):
         part = part[part[col].fillna(0) > 0]
@@ -282,12 +283,22 @@ def oi_vs_levels(df: pd.DataFrame, atm: float, price: float) -> None:
         k = float(top["strike"])
         near = sorted(((abs(v - k), name, v) for name, v in levels.items()), key=lambda x: x[0])
         at = [f"{name} {v:,.2f}" for d, name, v in near if d <= step]
+        sides[col[:2].upper()] = {"strike": k, "oi": float(top[col]), "at": [name for d, name, v in near if d <= step],
+                                  "nearest": near[0][1] if near else None,
+                                  "nearest_pts": round(near[0][2] - k, 2) if near else None}
         rows.append({"Highest OI": side, "Strike": k, "OI (L)": fmt_lakh(top[col]),
                      "From price %": round((k / price - 1) * 100, 2),
                      f"At a level (within 1 strike, ₹{step:g})": ", ".join(at) or "none",
                      "Nearest level": (f"{near[0][1]} {near[0][2]:,.2f} ({near[0][2] - k:+,.0f} pts, "
                                        f"{abs(near[0][2] - k) / step:.1f} strikes)" if near else "–")})
     st.markdown("**Highest OI vs volume profile levels**")
+    if LIVE and levels and sides:  # the study log (oi_study.py): market hours, stocks with levels
+        ce_all, pe_all = df["ce_oi"].fillna(0).sum(), df["pe_oi"].fillna(0).sum()
+        error = oi_study.log({"symbol": index, "price": round(float(price), 2), "atm": float(atm), "step": step,
+                              "expiry": expiry, "pcr": round(float(pe_all / ce_all), 3) if ce_all else None, **sides, "levels": {k: round(v, 2) for k, v in levels.items()}},
+                             datetime.now(dd.IST))
+        if error:
+            st.caption(f"⚠️ {error}")
     if not rows:
         st.caption("No open interest beyond the ATM.")
         return
@@ -296,7 +307,38 @@ def oi_vs_levels(df: pd.DataFrame, atm: float, price: float) -> None:
     st.caption("The strike with the most call OI above the ATM (resistance) and put OI below it (support), and the "
                "POC / VAH / VAL of the Daily (last session" + ("" if LIVE else ", in market hours only") + "), "
                "Weekly, Monthly, 3M, 6M and 1Y profiles within one strike interval of it."
-               + ("" if levels else f" No volume profile levels stored for {index}."))
+               + ("" if levels else f" No volume profile levels stored for {index}.")
+               + (" Logged for the study once per 15-minute candle in market hours." if levels else ""))
+    study_view()
+
+
+def study_view() -> None:
+    """The OI study log: this month's checks, and how often each side's highest-OI strike sat on a level."""
+    month = datetime.now(dd.IST).strftime("%Y-%m")
+    with st.expander("📊 OI study log (this month)"):
+        logged = oi_study.load(month)
+        if not logged:
+            st.caption("Nothing logged yet: a stock's check is logged when its option chain is shown in market hours.")
+            return
+        rows = []
+        for r in logged:
+            for leg in ("CE", "PE"):
+                side = r.get(leg)
+                if side:
+                    rows.append({"Time": r["time"][5:16].replace("T", " "), "Stock": r["symbol"], "Price": r["price"],
+                                 "PCR": r.get("pcr"), "Side": leg, "Strike": side["strike"], "OI (L)": fmt_lakh(side["oi"]),
+                                 "At a level": ", ".join(side["at"]) or "none",
+                                 "Nearest": f"{side['nearest']} ({side['nearest_pts']:+,.0f} pts)"
+                                 if side.get("nearest") else "–"})
+        table = pd.DataFrame(rows)
+        hit = table["At a level"] != "none"
+        st.markdown(f"**{len(logged)} checks** of {table['Stock'].nunique()} stocks · highest-OI strike within 1 strike "
+                    f"of a level: CE {hit[table['Side'] == 'CE'].mean():.0%}, PE {hit[table['Side'] == 'PE'].mean():.0%}")
+        counts = pd.Series([n for r in logged for leg in ("CE", "PE") for n in (r.get(leg) or {}).get("at", [])])
+        if not counts.empty:
+            st.caption("Levels hit most: " + ", ".join(f"{k} {v}" for k, v in counts.value_counts().head(8).items()))
+        st.dataframe(table.iloc[::-1], hide_index=True, width="stretch", height=300,
+                     column_config={"Strike": st.column_config.NumberColumn(format="%.0f")})
 
 
 @st.fragment(run_every=15 if auto else None)
