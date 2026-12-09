@@ -28879,5 +28879,42 @@
   "underlying": "LICHSGFIN",
   "expiry": "2026-12-29",
   "strike": 590.0
+ },
+ {
+  "id": "1796806800000-5443",
+  "symbol": "LAURUSLABS 29DEC 2720 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 850,
+  "entry": 70.8,
+  "exit": 69.35,
+  "entry_time": 1796806800000,
+  "exit_time": 1796808660000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 62.5,
+  "tp": null,
+  "high": 70.95,
+  "low": 68.95,
+  "nifty": -0.06,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1232.5,
+  "charges": 186.81,
+  "net": -1419.31,
+  "underlying": "LAURUSLABS",
+  "expiry": "2026-12-29",
+  "strike": 2720.0
  }
 ]
