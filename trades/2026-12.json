@@ -24116,5 +24116,120 @@
   "why": "sold beside LTM 29DEC 4600 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high",
   "margin": 149499.56,
   "mirror_of": "1796788800000-5346"
+ },
+ {
+  "id": "1796789700000-5348-S",
+  "symbol": "BSE 29DEC 4150 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 200,
+  "entry": 120.9,
+  "exit": 142.15,
+  "entry_time": 1796789700000,
+  "exit_time": 1796792280000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 198.9,
+  "tp": null,
+  "high": 142.15,
+  "low": 117.55,
+  "nifty": 0.17,
+  "strategies": [
+   "sold beside BSE 29DEC 4150 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -4250.0,
+  "charges": 106.13,
+  "net": -4356.13,
+  "underlying": "BSE",
+  "expiry": "2026-12-29",
+  "strike": 4150.0,
+  "otm": 0,
+  "why": "sold beside BSE 29DEC 4150 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high",
+  "margin": 215638.3,
+  "mirror_of": "1796789700000-5348"
+ },
+ {
+  "id": "1796615516710-5028",
+  "symbol": "AXISBANK",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 625,
+  "entry": 1442.5,
+  "exit": 1420.85,
+  "entry_time": 1796615516710,
+  "exit_time": 1796791800000,
+  "reason": "Stop loss",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 1420.85,
+  "tp": 1485.8,
+  "high": 1457.2,
+  "low": 1420.85,
+  "nifty": 0.17,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796615516710,
+   "price": 1442.5
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -13531.25,
+  "charges": 547.89,
+  "net": -14079.14
+ },
+ {
+  "id": "1796615516710-5030",
+  "symbol": "AXISBANK",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 625,
+  "entry": 1442.5,
+  "exit": 1420.85,
+  "entry_time": 1796615516710,
+  "exit_time": 1796791800000,
+  "reason": "Stop loss",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma20",
+  "passed": false,
+  "carried": false,
+  "sl": 1420.85,
+  "tp": null,
+  "high": 1457.2,
+  "low": 1420.85,
+  "nifty": 0.17,
+  "strategies": [
+   "WEEKLY RSI BULLISH"
+  ],
+  "first_seen": {
+   "time": 1796615516710,
+   "price": 1442.5
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": -13531.25,
+  "charges": 547.89,
+  "net": -14079.14
  }
 ]
