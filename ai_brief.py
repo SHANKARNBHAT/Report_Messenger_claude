@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -22,6 +23,8 @@ import streamlit as st
 MODEL = "claude-haiku-5-5"   # fast and cheap; "claude-sonnet-5-5" for deeper analysis
 IST = ZoneInfo("Asia/Kolkata")
 MAX_ROWS = 40                # keeps the prompt small (cost + speed)
+AUTO_KEEP = 30 * 60          # seconds an `auto` brief is reused by every browser and refresh (prices move, so the
+                             # table changes each minute in market hours: without this each refresh was a new call)
 
 SYSTEM_PROMPT = """You are a concise market analyst for an Indian stock/F&O trader (NSE).
 You get one report table from the trader's own screener app.
@@ -67,6 +70,12 @@ def _generate_brief(table_csv: str, report_name: str, note: str, system: str = S
     return text
 
 
+@st.cache_resource
+def _shared() -> dict:
+    """(key, report name) -> the latest `auto` brief, for every session: (hash, text, HH:MM, epoch seconds)."""
+    return {}
+
+
 def link_names(text: str, names, link) -> str:
     """`text` with each of `names` (whole words: BAJAJ-AUTO and M&M too) as a markdown link to `link(name)`."""
     names = sorted({str(n) for n in names if str(n).strip()}, key=len, reverse=True)  # the longest first
@@ -98,14 +107,21 @@ def render_ai_brief(df: pd.DataFrame, report_name: str = "Report", key: str | No
         table_csv = df.head(MAX_ROWS).to_csv(index=False, float_format="%.2f")
         state = f"ai-brief-{key}"
         current = hashlib.md5((table_csv + note + system).encode()).hexdigest()
-        # Once a session, as the page opens (a failed try isn't repeated each rerun: Predict tries again).
+        # Once a session, as the page opens (a failed try isn't repeated each rerun: Predict tries again); and not
+        # even then while another browser or an earlier visit wrote one in the last AUTO_KEEP seconds.
         first = auto and not st.session_state.get(f"{state}-tried")
         st.session_state[f"{state}-tried"] = True
+        shared_key = (key, report_name)
+        if first and (kept := _shared().get(shared_key)) and time.time() - kept[3] < AUTO_KEEP:
+            st.session_state[state] = kept[:3]
+            first = False
         if st.button(button, key=f"ai-btn-{key}", width="stretch") or first:
             with st.spinner("Reading the table..."):
                 try:
                     st.session_state[state] = (current, _generate_brief(table_csv, report_name, note, system),
                                                datetime.now(IST).strftime("%H:%M"))
+                    if auto:
+                        _shared()[shared_key] = (*st.session_state[state], time.time())
                 except ImportError:
                     st.error("The `anthropic` package is not installed (requirements.txt).")
                 except Exception as e:  # network / API errors shouldn't break the page

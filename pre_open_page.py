@@ -1229,6 +1229,30 @@ def apply_rule_filters(table: pd.DataFrame, df: pd.DataFrame, f: dict, side: str
     return table
 
 
+DAILY_SMA = 5  # VP RULES: a Bullish trigger only with the last daily close at or above its SMA 5, a Bearish one at or below
+
+
+def daily_close_sma(stock: str, day: str) -> tuple[float, float] | None:
+    """(the last daily close before `day`, the SMA DAILY_SMA of the daily closes to it), from the stored candles."""
+    sid = po.stock_ids().get(stock)
+    if sid is None:
+        return None
+    closes = [b[4] for b in past_of(stock, sid)[1].get("D", []) if cs.ist_date(b[0]) < day]
+    if len(closes) < DAILY_SMA:
+        return None
+    return closes[-1], sum(closes[-DAILY_SMA:]) / DAILY_SMA
+
+
+def with_daily_sma(rows: pd.DataFrame, day: str, up: bool) -> pd.DataFrame:
+    """The trigger rows whose last daily close is on the trigger's side of the daily SMA DAILY_SMA (Bullish: close
+    >= SMA, Bearish: close <= SMA); a stock without enough daily candles is left out."""
+    if rows.empty:
+        return rows
+    got = {s: daily_close_sma(s, day) for s in rows["Stock"].unique()}
+    keep = rows["Stock"].map(lambda s: bool(got[s]) and (got[s][0] >= got[s][1] if up else got[s][0] <= got[s][1]))
+    return rows[keep].reset_index(drop=True)
+
+
 def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     """VP RULES tab: each stock's open (and last price) against the Weekly, Monthly, Quarterly and Yearly value
     areas, what the volume profile rules say (VP_RULES), and an AI prediction from those rules."""
@@ -1266,6 +1290,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
             got = side_rows(df, profile, tf, back, name == "🟢 Bullish")
             if got is None:
                 return
+            got = with_daily_sma(got, day, name == "🟢 Bullish")
             parts.append(got.assign(Signal=name) if side == "All" else got)
         bull = pd.concat(parts, ignore_index=True)
     f = rule_filters(key)
@@ -1313,7 +1338,8 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
                    "(the candle before on the other side). "
                    + " · ".join(f"{TABS[t]}: {BREAK_PERIODS[t][0]} at {' / '.join(BREAK_PERIODS[t][1])}, "
                                 f"{BREAK_NEAR_PCT[t]:g}%, HA vs {' / '.join(HA_RULE_PERIODS[t])}" for t in which)
-                   + ". Daily profile: the session before the candle's; Weekly: last week's. The latest trigger "
+                   + f". Only with the last daily close at or above its daily SMA {DAILY_SMA} (Bullish), at or below it "
+                   "(Bearish). Daily profile: the session before the candle's; Weekly: last week's. The latest trigger "
                    "first. The Filters panel's SMA / HA / every-period boxes don't apply to the triggers.")
     if table.empty:
         st.info("No stock passes all the ticked filters." if bull is None else
