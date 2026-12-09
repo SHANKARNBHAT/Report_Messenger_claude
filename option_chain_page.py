@@ -120,6 +120,7 @@ if not LIVE:
                if saved else f"No saved option chain for {index} yet: it is kept as the page shows it in market "
                              "hours (every 15 min and near the close)."))
     if not saved:
+        oi_study.view()
         st.divider()
         op.positions_section(live=False)
         st.stop()
@@ -309,36 +310,7 @@ def oi_vs_levels(df: pd.DataFrame, atm: float, price: float) -> None:
                "Weekly, Monthly, 3M, 6M and 1Y profiles within one strike interval of it."
                + ("" if levels else f" No volume profile levels stored for {index}.")
                + (" Logged for the study once per 15-minute candle in market hours." if levels else ""))
-    study_view()
-
-
-def study_view() -> None:
-    """The OI study log: this month's checks, and how often each side's highest-OI strike sat on a level."""
-    month = datetime.now(dd.IST).strftime("%Y-%m")
-    with st.expander("📊 OI study log (this month)"):
-        logged = oi_study.load(month)
-        if not logged:
-            st.caption("Nothing logged yet: a stock's check is logged when its option chain is shown in market hours.")
-            return
-        rows = []
-        for r in logged:
-            for leg in ("CE", "PE"):
-                side = r.get(leg)
-                if side:
-                    rows.append({"Time": r["time"][5:16].replace("T", " "), "Stock": r["symbol"], "Price": r["price"],
-                                 "PCR": r.get("pcr"), "Side": leg, "Strike": side["strike"], "OI (L)": fmt_lakh(side["oi"]),
-                                 "At a level": ", ".join(side["at"]) or "none",
-                                 "Nearest": f"{side['nearest']} ({side['nearest_pts']:+,.0f} pts)"
-                                 if side.get("nearest") else "–"})
-        table = pd.DataFrame(rows)
-        hit = table["At a level"] != "none"
-        st.markdown(f"**{len(logged)} checks** of {table['Stock'].nunique()} stocks · highest-OI strike within 1 strike "
-                    f"of a level: CE {hit[table['Side'] == 'CE'].mean():.0%}, PE {hit[table['Side'] == 'PE'].mean():.0%}")
-        counts = pd.Series([n for r in logged for leg in ("CE", "PE") for n in (r.get(leg) or {}).get("at", [])])
-        if not counts.empty:
-            st.caption("Levels hit most: " + ", ".join(f"{k} {v}" for k, v in counts.value_counts().head(8).items()))
-        st.dataframe(table.iloc[::-1], hide_index=True, width="stretch", height=300,
-                     column_config={"Strike": st.column_config.NumberColumn(format="%.0f")})
+    oi_study.view()
 
 
 @st.fragment(run_every=15 if auto else None)

@@ -11,6 +11,7 @@ import base64
 import json
 from datetime import datetime
 
+import pandas as pd
 import requests
 import streamlit as st
 
@@ -86,3 +87,41 @@ def log(record: dict, now: datetime) -> str | None:
         if reply.status_code not in (409, 422):
             return f"OI study not logged: HTTP {reply.status_code}"
     return "OI study not logged: the file kept changing"
+
+
+def _lakh(v):
+    return None if v is None or pd.isna(v) else round(v / 1e5, 2)
+
+
+def view() -> None:
+    """The OI study log: this month's checks, and how often each side's highest-OI strike sat on a level."""
+    month = datetime.now(dd.IST).strftime("%Y-%m")
+    with st.expander("📊 OI study log (this month)"):
+        logged = load(month)
+        if not logged:
+            st.caption("Nothing logged yet: a stock's check is logged when its option chain is shown in market hours.")
+            return
+        rows = []
+        for r in logged:
+            for leg in ("CE", "PE"):
+                side = r.get(leg)
+                if side:
+                    rows.append({"Time": r["time"][5:16].replace("T", " "), "Stock": r["symbol"], "Price": r["price"],
+                                 "PCR": r.get("pcr"), "Side": leg, "Strike": side["strike"], "OI (L)": _lakh(side["oi"]),
+                                 "At a level": ", ".join(side["at"]) or "none",
+                                 "Nearest": f"{side['nearest']} ({side['nearest_pts']:+,.0f} pts)"
+                                 if side.get("nearest") else "–"})
+        table = pd.DataFrame(rows)
+        hit = table["At a level"] != "none"
+
+        def rate(leg: str) -> str:
+            mine = table["Side"] == leg
+            return f"{hit[mine].mean():.0%}" if mine.any() else "–"
+
+        st.markdown(f"**{len(logged)} checks** of {table['Stock'].nunique()} stocks · highest-OI strike within 1 strike "
+                    f"of a level: CE {rate('CE')}, PE {rate('PE')}")
+        counts = pd.Series([n for r in logged for leg in ("CE", "PE") for n in (r.get(leg) or {}).get("at", [])])
+        if not counts.empty:
+            st.caption("Levels hit most: " + ", ".join(f"{k} {v}" for k, v in counts.value_counts().head(8).items()))
+        st.dataframe(table.iloc[::-1], hide_index=True, width="stretch", height=300,
+                     column_config={"Strike": st.column_config.NumberColumn(format="%.0f")})
