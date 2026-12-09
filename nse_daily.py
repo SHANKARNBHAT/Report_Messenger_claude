@@ -69,14 +69,31 @@ def bhav_day(day: date) -> dict[str, float] | None:
     return {s: v[0] for s, v in full.items()} if full else None
 
 
+# Tradeable (the 🔥 DELIVERY tab's default): ₹ crore traded a day on average over the AVG_DAYS days before, at
+# least half that on the 🔥 day itself, and a price of at least MIN_PRICE (no penny stocks).
+MIN_TURNOVER_CR = 25.0
+MIN_PRICE = 50.0
+
+
 def on_fire() -> tuple[str | None, pd.DataFrame]:
-    """(the last trading day, every stock 🔥 that day: Stock, Price (its close), Deliv %, Deliv 5D avg), the
-    biggest jump over its average first."""
+    """(the last trading day, every stock 🔥 that day: Stock, Price (its close), Deliv %, Deliv 5D avg,
+    Turnover (₹ crore that day), Avg turnover (₹ crore a day, the AVG_DAYS days before)), the biggest jump over its
+    average first."""
     day, frame = delivery(datetime.now(IST).date().isoformat())
     hot = frame[frame["Deliv"] == "🔥"] if day else frame.iloc[0:0]
     closes = (bhav_full(date.fromisoformat(day)) or {}) if day else {}
+    before = [g for g in (bhav_full(d) for d in (date.fromisoformat(day) - timedelta(days=k)
+                                                 for k in range(1, AVG_DAYS * 2 + 6)) if d.weekday() < 5)
+              if g][:AVG_DAYS] if day else []
+
+    def avg_turnover(s):
+        seen = [g[s][2] for g in before if s in g]
+        return round(sum(seen) / len(seen) / 100, 1) if seen else None
+
     out = pd.DataFrame({"Stock": hot["Symbol"], "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None, None))[1]),
-                        "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"]})
+                        "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"],
+                        "Turnover": hot["Symbol"].map(lambda s: round(closes[s][2] / 100, 1) if s in closes else None),
+                        "Avg turnover": hot["Symbol"].map(avg_turnover)})
     out = out.assign(_x=out["Deliv %"] / out["Deliv 5D avg"]).sort_values("_x", ascending=False)
     return day, out.drop(columns="_x").reset_index(drop=True)
 

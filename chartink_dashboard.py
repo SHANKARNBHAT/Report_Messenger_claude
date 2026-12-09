@@ -951,9 +951,18 @@ def show_on_fire() -> None:
     if not day:
         st.info("NSE's delivery file could not be read right now.")
         return
-    st.caption(f"{len(table)} stocks on fire on {datetime.fromisoformat(day):%a %d %b %Y}: delivery % at least "
-               f"{nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day average and {nse_daily.HOT_MIN:g}%+ (NSE, published "
-               "about 9:40 PM). Biggest jump first. Tap a stock for its chart.")
+    every = len(table)
+    least = st.number_input("Min average turnover (₹ crore a day)", min_value=0.0, max_value=1000.0,
+                            value=nse_daily.MIN_TURNOVER_CR, step=5.0, key="fire-turnover",
+                            help=f"Over the {nse_daily.AVG_DAYS} trading days before; the 🔥 day itself needs at least "
+                                 f"half of it, and the price ₹{nse_daily.MIN_PRICE:g}+. 0 shows every stock.")
+    if least:
+        table = table[(table["Avg turnover"] >= least) & (table["Turnover"] >= least / 2)
+                      & (table["Price"] >= nse_daily.MIN_PRICE)]
+    st.caption(f"{len(table)} tradeable stocks of the {every} on fire on {datetime.fromisoformat(day):%a %d %b %Y}"
+               if least else f"{every} stocks on fire on {datetime.fromisoformat(day):%a %d %b %Y}")
+    st.caption(f"🔥: delivery % at least {nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day average and "
+               f"{nse_daily.HOT_MIN:g}%+ (NSE, published about 9:40 PM). Biggest jump first. Tap a stock for its chart.")
     try:
         indices = nse_daily.index_delivery(datetime.now(nse_daily.IST).date().isoformat())
     except Exception:
@@ -967,14 +976,18 @@ def show_on_fire() -> None:
                             f"{nse_daily.INDEX_HOT:g}× its 5-day average")
     if table.empty:
         return
-    table = table.assign(Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
+    table = table.drop(columns="Turnover").assign(
+        Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
     st.dataframe(table, hide_index=True, width="content", height=min(36 * (len(table) + 1) + 3, 800),
                  column_config={"Stock": st.column_config.LinkColumn("Stock", display_text=r"stock=([^&]+)",
                                                                      help="Opens the stock's chart"),
                                 "Price": st.column_config.NumberColumn("Price", format="%.2f",
                                                                        help="The day's close"),
                                 "Deliv %": st.column_config.NumberColumn("🔥 Deliv %", format="%.1f%%"),
-                                "Deliv 5D avg": st.column_config.NumberColumn("5D avg", format="%.1f%%")})
+                                "Deliv 5D avg": st.column_config.NumberColumn("5D avg", format="%.1f%%"),
+                                "Avg turnover": st.column_config.NumberColumn(
+                                    "Turnover ₹ cr", format="%.0f",
+                                    help=f"Average ₹ crore traded a day over the {nse_daily.AVG_DAYS} days before")})
 
 
 def show_common(widgets: list[dict]) -> None:
