@@ -28916,5 +28916,83 @@
   "underlying": "LAURUSLABS",
   "expiry": "2026-12-29",
   "strike": 2720.0
+ },
+ {
+  "id": "1796805000000-5437",
+  "symbol": "ENRIN 29DEC 3350 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 139.0,
+  "exit": 142.8,
+  "entry_time": 1796805000000,
+  "exit_time": 1796809200000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 133.7,
+  "tp": null,
+  "high": 147.0,
+  "low": 139.0,
+  "nifty": -0.18,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 665.0,
+  "charges": 105.86,
+  "net": 559.14,
+  "underlying": "ENRIN",
+  "expiry": "2026-12-29",
+  "strike": 3350.0
+ },
+ {
+  "id": "1796796900000-5394-S",
+  "symbol": "HDFCAMC 29DEC 2680 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 300,
+  "entry": 69.15,
+  "exit": 60.45,
+  "entry_time": 1796796900000,
+  "exit_time": 1796809200000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 74.7,
+  "tp": null,
+  "high": 69.15,
+  "low": 58.95,
+  "nifty": 0.04,
+  "strategies": [
+   "sold beside HDFCAMC 29DEC 2680 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2610.0,
+  "charges": 94.98,
+  "net": 2515.02,
+  "underlying": "HDFCAMC",
+  "expiry": "2026-12-29",
+  "strike": 2680.0,
+  "otm": 0,
+  "why": "sold beside HDFCAMC 29DEC 2680 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high",
+  "margin": 173949.08,
+  "mirror_of": "1796796900000-5394"
  }
 ]
