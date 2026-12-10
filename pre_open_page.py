@@ -2186,10 +2186,12 @@ if __name__ == "__main__":
                "from 9:01 (open prices from 9:08); refresh the page to see it.")
     import fii_oi
     import global_cues
+    import observation
     import sector_watch
 
-    price_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
-        ["📊 Pre open price & trend", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY", "🏭 Sector news"])
+    price_tab, global_tab, fii_tab, gift_tab, sector_tab, watch_tab = st.tabs(
+        ["📊 Pre open price & trend", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY", "🏭 Sector news",
+         "👀 Observation"])
     with price_tab:
         result = latest()
         today = po.today()
@@ -2217,3 +2219,5 @@ if __name__ == "__main__":
             sector_watch.show_global()
         with india:
             sector_watch.show_local()
+    with watch_tab:
+        observation.show()

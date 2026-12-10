@@ -45,9 +45,9 @@ def _get(url: str) -> str | None:
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
-def bhav_full(day: date) -> dict[str, tuple[float, float, float]] | None:
-    """{symbol: (delivery %, close, turnover ₹ lakh)} of the day's EQ series, or None (no file: a holiday or not
-    published yet)."""
+def bhav_full(day: date) -> dict[str, tuple[float, float, float, float, float]] | None:
+    """{symbol: (delivery %, close, turnover ₹ lakh, high, low)} of the day's EQ series, or None (no file: a
+    holiday or not published yet)."""
     text = _get(BHAV.format(day))
     if not text or "DELIV_PER" not in text:
         return None
@@ -57,7 +57,7 @@ def bhav_full(day: date) -> dict[str, tuple[float, float, float]] | None:
         if row.get("SERIES") == "EQ":
             try:
                 out[row["SYMBOL"]] = (float(row["DELIV_PER"]), float(row["CLOSE_PRICE"]),
-                                      float(row["TURNOVER_LACS"]))
+                                      float(row["TURNOVER_LACS"]), float(row["HIGH_PRICE"]), float(row["LOW_PRICE"]))
             except (KeyError, ValueError):  # "-": nothing delivered reported
                 continue
     return out or None
@@ -90,7 +90,7 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
         seen = [g[s][2] for g in before if s in g]
         return round(sum(seen) / len(seen) / 100, 1) if seen else None
 
-    out = pd.DataFrame({"Stock": hot["Symbol"], "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None, None))[1]),
+    out = pd.DataFrame({"Stock": hot["Symbol"], "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
                         "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"],
                         "Turnover": hot["Symbol"].map(lambda s: round(closes[s][2] / 100, 1) if s in closes else None),
                         "Avg turnover": hot["Symbol"].map(avg_turnover)})
