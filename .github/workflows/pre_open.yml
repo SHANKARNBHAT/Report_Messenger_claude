@@ -44,6 +44,15 @@ jobs:
         run: |
           python gift_nifty.py data
 
+      - name: Observation (the last day's 🔥 stocks)
+        # Adds the tradeable 🔥 delivery stocks to the Observation list and drops stale auto ones (observation.py),
+        # saved through GitHub's API like the page's own changes; a failure here doesn't stop the Pre open.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python observation.py
+
       - name: Pre open
         env:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}

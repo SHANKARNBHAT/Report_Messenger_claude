@@ -5,6 +5,10 @@ Each stock is saved with the day and price it was added, an optional "confirm ab
 and a note (observation/list.json on the data branch, so every device shows the same list). Without levels, the
 high and low of the stock's latest 🔥 delivery day (nse_daily.hot_days) are used: a close above the high, over
 the SMA 20, confirms; a close below the low breaks it. Prices: Yahoo's daily candles (cash_stocks.daily_bars).
+
+Every trading morning the Pre open workflow (python observation.py) adds the last trading day's tradeable 🔥
+stocks by themselves ("auto": the 🔥 DELIVERY tab's filter, levels = that day's high / low) and drops the auto
+ones older than AUTO_DAYS trading days that haven't closed above their level; the user's own stay.
 """
 
 from __future__ import annotations
@@ -22,6 +26,7 @@ import streamlit as st
 IST = ZoneInfo("Asia/Kolkata")
 FILE = "observation/list.json"
 HOT_LOOKBACK = 120  # days: the latest 🔥 day within this is the default level
+AUTO_DAYS = 20      # trading days an auto entry stays unless it closed above its 🔥 high
 
 
 def _url() -> str:
@@ -135,8 +140,9 @@ def row(symbol: str, item: dict, today: str) -> dict:
                   "Since added %": round(100 * (close / item["price"] - 1), 2) if item.get("price") else None,
                   "Trend (SMA 20 / 50)": trend, "SMA 20": sma20, "SMA 50": sma50,
                   "Confirm above": above, "Invalid below": below,
-                  "Levels from": "yours" if item.get("above") or item.get("below") else
-                                 (f"🔥 {datetime.fromisoformat(hot[0]):%d %b}" if hot else "–"),
+                  "Levels from": (f"🔥 {datetime.fromisoformat(item['added']):%d %b} (auto)" if item.get("auto") else
+                                  "yours" if item.get("above") or item.get("below") else
+                                  f"🔥 {datetime.fromisoformat(hot[0]):%d %b}" if hot else "–"),
                   "As of": frame.index[-1]}
 
 
@@ -193,3 +199,46 @@ def show() -> None:
             st.error(f"Couldn't save: {error}")
         else:
             st.rerun()
+
+
+def auto_update() -> str:
+    """The morning run: add the last trading day's tradeable 🔥 stocks, drop stale auto ones; what it did."""
+    import numpy as np
+
+    import nse_daily
+
+    day, fire = nse_daily.on_fire()
+    if not day:
+        return "NSE's delivery file couldn't be read: nothing added"
+    fire = fire[(fire["Avg turnover"] >= nse_daily.MIN_TURNOVER_CR) & (fire["Turnover"] >= nse_daily.MIN_TURNOVER_CR / 2)
+                & (fire["Price"] >= nse_daily.MIN_PRICE)]
+    full = nse_daily.bhav_full(datetime.fromisoformat(day).date()) or {}
+    new = {}
+    for stock, pct, avg in zip(fire["Stock"], fire["Deliv %"], fire["Deliv 5D avg"]):
+        v = full.get(stock)
+        if v and len(v) >= 5:
+            new[stock] = {"added": day, "price": round(v[1], 2), "above": round(v[3], 2), "below": round(v[4], 2),
+                          "note": f"auto: 🔥 delivery {pct:.1f}% vs {avg:.1f}% avg", "auto": True}
+    added, dropped = [], []
+
+    def change(saved):
+        for stock, item in new.items():
+            if stock not in saved or saved[stock].get("auto"):  # never over the user's own
+                if stock not in saved:
+                    added.append(stock)
+                saved[stock] = item
+        for stock, item in list(saved.items()):
+            if not item.get("auto") or np.busday_count(item["added"], day) < AUTO_DAYS:
+                continue
+            close = (full.get(stock) or (None, None))[1]
+            if close is None or close <= (item.get("above") or 0):
+                dropped.append(stock)
+                saved.pop(stock)
+    error = _write(change, f"Observation: {day}'s 🔥 stocks")
+    if error:
+        return f"Couldn't save: {error}"
+    return f"{day}: added {', '.join(added) or 'none'}; dropped {', '.join(dropped) or 'none'}"
+
+
+if __name__ == "__main__":
+    print(auto_update())
