@@ -34293,5 +34293,79 @@
   "underlying": "HDFCAMC",
   "expiry": "2026-12-29",
   "strike": 2660.0
+ },
+ {
+  "id": "1796878800000-5504",
+  "symbol": "HAL 29DEC 5550 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 126.0,
+  "exit": 145.65,
+  "entry_time": 1796878800000,
+  "exit_time": 1796886300000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 99.8,
+  "tp": null,
+  "high": 152.2,
+  "low": 122.7,
+  "nifty": -0.35,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2947.5,
+  "charges": 97.43,
+  "net": 2850.07,
+  "underlying": "HAL",
+  "expiry": "2026-12-29",
+  "strike": 5550.0
+ },
+ {
+  "id": "1796883300000-5529",
+  "symbol": "LAURUSLABS 29DEC 2740 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 850,
+  "entry": 68.5,
+  "exit": 66.5,
+  "entry_time": 1796883300000,
+  "exit_time": 1796886540000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 60.65,
+  "tp": null,
+  "high": 70.0,
+  "low": 65.95,
+  "nifty": -0.37,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1700.0,
+  "charges": 181.3,
+  "net": -1881.3,
+  "underlying": "LAURUSLABS",
+  "expiry": "2026-12-29",
+  "strike": 2740.0
  }
 ]
