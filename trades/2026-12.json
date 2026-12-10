@@ -37030,5 +37030,42 @@
   "strike": 4650.0,
   "otm": 0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1796803960284-5430",
+  "symbol": "CANBK",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6750,
+  "entry": 135.8,
+  "exit": 135.93,
+  "entry_time": 1796803960284,
+  "exit_time": 1796896200000,
+  "reason": "Profit lock SL",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 133.75,
+  "tp": 139.85,
+  "high": 139.08,
+  "low": 135.52,
+  "nifty": -0.24,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1796803960284,
+   "price": 135.78
+  },
+  "agrees": "Not on watchlist",
+  "sma_rsi": null,
+  "gross": 877.5,
+  "charges": 563.9,
+  "net": 313.6
  }
 ]
