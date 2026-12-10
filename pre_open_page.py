@@ -2277,9 +2277,13 @@ if __name__ == "__main__":
             sector_watch.show_local()
     with watch_tab:
         observation.show()
-    with fire_tab:  # the Technical Triggers page's 🔥 DELIVERY table, for this page's Options stocks only
-        options = {r.get("Stock") for r in (result or {}).get("rows", [])} - {None}
-        if options:
-            chartink_dashboard.show_on_fire(options, key="pre-open-fire", what="Options ")
+    with fire_tab:  # the Technical Triggers page's 🔥 DELIVERY table, for the F&O stocks only (every one has options)
+        try:
+            with open(po.IDS_FILE, encoding="utf-8") as f:
+                fno = set(json.load(f)["ids"])
+        except (OSError, ValueError, KeyError):
+            fno = set()
+        if fno:
+            chartink_dashboard.show_on_fire(fno, key="pre-open-fire", what="F&O ")
         else:
-            st.info("No saved Pre open result to take the Options stocks from.")
+            st.info("The F&O stock list (strike_steps.json) couldn't be read.")
