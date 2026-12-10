@@ -30986,5 +30986,44 @@
   "why": "sold beside GRASIM 29DEC 3200 PE (OPT RSI X): Daily SMA 14 cross bearish at the candle's open (RSI 51.6, SMA RSI 52.8) \u2192 PE",
   "margin": 123744.06,
   "mirror_of": "1796874300000-5470"
+ },
+ {
+  "id": "1796638500000-5171",
+  "symbol": "TCS 29DEC 2620 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 225,
+  "entry": 103.5,
+  "exit": 85.65,
+  "entry_time": 1796638500000,
+  "exit_time": 1796875200000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open D",
+  "timeframes": [
+   "D"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 44.95,
+  "tp": null,
+  "high": 160.0,
+  "low": 74.4,
+  "nifty": 0.04,
+  "strategies": [
+   "VP Bullish D: closed above the 1Y VAH + 6M VAH 2631.42"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -4016.25,
+  "charges": 94.45,
+  "net": -4110.7,
+  "underlying": "TCS",
+  "expiry": "2026-12-29",
+  "strike": 2620.0,
+  "frame": "D",
+  "why": "VP Bullish D: closed above the 1Y VAH + 6M VAH 2631.42"
  }
 ]
