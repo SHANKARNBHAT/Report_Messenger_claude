@@ -34256,5 +34256,42 @@
   "underlying": "HDFCAMC",
   "expiry": "2026-12-29",
   "strike": 2660.0
+ },
+ {
+  "id": "1796884200000-5531",
+  "symbol": "HDFCAMC 29DEC 2660 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 300,
+  "entry": 79.75,
+  "exit": 77.75,
+  "entry_time": 1796884200000,
+  "exit_time": 1796885700000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 72.1,
+  "tp": null,
+  "high": 79.75,
+  "low": 77.75,
+  "nifty": -0.33,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -600.0,
+  "charges": 102.49,
+  "net": -702.49,
+  "underlying": "HDFCAMC",
+  "expiry": "2026-12-29",
+  "strike": 2660.0
  }
 ]
