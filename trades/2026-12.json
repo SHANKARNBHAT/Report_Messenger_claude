@@ -34219,5 +34219,42 @@
   "why": "sold beside PAGEIND 29DEC 31500 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 51.4, SMA RSI 52.9) \u2192 PE",
   "margin": 122402.83,
   "mirror_of": "1796881500000-5522"
+ },
+ {
+  "id": "1796884200000-5532",
+  "symbol": "HDFCAMC 29DEC 2660 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 300,
+  "entry": 58.4,
+  "exit": 57.3,
+  "entry_time": 1796884200000,
+  "exit_time": 1796885160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 54.0,
+  "tp": null,
+  "high": 59.25,
+  "low": 57.3,
+  "nifty": -0.33,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -330.0,
+  "charges": 87.9,
+  "net": -417.9,
+  "underlying": "HDFCAMC",
+  "expiry": "2026-12-29",
+  "strike": 2660.0
  }
 ]
