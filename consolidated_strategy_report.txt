@@ -1,21 +1,16 @@
-Generated on: 2026-12-09 12:02:35
+Generated on: 2026-12-10 14:54:24
 • Market Baseline: Nifty 50 is currently Bullish (Close vs 200 SMA & SMA 20 vs SMA 50).
 
 ## bullish_overlaps
     symbol  lot_size last_close active
-ASIANPAINT       250    2621.20      -
-      CDSL       475    1441.00 ACTIVE
+      CDSL       475    1441.00      -
    DRREDDY       625    1378.30      -
-   HCLTECH       400    1468.60 ACTIVE
-HEROMOTOCO       150    5751.50      -
+   HCLTECH       400    1468.60      -
       INFY       400    1183.00      -
-       IOC      4875     147.79      -
-        LT       175    4156.00      -
+       IOC      4875     147.70      -
        LTM       150    4260.80      -
 TATACONSUM       550    1125.80      -
-     TECHM       600    1801.20 ACTIVE
      WIPRO      3000     196.54      -
- ZYDUSLIFE       900    1236.00 ACTIVE
 
 ## bearish_overlaps
   symbol  lot_size last_close active
@@ -23,31 +18,6 @@ CROMPTON      2150     211.00      -
 
 ## signal_log
     symbol signal_date strategy_type    bias  lot_size
-  ANGELONE  2026-11-25  RSI_Strategy BULLISH      2500
-ASIANPAINT  2026-11-25  RSI_Strategy BULLISH       250
-BAJAJ-AUTO  2026-11-25 SMA_Crossover BULLISH        75
-BAJAJFINSV  2026-11-25  RSI_Strategy BULLISH       300
-BAJFINANCE  2026-11-25  RSI_Strategy BULLISH       750
-     CIPLA  2026-11-25  RSI_Strategy BULLISH       425
-     DABUR  2026-11-25  RSI_Strategy BULLISH      1250
-      GAIL  2026-11-25  RSI_Strategy BULLISH      3550
-  GODREJCP  2026-11-25  RSI_Strategy BULLISH       500
-     GVT&D  2026-11-25 SMA_Crossover BEARISH       125
-       HAL  2026-11-25 SMA_Crossover BULLISH       150
-  HDFCLIFE  2026-11-25  RSI_Strategy BULLISH      1100
-HEROMOTOCO  2026-11-25  RSI_Strategy BULLISH       150
-HINDUNILVR  2026-11-25  RSI_Strategy BULLISH       300
-       IOC  2026-11-25  RSI_Strategy BULLISH      4875
-        LT  2026-11-25  RSI_Strategy BULLISH       175
-   MANKIND  2026-11-25  RSI_Strategy BULLISH       250
-   MPHASIS  2026-11-25 SMA_Crossover BULLISH       275
-      NBCC  2026-11-25 SMA_Crossover BEARISH      6500
-POWERINDIA  2026-11-25 SMA_Crossover BEARISH        25
-       TCS  2026-11-25  RSI_Strategy BULLISH       225
-     TECHM  2026-11-25 SMA_Crossover BULLISH       600
-     TECHM  2026-11-25  RSI_Strategy BULLISH       600
- ZYDUSLIFE  2026-11-25 SMA_Crossover BULLISH       900
- ZYDUSLIFE  2026-11-25  RSI_Strategy BULLISH       900
     360ONE  2026-11-26  RSI_Strategy BULLISH       500
  BRITANNIA  2026-11-26  RSI_Strategy BULLISH       125
        BSE  2026-11-26  RSI_Strategy BULLISH       200
@@ -168,3 +138,15 @@ NATIONALUM  2026-12-09 SMA_Crossover BEARISH      1875
 PREMIERENE  2026-12-09 SMA_Crossover BEARISH       650
       SBIN  2026-12-09  RSI_Strategy BULLISH       750
  TATAELXSI  2026-12-09  RSI_Strategy BULLISH       125
+       BEL  2026-12-10  RSI_Strategy BULLISH      1425
+   CGPOWER  2026-12-10 SMA_Crossover BEARISH       850
+COCHINSHIP  2026-12-10 SMA_Crossover BEARISH       400
+       KEI  2026-12-10 SMA_Crossover BEARISH       175
+    MARICO  2026-12-10  RSI_Strategy BULLISH      1200
+    MARUTI  2026-12-10  RSI_Strategy BULLISH        50
+   MAZDOCK  2026-12-10 SMA_Crossover BEARISH       225
+MUTHOOTFIN  2026-12-10 SMA_Crossover BEARISH       275
+      OFSS  2026-12-10 SMA_Crossover BEARISH       100
+       OIL  2026-12-10 SMA_Crossover BEARISH      1400
+PIDILITIND  2026-12-10 SMA_Crossover BULLISH       500
+    RADICO  2026-12-10 SMA_Crossover BULLISH       150
