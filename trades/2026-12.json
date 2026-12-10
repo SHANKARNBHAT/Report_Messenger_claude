@@ -32258,5 +32258,79 @@
   "why": "sold beside SOLARINDS 29DEC 20500 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 235549.9,
   "mirror_of": "1796876100000-5487"
+ },
+ {
+  "id": "1796875200000-5475",
+  "symbol": "INDIGO 29DEC 5700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 138.4,
+  "exit": 124.45,
+  "entry_time": 1796875200000,
+  "exit_time": 1796878140000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 112.3,
+  "tp": null,
+  "high": 139.55,
+  "low": 119.35,
+  "nifty": 0.05,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2092.5,
+  "charges": 92.17,
+  "net": -2184.67,
+  "underlying": "INDIGO",
+  "expiry": "2026-12-29",
+  "strike": 5700.0
+ },
+ {
+  "id": "1796877000000-5490",
+  "symbol": "BOSCHLTD 29DEC 57000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1424.0,
+  "exit": 1380.0,
+  "entry_time": 1796877000000,
+  "exit_time": 1796878620000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1279.65,
+  "tp": null,
+  "high": 1440.0,
+  "low": 1380.0,
+  "nifty": -0.31,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1100.0,
+  "charges": 129.08,
+  "net": -1229.08,
+  "underlying": "BOSCHLTD",
+  "expiry": "2026-12-29",
+  "strike": 57000.0
  }
 ]
