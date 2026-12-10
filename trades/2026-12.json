@@ -31025,5 +31025,82 @@
   "strike": 2620.0,
   "frame": "D",
   "why": "VP Bullish D: closed above the 1Y VAH + 6M VAH 2631.42"
+ },
+ {
+  "id": "1796874300000-5465",
+  "symbol": "TORNTPHARM 29DEC 5000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 116.95,
+  "exit": 109.45,
+  "entry_time": 1796874300000,
+  "exit_time": 1796875260000,
+  "reason": "Stop loss",
+  "source": "Auto OPT RSI X Daily",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 109.45,
+  "tp": 120.45,
+  "high": 118.9,
+  "low": 109.45,
+  "nifty": -0.01,
+  "strategies": [
+   "Daily RSI 60 cross bullish at the candle's close (RSI 60.5, SMA RSI 62.1) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 62.15,
+  "gross": -937.5,
+  "charges": 79.89,
+  "net": -1017.39,
+  "underlying": "TORNTPHARM",
+  "expiry": "2026-12-29",
+  "strike": 5000.0,
+  "otm": 0,
+  "frame": "Daily",
+  "why": "Daily RSI 60 cross bullish at the candle's close (RSI 60.5, SMA RSI 62.1) \u2192 CE"
+ },
+ {
+  "id": "1796875200000-5472",
+  "symbol": "PAGEIND 29DEC 31500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 20,
+  "entry": 1000.0,
+  "exit": 905.25,
+  "entry_time": 1796875200000,
+  "exit_time": 1796875380000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 905.25,
+  "tp": null,
+  "high": 1000.0,
+  "low": 905.25,
+  "nifty": 0.08,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1895.0,
+  "charges": 90.75,
+  "net": -1985.75,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 31500.0
  }
 ]
