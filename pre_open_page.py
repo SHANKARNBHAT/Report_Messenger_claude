@@ -2075,7 +2075,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [RSI_ZONE_TAB, RULES_TAB, CPR_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
+    extra = [RULES_TAB, RSI_ZONE_TAB, CPR_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                 if SHOW_SMA_TABS else [])
     tabs = st.tabs(sma_tabs + extra)

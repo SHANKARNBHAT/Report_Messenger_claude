@@ -77,7 +77,7 @@ def ask(table_csv: str, note: str) -> dict:
 
     from vp_rules import rules_prompt
 
-    reply = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"]).messages.create(
+    reply = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip()).messages.create(
         # Haiku 5.5 thinks first and the thinking counts within max_tokens: 4000 could run out before the JSON
         # (summary + up to 40 stocks' setups) was written, and nothing was saved.
         model=MODEL, max_tokens=16000, system=rules_prompt() + FORMAT,
