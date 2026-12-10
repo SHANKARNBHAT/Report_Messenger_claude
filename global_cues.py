@@ -1,0 +1,354 @@
+"""
+Global cues for the Pre open page: the overnight and live moves of the markets that most move Indian stocks
+(Yahoo's public chart data, no login), a plain-language read of them, and the latest relevant market headlines
+(public RSS feeds: ET Markets, Livemint, CNBC, BBC).
+
+GIFT Nifty: NSE IX's public market watch (the NIFTY near-month future traded at GIFT City, almost round the
+clock), the best read of how NIFTY may open; the US index futures and Asia (open from 5:30 AM IST) back it up.
+"""
+
+from __future__ import annotations
+
+import re
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta
+from email.utils import parsedate_to_datetime
+from urllib.parse import quote
+from zoneinfo import ZoneInfo
+
+import requests
+import streamlit as st
+
+IST = ZoneInfo("Asia/Kolkata")
+YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
+HEADERS = {"User-Agent": "Mozilla/5.0"}
+
+# group -> [(Yahoo symbol, name, how a rise reads for Indian stocks: +1 good, -1 bad)]
+MARKETS = {
+    "🇺🇸 US (last close)": [("^GSPC", "S&P 500", 1), ("^IXIC", "Nasdaq", 1), ("^DJI", "Dow", 1)],
+    "🇺🇸 US futures (live)": [("ES=F", "S&P fut", 1), ("NQ=F", "Nasdaq fut", 1)],
+    "🌏 Asia": [("^N225", "Nikkei", 1), ("^HSI", "Hang Seng", 1), ("^KS11", "Kospi", 1),
+               ("000001.SS", "Shanghai", 1)],
+    "🇪🇺 Europe (last close)": [("^STOXX50E", "Euro Stoxx 50", 1), ("^FTSE", "FTSE 100", 1)],
+    "🛢️ Oil, gold, dollar": [("BZ=F", "Brent crude", -1), ("GC=F", "Gold", 0), ("DX-Y.NYB", "Dollar index", -1),
+                            ("^TNX", "US 10Y yield", -1), ("INR=X", "USD / INR", -1)],
+    "😨 Fear": [("^VIX", "US VIX", -1), ("^INDIAVIX", "India VIX", -1)],
+}
+# Moves that count (in %) before a cue is called up or down; smaller is "flat".
+FLAT = {"^TNX": 1.0, "INR=X": 0.15, "DX-Y.NYB": 0.25, "^VIX": 5.0, "^INDIAVIX": 5.0}
+FLAT_DEFAULT = 0.4
+
+FEEDS = {
+    "ET Markets": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+    "Livemint": "https://www.livemint.com/rss/markets",
+    "CNBC": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+    "BBC": "https://feeds.bbci.co.uk/news/business/rss.xml",
+}
+# Headlines kept: those about what moves Indian markets.
+RELEVANT = re.compile(
+    r"\b(fed|fomc|powell|warsh|rate (cut|hike)s?|interest rate|inflation|cpi|jobs|payroll|yield|treasur|bond|"
+    r"dollar|rupee|crude|oil|opec|brent|gold|china'?s? (economy|stocks|shares|markets|stimulus|credit|growth|exports|data)|tariff|trade war|sanction|war|ukraine|russia|israel|iran|"
+    r"wall street|s&p|nasdaq|dow|nikkei|hang seng|asian (markets|shares|stocks)|global (markets|stocks)|"
+    r"sensex|nifty|gift nifty|dalal|fii|fpi|foreign (investors|inflows|outflows)|rbi|recession|nvidia|ai stocks|"
+    r"selloff|sell-off|rally|crash)\b", re.I)
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def gift() -> dict | None:
+    """GIFT Nifty now (gift_nifty.live) with NIFTY's last close ("nifty", "nifty_day"); None if NSE IX can't be
+    read."""
+    import gift_nifty
+
+    g = gift_nifty.live()
+    if not g or not g["price"]:
+        return None
+    g["nifty"], g["nifty_day"] = gift_nifty.nifty_close()
+    return g
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def gift_saved(name: str) -> dict:
+    """A gift/ file of the data branch (gift_nifty.DAILY / AT9), {} if missing."""
+    import futures_simulator as fs
+
+    try:
+        reply = fs.data_file(name)
+        got = reply.json() if reply.status_code == 200 else {}
+    except (requests.RequestException, ValueError):
+        return {}
+    try:  # {ISO day: ...} only (not an error reply)
+        return {d: v for d, v in got.items() if date.fromisoformat(d) and isinstance(v, (dict, list))}
+    except (AttributeError, TypeError, ValueError):
+        return {}
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def gift_daily(today: str) -> list[tuple]:
+    """GIFT Nifty's daily candles (start epoch, open, high, low, close, volume), oldest first: the saved ones
+    plus any day since that NSE IX's bhavcopy has and the 9:01 run hasn't saved yet."""
+    import gift_nifty
+
+    days = gift_nifty.add_days(dict(gift_saved(gift_nifty.DAILY)), date.fromisoformat(today), back=10)
+    return [(int(datetime.combine(date.fromisoformat(d), datetime.min.time(), IST).replace(hour=9).timestamp()),
+             *b[:5]) for d, b in sorted(days.items())]
+
+
+def quote_of(symbol: str) -> dict | None:
+    """{"price", "prev" (the close before the last daily bar), "pct", "at"} or None."""
+    try:
+        reply = requests.get(YAHOO.format(quote(symbol, safe="")), params={"interval": "1d", "range": "5d"},
+                             headers=HEADERS, timeout=15)
+        result = reply.json()["chart"]["result"][0]
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
+        return None
+    closes = [c for c in result["indicators"]["quote"][0].get("close") or [] if c is not None]
+    price = result["meta"].get("regularMarketPrice")
+    if len(closes) < 2 or not price:
+        return None
+    prev = closes[-2]
+    return {"price": price, "prev": prev, "pct": 100 * (price / prev - 1),
+            "at": datetime.fromtimestamp(result["meta"].get("regularMarketTime", 0), IST)}
+
+
+@st.cache_data(ttl=5 * 60, show_spinner=False)
+def quotes() -> dict[str, dict]:
+    symbols = [s for rows in MARKETS.values() for s, _, _ in rows]
+    with ThreadPoolExecutor(6) as pool:
+        got = list(pool.map(quote_of, symbols))
+    return {s: q for s, q in zip(symbols, got) if q}
+
+
+def _feed(item: tuple[str, str]) -> list[dict]:
+    source, url = item
+    try:
+        reply = requests.get(url, headers=HEADERS, timeout=15)
+        root = ET.fromstring(reply.content)
+    except (requests.RequestException, ET.ParseError):
+        return []
+    out = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        try:
+            when = parsedate_to_datetime((it.findtext("pubDate") or "").strip()).astimezone(IST)
+        except (TypeError, ValueError):
+            continue
+        if title and link:
+            out.append({"title": title, "link": link, "at": when, "source": source})
+    return out
+
+
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def headlines(hours: int = 18, most: int = 15) -> list[dict]:
+    """The latest relevant headlines of the last `hours`, newest first, one per title."""
+    with ThreadPoolExecutor(4) as pool:
+        items = [i for got in pool.map(_feed, FEEDS.items()) for i in got]
+    since = datetime.now(IST) - timedelta(hours=hours)
+    seen, out = set(), []
+    for i in sorted(items, key=lambda i: i["at"], reverse=True):
+        key = re.sub(r"\W+", " ", i["title"].lower())[:60]
+        if i["at"] >= since and RELEVANT.search(i["title"]) and key not in seen:
+            seen.add(key)
+            out.append(i)
+    return out[:most]
+
+
+def direction(symbol: str, pct: float) -> int:
+    """+1 up, -1 down, 0 flat (FLAT)."""
+    flat = FLAT.get(symbol, FLAT_DEFAULT)
+    return 0 if abs(pct) < flat else (1 if pct > 0 else -1)
+
+
+def reading(q: dict[str, dict], g: dict | None = None) -> tuple[list[str], int]:
+    """Plain-language points and a score (good minus bad cues) for Indian stocks."""
+    def pct(s):
+        return q[s]["pct"] if s in q else None
+
+    def avg(symbols):
+        got = [pct(s) for s in symbols if pct(s) is not None]
+        return sum(got) / len(got) if got else None
+
+    def word(v, flat=FLAT_DEFAULT):
+        return "flat" if abs(v) < flat else ("up" if v > 0 else "down")
+
+    points, score = [], 0
+    if g:  # GIFT Nifty counts most: it is NIFTY itself, trading now
+        d = 0 if abs(g["pct"]) < 0.15 else (1 if g["pct"] > 0 else -1)
+        score += d * 4
+        points.append(f"{'🟢' if d > 0 else '🔴' if d < 0 else '⚪'} **GIFT Nifty {word(g['pct'], 0.15)} ({g['pct']:+.2f}%, "
+                      f"{g['change']:+,.1f} pts)**: NIFTY's own future, trading now: the best read of the open.")
+    us, fut, asia = avg(["^GSPC", "^IXIC", "^DJI"]), avg(["ES=F", "NQ=F"]), avg(["^N225", "^HSI", "^KS11", "000001.SS"])
+    # The live ones count most: US futures (trading through the night) 3, Asia and the US close 2, the rest 1.
+    for name, v, why, weight in (("US closed", us, "sets the overnight mood", 2),
+                                 ("US futures are", fut, "how the US is trading now", 3),
+                                 ("Asia is", asia, "open before India: the closest read of the open", 2)):
+        if v is None:
+            continue
+        d = 0 if abs(v) < FLAT_DEFAULT else (1 if v > 0 else -1)
+        score += d * weight
+        points.append(f"{'🟢' if d > 0 else '🔴' if d < 0 else '⚪'} **{name} {word(v)} ({v:+.2f}% average)**: {why}.")
+    for s, good_up, text in (
+            ("BZ=F", False, "India imports most of its oil: cheaper crude helps (inflation, rupee, OMC / paint / airline "
+                            "stocks), dearer hurts"),
+            ("DX-Y.NYB", False, "a stronger dollar pulls FII money out of emerging markets like India"),
+            ("^TNX", False, "higher US yields make US bonds more attractive than Indian stocks for FIIs"),
+            ("INR=X", False, "a weaker rupee (USD / INR up) hurts FII returns: they sell; IT and pharma exporters gain"),
+            ("^VIX", False, "the US fear gauge: a jump means risk-off worldwide")):
+        v = pct(s)
+        if v is None:
+            continue
+        d = direction(s, v)
+        good = -d if not good_up else d
+        score += good
+        name = next(n for rows in MARKETS.values() for sym, n, _ in rows if sym == s)
+        points.append(f"{'🟢' if good > 0 else '🔴' if good < 0 else '⚪'} **{name} {word(v, FLAT.get(s, FLAT_DEFAULT))} "
+                      f"({v:+.2f}%, {q[s]['price']:,.2f})**: {text}.")
+    return points, score
+
+
+def mood(score: int) -> str:
+    return ("🟢 **Positive** cues for India's open" if score >= 3 else "🔴 **Negative** cues for India's open"
+            if score <= -3 else "⚪ **Mixed / neutral** cues for India's open")
+
+
+def gift_chart(g: dict | None) -> None:
+    """GIFT Nifty's own chart as the app draws a stock's: daily (and weekly) candles from NSE IX's bhavcopy (about
+    300 days) with today's live candle, SMA 8 / 20 / 50, the volume profile levels and CPRs worked out from them."""
+    import cash_stocks
+    import pre_open_page as pop
+
+    st.markdown("**📈 GIFT Nifty chart** (daily candles from NSE IX)")
+    today = datetime.now(IST).date()
+    bars = list(gift_daily(today.isoformat()))
+    if g and g["price"] and g["open"] and (not bars or datetime.fromtimestamp(bars[-1][0], IST).date() < today):
+        start = int(datetime.combine(today, datetime.min.time(), IST).replace(hour=9).timestamp())
+        bars.append((start, g["open"], max(g["high"], g["price"]), min(g["low"] or g["price"], g["price"]),
+                     g["price"], 0))  # today so far (its volume isn't known until the bhavcopy)
+    if not bars:
+        st.caption("No GIFT Nifty candles saved yet.")
+        return
+    ohlc = [tuple(b[:5]) for b in bars]
+    feed = {"tfs": ["D", "W"], "bars": lambda tf: pop.week_bars(ohlc) if tf == "W" else ohlc,
+            "row": cash_stocks.profile_row("GIFT NIFTY", [b for b in bars if b[5]]),
+            "cprs": cash_stocks.cprs(bars, today),
+            "note": "GIFT Nifty: NSE IX's daily bhavcopy, the most traded NIFTY future each day (normally the near "
+                    "month), and today's candle so far from its market watch; the volume profile from the daily "
+                    "candles (each day's volume spread over its range)."}
+    pop.show_chart(["GIFT NIFTY"], {}, {}, key="gift-nifty", stock="GIFT NIFTY", start_tf="D", feed=feed)
+
+
+def gift_at9_table() -> None:
+    """GIFT Nifty at 9 AM each day (saved by the 9:01 run), what it implied for NIFTY's open and NIFTY's actual
+    open: how well GIFT calls the open."""
+    import dhan_data
+    import gift_nifty
+    import pre_open_page as pop
+
+    saved = gift_saved(gift_nifty.AT9)
+    if not saved:
+        st.caption("GIFT Nifty at 9 AM: saved by the 9:01 run from the next trading morning.")
+        return
+    try:
+        opens = {datetime.fromtimestamp(b[0], IST).date().isoformat(): b[1]
+                 for b in pop.index_bars("NIFTY", "D", pop.cs.bucket(15))}
+    except (dhan_data.DhanError, OSError, ValueError):
+        opens = {}
+    rows = []
+    for day, v in sorted(saved.items(), reverse=True):
+        implied = v["nifty_prev"] * (1 + v["pct"] / 100) if v.get("nifty_prev") else None
+        actual = opens.get(day)
+        rows.append({"Day": f"{date.fromisoformat(day):%a %d %b}", "Saved": v.get("saved"),
+                     "GIFT at 9 AM": v["price"], "GIFT %": v["pct"], "NIFTY prev close": v.get("nifty_prev"),
+                     "Implied open": round(implied) if implied else None,
+                     "NIFTY open": actual, "Miss (pts)": round(actual - implied) if actual and implied else None})
+    import pandas as pd
+
+    st.markdown("**🕘 GIFT Nifty at 9 AM vs NIFTY's open**")
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                 column_config={"GIFT %": st.column_config.NumberColumn(format="%+.2f%%"),
+                                "GIFT at 9 AM": st.column_config.NumberColumn(format="%.1f"),
+                                "NIFTY prev close": st.column_config.NumberColumn(format="%.1f"),
+                                "NIFTY open": st.column_config.NumberColumn(format="%.1f")})
+    st.caption("Implied open: NIFTY's previous close moved by GIFT's % change at 9 AM. Miss: NIFTY's actual open "
+               "minus that; small misses mean GIFT called the open well.")
+
+
+def show_gift() -> None:
+    """GIFT NIFTY tab: the live GIFT Nifty price, what it implies for NIFTY's open, the US futures and Asia beside
+    it, and the latest GIFT Nifty headlines."""
+    g = gift()
+    if not g:
+        gift.clear()
+        st.warning("NSE IX's GIFT Nifty price couldn't be read just now.")
+    else:
+        m = st.columns(4)
+        m[0].metric(f"GIFT Nifty ({g['expiry']})", f"{g['price']:,.1f}", f"{g['change']:+,.1f} ({g['pct']:+.2f}%)",
+                    help=f"vs its previous close {g['prev']:,.1f}; last trade {g['at']} IST. Open {g['open']:,.1f}, "
+                         f"high {g['high']:,.1f}, low {g['low']:,.1f}")
+        if g["nifty"]:
+            implied = g["nifty"] * (1 + g["pct"] / 100)
+            m[1].metric(f"NIFTY last close ({g['nifty_day']})", f"{g['nifty']:,.2f}")
+            m[2].metric("Implied NIFTY open", f"{implied:,.0f}", f"{implied - g['nifty']:+,.0f} pts",
+                        help="NIFTY's last close moved by GIFT Nifty's % change since its own previous close")
+            gap = implied - g["nifty"]
+            st.markdown(f"**Read:** GIFT Nifty is **{g['pct']:+.2f}%**, so NIFTY may open **around {implied:,.0f}** "
+                        f"(**{gap:+,.0f} pts**): " + ("a flat open." if abs(g["pct"]) < 0.15 else
+                                                      "a gap-up open." if gap > 0 else "a gap-down open.")
+                        + " GIFT Nifty trades almost round the clock, so the nearer 9:15, the better it predicts.")
+        m[3].metric("GIFT Nifty range today", f"{g['high'] - g['low']:,.0f} pts",
+                    help=f"High {g['high']:,.1f} − low {g['low']:,.1f}")
+    q = quotes()
+    shown = [(s, n, q[s]) for s, n, _ in MARKETS["🇺🇸 US futures (live)"] + MARKETS["🌏 Asia"] if s in q]
+    if shown:
+        st.caption("Backing it up: US futures and Asia, now")
+        cols = st.columns(len(shown))
+        for col, (s, n, v) in zip(cols, shown):
+            col.metric(n, f"{v['price']:,.0f}", f"{v['pct']:+.2f}%",
+                       help=f"vs the previous close {v['prev']:,.2f}; as of {v['at']:%a %d %b %H:%M} IST")
+    gift_chart(g)
+    gift_at9_table()
+    news = [n for n in headlines(hours=24, most=60) if "gift nifty" in n["title"].lower()]
+    if news:
+        st.markdown("**📰 GIFT Nifty headlines**")
+        for n in news[:6]:
+            st.markdown(f"- [{n['title']}]({n['link']}) · *{n['source']}, {n['at']:%a %H:%M}*")
+    st.caption("GIFT Nifty: the NIFTY near-month future on NSE International Exchange (GIFT City), from its public "
+               "market watch, read again every minute (refresh the page).")
+
+
+def show_global() -> None:
+    """Global news tab: the mood for India's open, what each cue says, every market, and the news."""
+    with st.spinner("Global markets..."):
+        q = quotes()
+    if not q:
+        quotes.clear()
+        st.caption("Global markets couldn't be read just now.")
+    else:
+        points, score = reading(q, gift())
+        st.markdown(f"{mood(score)} (score {score:+d}: good cues minus bad; GIFT Nifty counts 4, US futures 3, Asia "
+                    "and the US close 2, the rest 1).")
+        with st.expander("What each cue says", expanded=True):
+            st.markdown("  \n".join(points) + "  \n*A starting mood, not a forecast: the first 15-30 minutes of "
+                        "trading decide the day.*")
+        with st.expander("📊 All the markets"):
+            for group, rows in MARKETS.items():
+                shown = [(s, n, g, q[s]) for s, n, g in rows if s in q]
+                if not shown:
+                    continue
+                st.caption(group + " · green = good for Indian stocks")
+                cols = st.columns(5)
+                for col, (s, n, g, v) in zip(cols, shown):
+                    col.metric(n, f"{v['price']:,.2f}", f"{v['pct']:+.2f}%",
+                               delta_color="inverse" if g < 0 else "off" if g == 0 else "normal",
+                               help=f"vs the previous close {v['prev']:,.2f}; as of {v['at']:%a %d %b %H:%M} IST")
+    with st.expander("📰 Market news that can move Indian stocks (last 18 hours)", expanded=True):
+        with st.spinner("Headlines..."):
+            news = headlines()
+        if not news:
+            headlines.clear()
+            st.caption("No headlines could be read just now.")
+        for n in news:
+            st.markdown(f"- [{n['title']}]({n['link']}) · *{n['source']}, {n['at']:%a %H:%M}*")
+        st.caption("From ET Markets, Livemint, CNBC and BBC, kept when about rates, inflation, oil, the dollar, rupee, "
+                   "China, trade, wars, global indices, FIIs or the RBI.")

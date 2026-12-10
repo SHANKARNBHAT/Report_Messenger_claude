@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write  # saves pre-open/<date>.json and candles-<date>.json.gz on the auto-trader-data branch
+  contents: write  # saves pre-open/<date>.json, candles-<date>.json.gz and gift/ on the auto-trader-data branch
 
 concurrency:
   group: pre-open
@@ -37,6 +37,13 @@ jobs:
         run: |
           pip install pandas requests streamlit beautifulsoup4 anthropic
 
+      - name: GIFT Nifty at 9 AM
+        # GIFT Nifty's price now and any new daily candles (gift_nifty.py: NSE IX, public), into gift/. First,
+        # so the price is the 9 AM one; a failure here doesn't stop the Pre open.
+        continue-on-error: true
+        run: |
+          python gift_nifty.py data
+
       - name: Pre open
         env:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
@@ -56,6 +63,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pre-open
+          git add gift 2>/dev/null || true
           git commit -q -m "Pre open $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
           # The Auto trader may have pushed meanwhile: put this on top and retry.
           for i in 1 2 3 4 5; do

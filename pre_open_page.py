@@ -664,6 +664,10 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             low, high = min(low, c["Bottom"]), max(high, c["Top"])
         if op:
             hline(op, dict(color="#6b7280", width=1, dash="dashdot"), f"Open {op:.0f}", "#6b7280")
+        # A feed's extra lines (the GIFT NIFTY tab: GIFT Nifty's implied NIFTY open): (label, price, colour).
+        for label, value, colour in (feed or {}).get("lines", []):
+            hline(value, dict(color=colour, width=2, dash="dash"), f"{label} {value:.0f}", colour)
+            low, high = min(low, value), max(high, value)
         pad = (high - low) * 0.05 or high * 0.01
         plot = height - margin["t"] - margin["b"]
         fig.update_layout(shapes=shapes, annotations=[a for side in (0, 1) for a in spread_labels(
@@ -2181,19 +2185,35 @@ if __name__ == "__main__":
                "RSI (14) crosses 60 (or 40) on 15m, 2H, 4H and Daily. Worked out by itself every trading morning "
                "from 9:01 (open prices from 9:08); refresh the page to see it.")
     import fii_oi
+    import global_cues
+    import sector_watch
 
-    fii_oi.show(datetime.now(dhan_data.IST).date().isoformat())
+    price_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
+        ["📊 Pre open price & trend", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY", "🏭 Sector news"])
+    with price_tab:
+        result = latest()
+        today = po.today()
+        if result:
+            when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
+            note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
+            show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
+                                 f"{result['stocks']} stocks{note}.", stamp=f"🕒 Fetched {when} at {result['at']} IST",
+                 day=result["date"])
+        else:
+            st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on "
+                    "trading days.")
 
-    result = latest()
-    today = po.today()
-    if result:
-        when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
-        note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
-        show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
-                             f"{result['stocks']} stocks{note}.", stamp=f"🕒 Fetched {when} at {result['at']} IST",
-             day=result["date"])
-    else:
-        st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on trading days.")
-
-    with st.expander("Run it here instead (if the morning run was missed)"):
-        run_here()
+        with st.expander("Run it here instead (if the morning run was missed)"):
+            run_here()
+    with global_tab:
+        global_cues.show_global()
+    with fii_tab:
+        fii_oi.show(datetime.now(dhan_data.IST).date().isoformat())
+    with gift_tab:
+        global_cues.show_gift()
+    with sector_tab:
+        world, india = st.tabs(["🌍 Global", "🇮🇳 Local"])
+        with world:
+            sector_watch.show_global()
+        with india:
+            sector_watch.show_local()
