@@ -461,9 +461,10 @@ def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str, weekly: b
     week's candle that had any, with every such day of the week on hover."""
     try:
         hot = nse_daily.hot_days().get(stock) or {}
+        hot_weeks = (nse_daily.hot_weeks().get(stock) or {}) if weekly else {}
     except Exception:  # the marks are extra: the chart shows without them
         return
-    if not hot:
+    if not hot and not hot_weeks:
         return
     if weekly:
         import bisect
@@ -474,13 +475,21 @@ def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str, weekly: b
             i = bisect.bisect_right(starts, d) - 1  # the week candle starting on or before the day
             if i >= 0:
                 weeks.setdefault(i, []).append(d)
+        whole: dict[int, list] = {}  # the Weekly 🔥 weeks (the week's delivery % against the 4 weeks before)
+        for monday, v in hot_weeks.items():
+            i = bisect.bisect_right(starts, (date.fromisoformat(monday) + timedelta(days=4)).isoformat()) - 1
+            if i >= 0:
+                whole[i] = v
+                weeks.setdefault(i, [])
         if not weeks:
             return
         step = (frame["h"].max() - frame["l"].min()) * 0.06
         highs, idx = list(frame["h"]), sorted(weeks)
         fig.add_scatter(x=[x[i] for i in idx], y=[highs[i] + step for i in idx], mode="text",
                         text=["🔥"] * len(idx), textfont=dict(size=13), name="🔥 High delivery",
-                        hovertext=["🔥 Week of " + x[i] + "".join(
+                        hovertext=["🔥 Week of " + x[i] + (
+                            f"<br>Week delivery {whole[i][0]:.1f}% (4-week average {whole[i][1]:.1f}%)"
+                            if i in whole else "") + "".join(
                             f"<br>{date.fromisoformat(d):%a %d %b}: delivery {hot[d][0]:.1f}% (5-day average "
                             f"{hot[d][1]:.1f}%)" for d in weeks[i]) for i in idx], hoverinfo="text")
         return
@@ -2236,8 +2245,8 @@ if __name__ == "__main__":
     import observation
     import sector_watch
 
-    price_tab, watch_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
-        ["📊 Pre open price & trend", "👀 Observation", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
+    price_tab, watch_tab, fire_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
+        ["📊 Pre open price & trend", "👀 Observation", "🔥 Delivery", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
          "🏭 Sector news"])
     with price_tab:
         result = latest()
@@ -2268,3 +2277,9 @@ if __name__ == "__main__":
             sector_watch.show_local()
     with watch_tab:
         observation.show()
+    with fire_tab:  # the Technical Triggers page's 🔥 DELIVERY table, for this page's Options stocks only
+        options = {r.get("Stock") for r in (result or {}).get("rows", [])} - {None}
+        if options:
+            chartink_dashboard.show_on_fire(options, key="pre-open-fire", what="Options ")
+        else:
+            st.info("No saved Pre open result to take the Options stocks from.")

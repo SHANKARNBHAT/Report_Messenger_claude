@@ -936,9 +936,10 @@ def live_dashboard(link: str, refresh: str) -> None:
                     show_widget(None, widget, timeframe)
 
 
-def show_on_fire() -> None:
+def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = "") -> None:
     """🔥 DELIVERY tab: every NSE stock whose delivery % on the last trading day was at least 1.5× its 5-day
-    average and 40%+ (nse_daily), futures or cash, on a list or not."""
+    average and 40%+ (nse_daily), futures or cash, on a list or not. With only: just those stocks (the Pre open
+    page's Options stocks), named what in the caption."""
     import nse_daily
     from urllib.parse import quote
 
@@ -951,9 +952,11 @@ def show_on_fire() -> None:
     if not day:
         st.info("NSE's delivery file could not be read right now.")
         return
+    if only is not None:
+        table = table[table["Stock"].isin(only)]
     every = len(table)
     least = st.number_input("Min average turnover (₹ crore a day)", min_value=0.0, max_value=1000.0,
-                            value=nse_daily.MIN_TURNOVER_CR, step=5.0, key="fire-turnover",
+                            value=nse_daily.MIN_TURNOVER_CR, step=5.0, key=f"{key}-turnover",
                             help=f"Over the {nse_daily.AVG_DAYS} trading days before; the 🔥 day itself needs at least "
                                  f"half of it, and the price ₹{nse_daily.MIN_PRICE:g}+. 0 shows every stock.")
     if least:
@@ -964,8 +967,8 @@ def show_on_fire() -> None:
     except Exception:
         week = None
     when = f"{datetime.fromisoformat(day):%a %d %b %Y}" + (f" (week {week})" if week else "")
-    st.caption(f"{len(table)} tradeable stocks of the {every} on fire on {when}" if least
-               else f"{every} stocks on fire on {when}")
+    st.caption(f"{len(table)} tradeable {what}stocks of the {every} on fire on {when}" if least
+               else f"{every} {what}stocks on fire on {when}")
     st.caption(f"Delivery %: the share of the day's traded shares actually delivered (taken home, not squared off "
                f"the same day). 🔥 Daily: the day's delivery % at least {nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day "
                f"average and {nse_daily.HOT_MIN:g}%+. 🔥 Weekly: this week's so far (its days together) at least "

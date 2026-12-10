@@ -318,25 +318,29 @@ COLUMNS = {"Deliv": st.column_config.TextColumn("Deliv", width="small",
 # 5-day average]}}, for the charts' marks. Added once a day (the first page that reads delivery()); backfilled for
 # the months before by backfill_hot.py.
 HOT_FILE = "delivery/hot.json"
+# The Weekly 🔥 weeks (weekly()), for the Weekly chart's marks: {symbol: {the week's Monday: [week %, 4-week
+# average, the last day it was worked out on]}}. A week in progress is worked out again each day: a stock 🔥 on
+# Tuesday but not by Friday is taken out. Backfilled from June 2026 once.
+WEEKS_FILE = "delivery/hot_weeks.json"
 
 
-def _hot_url() -> str:
+def _hot_url(file: str = HOT_FILE) -> str:
     import dhan_data as dd
 
-    return f"https://api.github.com/repos/{dd.SHARED_REPO}/contents/{HOT_FILE}"
+    return f"https://api.github.com/repos/{dd.SHARED_REPO}/contents/{file}"
 
 
-def _hot_read() -> tuple[dict, str | None]:
+def _hot_read(file: str = HOT_FILE) -> tuple[dict, str | None]:
     import dhan_data as dd
 
-    reply = requests.get(_hot_url(), params={"ref": dd.SHARED_BRANCH}, headers=dd._github_headers(), timeout=20)
+    reply = requests.get(_hot_url(file), params={"ref": dd.SHARED_BRANCH}, headers=dd._github_headers(), timeout=20)
     if reply.status_code == 404:
         return {}, None
     reply.raise_for_status()
     meta = reply.json()
     if meta.get("content"):
         return json.loads(base64.b64decode(meta["content"]) or b"{}"), meta.get("sha")
-    raw = requests.get(_hot_url(), params={"ref": dd.SHARED_BRANCH},
+    raw = requests.get(_hot_url(file), params={"ref": dd.SHARED_BRANCH},
                        headers={**dd._github_headers(), "Accept": "application/vnd.github.raw+json"}, timeout=30)
     raw.raise_for_status()
     return raw.json(), meta.get("sha")
@@ -352,21 +356,37 @@ def hot_days() -> dict[str, dict[str, list[float]]]:
         return {}
 
 
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def hot_weeks() -> dict[str, dict[str, list]]:
+    """{symbol: {the week's Monday: [week %, 4-week average, worked out on]}} of the Weekly 🔥 weeks ({} if it
+    can't be read)."""
+    try:
+        return _hot_read(WEEKS_FILE)[0]
+    except (requests.RequestException, ValueError):
+        return {}
+
+
 def hot_rows(frame: pd.DataFrame) -> dict[str, list[float]]:
     """{symbol: [delivery %, average]} of a delivery() table's 🔥 rows."""
     hot = frame[frame["Deliv"] == "🔥"]
     return {s: [float(p), float(a)] for s, p, a in zip(hot["Symbol"], hot["Deliv %"], hot["Deliv 5D avg"])}
 
 
-def save_hot(new: dict[str, dict[str, list[float]]], message: str) -> str | None:
-    """Merge {symbol: {day: [pct, avg]}} into HOT_FILE; an error message, or None."""
+def save_hot(new: dict[str, dict[str, list[float]]], message: str, file: str = HOT_FILE,
+             week: str | None = None) -> str | None:
+    """Merge {symbol: {day: [pct, avg]}} into HOT_FILE (or file); an error message, or None. week: WEEKS_FILE's
+    week being worked out again, its old entries taken out first."""
     import dhan_data as dd
 
     if not dd.secret("GITHUB_TOKEN"):
         return "no GITHUB_TOKEN"
     for _ in range(3):
         try:
-            saved, sha = _hot_read()
+            saved, sha = _hot_read(file)
+            if week:
+                for days in saved.values():
+                    days.pop(week, None)
+                saved = {symbol: days for symbol, days in saved.items() if days}
             for symbol, days in new.items():
                 saved.setdefault(symbol, {}).update(days)
             body = {"message": message, "branch": dd.SHARED_BRANCH,
@@ -374,11 +394,11 @@ def save_hot(new: dict[str, dict[str, list[float]]], message: str) -> str | None
                                                 .encode()).decode()}
             if sha:
                 body["sha"] = sha
-            reply = requests.put(_hot_url(), json=body, headers=dd._github_headers(), timeout=30)
+            reply = requests.put(_hot_url(file), json=body, headers=dd._github_headers(), timeout=30)
         except (requests.RequestException, ValueError) as e:
             return str(e)
         if reply.status_code in (200, 201):
-            hot_days.clear()
+            (hot_weeks if file == WEEKS_FILE else hot_days).clear()
             return None
         if reply.status_code not in (409, 422):
             return f"HTTP {reply.status_code}"
@@ -395,6 +415,7 @@ def remember(day: str | None, frame: pd.DataFrame) -> None:
     if not day or day in _remembered() or frame.empty:
         return
     _remembered().add(day)
+    remember_week(day)
     if any(day in days for days in hot_days().values()):
         return  # saved already (another app process, or the backfill)
     rows = hot_rows(frame)
@@ -405,3 +426,22 @@ def remember(day: str | None, frame: pd.DataFrame) -> None:
         pass
     if rows:
         save_hot({s: {day: v} for s, v in rows.items()}, f"Delivery 🔥 days: {day}")
+
+
+def remember_week(day: str) -> None:
+    """Save `day`'s week's Weekly 🔥 stocks to WEEKS_FILE (worked out again each day of the week; quietly)."""
+    monday = (date.fromisoformat(day) - timedelta(days=date.fromisoformat(day).weekday())).isoformat()
+    saved = hot_weeks()
+    if any(weeks.get(monday, [None] * 3)[2] == day for weeks in saved.values()):
+        return  # worked out on this day already
+    try:
+        _, table = weekly(day)
+    except Exception:
+        return
+    if table.empty:
+        return
+    hot = table[table["Week 🔥"]]
+    new = {s: {monday: [float(p), float(a), day]} for s, p, a in zip(hot["Symbol"], hot["Week %"], hot["4W avg"])}
+    before = {s for s, weeks in saved.items() if monday in weeks}
+    if new or before:
+        save_hot(new, f"Delivery 🔥 weeks: {monday} (as of {day})", WEEKS_FILE, week=monday)
