@@ -2189,9 +2189,9 @@ if __name__ == "__main__":
     import observation
     import sector_watch
 
-    price_tab, global_tab, fii_tab, gift_tab, sector_tab, watch_tab = st.tabs(
-        ["📊 Pre open price & trend", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY", "🏭 Sector news",
-         "👀 Observation"])
+    price_tab, watch_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
+        ["📊 Pre open price & trend", "👀 Observation", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
+         "🏭 Sector news"])
     with price_tab:
         result = latest()
         today = po.today()
