@@ -903,9 +903,9 @@ def live_dashboard(link: str, refresh: str) -> None:
     others = [w for w in data["widgets"] if w["timeframe"] is None and not w["prices"]]
     if others:
         names.append("OTHER")
-    names.insert(1, HA_TREND_TAB)
+    names.insert(1, FIRE_TAB)
+    names.insert(2, HA_TREND_TAB)
     names.append(VOLUME_PROFILE_TAB)
-    names.append(FIRE_TAB)
     for tab, timeframe in zip(st.tabs(names), names):
         with tab:
             if timeframe == FIRE_TAB:

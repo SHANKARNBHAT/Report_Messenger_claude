@@ -206,6 +206,11 @@ def check(series: dict, op: float) -> dict:
             chartink = []  # Chartink's history not yet adjusted for a split / bonus (TECHM 30 Nov 2026): no values
         text, mark = rsi_flag(chartink, op)
         row[f"RSI {tf}"] = text
+        # The last finished candle's RSI, and for one in the 50-60 zone (a bullish stock often jumps from there
+        # straight over 60) the price at which the RSI would be 60: the page's RSI 50-60 tab.
+        before = rsi(chartink)[-1] if len(chartink) >= 30 else None
+        row[f"RSI prev {tf}"] = round(before, 1) if before is not None else None
+        row[f"RSI 60 at {tf}"] = rsi_level(chartink, 60) if before is not None and 50 <= before < 60 else None
         # The levels the open crossed, [mark, price]: the SMAs' and the price where the RSI is 60 (40), for
         # the page's "still holding" checks.
         levels = []

@@ -1052,6 +1052,47 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
                "from 9:15; refresh to update.")
 
 
+RSI_ZONE_TAB = "RSI 50-60"
+
+
+def show_rsi_zone(df: pd.DataFrame, key: str) -> None:
+    """RSI 50-60 tab: the stocks whose last finished candle's RSI (14) was 50 to 60 on the chosen timeframe (a
+    bullish stock often jumps from there straight over 60), with the price at which it would reach 60 and
+    whether the open already took it over 60; those first, then the nearest to 60."""
+    tf = st.segmented_control("Timeframe", ["15m", "2H", "4H", "D"], default="D", format_func=lambda t: TABS[t],
+                              key=f"pre-open-rsi-zone-tf-{key}") or "D"
+    if f"RSI prev {tf}" not in df:
+        st.info("The RSI 50-60 figures are saved by the morning run from its next run on.")
+        return
+    prev = pd.to_numeric(df[f"RSI prev {tf}"], errors="coerce")
+    zone = df[(prev >= 50) & (prev < 60)].copy()
+    if zone.empty:
+        st.info(f"No stock's last {TABS[tf]} RSI was between 50 and 60.")
+        return
+    zone["RSI before"] = prev[zone.index]
+    zone["RSI at open"] = pd.to_numeric(zone[f"RSI {tf}"].astype(str).str.extract(r"(\d+(?:\.\d+)?)$")[0],
+                                        errors="coerce")
+    zone["Over 60 at open"] = zone[f"RSI {tf}"].astype(str).str.startswith("▲60").map({True: "✅", False: ""})
+    zone["RSI 60 at"] = pd.to_numeric(zone[f"RSI 60 at {tf}"], errors="coerce")
+    zone["To 60 %"] = ((zone["RSI 60 at"] / zone["Open"] - 1) * 100).round(2)
+    zone["Trend"] = zone.get(f"Trend {tf}", "")
+    zone = zone.sort_values(["Over 60 at open", "To 60 %"], ascending=[False, True])
+    shown = chart_links(zone[["Stock", "RSI before", "RSI at open", "Over 60 at open", "RSI 60 at", "Open", "To 60 %",
+                              "Gap %", "Trend"]], tf if tf != "D" else "D")
+    crossed = int((zone["Over 60 at open"] == "✅").sum())
+    st.caption(f"{len(zone)} stocks with the last {TABS[tf]} RSI between 50 and 60; {crossed} over 60 at the open.")
+    st.dataframe(shown, hide_index=True, width="stretch",
+                 column_config=STOCK_LINK | {
+                     "RSI before": st.column_config.NumberColumn(format="%.1f", help=f"The last finished {TABS[tf]} candle's RSI (14)"),
+                     "RSI at open": st.column_config.NumberColumn(format="%.0f", help="With the open as the new candle's price"),
+                     "RSI 60 at": st.column_config.NumberColumn(format="%.2f", help="The price at which the RSI would be 60"),
+                     "Open": st.column_config.NumberColumn(format="%.2f"),
+                     "To 60 %": st.column_config.NumberColumn(format="%+.2f%%", help="How far the RSI-60 price is from the open"),
+                     "Gap %": st.column_config.NumberColumn(format="%+.2f%%")})
+    st.caption("A stock in the 50-60 zone that is bullish often jumps straight over 60: watch the nearest ones "
+               "(smallest To 60 %). ✅: the open already took the RSI over 60.")
+
+
 RULES_TAB = "VP RULES"
 RULE_SMAS = (5, 20, 50)  # the VP RULES filters' daily SMAs (pre_open.py's "D SMA<n>" cells: the open vs the SMA)
 # VP RULES' Bullish / Bearish lists, per timeframe: (the lower volume profile, the higher ones). Bullish: the lower
@@ -2034,11 +2075,15 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [RULES_TAB, CPR_TAB, PRED_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
+    extra = [RSI_ZONE_TAB, RULES_TAB, CPR_TAB, PRED_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                 if SHOW_SMA_TABS else [])
     tabs = st.tabs(sma_tabs + extra)
     named = dict(zip(extra, tabs[len(sma_tabs):]))
+    with named[RSI_ZONE_TAB]:
+        if stamp:
+            st.caption(stamp)
+        show_rsi_zone(df, key)
     with named[RULES_TAB]:
         if stamp:
             st.caption(stamp)
