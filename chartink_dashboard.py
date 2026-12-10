@@ -959,10 +959,18 @@ def show_on_fire() -> None:
     if least:
         table = table[(table["Avg turnover"] >= least) & (table["Turnover"] >= least / 2)
                       & (table["Price"] >= nse_daily.MIN_PRICE)]
-    st.caption(f"{len(table)} tradeable stocks of the {every} on fire on {datetime.fromisoformat(day):%a %d %b %Y}"
-               if least else f"{every} stocks on fire on {datetime.fromisoformat(day):%a %d %b %Y}")
-    st.caption(f"🔥: delivery % at least {nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day average and "
-               f"{nse_daily.HOT_MIN:g}%+ (NSE, published about 9:40 PM). Biggest jump first. Tap a stock for its chart.")
+    try:
+        week = nse_daily.weekly(day)[0]
+    except Exception:
+        week = None
+    when = f"{datetime.fromisoformat(day):%a %d %b %Y}" + (f" (week {week})" if week else "")
+    st.caption(f"{len(table)} tradeable stocks of the {every} on fire on {when}" if least
+               else f"{every} stocks on fire on {when}")
+    st.caption(f"Delivery %: the share of the day's traded shares actually delivered (taken home, not squared off "
+               f"the same day). 🔥 Daily: the day's delivery % at least {nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day "
+               f"average and {nse_daily.HOT_MIN:g}%+. 🔥 Weekly: this week's so far (its days together) at least "
+               f"{nse_daily.WEEK_HOT:g}× the {nse_daily.WEEK_AVG} weeks before and {nse_daily.HOT_MIN:g}%+. Both first, "
+               "then the biggest jump. NSE's figures, published about 9:40 PM. Tap a stock for its chart.")
     try:
         indices = nse_daily.index_delivery(datetime.now(nse_daily.IST).date().isoformat())
     except Exception:
@@ -983,8 +991,14 @@ def show_on_fire() -> None:
                                                                      help="Opens the stock's chart"),
                                 "Price": st.column_config.NumberColumn("Price", format="%.2f",
                                                                        help="The day's close"),
-                                "Deliv %": st.column_config.NumberColumn("🔥 Deliv %", format="%.1f%%"),
+                                "Date": st.column_config.TextColumn("Date", help="The 🔥 day, or the 🔥 week for weekly-only"),
+                                "🔥 on": st.column_config.TextColumn("🔥 on", help="Daily, Weekly or Both"),
+                                "Deliv %": st.column_config.NumberColumn("Day deliv %", format="%.1f%%"),
                                 "Deliv 5D avg": st.column_config.NumberColumn("5D avg", format="%.1f%%"),
+                                "Week %": st.column_config.NumberColumn("Week deliv %", format="%.1f%%",
+                                                                        help="This week so far, its days together"),
+                                "4W avg": st.column_config.NumberColumn("4W avg", format="%.1f%%",
+                                                                        help="The 4 weeks before"),
                                 "Avg turnover": st.column_config.NumberColumn(
                                     "Turnover ₹ cr", format="%.0f",
                                     help=f"Average ₹ crore traded a day over the {nse_daily.AVG_DAYS} days before")})

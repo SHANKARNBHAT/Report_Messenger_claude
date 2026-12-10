@@ -2075,7 +2075,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         return mask
 
     common = df[sum(keep(df, tf).astype(int) for tf in TABS) >= 2].sort_values(["On", "Gap %"], ascending=False)
-    extra = [RSI_ZONE_TAB, RULES_TAB, CPR_TAB, PRED_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, CROSSES_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
+    extra = [RSI_ZONE_TAB, RULES_TAB, CPR_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                 if SHOW_SMA_TABS else [])
     tabs = st.tabs(sma_tabs + extra)
@@ -2084,19 +2084,28 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
         if stamp:
             st.caption(stamp)
         show_rsi_zone(df, key)
-    with named[RULES_TAB]:
-        if stamp:
-            st.caption(stamp)
-        if profile:
-            show_vp_rules(df, profile, key, day or po.today())
-        else:
-            st.info("Could not load the volume profile levels.")
+    with named[RULES_TAB]:  # VP RULES, with VP CROSSES and PREDICTIONS inside it
+        rules_tab, crosses_tab, pred_tab = st.tabs(["Rules", "Crosses", "Predictions"])
+        with rules_tab:
+            if stamp:
+                st.caption(stamp)
+            if profile:
+                show_vp_rules(df, profile, key, day or po.today())
+            else:
+                st.info("Could not load the volume profile levels.")
+        with crosses_tab:
+            if stamp:
+                st.caption(stamp)
+            if profile:
+                show_crosses(df, profile, key)
+            else:
+                st.info("Could not load the volume profile levels.")
+        with pred_tab:
+            show_predictions(key)
     with named[CPR_TAB]:
         if stamp:
             st.caption(stamp)
         show_cpr(df, key, day or po.today())
-    with named[PRED_TAB]:
-        show_predictions(key)
     with named[SETUP_TAB]:
         if stamp:
             st.caption(stamp)
@@ -2138,13 +2147,6 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                        f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
                        "below the open, and how far in %." + (" Daily SMAs use the daily closes, 2H / 4H "
                        "their own candles." if tf == "D" else ""))
-    with named[CROSSES_TAB]:
-        if stamp:
-            st.caption(stamp)
-        if profile:
-            show_crosses(df, profile, key)
-        else:
-            st.info("Could not load the volume profile levels.")
     for tab, above in zip([named[t] for t in POC_TABS if t in named], POC_TABS.values()):
         with tab:
             if profile:

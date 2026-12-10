@@ -210,7 +210,8 @@ def auto_update() -> str:
     day, fire = nse_daily.on_fire()
     if not day:
         return "NSE's delivery file couldn't be read: nothing added"
-    fire = fire[(fire["Avg turnover"] >= nse_daily.MIN_TURNOVER_CR) & (fire["Turnover"] >= nse_daily.MIN_TURNOVER_CR / 2)
+    fire = fire[(fire["🔥 on"] != "Weekly")  # a day's 🔥: its high / low are the levels
+                & (fire["Avg turnover"] >= nse_daily.MIN_TURNOVER_CR) & (fire["Turnover"] >= nse_daily.MIN_TURNOVER_CR / 2)
                 & (fire["Price"] >= nse_daily.MIN_PRICE)]
     full = nse_daily.bhav_full(datetime.fromisoformat(day).date()) or {}
     new = {}

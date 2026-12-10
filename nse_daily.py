@@ -75,27 +75,85 @@ MIN_TURNOVER_CR = 25.0
 MIN_PRICE = 50.0
 
 
+# Weekly 🔥: the week's delivery % (its days together, weighted by turnover) at least WEEK_HOT times the average
+# of the WEEK_AVG weeks before, and HOT_MIN+. 1.4x is about as rare as the daily 🔥 (3.2% of stock-weeks vs 2.2%
+# of stock-days, Jan-Dec 2026).
+WEEK_HOT, WEEK_AVG = 1.4, 4
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def weekly(today: str) -> tuple[str | None, pd.DataFrame]:
+    """(the week, e.g. "07-09 Dec", a table by Symbol: "Week %" so far this week, "4W avg" of the WEEK_AVG weeks
+    before, "Week 🔥" True / False)."""
+    end = date.fromisoformat(today)
+    wanted = [d for d in (end - timedelta(days=k) for k in range(7 * (WEEK_AVG + 1) + 7)) if d.weekday() < 5]
+    with ThreadPoolExecutor(4) as pool:
+        got = [(d, g) for d, g in zip(wanted, pool.map(bhav_full, wanted)) if g]
+    if not got:
+        return None, pd.DataFrame(columns=["Symbol", "Week %", "4W avg", "Week 🔥"])
+    weeks: dict[tuple, list] = {}
+    for d, g in sorted(got, key=lambda x: x[0]):
+        weeks.setdefault(d.isocalendar()[:2], []).append((d, g))
+    keys = sorted(weeks)[-(WEEK_AVG + 1):]
+
+    def pct(days):
+        acc = {}
+        for _, g in days:
+            for sym, v in g.items():
+                a = acc.setdefault(sym, [0.0, 0.0])
+                a[0] += v[0] * v[2]
+                a[1] += v[2]
+        return {sym: a[0] / a[1] for sym, a in acc.items() if a[1] > 0}
+    now, past = pct(weeks[keys[-1]]), [pct(weeks[k]) for k in keys[:-1]]
+    rows = []
+    for sym, p in now.items():
+        seen = [w[sym] for w in past if sym in w]
+        avg = sum(seen) / len(seen) if len(seen) == WEEK_AVG else None
+        rows.append({"Symbol": sym, "Week %": round(p, 1), "4W avg": round(avg, 1) if avg else None,
+                     "Week 🔥": bool(avg and p >= WEEK_HOT * avg and p >= HOT_MIN)})
+    first, last = weeks[keys[-1]][0][0], weeks[keys[-1]][-1][0]
+    label = f"{first:%d}-{last:%d %b}" if first != last else f"{last:%d %b}"
+    return label, pd.DataFrame(rows)
+
+
 def on_fire() -> tuple[str | None, pd.DataFrame]:
-    """(the last trading day, every stock 🔥 that day: Stock, Price (its close), Deliv %, Deliv 5D avg,
-    Turnover (₹ crore that day), Avg turnover (₹ crore a day, the AVG_DAYS days before)), the biggest jump over its
-    average first."""
-    day, frame = delivery(datetime.now(IST).date().isoformat())
-    hot = frame[frame["Deliv"] == "🔥"] if day else frame.iloc[0:0]
-    closes = (bhav_full(date.fromisoformat(day)) or {}) if day else {}
+    """(the last trading day, every stock 🔥 that day or this week: Stock, Date (the 🔥 day, blank for a weekly
+    one alone), 🔥 on (Daily / Weekly / Both), Price (its close), Deliv % and Deliv 5D avg (the day), Week % and
+    4W avg, Turnover (₹ crore that day), Avg turnover (₹ crore a day, the AVG_DAYS days before)): both first,
+    then the biggest jump over its average."""
+    today = datetime.now(IST).date().isoformat()
+    day, frame = delivery(today)
+    if not day:
+        return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Deliv 5D avg", "Week %",
+                                           "4W avg", "Turnover", "Avg turnover"])
+    label, week = weekly(day)
+    both = frame.merge(week, on="Symbol", how="left")
+    both["Week 🔥"] = both["Week 🔥"].fillna(False).astype(bool)
+    daily = both["Deliv"] == "🔥"
+    hot = both[daily | both["Week 🔥"]].copy()
+    closes = bhav_full(date.fromisoformat(day)) or {}
     before = [g for g in (bhav_full(d) for d in (date.fromisoformat(day) - timedelta(days=k)
                                                  for k in range(1, AVG_DAYS * 2 + 6)) if d.weekday() < 5)
-              if g][:AVG_DAYS] if day else []
+              if g][:AVG_DAYS]
 
     def avg_turnover(s):
         seen = [g[s][2] for g in before if s in g]
         return round(sum(seen) / len(seen) / 100, 1) if seen else None
 
-    out = pd.DataFrame({"Stock": hot["Symbol"], "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
+    is_daily = hot["Deliv"] == "🔥"
+    out = pd.DataFrame({"Stock": hot["Symbol"],
+                        "Date": is_daily.map({True: f"{date.fromisoformat(day):%a %d %b}", False: f"Wk {label}" if label else ""}),
+                        "🔥 on": [("Both" if d and w else "Daily" if d else "Weekly")
+                                 for d, w in zip(is_daily, hot["Week 🔥"])],
+                        "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
                         "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"],
+                        "Week %": hot["Week %"], "4W avg": hot["4W avg"],
                         "Turnover": hot["Symbol"].map(lambda s: round(closes[s][2] / 100, 1) if s in closes else None),
                         "Avg turnover": hot["Symbol"].map(avg_turnover)})
-    out = out.assign(_x=out["Deliv %"] / out["Deliv 5D avg"]).sort_values("_x", ascending=False)
-    return day, out.drop(columns="_x").reset_index(drop=True)
+    out = out.assign(_b=out["🔥 on"].map({"Both": 0, "Daily": 1, "Weekly": 2}),
+                     _x=(out["Deliv %"] / out["Deliv 5D avg"]).fillna(out["Week %"] / out["4W avg"]))
+    out = out.sort_values(["_b", "_x"], ascending=[True, False])
+    return day, out.drop(columns=["_b", "_x"]).reset_index(drop=True)
 
 
 # NIFTY / BANKNIFTY: an index isn't delivered, so its delivery % is its stocks' (NSE's lists), weighted by the
