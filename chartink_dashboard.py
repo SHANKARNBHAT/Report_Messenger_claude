@@ -1030,6 +1030,19 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                             f"{nse_daily.INDEX_HOT:g}× its 5-day average")
     if table.empty:
         return day
+    try:
+        rs = nse_daily.rel_strength(day)
+    except Exception:
+        rs = pd.DataFrame()
+    if not rs.empty:
+        table = table.merge(rs.rename(columns={"Symbol": "Stock"}), on="Stock", how="left")
+        cols = list(table.columns)
+        for c in list(nse_daily.RS_DAYS)[::-1]:
+            cols.insert(cols.index("🔥 on") + 1, cols.pop(cols.index(c)))
+        table = table[cols]
+        st.caption("RS: relative strength vs NIFTY — the stock's % change minus NIFTY's over 1 week / 1 month, in "
+                   "points. + leading the market (buyers stepping in even when NIFTY is weak), − lagging. A 🔥 day "
+                   "with RS + is more likely buying; with RS − more likely selling.")
     if oi:
         try:
             moves = nse_daily.oi_trend(day)
@@ -1062,6 +1075,10 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                                                         help="This week so far, its days together"),
                                 "4W avg": st.column_config.NumberColumn("4W avg", format="%.1f%%",
                                                                         help="The 4 weeks before"),
+                                **{c: st.column_config.NumberColumn(
+                                    c, format="%+.1f",
+                                    help=f"% change over {n} trading days minus NIFTY's, in points")
+                                   for c, n in nse_daily.RS_DAYS.items()},
                                 "Price %": st.column_config.NumberColumn("Price %", format="%+.2f%%",
                                                                          help="The day's change (cash close)"),
                                 "OI %": st.column_config.NumberColumn("OI %", format="%+.1f%%",

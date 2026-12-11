@@ -243,6 +243,62 @@ def oi_trend(day: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# Relative strength vs NIFTY: a stock's % change over RS_DAYS trading days minus NIFTY's over the same days (NSE's
+# daily index closes), in percentage points: + it's leading the market, - lagging.
+IDX_CLOSE = BASE + "content/indices/ind_close_all_{:%d%m%Y}.csv"
+RS_DAYS = {"RS 1W": 5, "RS 1M": 20}
+
+
+def index_closes(day: date) -> dict[str, float] | None:
+    """{index name: close} of NSE's indices on `day` ("Nifty 50", "India VIX", ...), or None (not out / a holiday;
+    not kept, so it's tried again)."""
+    try:
+        return _index_closes(day)
+    except LookupError:
+        return None
+
+
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def _index_closes(day: date) -> dict[str, float]:
+    text = _get(IDX_CLOSE.format(day))
+    if not text:
+        raise LookupError("no index file")
+    out = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        try:
+            out[row["Index Name"].strip()] = float(row["Closing Index Value"])
+        except (KeyError, ValueError, AttributeError):
+            continue
+    if "Nifty 50" not in out:
+        raise LookupError("no NIFTY in the index file")
+    return out
+
+
+def rel_strength(day: str) -> pd.DataFrame:
+    """By Symbol: RS 1W and RS 1M (RS_DAYS), the stock's % change minus NIFTY's, in points; empty if NSE's files
+    can't be read."""
+    end = date.fromisoformat(day)
+    need = max(RS_DAYS.values()) + 1
+    wanted = [d for d in (end - timedelta(days=k) for k in range(need * 2 + 10)) if d.weekday() < 5]
+    with ThreadPoolExecutor(4) as pool:
+        idx = list(pool.map(index_closes, wanted))
+        cash = list(pool.map(bhav_full, wanted))
+    days = [(i["Nifty 50"], c) for i, c in zip(idx, cash) if i and c][:need]
+    if len(days) < 2 or not cash[0] or not idx[0]:
+        return pd.DataFrame(columns=["Symbol", *RS_DAYS])
+    nifty, now = days[0]
+    out = {}
+    for name, n in RS_DAYS.items():
+        if len(days) <= n:
+            continue
+        n_then, then = days[n]
+        market = nifty / n_then - 1
+        for sym, v in now.items():
+            if sym in then and then[sym][1] > 0:
+                out.setdefault(sym, {})[name] = round((v[1] / then[sym][1] - 1 - market) * 100, 1)
+    return pd.DataFrame([{"Symbol": s, **v} for s, v in out.items()], columns=["Symbol", *RS_DAYS])
+
+
 # NIFTY / BANKNIFTY: an index isn't delivered, so its delivery % is its stocks' (NSE's lists), weighted by the
 # money traded in each (turnover). It moves far less than a stock's (NIFTY: 46 to 73%, median 55, May to Dec
 # 2026), so its 🔥 is INDEX_HOT times its 5-day average (about one day a month), with no minimum.
