@@ -40327,5 +40327,42 @@
   "strike": 135.0,
   "frame": "15m",
   "why": "VP Bearish 15m: D at M VAH, crossed below the D Low 135.52"
+ },
+ {
+  "id": "1796971500000-5646",
+  "symbol": "PAYTM 29DEC 1700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 725,
+  "entry": 46.35,
+  "exit": 43.15,
+  "entry_time": 1796971500000,
+  "exit_time": 1796972580000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 39.35,
+  "tp": null,
+  "high": 46.75,
+  "low": 43.15,
+  "nifty": 0.18,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2320.0,
+  "charges": 122.03,
+  "net": -2442.03,
+  "underlying": "PAYTM",
+  "expiry": "2026-12-29",
+  "strike": 1700.0
  }
 ]
