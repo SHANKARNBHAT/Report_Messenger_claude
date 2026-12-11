@@ -40637,5 +40637,79 @@
   "why": "sold beside SOLARINDS 29DEC 20000 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m HA doji",
   "margin": 212141.75,
   "mirror_of": "1796972400000-5649"
+ },
+ {
+  "id": "1796971500000-5645",
+  "symbol": "TORNTPHARM 29DEC 5000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 103.35,
+  "exit": 105.75,
+  "entry_time": 1796971500000,
+  "exit_time": 1796975100000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 100.35,
+  "tp": null,
+  "high": 110.8,
+  "low": 103.35,
+  "nifty": 0.13,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 300.0,
+  "charges": 78.25,
+  "net": 221.75,
+  "underlying": "TORNTPHARM",
+  "expiry": "2026-12-29",
+  "strike": 5000.0
+ },
+ {
+  "id": "1796974200000-5654",
+  "symbol": "DIVISLAB 29DEC 12600 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 283.4,
+  "exit": 275.65,
+  "entry_time": 1796974200000,
+  "exit_time": 1796974980000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 275.65,
+  "tp": null,
+  "high": 286.5,
+  "low": 275.65,
+  "nifty": 0.64,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -775.0,
+  "charges": 112.57,
+  "net": -887.57,
+  "underlying": "DIVISLAB",
+  "expiry": "2026-12-29",
+  "strike": 12600.0
  }
 ]
