@@ -2278,6 +2278,175 @@ def run_here() -> None:
                  stamp=f"🕒 Fetched at {snap['at']} IST")
 
 
+# ---------------------------------------------------------------------------
+# NIFTY predictor tab (nifty_predictor.py: saved every morning by about 9:10)
+# ---------------------------------------------------------------------------
+
+@st.cache_data(ttl=300, show_spinner=False)
+def predictor_days(folder: str) -> list[str]:
+    """The days with a saved index prediction, newest first."""
+    try:
+        reply = requests.get(fs.DATA_URL.format(folder), headers=fs.github_headers(raw=False), timeout=15)
+        if reply.status_code == 404:
+            return []
+        reply.raise_for_status()
+        return sorted((f["name"].removesuffix(".json") for f in reply.json() if f["name"].endswith(".json")),
+                      reverse=True)
+    except (requests.RequestException, ValueError, TypeError):
+        return []
+
+
+@st.cache_data(ttl=120, show_spinner=False)
+def predictor_file(folder: str, day: str) -> dict:
+    try:
+        reply = fs.data_file(f"{folder}/{day}.json")
+        reply.raise_for_status()
+        return reply.json()
+    except (requests.RequestException, ValueError):
+        return {}
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def index_days(index: str, stamp: str) -> dict[str, tuple]:
+    """{day: (open, high, low, close)} of the index over the last 60 days, today's from its 15-minute bars so far
+    (again every 5 minutes: `stamp`)."""
+    import nifty_predictor as npd
+    u = dhan_data.INDICES[index]
+    out = {}
+    try:
+        for b in dhan_data.daily_candles(u["id"], days=60, instrument="INDEX", segment="IDX_I"):
+            out[npd.ist_date(b[0]).isoformat()] = tuple(b[1:5])
+        bars = dhan_data.underlying_candles(u, 15, days=1)
+    except dhan_data.DhanError:
+        return out
+    today = datetime.now(dhan_data.IST).date().isoformat()
+    bars = [b for b in bars if npd.ist_date(b[0]).isoformat() == today]
+    if bars:
+        out[today] = (bars[0][1], max(b[2] for b in bars), min(b[3] for b in bars), bars[-1][4])
+    return out
+
+
+def predictor_check(p: dict, ohlc: tuple | None) -> dict:
+    """How the prediction did against the day's (open, high, low, close)."""
+    if not ohlc:
+        return {}
+    o, h, l, c = ohlc
+    lo, hi = p["range"]
+    moved = c - o
+    trend = abs(moved) >= 0.5 * (h - l) and (h - l) >= 0.8 * (hi - lo)
+    actual_bias = "Bullish" if c > p["prev_close"] * 1.002 else "Bearish" if c < p["prev_close"] * 0.998 else "Flat"
+    return {"o": o, "h": h, "l": l, "c": c, "inside": l >= lo and h <= hi, "high in": h <= hi, "low in": l >= lo,
+            "type": "Trending" if trend else "Range", "bias": actual_bias,
+            "up hit": [t["level"] for t in p["up"] if h >= t["level"]],
+            "down hit": [t["level"] for t in p["down"] if l <= t["level"]]}
+
+
+def show_prediction(p: dict, ohlc: tuple | None) -> None:
+    index = p.get("index", "NIFTY")
+    arrow = {"Bullish": "🟢", "Bearish": "🔴"}.get(p["bias"], "⚪")
+    kind = {"Trending": "📈 Trending", "Range": "↔️ Range", "Either": "❔ Either way"}[p["day type"]]
+    st.caption(f"{datetime.fromisoformat(p['date']):%a %d %b} · worked out at {p['at']} IST · weights {p['weights']} · "
+               f"heavyweights read: {p['covered %']:.0f}% of the index")
+    a, b, c, d = st.columns(4)
+    a.metric("Open (from the heavyweights at 9:08)", f"{p['open']:,.0f}", f"{p['gap %']:+.2f}%")
+    b.metric("Bias", f"{arrow} {p['bias']}", f"score {p['score']:+.2f}", delta_color="off")
+    c.metric("Day type", kind + (f" {p['direction'].lower()}" if p["direction"] else ""),
+             f"{p['trend points']:+.0f} trend points (3+ trending, 1 or less range)", delta_color="off")
+    d.metric("Likely range", f"{p['range'][0]:,.0f} – {p['range'][1]:,.0f}", f"{p['range'][1] - p['range'][0]:,.0f} pts",
+             delta_color="off")
+    check = predictor_check(p, ohlc)
+    if check:
+        today = p["date"] == datetime.now(dhan_data.IST).date().isoformat()
+        st.markdown(f"**{'So far today' if today else 'What happened'}:** open {check['o']:,.0f}, high {check['h']:,.0f}, "
+                    f"low {check['l']:,.0f}, {'now' if today else 'close'} {check['c']:,.0f} "
+                    f"({(check['c'] / p['prev_close'] - 1) * 100:+.2f}%) · range "
+                    f"{'✅ held' if check['inside'] else '❌ broken ' + ('up' if not check['high in'] else 'down') if check['high in'] != check['low in'] else '❌ broken both ways'}"
+                    f" · {'looks ' if today else ''}{check['type'].lower()} day"
+                    f" ({'✅' if check['type'] == p['day type'] else '➖' if p['day type'] == 'Either' else '❌'})")
+    up, down = st.columns(2)
+    for col, name, rows, hit in ((up, "⬆️ Upper targets", p["up"], (check or {}).get("up hit", [])),
+                                 (down, "⬇️ Lower targets", p["down"], (check or {}).get("down hit", []))):
+        with col:
+            st.markdown(f"**{name}**")
+            if rows:
+                st.dataframe(pd.DataFrame([{"Target": f"T{i + 1}", "Level": f"{t['level']:,.0f}",
+                                            "Points": f"{t['level'] - p['open']:+,.0f}", "From": t["why"],
+                                            **({"Hit": "✅" if t["level"] in hit else ""} if check else {})}
+                                           for i, t in enumerate(rows)]), hide_index=True, width="stretch")
+            else:
+                st.caption("No level within reach: the range edge is the target.")
+    st.markdown("**Why**")
+    st.markdown("\n".join(f"- **{part}:** {text}" for part, text in p["reasons"])
+                + f"\n- **Day type:** {'; '.join(p['day type why']) or 'no strong signs either way'}.")
+    with st.expander("The score's parts (−1 bearish … +1 bullish)"):
+        st.dataframe(pd.DataFrame([{"Part": k, "Score": v} for k, v in p["parts"].items()]), hide_index=True)
+        st.caption("Weights: daily SMA 20%, 15m SMA 20%, heavyweights' volume profile 20%, the index's volume profile "
+                   "15%, options OI 15%, India VIX 10%. Above +0.25 bullish, below −0.25 bearish.")
+    with st.expander(f"Heavyweights ({len(p['heavyweights'])} stocks)"):
+        hw = pd.DataFrame(p["heavyweights"])
+        st.dataframe(hw, hide_index=True, width="stretch", column_config={
+            "Weight %": st.column_config.NumberColumn(format="%.1f"), "Open": st.column_config.NumberColumn(format="%.2f")})
+        st.caption("VP position: the open against the stock's Weekly and Monthly value areas. Room up / down: % to its "
+                   "next Weekly or Monthly volume profile level; their weighted average gives the heavyweights' levels.")
+    with st.expander("Levels used"):
+        y, oi = p.get("yesterday") or {}, p.get("oi") or {}
+        st.markdown(
+            f"- **Yesterday's session:** high {y.get('High', 0):,.0f}, low {y.get('Low', 0):,.0f}, VAH {y.get('VAH', 0):,.0f}, "
+            f"POC {y.get('POC', 0):,.0f}, VAL {y.get('VAL', 0):,.0f}\n"
+            f"- **CPR:** {p['cpr']['Bottom']:,.0f} – {p['cpr']['Top']:,.0f} (width {p['cpr']['Width %']:.2f}%)\n"
+            f"- **Daily SMA:** " + ", ".join(f"{n}: {v:,.0f}" for n, v in p["daily sma"].items()) + "\n"
+            f"- **15m SMA:** " + ", ".join(f"{n}: {v:,.0f}" for n, v in p["m15 sma"].items()) + "\n"
+            + (f"- **Options ({oi['expiry']}):** PCR {oi['pcr']:.2f}, call wall {oi['call_wall']:,.0f} "
+               f"({oi['call_wall_oi']:,.0f} OI), put wall {oi['put_wall']:,.0f} ({oi['put_wall_oi']:,.0f} OI)\n" if oi.get("pcr") else "")
+            + f"- **Expected move:** India VIX ±{(p.get('expected move') or 0):,.0f} pts, 14-day ATR {p['atr']:,.0f} pts")
+
+
+def show_index_predictor() -> None:
+    import nifty_predictor as npd
+    st.caption("Worked out every trading morning between 9:08 and 9:15, after the pre-open prices: India VIX, the "
+               "volume profile of the index and of its heavyweights (the stocks making up 80% of it), options OI, "
+               "the daily SMA 5/20/200 and the 15m SMA 5/25/50/200, CPR and yesterday's session. Also sent on Telegram.")
+    stamp = datetime.now(dhan_data.IST).strftime("%Y-%m-%d %H:") + str(datetime.now(dhan_data.IST).minute // 5)
+    for tab, (index, folder) in zip(st.tabs(list(npd.FOLDERS)), npd.FOLDERS.items()):
+        with tab:
+            days = predictor_days(folder)
+            live = st.session_state.get(f"predict-{index}")
+            if not days and not live:
+                st.info("No prediction saved yet: the morning run saves one from about 9:10 on trading days.")
+            actual = index_days(index, stamp)
+            if live:
+                st.warning("Worked out here just now (not saved).")
+                show_prediction(live, actual.get(live["date"]))
+            elif days:
+                day = st.selectbox("Day", days, key=f"pred-day-{index}", format_func=lambda d: datetime.fromisoformat(d).strftime("%a %d %b %Y"))
+                p = predictor_file(folder, day)
+                if p:
+                    show_prediction(p, actual.get(day))
+            if len(days) > 1:
+                with st.expander("How the past predictions did"):
+                    rows = []
+                    for d in days[:20]:
+                        p = predictor_file(folder, d)
+                        ch = predictor_check(p, actual.get(d)) if p else {}
+                        if ch:
+                            rows.append({"Day": d, "Bias": p["bias"], "Actual": ch["bias"], "Day type": p["day type"],
+                                         "Actual type": ch["type"], "Range": f"{p['range'][0]:,.0f}–{p['range'][1]:,.0f}",
+                                         "High / low": f"{ch['h']:,.0f} / {ch['l']:,.0f}", "Range held": "✅" if ch["inside"] else "❌",
+                                         "Up hits": len(ch["up hit"]), "Down hits": len(ch["down hit"])})
+                    if rows:
+                        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            if st.button("Work it out now", key=f"predict-now-{index}",
+                         help="If the morning run was missed: the same prediction with prices now (about 20 seconds)."):
+                with st.spinner(f"Working out {index}..."):
+                    try:
+                        st.session_state[f"predict-{index}"] = npd.gather(
+                            datetime.now(dhan_data.IST).date(), fetch_volume_profile(), None, index)
+                        st.rerun()
+                    except Exception as e:  # noqa: BLE001
+                        st.error(f"Couldn't work it out: {e}")
+
+
+
 # The page itself; not when stock_chart_page.py imports this file for its chart.
 if __name__ == "__main__":
     st.title("Pre open")
@@ -2289,8 +2458,8 @@ if __name__ == "__main__":
     import observation
     import sector_watch
 
-    price_tab, watch_tab, fire_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
-        ["📊 Pre open price & trend", "👀 Observation", "🔥 Delivery", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
+    price_tab, predictor_tab, watch_tab, fire_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
+        ["📊 Pre open price & trend", "🎯 NIFTY predictor", "👀 Observation", "🔥 Delivery", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
          "🏭 Sector news"])
     with price_tab:
         global_cues.show_vix()
@@ -2309,6 +2478,8 @@ if __name__ == "__main__":
 
         with st.expander("Run it here instead (if the morning run was missed)"):
             run_here()
+    with predictor_tab:
+        show_index_predictor()
     with global_tab:
         global_cues.show_global()
     with fii_tab:

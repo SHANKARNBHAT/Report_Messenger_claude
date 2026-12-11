@@ -66,6 +66,21 @@ jobs:
         run: |
           python pre_open.py data
 
+      - name: NIFTY and BANKNIFTY predictor
+        # The day's likely range, targets, bias and day type from the 9:08 pre-open prices (nifty_predictor.py),
+        # into pre-open/nifty and pre-open/banknifty, and on Telegram; a failure here doesn't stop the Pre open.
+        continue-on-error: true
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_PIN: ${{ secrets.DHAN_PIN }}
+          DHAN_TOTP_SECRET: ${{ secrets.DHAN_TOTP_SECRET }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python nifty_predictor.py data
+
       - name: Save the result
         working-directory: data
         run: |
