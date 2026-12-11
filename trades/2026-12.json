@@ -41077,5 +41077,82 @@
   "why": "sold beside PNB 29DEC 150 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 50.8, SMA RSI 56.6) \u2192 PE",
   "margin": 432894.0,
   "mirror_of": "1796975100000-5674"
+ },
+ {
+  "id": "1796967900000-5624",
+  "symbol": "APOLLOHOSP 29DEC 9400 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 214.0,
+  "exit": 195.5,
+  "entry_time": 1796967900000,
+  "exit_time": 1796976180000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 191.55,
+  "tp": null,
+  "high": 223.15,
+  "low": 195.5,
+  "nifty": -0.24,
+  "strategies": [
+   "2H SMA 14 cross bullish at the candle's close (RSI 60.0, SMA RSI 60.4) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 60.36,
+  "gross": -2312.5,
+  "charges": 105.88,
+  "net": -2418.38,
+  "underlying": "APOLLOHOSP",
+  "expiry": "2026-12-29",
+  "strike": 9400.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bullish at the candle's close (RSI 60.0, SMA RSI 60.4) \u2192 CE"
+ },
+ {
+  "id": "1796973300000-5651",
+  "symbol": "ABB 29DEC 7300 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 234.55,
+  "exit": 232.85,
+  "entry_time": 1796973300000,
+  "exit_time": 1796976240000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 211.0,
+  "tp": null,
+  "high": 240.9,
+  "low": 228.8,
+  "nifty": 0.56,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -212.5,
+  "charges": 115.96,
+  "net": -328.46,
+  "underlying": "ABB",
+  "expiry": "2026-12-29",
+  "strike": 7300.0
  }
 ]
