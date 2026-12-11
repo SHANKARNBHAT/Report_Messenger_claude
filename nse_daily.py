@@ -299,6 +299,61 @@ def rel_strength(day: str) -> pd.DataFrame:
     return pd.DataFrame([{"Symbol": s, **v} for s, v in out.items()], columns=["Symbol", *RS_DAYS])
 
 
+# Market breadth: how many of the NIFTY 500 stocks take part in a move. Advances / declines (the close against the
+# day before) and the % of them closing above their SMA 20 and SMA 50, each day of the last BREADTH_DAYS.
+NIFTY500 = BASE + "content/indices/ind_nifty500list.csv"
+BREADTH_DAYS = 15
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def nifty500() -> frozenset[str]:
+    text = _get(NIFTY500)
+    if not text:
+        raise ValueError("NSE's NIFTY 500 list could not be read")
+    return frozenset(r["Symbol"].strip() for r in csv.DictReader(io.StringIO(text)) if r.get("Symbol"))
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def breadth(today: str) -> pd.DataFrame:
+    """The NIFTY 500's breadth, a row a day (oldest first) for the last BREADTH_DAYS trading days: Day, Advances,
+    Declines, A/D (advances / declines), Above SMA20 %, Above SMA50 %, NIFTY (its close); empty if NSE can't be
+    read."""
+    members = nifty500()
+    end = date.fromisoformat(today)
+    need = 50 + BREADTH_DAYS
+    wanted = [d for d in (end - timedelta(days=k) for k in range(int(need * 1.6) + 10)) if d.weekday() < 5]
+    with ThreadPoolExecutor(8) as pool:
+        cash = list(pool.map(bhav_full, wanted))
+        idx = list(pool.map(index_closes, wanted))
+    days = sorted(((d, c, i) for d, c, i in zip(wanted, cash, idx) if c and i), key=lambda x: x[0])[-need:]
+    if len(days) < 51 + 1:
+        return pd.DataFrame()
+    closes = {s: [c.get(s, (None, None))[1] for _, c, _ in days] for s in members}
+    rows = []
+    for k in range(max(51, len(days) - BREADTH_DAYS), len(days)):
+        adv = dec = a20 = a50 = n20 = n50 = 0
+        for series in closes.values():
+            now, before = series[k], series[k - 1]
+            if now is None:
+                continue
+            if before:
+                adv += now > before
+                dec += now < before
+            for n, window in ((20, series[k - 19:k + 1]), (50, series[k - 49:k + 1])):
+                if None not in window:
+                    above = now > sum(window) / n
+                    if n == 20:
+                        n20, a20 = n20 + 1, a20 + above
+                    else:
+                        n50, a50 = n50 + 1, a50 + above
+        d, _, i = days[k]
+        rows.append({"Day": d, "Advances": adv, "Declines": dec, "A/D": round(adv / dec, 2) if dec else None,
+                     "Above SMA20 %": round(100 * a20 / n20, 1) if n20 else None,
+                     "Above SMA50 %": round(100 * a50 / n50, 1) if n50 else None,
+                     "NIFTY": (i or {}).get("Nifty 50")})
+    return pd.DataFrame(rows)
+
+
 # NIFTY / BANKNIFTY: an index isn't delivered, so its delivery % is its stocks' (NSE's lists), weighted by the
 # money traded in each (turnover). It moves far less than a stock's (NIFTY: 46 to 73%, median 55, May to Dec
 # 2026), so its 🔥 is INDEX_HOT times its 5-day average (about one day a month), with no minimum.

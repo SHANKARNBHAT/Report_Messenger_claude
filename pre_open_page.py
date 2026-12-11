@@ -2294,6 +2294,7 @@ if __name__ == "__main__":
          "🏭 Sector news"])
     with price_tab:
         global_cues.show_vix()
+        global_cues.show_breadth()
         result = latest()
         today = po.today()
         if result:

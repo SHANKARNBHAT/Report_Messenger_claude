@@ -419,3 +419,68 @@ def show_vix() -> None:
         m[3].metric("NIFTY's expected day move", f"±{v['move']:.0f} pts", f"±{v['price'] / 365 ** 0.5:.2f}%",
                     delta_color="off", help="VIX ÷ √365 of NIFTY: about 2 days in 3 stay inside it.")
     st.caption(f"📉 **{vix_reading(v)}** · as of {v['at']:%a %d %b %H:%M} IST")
+
+
+def breadth_reading(b) -> list[str]:
+    """Point-wise reading of nse_daily.breadth's table (the last day against BREADTH_DAYS)."""
+    last, first = b.iloc[-1], b.iloc[0]
+    above = last["Above SMA50 %"]
+    out = [("Broad strength, but stretched: most stocks are above their SMA 50, so fresh upside is harder."
+            if above >= 70 else "Healthy: most stocks are above their SMA 50." if above >= 50 else
+            "Weak: most stocks are below their SMA 50; rallies need care." if above >= 30 else
+            "Washed out: few stocks above their SMA 50; sharp bounces are likely.")]
+    ad = last["A/D"]
+    if ad is not None and ad == ad:
+        if ad < 0.5:
+            out.append(f"The last day was broad selling: {last['Declines']} stocks fell, {last['Advances']} rose.")
+        elif ad > 2:
+            out.append(f"The last day was broad buying: {last['Advances']} stocks rose, {last['Declines']} fell.")
+    if first["NIFTY"] and last["NIFTY"]:
+        nifty = 100 * (last["NIFTY"] / first["NIFTY"] - 1)
+        moved = above - first["Above SMA50 %"]
+        if nifty >= 1 and moved <= -5:
+            out.append(f"⚠️ Narrow rally: NIFTY {nifty:+.1f}% over these days while stocks above SMA 50 fell "
+                       f"{moved:+.0f} pts. Fewer stocks carry it; breakouts are less reliable.")
+        elif nifty <= -1 and moved >= 5:
+            out.append(f"Hidden strength: NIFTY {nifty:+.1f}% while stocks above SMA 50 rose {moved:+.0f} pts. "
+                       "Stocks are holding up better than the index.")
+        else:
+            out.append(f"NIFTY {nifty:+.1f}% over these days, stocks above SMA 50 {moved:+.0f} pts: breadth is "
+                       "in step with the index.")
+    return out
+
+
+def show_breadth() -> None:
+    """The NIFTY 500's breadth: advances / declines, % above SMA 20 / 50 (with the change over the window), a line
+    chart of the last days and a point-wise reading."""
+    import nse_daily
+
+    try:
+        with st.spinner("Reading the NIFTY 500's breadth from NSE..."):
+            b = nse_daily.breadth(datetime.now(IST).date().isoformat())
+    except Exception as e:
+        st.caption(f"Market breadth couldn't be read: {e}")
+        return
+    if b.empty:
+        st.caption("Market breadth couldn't be read from NSE right now.")
+        return
+    last, first = b.iloc[-1], b.iloc[0]
+    st.markdown(f"**📊 Market breadth (NIFTY 500)** · {last['Day']:%a %d %b}")
+    m = st.columns(4)
+    m[0].metric("Advances / declines", f"{last['Advances']} / {last['Declines']}",
+                f"A/D {last['A/D']:.2f}" if last["A/D"] == last["A/D"] and last["A/D"] is not None else None,
+                delta_color="off", help="Stocks closing up / down on the day. A/D above 1: more rising than falling.")
+    m[1].metric("Above SMA 20", f"{last['Above SMA20 %']:.0f}%", f"{last['Above SMA20 %'] - first['Above SMA20 %']:+.0f} pts",
+                help=f"Of the NIFTY 500, closing above their 20-day average; the change over {len(b)} days.")
+    m[2].metric("Above SMA 50", f"{last['Above SMA50 %']:.0f}%", f"{last['Above SMA50 %'] - first['Above SMA50 %']:+.0f} pts",
+                help="Above 70 broad strength, 50-70 healthy, 30-50 weak, under 30 washed out.")
+    if first["NIFTY"] and last["NIFTY"]:
+        m[3].metric("NIFTY", f"{last['NIFTY']:,.0f}", f"{100 * (last['NIFTY'] / first['NIFTY'] - 1):+.1f}%",
+                    help=f"Over the same {len(b)} days: compare with the breadth change.")
+    for line in breadth_reading(b):
+        st.markdown(f"- {line}")
+    with st.expander(f"The last {len(b)} days"):
+        st.line_chart(b.set_index("Day")[["Above SMA20 %", "Above SMA50 %"]], height=220)
+        st.dataframe(b.iloc[::-1], hide_index=True, width="content",
+                     column_config={"Day": st.column_config.DateColumn("Day", format="ddd DD MMM"),
+                                    "NIFTY": st.column_config.NumberColumn("NIFTY", format="%.0f")})
