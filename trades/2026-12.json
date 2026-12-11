@@ -38734,5 +38734,79 @@
   "why": "sold beside AXISBANK 29DEC 1430 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m After green doji",
   "margin": 152107.19,
   "mirror_of": "1796965200000-5613"
+ },
+ {
+  "id": "1796965200000-5605",
+  "symbol": "AMBER 29DEC 6800 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 233.0,
+  "exit": 221.6,
+  "entry_time": 1796965200000,
+  "exit_time": 1796966400000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 208.0,
+  "tp": null,
+  "high": 233.0,
+  "low": 221.59,
+  "nifty": -0.23,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1140.0,
+  "charges": 99.98,
+  "net": -1239.98,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6800.0
+ },
+ {
+  "id": "1796965200000-5610",
+  "symbol": "TVSMOTOR 29DEC 4350 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 99.0,
+  "exit": 92.5,
+  "entry_time": 1796965200000,
+  "exit_time": 1796966340000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 80.25,
+  "tp": null,
+  "high": 99.0,
+  "low": 92.48,
+  "nifty": -0.22,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1137.5,
+  "charges": 85.89,
+  "net": -1223.39,
+  "underlying": "TVSMOTOR",
+  "expiry": "2026-12-29",
+  "strike": 4350.0
  }
 ]
