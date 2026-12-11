@@ -156,6 +156,84 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
     return day, out.drop(columns=["_b", "_x"]).reset_index(drop=True)
 
 
+# Futures open interest (NSE's F&O bhavcopy): a stock's futures OI is all its months together (near, next, far),
+# so a rollover doesn't show as OI falling. With the price (its cash close) it reads as a build-up.
+FO_BHAV = BASE + "content/fo/BhavCopy_NSE_FO_0_0_0_{:%Y%m%d}_F_0000.csv.zip"
+TREND_DAYS = 5  # the Trend column: price and OI over this many trading days
+OI_SPURT = 5.0  # % OI change in a day: an OI spurt (about the top 5% of F&O stocks on a day; median ~1%)
+OI_FLAT, OI_FLAT_TREND = 0.5, 1.0  # % OI change under which it's no build-up (the day / the TREND_DAYS)
+BUILD_UP = {(True, True): "Long build-up", (False, True): "Short build-up",
+            (True, False): "Short covering", (False, False): "Long unwinding"}
+TREND = {(True, True): "Strong up", (False, True): "Strong down",
+         (True, False): "Weak up (covering)", (False, False): "Weak down (unwinding)"}
+
+
+def _get_bytes(url: str) -> bytes | None:
+    try:
+        reply = requests.get(url, headers=HEADERS, timeout=30)
+    except requests.RequestException:
+        return None
+    return reply.content if reply.status_code == 200 else None
+
+
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def fo_oi(day: date) -> dict[str, list[float]] | None:
+    """{symbol: [futures OI, its change that day]} of the stock futures (all months together), or None (no file:
+    a holiday or not published yet)."""
+    import zipfile
+
+    raw = _get_bytes(FO_BHAV.format(day))
+    if not raw:
+        return None
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            text = z.read(z.namelist()[0]).decode("utf-8", "ignore")
+    except (zipfile.BadZipFile, IndexError, KeyError):
+        return None
+    out: dict[str, list[float]] = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        if row.get("FinInstrmTp") != "STF":
+            continue
+        try:
+            oi, chg = float(row["OpnIntrst"]), float(row["ChngInOpnIntrst"] or 0)
+        except (KeyError, ValueError):
+            continue
+        a = out.setdefault(row["TckrSymb"], [0.0, 0.0])
+        a[0] += oi
+        a[1] += chg
+    return out or None
+
+
+def oi_trend(day: str) -> pd.DataFrame:
+    """By Symbol, the F&O stocks on `day`: Price % and OI % (the day), Build-up (the day's price and OI move),
+    Trend (price and OI over TREND_DAYS trading days); empty if NSE's files can't be read."""
+    end = date.fromisoformat(day)
+    wanted = [d for d in (end - timedelta(days=k) for k in range(TREND_DAYS * 2 + 8)) if d.weekday() < 5]
+    with ThreadPoolExecutor(4) as pool:
+        ois = list(pool.map(fo_oi, wanted))
+    days = [(d, o, bhav_full(d)) for d, o in zip(wanted, ois) if o]
+    days = [x for x in days if x[2]][:TREND_DAYS + 1]
+    if len(days) < 2 or days[0][0] != end:
+        return pd.DataFrame(columns=["Symbol", "Price %", "OI %", "Build-up", "Trend"])
+    (_, oi, cash), (_, _, prev) = days[0], days[1]
+    _, oi_then, cash_then = days[-1]
+    rows = []
+    for sym, (now, chg) in oi.items():
+        if sym not in cash or sym not in prev or now - chg <= 0:
+            continue
+        price = cash[sym][1] / prev[sym][1] - 1
+        oi_pct = chg / (now - chg)
+        row = {"Symbol": sym, "Price %": round(price * 100, 2), "OI %": round(oi_pct * 100, 1),
+               "Build-up": BUILD_UP[(price >= 0, oi_pct >= 0)] if abs(oi_pct) * 100 >= OI_FLAT else "OI flat",
+               "Trend": None}
+        if len(days) == TREND_DAYS + 1 and sym in oi_then and sym in cash_then and oi_then[sym][0] > 0:
+            moved = now / oi_then[sym][0] - 1
+            row["Trend"] = (TREND[(cash[sym][1] >= cash_then[sym][1], moved >= 0)]
+                            if abs(moved) * 100 >= OI_FLAT_TREND else ("Up" if cash[sym][1] >= cash_then[sym][1] else "Down") + ", OI flat")
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 # NIFTY / BANKNIFTY: an index isn't delivered, so its delivery % is its stocks' (NSE's lists), weighted by the
 # money traded in each (turnover). It moves far less than a stock's (NIFTY: 46 to 73%, median 55, May to Dec
 # 2026), so its 🔥 is INDEX_HOT times its 5-day average (about one day a month), with no minimum.

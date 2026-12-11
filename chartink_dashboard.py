@@ -936,10 +936,53 @@ def live_dashboard(link: str, refresh: str) -> None:
                     show_widget(None, widget, timeframe)
 
 
-def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = "") -> None:
+def spurts(moves: pd.DataFrame) -> pd.DataFrame:
+    """nse_daily.oi_trend's table with ⚡ before the Build-up of an OI spurt (OI_SPURT %+ in a day)."""
+    import nse_daily
+
+    flag = moves["OI %"].abs() >= nse_daily.OI_SPURT
+    return moves.assign(**{"Build-up": [("⚡ " if f else "") + b for f, b in zip(flag, moves["Build-up"])]})
+
+
+def show_oi_spurts(day: str | None) -> None:
+    """⚡ OI spurts: every F&O stock whose futures OI (all months) moved OI_SPURT %+ on `day`, 🔥 or not; the
+    biggest first."""
+    import nse_daily
+    from urllib.parse import quote
+
+    st.subheader(f"⚡ OI spurts: futures OI {nse_daily.OI_SPURT:g}%+ in a day")
+    if not day:
+        return
+    try:
+        moves = nse_daily.oi_trend(day)
+    except Exception as e:
+        st.caption(f"The futures OI couldn't be read from NSE: {e}")
+        return
+    if moves.empty:
+        st.caption("The futures OI couldn't be read from NSE (its F&O file comes out in the evening).")
+        return
+    hot = moves[moves["OI %"].abs() >= nse_daily.OI_SPURT]
+    hot = hot.reindex(hot["OI %"].abs().sort_values(ascending=False).index)
+    st.caption(f"{len(hot)} of {len(moves)} F&O stocks on {datetime.fromisoformat(day):%a %d %b %Y} (a usual day's "
+               "move is about 1%). New positions in a hurry: the price says which side — ▲ aggressive longs, ▼ "
+               "aggressive shorts. Fresh shorts against a 5-day uptrend: the trend is being challenged, or a "
+               "squeeze if it holds.")
+    if hot.empty:
+        return
+    hot = hot.rename(columns={"Symbol": "Stock"}).assign(
+        Stock=lambda t: t["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
+    st.dataframe(hot, hide_index=True, width="content",
+                 column_config={"Stock": st.column_config.LinkColumn("Stock", display_text=r"stock=([^&]+)"),
+                                "Price %": st.column_config.NumberColumn("Price %", format="%+.2f%%"),
+                                "OI %": st.column_config.NumberColumn("OI %", format="%+.1f%%"),
+                                "Trend": st.column_config.TextColumn(f"Trend {nse_daily.TREND_DAYS}D")})
+
+
+def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = "", oi: bool = False) -> str | None:
     """🔥 DELIVERY tab: every NSE stock whose delivery % on the last trading day was at least 1.5× its 5-day
     average and 40%+ (nse_daily), futures or cash, on a list or not. With only: just those stocks (the Pre open
-    page's Options stocks), named what in the caption."""
+    page's F&O stocks), named what in the caption. oi: with the futures OI build-up and trend (nse_daily.oi_trend),
+    ⚡ on an OI spurt. The day shown (None if NSE couldn't be read)."""
     import nse_daily
     from urllib.parse import quote
 
@@ -986,7 +1029,24 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                        help="Its stocks' delivery % weighted by turnover; 🔥 at "
                             f"{nse_daily.INDEX_HOT:g}× its 5-day average")
     if table.empty:
-        return
+        return day
+    if oi:
+        try:
+            moves = nse_daily.oi_trend(day)
+        except Exception:
+            moves = pd.DataFrame()
+        if moves.empty:
+            st.caption("The futures OI couldn't be read from NSE (its F&O file comes out in the evening).")
+        else:
+            table = table.merge(spurts(moves).rename(columns={"Symbol": "Stock"}), on="Stock", how="left")
+            cols = list(table.columns)
+            for c in ("Price %", "OI %", "Build-up", "Trend")[::-1]:
+                cols.insert(cols.index("🔥 on") + 1, cols.pop(cols.index(c)))
+            table = table[cols]
+            st.caption(f"Build-up (the day): price and futures OI (all months together) — ▲ ▲ Long build-up, ▼ ▲ Short "
+                       f"build-up, ▲ ▼ Short covering, ▼ ▼ Long unwinding (OI flat: under {nse_daily.OI_FLAT:g}%); ⚡ an OI spurt, {nse_daily.OI_SPURT:g}%+ in a day. Trend: the same over "
+                       f"{nse_daily.TREND_DAYS} trading days — Strong up / down (new positions behind the move), Weak "
+                       "up (covering) / Weak down (unwinding): the move without fresh money, likely to fade.")
     table = table.drop(columns="Turnover").assign(
         Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
     st.dataframe(table, hide_index=True, width="content", height=min(36 * (len(table) + 1) + 3, 800),
@@ -1002,9 +1062,18 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                                                         help="This week so far, its days together"),
                                 "4W avg": st.column_config.NumberColumn("4W avg", format="%.1f%%",
                                                                         help="The 4 weeks before"),
+                                "Price %": st.column_config.NumberColumn("Price %", format="%+.2f%%",
+                                                                         help="The day's change (cash close)"),
+                                "OI %": st.column_config.NumberColumn("OI %", format="%+.1f%%",
+                                                                      help="The day's futures OI change, all months"),
+                                "Build-up": st.column_config.TextColumn("Build-up", help="The day's price and OI"),
+                                "Trend": st.column_config.TextColumn(
+                                    f"Trend {nse_daily.TREND_DAYS}D",
+                                    help=f"Price and OI over {nse_daily.TREND_DAYS} trading days"),
                                 "Avg turnover": st.column_config.NumberColumn(
                                     "Turnover ₹ cr", format="%.0f",
                                     help=f"Average ₹ crore traded a day over the {nse_daily.AVG_DAYS} days before")})
+    return day
 
 
 def show_common(widgets: list[dict]) -> None:

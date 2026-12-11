@@ -2284,6 +2284,7 @@ if __name__ == "__main__":
         except (OSError, ValueError, KeyError):
             fno = set()
         if fno:
-            chartink_dashboard.show_on_fire(fno, key="pre-open-fire", what="F&O ")
+            shown = chartink_dashboard.show_on_fire(fno, key="pre-open-fire", what="F&O ", oi=True)
+            chartink_dashboard.show_oi_spurts(shown)
         else:
             st.info("The F&O stock list (strike_steps.json) couldn't be read.")
