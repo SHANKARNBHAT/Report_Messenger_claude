@@ -38097,5 +38097,84 @@
   "underlying": "ANGELONE",
   "expiry": "2026-12-29",
   "strike": 380.0
+ },
+ {
+  "id": "1796961600000-5588",
+  "symbol": "MCX 29DEC 4000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 225,
+  "entry": 136.65,
+  "exit": 115.45,
+  "entry_time": 1796961600000,
+  "exit_time": 1796963580000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 90.0,
+  "tp": null,
+  "high": 136.95,
+  "low": 115.05,
+  "nifty": -0.09,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -4770.0,
+  "charges": 110.6,
+  "net": -4880.6,
+  "underlying": "MCX",
+  "expiry": "2026-12-29",
+  "strike": 4000.0
+ },
+ {
+  "id": "1796961600000-5595",
+  "symbol": "INDIGO 29DEC 5700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 142.05,
+  "exit": 126.55,
+  "entry_time": 1796961600000,
+  "exit_time": 1796963520000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 108.2,
+  "tp": null,
+  "high": 142.05,
+  "low": 126.55,
+  "nifty": -0.02,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1796961597929,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2325.0,
+  "charges": 93.01,
+  "net": -2418.01,
+  "underlying": "INDIGO",
+  "expiry": "2026-12-29",
+  "strike": 5700.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
  }
 ]
