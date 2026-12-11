@@ -45,6 +45,8 @@ M15_SMAS = (5, 25, 50, 200)
 VP_PERIODS = ("Weekly", "Monthly", "3M")
 TPO_STEP = 0.0002               # bin of yesterday's time profile, share of the price (NIFTY about 5 points)
 NEAR_STRIKES = 10                # strikes each side of the money for the OI read
+CHAIN_STRIKES = 20               # strikes each side kept in the saved chain
+CHAIN_FIELDS = ("strike", "ce_oi", "ce_oi_chg", "ce_ltp", "ce_iv", "pe_oi", "pe_oi_chg", "pe_ltp", "pe_iv")
 MERGE_PCT = 0.08                 # levels closer than this (% of price) are one target
 BIAS_CUT = 0.25                  # |score| above this: Bullish / Bearish
 # Tuned by backtest_index_predictor.py (see its notes): the bias score's weights per part, the trend points per
@@ -142,7 +144,9 @@ def time_profile(bars: list[tuple], step: float) -> dict | None:
 
 
 def options_read(underlying: dict) -> dict | None:
-    """The nearest expiry's OI near the money: PCR, call wall (above), put wall (below), yesterday's OI change."""
+    """The nearest expiry's OI near the money: PCR, call wall (above), put wall (below), yesterday's OI change, and
+    the chain itself (CHAIN_STRIKES each side: OI, OI change, price, IV), kept with the prediction so the OI can be
+    backtested later (before 9:15 it is the last session's closing OI)."""
     try:
         expiry = dhan_data.expiries(underlying)[0]
         spot, rows = dhan_data.option_chain(expiry, underlying)
@@ -164,7 +168,9 @@ def options_read(underlying: dict) -> dict | None:
             "ce_chg": sum(r.get("ce_oi_chg") or 0 for r in near), "pe_chg": sum(r.get("pe_oi_chg") or 0 for r in near),
             "call_wall": call_wall, "put_wall": put_wall,
             "call_wall_oi": max((r.get("ce_oi") or 0 for r in above), default=0),
-            "put_wall_oi": max((r.get("pe_oi") or 0 for r in below), default=0)}
+            "put_wall_oi": max((r.get("pe_oi") or 0 for r in below), default=0),
+            "chain": [{k: r.get(k) for k in CHAIN_FIELDS} for r in rows
+                      if abs(r["strike"] - atm) <= CHAIN_STRIKES * step]}
 
 
 def vix_history() -> list[tuple[date, float]]:

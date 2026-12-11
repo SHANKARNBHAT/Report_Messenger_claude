@@ -2437,6 +2437,25 @@ def show_prediction(p: dict, ohlc: tuple | None) -> None:
                f"{npd.DAY_FACTOR['Trending']} on a trending day, × {npd.DAY_FACTOR['Range']} on a range day" if p.get("k") else ""))
 
 
+def oi_check(p: dict, ch: dict) -> dict:
+    """The day against the 9:08 OI read: PCR, did the call wall cap the high and the put wall hold the low."""
+    oi = p.get("oi") or {}
+    if not oi.get("pcr"):
+        return {"PCR": None}
+    return {"PCR": round(oi["pcr"], 2),
+            "Call wall": f"{oi['call_wall']:,.0f}", "Call wall held": "✅" if ch["h"] < oi["call_wall"] else "❌",
+            "Put wall": f"{oi['put_wall']:,.0f}", "Put wall held": "✅" if ch["l"] > oi["put_wall"] else "❌",
+            "_pcr_right": (ch["c"] > ch["o"]) == (oi["pcr"] > 1) if abs(oi["pcr"] - 1) >= 0.1 else None}
+
+
+def oi_pcr_note(rows: list[dict]) -> str:
+    called = [r["_pcr_right"] for r in rows if r.get("_pcr_right") is not None]
+    for r in rows:
+        r.pop("_pcr_right", None)
+    return (f"on the {len(called)} days with PCR above 1.1 or below 0.9, the day went its way (up / down from the open) "
+            f"{sum(called) / len(called):.0%} of the time." if called else "no day with PCR above 1.1 or below 0.9 yet.")
+
+
 def show_index_predictor() -> None:
     import nifty_predictor as npd
     st.caption("Worked out every trading morning between 9:08 and 9:15, after the pre-open prices: India VIX, the "
@@ -2468,9 +2487,18 @@ def show_index_predictor() -> None:
                             rows.append({"Day": d, "Bias": p["bias"], "Actual": ch["bias"], "Day type": p["day type"],
                                          "Actual type": ch["type"], "Range": f"{p['range'][0]:,.0f}–{p['range'][1]:,.0f}",
                                          "High / low": f"{ch['h']:,.0f} / {ch['l']:,.0f}", "Range held": "✅" if ch["inside"] else "❌",
-                                         "Up hits": len(ch["up hit"]), "Down hits": len(ch["down hit"])})
+                                         "Up hits": len(ch["up hit"]), "Down hits": len(ch["down hit"]),
+                                         **oi_check(p, ch)})
                     if rows:
-                        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+                        st.dataframe(pd.DataFrame(rows).drop(columns=["_pcr_right"], errors="ignore"),
+                                     hide_index=True, width="stretch")
+                        oi_rows = [r for r in rows if r.get("PCR") is not None]
+                        if oi_rows:
+                            held = lambda col: sum(r[col] == "✅" for r in oi_rows) / len(oi_rows)
+                            st.caption(f"Options OI so far ({len(oi_rows)} days): the call wall held as resistance on "
+                                       f"{held('Call wall held'):.0%} of days, the put wall as support on "
+                                       f"{held('Put wall held'):.0%}. PCR side: "
+                                       + oi_pcr_note(oi_rows) + " Enough to judge after about 40 days.")
             if st.button("Work it out now", key=f"predict-now-{index}",
                          help="If the morning run was missed: the same prediction with prices now (about 20 seconds)."):
                 with st.spinner(f"Working out {index}..."):
