@@ -47,6 +47,21 @@ TPO_STEP = 0.0002               # bin of yesterday's time profile, share of the 
 NEAR_STRIKES = 10                # strikes each side of the money for the OI read
 MERGE_PCT = 0.08                 # levels closer than this (% of price) are one target
 BIAS_CUT = 0.25                  # |score| above this: Bullish / Bearish
+# Tuned by backtest_index_predictor.py (see its notes): the bias score's weights per part, the trend points per
+# day-type sign (TREND_AT or more: trending, RANGE_AT or less: range), the range's width per day type and its lean.
+PART_WEIGHTS = {"Daily SMA": 0.2, "15m SMA": 0.2, "Heavyweights VP": 0.2, "Index VP": 0.15, "Options OI": 0.15,
+                "India VIX": 0.1, "Gap": 0.0}
+TREND_POINTS = {"narrow CPR": 1, "wide CPR": -1, "inside / NR7 day": 1, "outside range": 2, "outside value": 1,
+                "inside value": -1, "SMAs agree": 1, "VIX rising": 1, "OI walls close": -1, "big gap": 1}
+TREND_AT, RANGE_AT = 3, 1
+# Backtest Mar-Dec 2026 (backtest_index_predictor.py, 192 sessions each): neither the bias nor the day type beat a coin
+# toss (bias right on 46-57% of the days it called, predicted trending days trended 46-51%), so the range neither
+# widens / narrows with the day type nor leans with the bias.
+DAY_FACTOR = {"Trending": 1.0, "Range": 1.0, "Either": 1.0}
+LEAN = 0.0
+# The self-adjusting range: k = the RANGE_HOLD quantile, over the last AUTO_DAYS sessions, of the day's furthest move
+# from its open in expected moves, so about RANGE_HOLD of days stay inside (K_DEFAULT without the history).
+RANGE_HOLD, AUTO_DAYS, K_DEFAULT = 0.70, 60, 1.0
 VIX_MOVE = 5.0                   # VIX up (down) this % from the last close: rising (falling)
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 VIX_SCALE = {"BANKNIFTY": 1.25}  # India VIX is NIFTY's; BANKNIFTY usually moves about this much more
@@ -152,10 +167,53 @@ def options_read(underlying: dict) -> dict | None:
             "put_wall_oi": max((r.get("pe_oi") or 0 for r in below), default=0)}
 
 
-def vix_read() -> dict | None:
-    from global_cues import india_vix
-    v = india_vix()
-    return {k: v[k] for k in ("price", "prev", "pct", "week", "rank")} if v else None
+def vix_history() -> list[tuple[date, float]]:
+    """India VIX daily closes, about two years (Yahoo)."""
+    reply = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/%5EINDIAVIX",
+                         params={"interval": "1d", "range": "2y"}, headers=HEADERS, timeout=20)
+    result = reply.json()["chart"]["result"][0]
+    closes = result["indicators"]["quote"][0]["close"]
+    return [(ist_date(t), c) for t, c in zip(result["timestamp"], closes) if c is not None]
+
+
+def vix_at(hist: list, day: date) -> dict | None:
+    """The VIX as of the morning of `day`: yesterday's close, its change on the day and week, its percentile over a
+    year. (Before 9:15 the VIX hasn't moved yet, so "today's change" is yesterday's.)"""
+    closes = [c for d, c in hist if d < day][-250:]
+    if len(closes) < 30:
+        return None
+    price = closes[-1]
+    return {"price": price, "prev": closes[-2], "pct": 100 * (price / closes[-2] - 1),
+            "week": 100 * (price / closes[-6] - 1), "rank": 100 * sum(c <= price for c in closes) / len(closes)}
+
+
+def atr14(daily: list) -> float:
+    trs = [max(h - l, abs(h - daily[i - 1][4]), abs(l - daily[i - 1][4])) for i, (_, _, h, l, _) in
+           enumerate(daily) if i]
+    return sum(trs[-14:]) / 14
+
+
+def auto_k(daily: list, vix_hist: list, index: str) -> tuple[float, int, float, float]:
+    """(k, days used, typical up, typical down): the RANGE_HOLD quantile of max(high - open, open - low) / the
+    expected move, and the medians of (high - open) and (open - low) / the expected move, over the last AUTO_DAYS
+    sessions in `daily` (each day's expected move from the VIX and ATR known that morning)."""
+    vix = {d: c for d, c in vix_hist}
+    vix_days = sorted(vix)
+    ratios, ups, downs = [], [], []
+    for i in range(max(30, len(daily) - AUTO_DAYS), len(daily)):
+        t, o, h, l, c = daily[i]
+        d = ist_date(t)
+        before = [x for x in vix_days[-400:] if x < d]
+        atr = atr14(daily[:i])
+        move = o * vix[before[-1]] / 100 / 365 ** 0.5 * VIX_SCALE.get(index, 1) if before else None
+        base = (move + atr / 2) / 2 if move else atr / 2
+        if base > 0:
+            ratios.append(max(h - o, o - l) / base)
+            ups.append((h - o) / base)
+            downs.append((o - l) / base)
+    if len(ratios) < 20:
+        return K_DEFAULT, len(ratios), K_DEFAULT / 2, K_DEFAULT / 2
+    return (float(np.quantile(ratios, RANGE_HOLD)), len(ratios), float(np.median(ups)), float(np.median(downs)))
 
 
 def stock_room(levels: dict, op: float) -> tuple[float | None, float | None, int]:
@@ -182,7 +240,7 @@ def clip(x: float) -> float:
 
 
 def predict(day: date, opens: dict[str, dict], profile: dict, daily: list[tuple], m15: list[tuple],
-            w: dict[str, float], month: str, vix: dict | None, oi: dict | None, index: str = "NIFTY") -> dict:
+            w: dict[str, float], month: str, vix_hist: list, oi: dict | None, index: str = "NIFTY") -> dict:
     """The prediction. `opens`: {stock: {"Open", "Prev close"}} at 9:08; `profile`: volume_profile_levels.json;
     `daily`, `m15`: NIFTY's candles (start, open, high, low, close), today's left out here."""
     daily = [b[:5] for b in daily if ist_date(b[0]) < day]
@@ -227,18 +285,18 @@ def predict(day: date, opens: dict[str, dict], profile: dict, daily: list[tuple]
                     f"{gap * 100:+.2f}% on average, so {index} ≈ {nifty_open:,.0f}. By their own volume profiles they're "
                     f"{'mostly above value (buyers in control)' if vp_heavy > 0.25 else 'mostly below value (sellers in control)' if vp_heavy < -0.25 else 'mostly inside value (balanced)'}."))
 
-    # Volatility: VIX expected move and the ATR.
-    trs = [max(h - l, abs(h - daily[i - 1][4]), abs(l - daily[i - 1][4])) for i, (_, _, h, l, _) in
-           enumerate(daily) if i]
-    atr = sum(trs[-14:]) / 14
+    # Volatility: VIX expected move and the ATR; the range's width self-adjusts (auto_k).
+    atr = atr14(daily)
+    vix = vix_at(vix_hist, day)
     vix_move = nifty_open * vix["price"] / 100 / 365 ** 0.5 * VIX_SCALE.get(index, 1) if vix else None
-    half = (vix_move + atr / 2) / 2 if vix_move else atr / 2
+    base = (vix_move + atr / 2) / 2 if vix_move else atr / 2
+    range_k, k_days, typ_up, typ_dn = auto_k(daily, vix_hist, index)
     vix_score = 0.0
     if vix:
         vix_score = -1.0 if vix["pct"] >= VIX_MOVE else 1.0 if vix["pct"] <= -VIX_MOVE else -clip(vix["pct"] / VIX_MOVE) / 2
-        reasons.append(("India VIX", f"{vix['price']:.2f} ({vix['pct']:+.1f}% on the day, {vix['week']:+.1f}% on the week, "
-                        f"{vix['rank']:.0f}th percentile of the year): expected move ±{vix_move:,.0f} pts; 14-day ATR "
-                        f"{atr:,.0f} pts."))
+        reasons.append(("India VIX", f"{vix['price']:.2f} at yesterday's close ({vix['pct']:+.1f}% on the day, "
+                        f"{vix['week']:+.1f}% on the week, {vix['rank']:.0f}th percentile of the year): expected move "
+                        f"±{vix_move:,.0f} pts; 14-day ATR {atr:,.0f} pts."))
 
     # SMAs.
     closes = [b[4] for b in daily]
@@ -263,7 +321,7 @@ def predict(day: date, opens: dict[str, dict], profile: dict, daily: list[tuple]
     reasons.append(("15m SMA", "Open vs SMA " + ", ".join(f"{n}: {'above' if nifty_open > v else 'below'} "
                     f"({v:,.0f})" for n, v in m_sma.items() if v) + f"; {word[m_stack]}."))
 
-    # NIFTY's own volume profile and yesterday's session profile.
+    # The index's own volume profile and yesterday's session profile.
     idx = next((r for r in profile.get("indices", []) if r.get("Symbol") == index), {})
     vp_pos = []
     for p in VP_PERIODS:
@@ -290,56 +348,61 @@ def predict(day: date, opens: dict[str, dict], profile: dict, daily: list[tuple]
 
     # Bias.
     parts = {"Daily SMA": (d_side + d_stack) / 2, "15m SMA": (m_side + m_stack) / 2, "Heavyweights VP": vp_heavy,
-             "Index VP": vp_nifty, "Options OI": oi_score, "India VIX": vix_score}
-    share = {"Daily SMA": 0.2, "15m SMA": 0.2, "Heavyweights VP": 0.2, "Index VP": 0.15, "Options OI": 0.15,
-             "India VIX": 0.1}
-    score = sum(parts[k] * share[k] for k in parts)
+             "Index VP": vp_nifty, "Options OI": oi_score, "India VIX": vix_score,
+             "Gap": clip((nifty_open - prev_close) / base)}
+    if PART_WEIGHTS.get("Gap"):
+        reasons.append(("Gap", f"{nifty_open - prev_close:+,.0f} pts against an expected move of ±{base:,.0f}"
+                        + (": gaps tend to fill" if PART_WEIGHTS["Gap"] < 0 else ": gaps tend to run") + "."))
+    score = sum(parts[k] * PART_WEIGHTS.get(k, 0) for k in parts)
     bias = "Bullish" if score > BIAS_CUT else "Bearish" if score < -BIAS_CUT else "Neutral"
 
-    # Day type: points for a trending day.
-    trend_pts, why = 0.0, []
+    # Day type: points for a trending day (TREND_POINTS, per sign).
+    signs, why = [], []
     day_cpr = cpr.levels(prev[2], prev[3], prev[4])
     widths = [cpr.levels(b[2], b[3], b[4])["Width %"] for b in daily[-21:-1]]
     rank = sum(x < day_cpr["Width %"] for x in widths) / len(widths) if widths else 0.5
     if rank <= 0.3:
-        trend_pts += 1
+        signs.append("narrow CPR")
         why.append(f"narrow CPR ({day_cpr['Width %']:.2f}%, narrower than {100 - rank * 100:.0f}% of the last 20 days)")
     elif rank >= 0.7:
-        trend_pts -= 1
-        why.append(f"wide CPR ({day_cpr['Width %']:.2f}%): range")
+        signs.append("wide CPR")
+        why.append(f"wide CPR ({day_cpr['Width %']:.2f}%)")
     ranges = [b[2] - b[3] for b in daily[-7:]]
     if prev[2] - prev[3] <= min(ranges) or (prev[2] <= daily[-2][2] and prev[3] >= daily[-2][3]):
-        trend_pts += 1
-        why.append("yesterday was an inside day / the narrowest of 7: expansion due")
+        signs.append("inside / NR7 day")
+        why.append("yesterday was an inside day / the narrowest of 7")
     if yest:
         if nifty_open > yest["High"] or nifty_open < yest["Low"]:
-            trend_pts += 2
+            signs.append("outside range")
             why.append("opens outside yesterday's range")
         elif nifty_open > yest["VAH"] or nifty_open < yest["VAL"]:
-            trend_pts += 1
+            signs.append("outside value")
             why.append("opens outside yesterday's value")
         else:
-            trend_pts -= 1
-            why.append("opens inside yesterday's value: rotation likely")
+            signs.append("inside value")
+            why.append("opens inside yesterday's value")
     if d_stack and d_stack == m_stack:
-        trend_pts += 1
+        signs.append("SMAs agree")
         why.append(f"daily and 15m SMAs both {word[d_stack].split(' (')[0]}")
     if vix and vix["pct"] >= VIX_MOVE:
-        trend_pts += 1
-        why.append("VIX rising: bigger moves")
-    if oi and oi.get("call_wall") and oi.get("put_wall") and oi["call_wall"] - oi["put_wall"] <= 2 * half:
-        trend_pts -= 1
+        signs.append("VIX rising")
+        why.append("VIX rising")
+    if oi and oi.get("call_wall") and oi.get("put_wall") and oi["call_wall"] - oi["put_wall"] <= 2 * base:
+        signs.append("OI walls close")
         why.append(f"call and put walls close together ({oi['put_wall']:,.0f}–{oi['call_wall']:,.0f})")
-    if abs(nifty_open - prev_close) >= half / 2:
-        trend_pts += 1
+    if abs(nifty_open - prev_close) >= base / 2:
+        signs.append("big gap")
         why.append("a big gap for today's expected move")
-    kind = "Trending" if trend_pts >= 3 else "Range" if trend_pts <= 1 else "Either"
+    why = [f"{w_} ({TREND_POINTS.get(s_, 0):+g})" for s_, w_ in zip(signs, why)]
+    trend_pts = sum(TREND_POINTS.get(x, 0) for x in signs)
+    kind = "Trending" if trend_pts >= TREND_AT else "Range" if trend_pts <= RANGE_AT else "Either"
     direction = bias if kind == "Trending" and bias != "Neutral" else ""
 
-    # Range: wider on a trending day, narrower on a range day, leaning with the bias.
-    half *= {"Trending": 1.2, "Range": 0.8, "Either": 1.0}[kind]
-    lean = clip(score)
-    low, high = nifty_open - half * (1 - lean * 0.3), nifty_open + half * (1 + lean * 0.3)
+    # Range: k (self-adjusting) x the expected move, wider on a trending day, narrower on a range day, leaning
+    # with the bias.
+    half = range_k * base * DAY_FACTOR[kind]
+    lean = clip(score) * LEAN
+    low, high = nifty_open - half * (1 - lean), nifty_open + half * (1 + lean)
 
     # Targets: the levels above and below the open, nearest first.
     levels = []
@@ -375,8 +438,10 @@ def predict(day: date, opens: dict[str, dict], profile: dict, daily: list[tuple]
     return {"index": index, "date": day.isoformat(), "at": datetime.now(dhan_data.IST).strftime("%H:%M:%S"), "weights": month,
             "prev_close": round(prev_close, 2), "open": round(nifty_open, 2), "gap %": round(gap * 100, 2),
             "bias": bias, "score": round(score, 2), "parts": {k: round(v, 2) for k, v in parts.items()},
-            "day type": kind, "direction": direction, "trend points": trend_pts, "day type why": why,
+            "day type": kind, "direction": direction, "trend points": trend_pts, "day type why": why, "signs": signs,
             "range": [round(low, 1), round(high, 1)], "expected move": round(vix_move, 1) if vix_move else None,
+            "base": round(base, 1), "k": round(range_k, 2), "k days": k_days,
+            "typical": [round(nifty_open - typ_dn * base, 1), round(nifty_open + typ_up * base, 1)],
             "atr": round(atr, 1), "up": merge(up), "down": merge(down),
             "vix": vix, "oi": oi, "daily sma": {str(n): round(v, 1) for n, v in d_sma.items() if v},
             "m15 sma": {str(n): round(v, 1) for n, v in m_sma.items() if v}, "yesterday": yest,
@@ -443,7 +508,7 @@ def gather(day: date, profile: dict, wait=None, index: str = "NIFTY") -> dict:
     closes = prev_closes(heavy, day)
     daily = throttled(dhan_data.daily_candles, underlying["id"], days=420, instrument="INDEX", segment="IDX_I")
     m15 = throttled(dhan_data.underlying_candles, underlying, 15, days=20)
-    vix = vix_read()
+    vix = vix_history()
     if wait:
         wait()
     opens = stock_opens(closes, day)

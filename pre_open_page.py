@@ -2333,27 +2333,42 @@ def predictor_check(p: dict, ohlc: tuple | None) -> dict:
     o, h, l, c = ohlc
     lo, hi = p["range"]
     moved = c - o
-    trend = abs(moved) >= 0.5 * (h - l) and (h - l) >= 0.8 * (hi - lo)
-    actual_bias = "Bullish" if c > p["prev_close"] * 1.002 else "Bearish" if c < p["prev_close"] * 0.998 else "Flat"
+    trend = abs(moved) >= 0.5 * (h - l)  # as in the backtest: the open-to-close move is half the day's range or more
+    actual_bias = "Bullish" if c > o * 1.001 else "Bearish" if c < o * 0.999 else "Flat"  # from the open, as predicted
     return {"o": o, "h": h, "l": l, "c": c, "inside": l >= lo and h <= hi, "high in": h <= hi, "low in": l >= lo,
             "type": "Trending" if trend else "Range", "bias": actual_bias,
             "up hit": [t["level"] for t in p["up"] if h >= t["level"]],
             "down hit": [t["level"] for t in p["down"] if l <= t["level"]]}
 
 
+def predictor_backtest() -> dict:
+    """{index: its backtest scores} (index_predictor_backtest.json, from backtest_index_predictor.py)."""
+    try:
+        with open(os.path.join(po.HERE, "index_predictor_backtest.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
 def show_prediction(p: dict, ohlc: tuple | None) -> None:
     index = p.get("index", "NIFTY")
+    bt = predictor_backtest().get(index, {})
     arrow = {"Bullish": "🟢", "Bearish": "🔴"}.get(p["bias"], "⚪")
     kind = {"Trending": "📈 Trending", "Range": "↔️ Range", "Either": "❔ Either way"}[p["day type"]]
     st.caption(f"{datetime.fromisoformat(p['date']):%a %d %b} · worked out at {p['at']} IST · weights {p['weights']} · "
                f"heavyweights read: {p['covered %']:.0f}% of the index")
     a, b, c, d = st.columns(4)
     a.metric("Open (from the heavyweights at 9:08)", f"{p['open']:,.0f}", f"{p['gap %']:+.2f}%")
-    b.metric("Bias", f"{arrow} {p['bias']}", f"score {p['score']:+.2f}", delta_color="off")
-    c.metric("Day type", kind + (f" {p['direction'].lower()}" if p["direction"] else ""),
+    b.metric("Bias (no proven edge)", f"{arrow} {p['bias']}", f"score {p['score']:+.2f}"
+             + (f" · backtest right {bt['bias right']}%" if bt else ""), delta_color="off")
+    c.metric("Day type (no proven edge)", kind + (f" {p['direction'].lower()}" if p["direction"] else ""),
              f"{p['trend points']:+.0f} trend points (3+ trending, 1 or less range)", delta_color="off")
-    d.metric("Likely range", f"{p['range'][0]:,.0f} – {p['range'][1]:,.0f}", f"{p['range'][1] - p['range'][0]:,.0f} pts",
+    d.metric("Likely range (whole day inside)", f"{p['range'][0]:,.0f} – {p['range'][1]:,.0f}",
+             f"{p['range'][1] - p['range'][0]:,.0f} pts" + (f" · held on {bt['range held']}% of days" if bt else ""),
              delta_color="off")
+    if p.get("typical"):
+        st.markdown(f"**Typical day:** high ≈ **{p['typical'][1]:,.0f}**, low ≈ **{p['typical'][0]:,.0f}** (the middle "
+                    "of the last 60 sessions' moves from the open: each is reached on about half the days)")
     check = predictor_check(p, ohlc)
     if check:
         today = p["date"] == datetime.now(dhan_data.IST).date().isoformat()
@@ -2371,6 +2386,8 @@ def show_prediction(p: dict, ohlc: tuple | None) -> None:
             if rows:
                 st.dataframe(pd.DataFrame([{"Target": f"T{i + 1}", "Level": f"{t['level']:,.0f}",
                                             "Points": f"{t['level'] - p['open']:+,.0f}", "From": t["why"],
+                                            **({"Backtest hit %": (bt.get("targets hit") or {}).get(
+                                                f"{'up' if rows is p['up'] else 'down'} T{i + 1}")} if bt else {}),
                                             **({"Hit": "✅" if t["level"] in hit else ""} if check else {})}
                                            for i, t in enumerate(rows)]), hide_index=True, width="stretch")
             else:
@@ -2378,10 +2395,25 @@ def show_prediction(p: dict, ohlc: tuple | None) -> None:
     st.markdown("**Why**")
     st.markdown("\n".join(f"- **{part}:** {text}" for part, text in p["reasons"])
                 + f"\n- **Day type:** {'; '.join(p['day type why']) or 'no strong signs either way'}.")
+    if bt:
+        with st.expander(f"Backtest: {bt['days']} sessions, {datetime.fromisoformat(bt['from']):%d %b} – "
+                         f"{datetime.fromisoformat(bt['to']):%d %b %Y}"):
+            st.markdown(
+                f"- **Open estimate:** off by {bt['open error']:,} pts on a typical day ✅\n"
+                f"- **Likely range:** the whole day stayed inside on {bt['range held']}% of days ✅ (self-adjusting, aims at 70%)\n"
+                f"- **Typical high / low:** reached on {bt['typical high reached']}% / {bt['typical low reached']}% of days\n"
+                f"- **Targets:** T1 hit on about {bt['targets hit']['up T1']}% of days, T2 {bt['targets hit']['up T2']}%, "
+                f"T3 {bt['targets hit']['up T3']}% (up side; the down side is about the same)\n"
+                f"- **Bias:** right on {bt['bias right']}% of the {bt['bias called']} days it called ❌ a coin toss\n"
+                f"- **Day type:** predicted trending days trended {bt['trending right']}%, predicted range days stayed a "
+                f"range {bt['range right']}% (all days: {bt['trending days']}% trended) ❌ no better than chance\n\n"
+                "Options OI couldn't be tested (no history of the option chain). Use the range and targets for levels; "
+                "the bias and day type are context, not signals.")
     with st.expander("The score's parts (−1 bearish … +1 bullish)"):
         st.dataframe(pd.DataFrame([{"Part": k, "Score": v} for k, v in p["parts"].items()]), hide_index=True)
-        st.caption("Weights: daily SMA 20%, 15m SMA 20%, heavyweights' volume profile 20%, the index's volume profile "
-                   "15%, options OI 15%, India VIX 10%. Above +0.25 bullish, below −0.25 bearish.")
+        import nifty_predictor as npd
+        st.caption("Weights: " + ", ".join(f"{k} {v:+.0%}" for k, v in npd.PART_WEIGHTS.items() if v)
+                   + f". Above +{npd.BIAS_CUT} bullish, below −{npd.BIAS_CUT} bearish. Bias is for the move from the open.")
     with st.expander(f"Heavyweights ({len(p['heavyweights'])} stocks)"):
         hw = pd.DataFrame(p["heavyweights"])
         st.dataframe(hw, hide_index=True, width="stretch", column_config={
@@ -2389,6 +2421,7 @@ def show_prediction(p: dict, ohlc: tuple | None) -> None:
         st.caption("VP position: the open against the stock's Weekly and Monthly value areas. Room up / down: % to its "
                    "next Weekly or Monthly volume profile level; their weighted average gives the heavyweights' levels.")
     with st.expander("Levels used"):
+        import nifty_predictor as npd
         y, oi = p.get("yesterday") or {}, p.get("oi") or {}
         st.markdown(
             f"- **Yesterday's session:** high {y.get('High', 0):,.0f}, low {y.get('Low', 0):,.0f}, VAH {y.get('VAH', 0):,.0f}, "
@@ -2398,7 +2431,10 @@ def show_prediction(p: dict, ohlc: tuple | None) -> None:
             f"- **15m SMA:** " + ", ".join(f"{n}: {v:,.0f}" for n, v in p["m15 sma"].items()) + "\n"
             + (f"- **Options ({oi['expiry']}):** PCR {oi['pcr']:.2f}, call wall {oi['call_wall']:,.0f} "
                f"({oi['call_wall_oi']:,.0f} OI), put wall {oi['put_wall']:,.0f} ({oi['put_wall_oi']:,.0f} OI)\n" if oi.get("pcr") else "")
-            + f"- **Expected move:** India VIX ±{(p.get('expected move') or 0):,.0f} pts, 14-day ATR {p['atr']:,.0f} pts")
+            + f"- **Expected move:** India VIX ±{(p.get('expected move') or 0):,.0f} pts, 14-day ATR {p['atr']:,.0f} pts"
+            + (f" → {p['base']:,.0f} pts; the range is {p['k']:.2f} × that (self-adjusting: on about 70% of the last "
+               f"{p['k days']} sessions the furthest move from the open stayed within it), × "
+               f"{npd.DAY_FACTOR['Trending']} on a trending day, × {npd.DAY_FACTOR['Range']} on a range day" if p.get("k") else ""))
 
 
 def show_index_predictor() -> None:
