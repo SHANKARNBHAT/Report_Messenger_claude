@@ -42112,5 +42112,79 @@
   "why": "sold beside MCX 29DEC 4100 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 220220.16,
   "mirror_of": "1796978700000-5685"
+ },
+ {
+  "id": "1796978700000-5684",
+  "symbol": "WAAREEENER 29DEC 2380 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 58.9,
+  "exit": 59.2,
+  "entry_time": 1796978700000,
+  "exit_time": 1796981340000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 56.45,
+  "tp": null,
+  "high": 63.85,
+  "low": 58.9,
+  "nifty": -0.11,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 52.5,
+  "charges": 71.62,
+  "net": -19.12,
+  "underlying": "WAAREEENER",
+  "expiry": "2026-12-29",
+  "strike": 2380.0
+ },
+ {
+  "id": "1796980500000-5691",
+  "symbol": "APOLLOHOSP 29DEC 9400 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 212.45,
+  "exit": 205.95,
+  "entry_time": 1796980500000,
+  "exit_time": 1796981460000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 203.7,
+  "tp": null,
+  "high": 215.05,
+  "low": 205.95,
+  "nifty": -0.1,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -812.5,
+  "charges": 108.29,
+  "net": -920.79,
+  "underlying": "APOLLOHOSP",
+  "expiry": "2026-12-29",
+  "strike": 9400.0
  }
 ]
