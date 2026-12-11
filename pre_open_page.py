@@ -512,6 +512,49 @@ def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str, weekly: b
                                for _, d, (p, a) in pts], hoverinfo="text")
 
 
+SPURT_COLOURS = {"Long build-up": "#16a34a", "Short covering": "#86efac", "Short build-up": "#dc2626",
+                 "Long unwinding": "#fdba74"}  # the ⚡ marks: fresh positions dark, exits light
+
+
+def spurt_marks(fig, frame: pd.DataFrame, x: list[str], stock: str, weekly: bool = False) -> None:
+    """A star under each OI spurt day's candle (nse_daily.oi_spurts: futures OI 5%+ in a day), coloured by the
+    build-up (the price and OI move): its first candle on 2H / 4H / 15m; `weekly`: the week's candle, with every
+    spurt of the week on hover."""
+    try:
+        spurts = nse_daily.oi_spurts().get(stock) or {}
+    except Exception:  # the marks are extra: the chart shows without them
+        return
+    if not spurts:
+        return
+    days = [datetime.fromtimestamp(t, dhan_data.IST).date().isoformat() for t in frame["t"]]
+    at: dict[int, list[str]] = {}
+    if weekly:
+        import bisect
+
+        for d in sorted(spurts):
+            i = bisect.bisect_right(days, d) - 1
+            if i >= 0:
+                at.setdefault(i, []).append(d)
+    else:
+        first: dict[str, int] = {}
+        for i, d in enumerate(days):
+            first.setdefault(d, i)
+        for d in sorted(spurts):
+            if d in first:
+                at.setdefault(first[d], []).append(d)
+    if not at:
+        return
+    kind = lambda d: nse_daily.BUILD_UP[(spurts[d][1] >= 0, spurts[d][0] >= 0)]
+    step = (frame["h"].max() - frame["l"].min()) * 0.05
+    lows, idx = list(frame["l"]), sorted(at)
+    fig.add_scatter(x=[x[i] for i in idx], y=[lows[i] - step for i in idx], mode="markers", name="⚡ OI spurt",
+                    marker=dict(symbol="star", size=11, color=[SPURT_COLOURS[kind(at[i][-1])] for i in idx],
+                                line=dict(width=0.5, color="#333")),
+                    hovertext=["<br>".join(f"⚡ {date.fromisoformat(d):%a %d %b %Y}: {kind(d)}<br>Futures OI "
+                                           f"{spurts[d][0]:+.1f}%, price {spurts[d][1]:+.2f}%" for d in at[i])
+                               for i in idx], hoverinfo="text")
+
+
 SPAN_PERIODS = ("Weekly", "Monthly", "3M")  # drawn from their period's start; 6M and 1Y across the whole chart
 
 
@@ -619,6 +662,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             except Exception as e:
                 marks_note = f" Trigger arrows unavailable: {e}"
         delivery_marks(fig, frame, x, stock, weekly=tf == "W")
+        spurt_marks(fig, frame, x, stock, weekly=tf == "W")
         low, high = frame["l"].min(), frame["h"].max()
         # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
         shapes, labels = [], []

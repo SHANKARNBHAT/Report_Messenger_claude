@@ -176,20 +176,27 @@ def _get_bytes(url: str) -> bytes | None:
     return reply.content if reply.status_code == 200 else None
 
 
-@st.cache_data(ttl=12 * 3600, show_spinner=False)
 def fo_oi(day: date) -> dict[str, list[float]] | None:
     """{symbol: [futures OI, its change that day]} of the stock futures (all months together), or None (no file:
-    a holiday or not published yet)."""
+    a holiday or not published yet; not kept, so it's tried again)."""
+    try:
+        return _fo_oi(day)
+    except LookupError:
+        return None
+
+
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def _fo_oi(day: date) -> dict[str, list[float]]:
     import zipfile
 
     raw = _get_bytes(FO_BHAV.format(day))
     if not raw:
-        return None
+        raise LookupError("no F&O file")
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             text = z.read(z.namelist()[0]).decode("utf-8", "ignore")
     except (zipfile.BadZipFile, IndexError, KeyError):
-        return None
+        raise LookupError("a bad F&O file")
     out: dict[str, list[float]] = {}
     for row in csv.DictReader(io.StringIO(text)):
         if row.get("FinInstrmTp") != "STF":
@@ -201,7 +208,9 @@ def fo_oi(day: date) -> dict[str, list[float]] | None:
         a = out.setdefault(row["TckrSymb"], [0.0, 0.0])
         a[0] += oi
         a[1] += chg
-    return out or None
+    if not out:
+        raise LookupError("no stock futures in the F&O file")
+    return out
 
 
 def oi_trend(day: str) -> pd.DataFrame:
@@ -396,6 +405,9 @@ COLUMNS = {"Deliv": st.column_config.TextColumn("Deliv", width="small",
 # 5-day average]}}, for the charts' marks. Added once a day (the first page that reads delivery()); backfilled for
 # the months before by backfill_hot.py.
 HOT_FILE = "delivery/hot.json"
+# The OI spurts (OI_SPURT %+ futures OI in a day), for the charts' ⚡ marks: {symbol: {day: [OI %, price %]}}.
+# Added once a day (with the 🔥 days); backfilled from June 2026 once.
+SPURTS_FILE = "delivery/oi_spurts.json"
 # The Weekly 🔥 weeks (weekly()), for the Weekly chart's marks: {symbol: {the week's Monday: [week %, 4-week
 # average, the last day it was worked out on]}}. A week in progress is worked out again each day: a stock 🔥 on
 # Tuesday but not by Friday is taken out. Backfilled from June 2026 once.
@@ -444,6 +456,63 @@ def hot_weeks() -> dict[str, dict[str, list]]:
         return {}
 
 
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def oi_spurts() -> dict[str, dict[str, list[float]]]:
+    """{symbol: {day: [OI %, price %]}} of the OI spurts saved ({} if it can't be read)."""
+    try:
+        return _hot_read(SPURTS_FILE)[0]
+    except (requests.RequestException, ValueError):
+        return {}
+
+
+def day_spurts(day: str) -> dict[str, list[float]] | None:
+    """{symbol: [OI %, price %]} of `day`'s OI spurts, or None (NSE's F&O or cash file not out yet)."""
+    end = date.fromisoformat(day)
+    oi, cash = fo_oi(end), bhav_full(end)
+    prev = next((g for g in (bhav_full(end - timedelta(days=k)) for k in range(1, 8)
+                             if (end - timedelta(days=k)).weekday() < 5) if g), None)
+    if not oi or not cash or not prev:
+        return None
+    out = {}
+    for sym, (now, chg) in oi.items():
+        if sym in cash and sym in prev and now - chg > 0 and abs(chg / (now - chg)) * 100 >= OI_SPURT:
+            out[sym] = [round(chg / (now - chg) * 100, 1), round((cash[sym][1] / prev[sym][1] - 1) * 100, 2)]
+    return out
+
+
+@st.cache_resource
+def _spurts_saved() -> set[str]:
+    return set()  # the days this app process has saved the OI spurts of
+
+
+@st.cache_resource
+def _spurts_tried() -> dict[str, float]:
+    return {}  # day: when its F&O file was last looked for
+
+
+def remember_spurts(day: str) -> None:
+    """Save `day`'s OI spurts to SPURTS_FILE once (quietly; tried again later if NSE's F&O file isn't out)."""
+    if day in _spurts_saved():
+        return
+    if any(day in days for days in oi_spurts().values()):
+        _spurts_saved().add(day)
+        return
+    import time
+
+    if time.time() - _spurts_tried().get(day, 0) < 30 * 60:
+        return  # looked for its F&O file in the last half hour
+    _spurts_tried()[day] = time.time()
+    try:
+        rows = day_spurts(day)
+    except Exception:
+        return
+    if rows is None:
+        return
+    _spurts_saved().add(day)
+    if rows:
+        save_hot({s: {day: v} for s, v in rows.items()}, f"OI spurts: {day}", SPURTS_FILE)
+
+
 def hot_rows(frame: pd.DataFrame) -> dict[str, list[float]]:
     """{symbol: [delivery %, average]} of a delivery() table's 🔥 rows."""
     hot = frame[frame["Deliv"] == "🔥"]
@@ -476,7 +545,7 @@ def save_hot(new: dict[str, dict[str, list[float]]], message: str, file: str = H
         except (requests.RequestException, ValueError) as e:
             return str(e)
         if reply.status_code in (200, 201):
-            (hot_weeks if file == WEEKS_FILE else hot_days).clear()
+            {WEEKS_FILE: hot_weeks, SPURTS_FILE: oi_spurts}.get(file, hot_days).clear()
             return None
         if reply.status_code not in (409, 422):
             return f"HTTP {reply.status_code}"
@@ -490,6 +559,8 @@ def _remembered() -> set[str]:
 
 def remember(day: str | None, frame: pd.DataFrame) -> None:
     """Add `day`'s 🔥 stocks to HOT_FILE, once a day (quietly: the page goes on if GitHub fails)."""
+    if day:
+        remember_spurts(day)  # its own once-a-day check: NSE's F&O file can come out after the cash one
     if not day or day in _remembered() or frame.empty:
         return
     _remembered().add(day)
