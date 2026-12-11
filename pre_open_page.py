@@ -2293,6 +2293,7 @@ if __name__ == "__main__":
         ["📊 Pre open price & trend", "👀 Observation", "🔥 Delivery", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
          "🏭 Sector news"])
     with price_tab:
+        global_cues.show_vix()
         result = latest()
         today = po.today()
         if result:

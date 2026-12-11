@@ -352,3 +352,70 @@ def show_global() -> None:
             st.markdown(f"- [{n['title']}]({n['link']}) · *{n['source']}, {n['at']:%a %H:%M}*")
         st.caption("From ET Markets, Livemint, CNBC and BBC, kept when about rates, inflation, oil, the dollar, rupee, "
                    "China, trade, wars, global indices, FIIs or the RBI.")
+
+
+# India VIX: NIFTY's expected volatility over the next 30 days, % a year (from NIFTY option prices). Read against
+# its own last year: the percentile says how fearful the market is now, the 5-day change which way it's heading.
+VIX_UP = 10.0  # % in 5 trading days: rising (or falling, below -VIX_UP)
+
+
+@st.cache_data(ttl=5 * 60, show_spinner=False)
+def india_vix() -> dict | None:
+    """{"price", "prev", "pct" (today's change), "week" (% over 5 days), "rank" (percentile of the last year's
+    closes), "low", "high", "nifty", "move" (NIFTY's 1-day expected move, points)} or None."""
+    try:
+        reply = requests.get(YAHOO.format(quote("^INDIAVIX", safe="")), params={"interval": "1d", "range": "1y"},
+                             headers=HEADERS, timeout=15)
+        result = reply.json()["chart"]["result"][0]
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
+        return None
+    bars = [(t, c) for t, c in zip(result.get("timestamp") or [], result["indicators"]["quote"][0].get("close") or [])
+            if c is not None]
+    closes = [c for _, c in bars]
+    price = result["meta"].get("regularMarketPrice") or (closes[-1] if closes else None)
+    if len(closes) < 30 or not price:
+        return None
+    now = datetime.fromtimestamp(result["meta"].get("regularMarketTime", bars[-1][0]), IST).date()
+    today_bar = datetime.fromtimestamp(bars[-1][0], IST).date() == now  # the last bar is today's (live) one
+    prev, week = (closes[-2], closes[-6]) if today_bar else (closes[-1], closes[-5])
+    nifty = quote_of("^NSEI")
+    return {"price": price, "prev": prev, "pct": 100 * (price / prev - 1), "week": 100 * (price / week - 1),
+            "rank": 100 * sum(c <= price for c in closes) / len(closes), "low": min(closes), "high": max(closes),
+            "nifty": nifty["price"] if nifty else None,
+            "move": nifty["price"] * price / 100 / 365 ** 0.5 if nifty else None,
+            "at": datetime.fromtimestamp(result["meta"].get("regularMarketTime", 0), IST)}
+
+
+def vix_reading(v: dict) -> str:
+    rank, week = v["rank"], v["week"]
+    rising, falling = week >= VIX_UP, week <= -VIX_UP
+    if rank <= 30:
+        return ("Calm but waking up: low VIX that's rising often comes before a bigger move. Keep stops a bit "
+                "wider; options are still cheap to buy." if rising else
+                "Calm: smaller daily ranges, trends tend to drift. Options are cheap to buy, poor to sell.")
+    if rank >= 70:
+        return ("Fear rising: expect big swings both ways. Smaller size, wider stops; options are expensive."
+                if rising else
+                "Fear easing: falling from a high VIX often comes near a market low, and rallies hold better."
+                if falling else "High fear: big swings both ways. Smaller size, wider stops; options are expensive.")
+    return ("Normal, but rising: swings are getting bigger." if rising else
+            "Normal, and easing: swings are getting smaller." if falling else "Normal: usual swings.")
+
+
+def show_vix() -> None:
+    """The India VIX card: the level, its change, where it sits in its last year, NIFTY's expected day move."""
+    v = india_vix()
+    if not v:
+        st.caption("India VIX couldn't be read right now.")
+        return
+    m = st.columns(4)
+    m[0].metric("India VIX", f"{v['price']:.2f}", f"{v['pct']:+.1f}% today", delta_color="inverse",
+                help="NIFTY's expected volatility over the next 30 days, % a year, from NIFTY's option prices. "
+                     "Rising means fear (inverse colours: up is red).")
+    m[1].metric("5-day change", f"{v['week']:+.1f}%", delta_color="off")
+    m[2].metric("In its 1-year range", f"{v['rank']:.0f}th pct", f"{v['low']:.1f} – {v['high']:.1f}", delta_color="off",
+                help="The share of the last year's closes at or below today's: under 30 calm, over 70 fearful.")
+    if v["move"]:
+        m[3].metric("NIFTY's expected day move", f"±{v['move']:.0f} pts", f"±{v['price'] / 365 ** 0.5:.2f}%",
+                    delta_color="off", help="VIX ÷ √365 of NIFTY: about 2 days in 3 stay inside it.")
+    st.caption(f"📉 **{vix_reading(v)}** · as of {v['at']:%a %d %b %H:%M} IST")
