@@ -104,13 +104,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 9.15,
+   "stop": 12.4,
    "time": 1796811300000,
    "status": "open",
    "passed": false,
    "high": 22.25,
    "low": 12.0,
-   "ltp": 18.25,
+   "ltp": 18.4,
    "nifty": -0.06,
    "source": "Auto OPT STK HA Pre open D",
    "timeframes": [
@@ -147,13 +147,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 53.45,
+   "stop": 97.65,
    "time": 1796975100000,
    "status": "open",
    "passed": false,
-   "high": 138.75,
+   "high": 139.6,
    "low": 122.0,
-   "ltp": 137.95,
+   "ltp": 134.2,
    "nifty": 0.64,
    "source": "Auto OPT STK HA Pre open 4H",
    "timeframes": [
@@ -190,13 +190,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT STK HA",
-   "stop": 500.0,
+   "stop": 788.75,
    "time": 1796975100000,
    "status": "open",
    "passed": false,
    "high": 1046.55,
    "low": 873.5,
-   "ltp": 1000.6,
+   "ltp": 992.3,
    "nifty": 0.64,
    "source": "Auto OPT STK HA Pre open 4H",
    "timeframes": [
@@ -274,6 +274,7 @@
  ],
  "seq": 5695,
  "log": [
+  "11 Dec 15:31  TATAELXSI 29DEC 3900 PE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "11 Dec 15:25  OPT STK HA Pre open: 0 entered, 3 triggers watched",
   "11 Dec 15:21  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 52 of 52 checked): none",
   "11 Dec 15:21  OPT STK HA Pre open: 0 entered, 3 triggers watched",
@@ -572,11 +573,10 @@
   "11 Dec 12:01  OPT STK HA: 53 stocks checked, 1 entered",
   "11 Dec 12:01  ULTRACEMCO 29DEC 12100 CE: OPT STK HA BUY 50 at 270.0 (12:00, solid green HA after red), SL 244.1",
   "11 Dec 12:01  AXISBANK 29DEC 1430 PE: Trailing SL at 24.3 (SELL RSI X)",
-  "11 Dec 12:01  TCS 29DEC 2640 CE: SL at 71.25 (OPT STK HA)",
-  "11 Dec 12:01  BRITANNIA 29DEC 4900 CE: Trailing SL at 97.15 (OPT STK HA)"
+  "11 Dec 12:01  TCS 29DEC 2640 CE: SL at 71.25 (OPT STK HA)"
  ],
- "page_run": 1796982939403,
- "updated": 1796982939403,
+ "page_run": 1796983267881,
+ "updated": 1796983267881,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -595,7 +595,7 @@
    "entered": false
   }
  },
- "summary_day": "2026-12-10",
+ "summary_day": "2026-12-11",
  "opt_checked": {
   "NIFTY CE": 1796982939,
   "NIFTY PE": 1796982939,
