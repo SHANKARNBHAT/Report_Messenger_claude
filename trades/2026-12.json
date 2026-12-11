@@ -37835,5 +37835,82 @@
   "underlying": "AMBER",
   "expiry": "2026-12-29",
   "strike": 6800.0
+ },
+ {
+  "id": "1796960700000-5581",
+  "symbol": "RADICO 29DEC 4650 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 143.3,
+  "exit": 127.0,
+  "entry_time": 1796960700000,
+  "exit_time": 1796962200000,
+  "reason": "Stop loss",
+  "source": "Auto OPT RSI X 4H",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 127.0,
+  "tp": 147.6,
+  "high": 143.3,
+  "low": 127.0,
+  "nifty": -0.25,
+  "strategies": [
+   "4H SMA 14 cross bearish at the candle's open (RSI 49.3, SMA RSI 52.1) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 52.06,
+  "gross": -2445.0,
+  "charges": 93.23,
+  "net": -2538.23,
+  "underlying": "RADICO",
+  "expiry": "2026-12-29",
+  "strike": 4650.0,
+  "otm": 0,
+  "frame": "4H",
+  "why": "4H SMA 14 cross bearish at the candle's open (RSI 49.3, SMA RSI 52.1) \u2192 PE"
+ },
+ {
+  "id": "1796961600000-5592",
+  "symbol": "RADICO 29DEC 4650 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 135.0,
+  "exit": 127.0,
+  "entry_time": 1796961600000,
+  "exit_time": 1796962260000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 127.0,
+  "tp": null,
+  "high": 135.0,
+  "low": 127.0,
+  "nifty": -0.01,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1200.0,
+  "charges": 92.67,
+  "net": -1292.67,
+  "underlying": "RADICO",
+  "expiry": "2026-12-29",
+  "strike": 4650.0
  }
 ]
