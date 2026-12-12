@@ -1075,6 +1075,11 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                                                         help="This week so far, its days together"),
                                 "4W avg": st.column_config.NumberColumn("4W avg", format="%.1f%%",
                                                                         help="The 4 weeks before"),
+                                "Trade size": st.column_config.NumberColumn(
+                                    "Trade size vs 5D", format="%.2f×",
+                                    help="The day's average trade (turnover ÷ number of trades) against the "
+                                         f"{nse_daily.AVG_DAYS} trading days before: 1.5×+ = bigger players than usual. "
+                                         "Context only: in the Oct 2024 - Dec 2026 backtest it had no tradeable edge"),
                                 **{c: st.column_config.NumberColumn(
                                     c, format="%+.1f",
                                     help=f"% change over {n} trading days minus NIFTY's, in points")
