@@ -13,8 +13,8 @@ tuned ones, the tuning only fitted the past.
   * Costs: the futures charges (auto_trader.charges) on VALUE, and SLIPPAGE each way.
   * "Beat": the trade less the average F&O stock over the same candles, so a rising market doesn't count as skill.
 
-Result, 12 Dec 2026 (209 stocks, Dec 2021 - Dec 2026), a trade on the unseen months after costs: 2H +0.31%, 4H
-+0.31%, Daily +1.05%, but 0.12%, 0.21% and 0.36% less than the average F&O stock over the same candles: the gains
+Result, 12 Dec 2026 (209 stocks, Dec 2021 - Dec 2026), a trade on the unseen months after costs: 2H +0.28%, 4H
++0.31%, Daily +1.05%, but 0.19%, 0.21% and 0.36% less than the average F&O stock over the same candles: the gains
 are the rising market's, the signal adds nothing. On random prices the script loses about the costs, as it should.
 
 Limits: today's F&O list over all years (stocks dropped from it are missing, which flatters the results); cash
@@ -43,7 +43,7 @@ import nifty_predictor as npd
 import trigger_marks as tm
 
 HERE = Path(__file__).parent
-CACHE = Path(os.environ.get("TEMP", ".")) / "walk_forward_hourly"  # {stock}.pkl: its hourly candles
+CACHE = Path(os.environ.get("TEMP", "."))  # walk_forward_hourly (or _15m): {stock}.pkl, its candles
 YEARS = 5                     # what Dhan keeps of intraday candles
 VALUE, SLIPPAGE = 8e5, 0.05   # a futures lot's value (₹); % lost each way to the spread
 FRAMES = {"2H": (120, 6, 2), "4H": (240, 6, 2), "Daily": (1440, 12, 3)}  # candle minutes, months tuned, months tested
@@ -53,20 +53,21 @@ GRID = list(product(("either", "rsi60", "both"), ("candle low", "2 ATR"), ("SMA 
 COST = auto_trader.charges(VALUE, VALUE) / VALUE * 100 + 2 * SLIPPAGE  # % of the entry, a round trip
 
 
-def load() -> dict[str, list]:
-    """{stock: hourly candles}, from CACHE, the missing ones read from Dhan."""
+def load(minutes: int = 60) -> dict[str, list]:
+    """{stock: hourly (or `minutes`) candles}, from CACHE, the missing ones read from Dhan."""
+    folder = CACHE / ("walk_forward_hourly" if minutes == 60 else f"walk_forward_{minutes}m")
     ids = json.loads((HERE / "strike_steps.json").read_text(encoding="utf-8"))["ids"]
-    CACHE.mkdir(exist_ok=True)
+    folder.mkdir(exist_ok=True)
     out = {}
     for stock, sid in ids.items():
-        file = CACHE / f"{stock}.pkl"
+        file = folder / f"{stock}.pkl"
         if not file.exists():
             bars, a, end = set(), date.today() - timedelta(days=365 * YEARS), date.today()
             while a <= end:
                 b = min(a + timedelta(days=85), end)
                 try:
                     bars |= set(dhan_data._bars(npd.throttled(dhan_data.post, "/charts/intraday", {
-                        "securityId": str(sid), "exchangeSegment": "NSE_EQ", "instrument": "EQUITY", "interval": "60",
+                        "securityId": str(sid), "exchangeSegment": "NSE_EQ", "instrument": "EQUITY", "interval": str(minutes),
                         "oi": False, "fromDate": f"{a} 09:00:00", "toDate": f"{b} 15:30:00"})))
                 except dhan_data.DhanError as e:
                     if "DH-905" not in str(e) and "400" not in str(e):  # those: not listed yet
@@ -77,8 +78,8 @@ def load() -> dict[str, list]:
     return out
 
 
-def frame_of(bars: list, minutes: int) -> pd.DataFrame:
-    """`minutes` candles with what the rules need."""
+def clean(bars: list) -> pd.DataFrame:
+    """The candles as a table, without odd sessions and on one price scale."""
     f = tm.to_frame(bars)
     t = pd.to_datetime(f["t"], unit="s", utc=True).dt.tz_convert(tm.IST)
     clock = t.dt.hour * 60 + t.dt.minute
@@ -89,7 +90,17 @@ def frame_of(bars: list, minutes: int) -> pd.DataFrame:
     # A split, bonus or demerger Dhan hasn't adjusted: the candles before it are put on the new price.
     later = gap.where(gap < 1 - SPLIT_GAP, 1.0)[::-1].cumprod()[::-1].shift(-1, fill_value=1.0)
     f[["o", "h", "l", "c"]] = f[["o", "h", "l", "c"]].mul(later, axis=0)
-    f = tm.group(f, minutes)
+    return f
+
+
+def frame_of(bars: list, minutes: int) -> pd.DataFrame:
+    """`minutes` candles with what the rules need."""
+    f = clean(bars)
+    when = pd.to_datetime(f["t"], unit="s", utc=True).dt.tz_convert(tm.IST)
+    # The day's last candle runs to the close, as Chartink's: three 2H ones a day (trigger_marks.group makes four).
+    slot = ((when.dt.hour * 60 + when.dt.minute - 555) // minutes).clip(upper=359 // minutes)
+    f = f.groupby(when.dt.date.astype(str) + "-" + slot.astype(str), sort=False).agg(
+        t=("t", "first"), o=("o", "first"), h=("h", "max"), l=("l", "min"), c=("c", "last"), v=("v", "sum")).reset_index(drop=True)
     c, before = f["c"], f["c"].shift()
     rsi = tm.rsi(c)
     f["sma8"], sma14, f["sma20"] = (c.rolling(n).mean() for n in (8, 14, 20))
@@ -158,7 +169,7 @@ def all_trades(candles: dict[str, list], minutes: int) -> pd.DataFrame:
     return out
 
 
-def walk(every: pd.DataFrame, tune: int, test: int) -> tuple[pd.DataFrame, list[dict]]:
+def walk(every: pd.DataFrame, tune: int, test: int, grid: list = GRID) -> tuple[pd.DataFrame, list[dict]]:
     """(the unseen trades, a row a fold: its setting, tuned and unseen averages, and how the setting ranked among
     all of them on the unseen months, 100 = the best)."""
     folds, unseen = [], []
@@ -176,7 +187,7 @@ def walk(every: pd.DataFrame, tune: int, test: int) -> tuple[pd.DataFrame, list[
             mine, means = ahead[ahead["setting"] == pick], ahead.groupby("setting")["net"].mean()
             if len(mine):
                 unseen.append(mine)
-                folds.append({"from": split.date(), "setting": " · ".join(GRID[pick]), "tuned": past["mean"][pick],
+                folds.append({"from": split.date(), "setting": " · ".join(grid[pick]), "tuned": past["mean"][pick],
                               "unseen": mine["net"].mean(), "trades": len(mine),
                               "rank": 100 * (means < means[pick]).sum() / max(len(means) - 1, 1)})
         at += pd.DateOffset(months=test)
