@@ -149,7 +149,19 @@ st.html(
           }
           if (y && hi > lo) {
             const pad = (hi - lo) * 0.06;
-            changes[(y === "y" ? "yaxis" : "yaxis" + y.slice(1)) + ".range"] = [lo - pad, hi + pad];
+            let [bottom, top] = [lo - pad, hi + pad];
+            // Room for the marks in view over and under the candles (delivery, volume, OI spurts, triggers).
+            for (const t of gd._fullData) {
+              if (t.visible !== true || t.type !== "scatter" || (t.xaxis || "x") !== xa._id
+                  || !/^(markers|text)$/.test(t.mode)) continue;
+              for (let i = 0; i < t.x.length; i++) {
+                const p = xa.d2l(t.x[i]);
+                if (p < a - 0.5 || p > b + 0.5 || t.y[i] == null) continue;
+                bottom = Math.min(bottom, t.y[i] - pad / 2);
+                top = Math.max(top, t.y[i] + pad / 2);
+              }
+            }
+            changes[(y === "y" ? "yaxis" : "yaxis" + y.slice(1)) + ".range"] = [bottom, top];
           }
         }
         if (Object.keys(changes).length) loadPlotly().then((P) => P.relayout(gd, changes)).catch(() => {});

@@ -329,6 +329,20 @@ def index_bars(name: str, tf: str, stamp: str) -> list[tuple]:
     return group_bars(bars, CHART_TFS[tf][2])
 
 
+@st.cache_data(ttl=30 * 60, show_spinner=False)
+def index_volumes(name: str, day: str) -> list[tuple]:
+    """NIFTY / BANKNIFTY's daily candles from Yahoo with their stocks' traded shares as the volume: NSE's own figure
+    (in thousands there), checked against its daily index file."""
+    import volume_profile as vp
+    reply = requests.get(vp.YAHOO_CHART_URL.format(quote(vp.INDEX_MEMBERS[name][0], safe="")),
+                         params={"interval": "1d", "range": "2y"}, headers=vp.HEADERS, timeout=30)
+    reply.raise_for_status()
+    result = reply.json()["chart"]["result"][0]
+    q = result["indicators"]["quote"][0]
+    rows = zip(result["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"])
+    return [(int(t), o, h, l, c, 1000 * v) for t, o, h, l, c, v in rows if None not in (o, h, l, c) and v]
+
+
 def index_feed(name: str) -> dict:
     """The chart's data of NIFTY / BANKNIFTY: Dhan candles, the index's volume profile levels (its member stocks'
     turnover as the volume, volume_profile.py) and CPRs."""
@@ -338,6 +352,7 @@ def index_feed(name: str) -> dict:
     day = po.today()
     return {"tfs": list(INDEX_TFS), "bars": lambda tf: index_bars(name, tf, stamp), "row": row,
             "cprs": cpr.read([list(b) for b in daily if cs.ist_date(b[0]) < day], date.fromisoformat(day)),
+            "volume": lambda: index_volumes(name, day),
             "note": "Volume profile: the index's member stocks' turnover as its volume."}
 
 
@@ -381,7 +396,7 @@ def cash_feed(symbol: str) -> dict:
     bars = cash_daily(symbol, day)
     return {"tfs": ["2H", "4H", "D", "W"], "bars": lambda tf: cash_bars(symbol, tf, bars),
             "marks": lambda tf: cash_trigger_marks(symbol, day) if tf == "D" else [],
-            "row": cash_stocks.profile_row(symbol, bars), "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
+            "volume": lambda: bars, "row": cash_stocks.profile_row(symbol, bars), "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
             "note": "Yahoo's candles: 2H / 4H from its hourly ones (the last 3 months), Weekly from the daily; the "
                     "volume profile levels worked out from the daily candles (each day's volume spread over its "
                     "range, so coarser than the futures stocks' hourly ones)."}
@@ -428,6 +443,13 @@ def cash_trigger_marks(symbol: str, day: str) -> list[dict]:
     """Where the Daily and Weekly strategies triggered on a CASH page stock's daily candles (Yahoo's)."""
     import trigger_marks as tm
     return tm.marks("D", tm.yahoo_daily(symbol))
+
+
+def stock_daily(sid: int, stamp: str) -> list[tuple]:
+    """An Options stock's daily candles with volume, today's so far included (trigger_history, todays_hourly)."""
+    import trigger_marks as tm
+    day = po.today()
+    return tm.with_today(trigger_history(sid, day)[1], todays_hourly(sid, day, stamp))
 
 
 TRIGGER_TFS = ("2H", "4H", "D")  # the timeframes with strategies (15m has none)
@@ -511,6 +533,38 @@ def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str, weekly: b
                     hovertext=[f"🔥 {date.fromisoformat(d):%a %d %b %Y}<br>Delivery {p:.1f}% (5-day average {a:.1f}%)"
                                f"<br>Day high {span[d][0]:,.2f} · low {span[d][1]:,.2f}"
                                for _, d, (p, a) in pts], hoverinfo="text")
+
+
+def volume_marks(fig, frame: pd.DataFrame, x: list[str], daily: list[tuple], over: set[int],
+                 unit: str = "shares") -> None:
+    """A diamond over each day of more than nse_daily.BIG_VOLUME times the average volume of the AVG_DAYS days
+    before: on its daily candle, its first one on 2H / 4H / 15m, or its week's. `daily`: (start, open, high, low,
+    close, volume), today's so far included; `over`: the candles with a 🔥 (the diamond goes above it)."""
+    import bisect
+
+    n = nse_daily.AVG_DAYS
+    days = [(datetime.fromtimestamp(b[0], dhan_data.IST).date().isoformat(), b[5] or 0) for b in daily if len(b) > 5]
+    big = []
+    for i in range(n, len(days)):
+        usual = sum(v for _, v in days[i - n:i]) / n
+        if usual and days[i][1] > nse_daily.BIG_VOLUME * usual:
+            big.append((days[i][0], days[i][1], days[i][1] / usual))
+    starts = [datetime.fromtimestamp(t, dhan_data.IST).date().isoformat() for t in frame["t"]]
+    weekly = len(starts) > 1 and (date.fromisoformat(starts[-1]) - date.fromisoformat(starts[0])).days / len(starts) > 5
+    at: dict[int, list[tuple]] = {}
+    for d, volume, times in big:
+        i = bisect.bisect_right(starts, d) - 1 if weekly else bisect.bisect_left(starts, d)
+        if 0 <= i < len(starts) and (weekly or starts[i] == d):
+            at.setdefault(i, []).append((d, volume, times))
+    if not at:
+        return
+    height, highs, idx = frame["h"].max() - frame["l"].min(), list(frame["h"]), sorted(at)
+    fig.add_scatter(x=[x[i] for i in idx], mode="markers", name=f"◆ Volume {nse_daily.BIG_VOLUME:g}×+",
+                    y=[highs[i] + height * (0.1 if i in over else 0.035) for i in idx],
+                    marker=dict(symbol="diamond", size=9, color="#0ea5e9", line=dict(width=0.5, color="#333")),
+                    hovertext=["<br>".join(f"◆ {date.fromisoformat(d):%a %d %b %Y}: volume {times:.1f}× its {n}-day "
+                                           f"average ({volume / 1e5:,.1f} lakh {unit})" for d, volume, times in at[i])
+                               for i in idx], hoverinfo="text")
 
 
 SPURT_COLOURS = {"Long build-up": "#16a34a", "Short covering": "#86efac", "Short build-up": "#dc2626",
@@ -611,16 +665,19 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
     else:
         c2, c4 = st.columns([3.2, 2])
+    marks_row = st.container(horizontal=True)  # the marks' switches, across the page
     c3, c5 = st.columns(2)
     style = c4.segmented_control("Candles", ["Normal", "Heikin Ashi"], default=start_candles,
                                  key=f"pre-open-chart-candles-{key}") or start_candles
     # The Technical Triggers strategies' arrows: on an Options stock's chart, or a feed that has them (CASH).
     can_mark = ("marks" in feed) if feed else True
-    with c4.container(horizontal=True):
+    with marks_row:
         show_marks = can_mark and st.toggle("Triggers ▲▼", value=True, key=f"pre-open-chart-marks-{key}",
                                             help="Where the Technical Triggers RSI strategies (2H, 4H, Daily, "
                                                  "Weekly) would have triggered")
-        shown = chart_marks.switches(key)  # the 🔥 delivery and ★ OI spurt marks, on or off on every chart
+        # The 🔥 delivery, ★ OI spurt and ◆ big volume marks, on or off on every chart (when their volume is known).
+        has_volume = feed is None or "volume" in feed
+        shown = chart_marks.switches(key, without=() if has_volume else ("volume",))
     tfs = feed["tfs"] if feed else list(CHART_TFS)
     start_tf = start_tf if start_tf in tfs else tfs[-1]
     tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
@@ -668,7 +725,15 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             delivery_marks(fig, frame, x, stock, weekly=tf == "W")
         if shown["spurts"]:
             spurt_marks(fig, frame, x, stock, weekly=tf == "W")
-        low, high = frame["l"].min(), frame["h"].max()
+        if shown["volume"] and has_volume and (feed or sid):
+            try:
+                fires = {i for d in fig.data if d.name == "🔥 High delivery" for i in map(x.index, d.x)}
+                volume_marks(fig, frame, x, feed["volume"]() if feed else stock_daily(sid, cs.bucket(15)), fires,
+                             (feed or {}).get("volume_unit", "shares"))
+            except Exception:  # the marks are extra: the chart shows without them
+                pass
+        marks = [y for d in fig.data if d.type == "scatter" and d.mode in ("markers", "text") for y in d.y]
+        low, high = min([frame["l"].min(), *marks]), max([frame["h"].max(), *marks])  # the marks in full
         # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
         shapes, labels = [], []
         starts = period_starts(frame["t"])

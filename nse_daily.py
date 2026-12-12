@@ -33,6 +33,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
 AVG_DAYS = 5     # delivery % averaged over the days before the last one
 HOT = 1.5        # 🔥: the last day's delivery % at least this many times its average
 HOT_MIN = 40.0   # ... and at least this high
+BIG_VOLUME = 2.0  # a day of more than this many times the AVG_DAYS days before's volume: ◆ on the charts
 IST = ZoneInfo("Asia/Kolkata")
 
 

@@ -1,7 +1,7 @@
 """
-The charts' 🔥 delivery and ★ OI spurt marks, shown or hidden: one choice for every chart. A chart opened in a new
+The charts' 🔥 delivery, ★ OI spurt and ◆ big volume marks, shown or hidden: one choice for every chart. A chart opened in a new
 browser tab is a new visit, so the choice is kept in settings/chart-marks.json on the auto-trader-data branch as
-soon as a switch is flipped (both are shown until then).
+soon as a switch is flipped (all are shown until then).
 """
 
 from __future__ import annotations
@@ -16,7 +16,9 @@ FILE = "settings/chart-marks.json"
 MARKS = {"delivery": ("🔥 Delivery", "🔥 over the days (Weekly: weeks) of high delivery. Off hides them on every chart, "
                                      "on later visits too"),
          "spurts": ("★ OI spurts", "The stars under the days the futures OI moved 5%+. Off hides them on every chart, "
-                                   "on later visits too")}
+                                   "on later visits too"),
+         "volume": ("◆ Volume 2×", "The diamonds over the days of more than twice the volume of the 5 days before. Off "
+                                   "hides them on every chart, on later visits too")}
 STATE = "_chart_marks"  # this visit's choice: {mark: shown}
 
 
@@ -80,11 +82,16 @@ def _flipped(mark: str, widget: str) -> None:
         st.toast(f"Changed for this visit only, it couldn't be saved: {error}")
 
 
-def switches(key: str) -> dict[str, bool]:
-    """The two switches of a chart (`key`: the chart's); {mark: shown}."""
+def switches(key: str, without: tuple[str, ...] = ()) -> dict[str, bool]:
+    """The switches of a chart (`key`: the chart's), but those of the marks it can't have (`without`);
+    {mark: shown}."""
     if STATE not in st.session_state:
         st.session_state[STATE] = saved()
+    elif set(st.session_state[STATE]) != set(MARKS):  # a visit from before a mark was added
+        st.session_state[STATE] = {m: st.session_state[STATE].get(m, True) for m in MARKS}
     for mark, (label, tip) in MARKS.items():
+        if mark in without:
+            continue
         widget = f"chart-marks-{mark}-{key}"
         st.session_state[widget] = st.session_state[STATE][mark]  # every chart of the page on the same choice
         st.toggle(label, key=widget, help=tip, on_change=_flipped, args=(mark, widget))

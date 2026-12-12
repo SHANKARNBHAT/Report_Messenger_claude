@@ -231,7 +231,7 @@ def gift_chart(g: dict | None) -> None:
     ohlc = [tuple(b[:5]) for b in bars]
     feed = {"tfs": ["D", "W"], "bars": lambda tf: pop.week_bars(ohlc) if tf == "W" else ohlc,
             "row": cash_stocks.profile_row("GIFT NIFTY", [b for b in bars if b[5]]),
-            "cprs": cash_stocks.cprs(bars, today),
+            "cprs": cash_stocks.cprs(bars, today), "volume": lambda: bars, "volume_unit": "contracts",
             "note": "GIFT Nifty: NSE IX's daily bhavcopy, the most traded NIFTY future each day (normally the near "
                     "month), and today's candle so far from its market watch; the volume profile from the daily "
                     "candles (each day's volume spread over its range)."}

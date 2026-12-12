@@ -1062,7 +1062,10 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                        "up (covering) / Weak down (unwinding): the move without fresh money, likely to fade.")
     table = table.drop(columns="Turnover").assign(
         Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
-    st.dataframe(table, hide_index=True, width="content", height=min(36 * (len(table) + 1) + 3, 800),
+    # Far more volume than usual stands out: that day's high delivery % is real size, not just a quiet day.
+    shown = table.style.map(lambda v: "background-color: #bbf7d0; color: #14532d; font-weight: 600"
+                            if v > nse_daily.BIG_VOLUME else "", subset=["Volume"])
+    st.dataframe(shown, hide_index=True, width="content", height=min(36 * (len(table) + 1) + 3, 800),
                  column_config={"Stock": st.column_config.LinkColumn("Stock", display_text=r"stock=([^&]+)",
                                                                      help="Opens the stock's chart"),
                                 "Price": st.column_config.NumberColumn("Price", format="%.2f",
@@ -1084,7 +1087,7 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                     "Volume vs 5D", format="%.2f×",
                                     help=f"The day's turnover against the {nse_daily.AVG_DAYS} trading days before. Under "
                                          "1× the day was quiet: delivery % can be high just because intraday traders "
-                                         "stayed away"),
+                                         f"stayed away. Green: more than {nse_daily.BIG_VOLUME:g}×"),
                                 **{c: st.column_config.NumberColumn(
                                     c, format="%+.1f",
                                     help=f"% change over {n} trading days minus NIFTY's, in points")
