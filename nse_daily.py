@@ -47,9 +47,9 @@ def _get(url: str) -> str | None:
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
-def bhav_full(day: date) -> dict[str, tuple[float, float, float, float, float, float, float]] | None:
-    """{symbol: (delivery %, close, turnover ₹ lakh, high, low, number of trades, shares delivered)} of the day's
-    EQ series, or None (no file: a holiday or not published yet). On a weekday holiday NSE serves the trading day before's file under
+def bhav_full(day: date) -> dict[str, tuple[float, ...]] | None:
+    """{symbol: (delivery %, close, turnover ₹ lakh, high, low, number of trades, shares delivered,
+    shares traded)} of the day's EQ series, or None (no file: a holiday or not published yet). On a weekday holiday NSE serves the trading day before's file under
     the holiday's name: each row's own date (DATE1) is checked, so that day isn't counted twice."""
     text = _get(BHAV.format(day))
     if not text or "DELIV_PER" not in text:
@@ -63,7 +63,8 @@ def bhav_full(day: date) -> dict[str, tuple[float, float, float, float, float, f
                     return None  # another day's file: a holiday
                 out[row["SYMBOL"]] = (float(row["DELIV_PER"]), float(row["CLOSE_PRICE"]),
                                       float(row["TURNOVER_LACS"]), float(row["HIGH_PRICE"]), float(row["LOW_PRICE"]),
-                                      float(row["NO_OF_TRADES"]), float(row["DELIV_QTY"]))
+                                      float(row["NO_OF_TRADES"]), float(row["DELIV_QTY"]),
+                                      float(row["TTL_TRD_QNTY"]))
             except (KeyError, ValueError):  # "-": nothing delivered reported
                 continue
     return out or None
@@ -163,14 +164,14 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
     one alone), 🔥 on (Daily / Weekly / Both), Price (its close), Deliv % and Deliv 5D avg (the day), Delivered and
     Delivered 5D avg (lakh shares that day / a day before), Company % (the day's delivered shares as a % of all the
     company's), Week % and 4W avg, Trade size (the day's average trade, turnover / trades, as a multiple of the AVG_DAYS days before's),
-    Volume (the day's turnover as a multiple of theirs), Turnover (₹ crore that day), Avg turnover (₹ crore a
+    Volume (the day's turnover as a multiple of theirs), Traded (lakh shares that day), Turnover (₹ crore that day), Avg turnover (₹ crore a
     day, the AVG_DAYS days before)): the day's highest delivery % first."""
     today = datetime.now(IST).date().isoformat()
     day, frame = delivery(today)
     if not day:
         return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Company %",
                                            "Deliv 5D avg", "Delivered", "Delivered 5D avg", "Week %",
-                                           "4W avg", "Trade size", "Volume", "Turnover",
+                                           "4W avg", "Trade size", "Volume", "Traded", "Turnover",
                                            "Avg turnover"])
     label, week = weekly(day)
     both = frame.merge(week, on="Symbol", how="left")
@@ -218,6 +219,7 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
                         "Week %": hot["Week %"], "4W avg": hot["4W avg"],
                         "Trade size": hot["Symbol"].map(trade_size),
                         "Volume": hot["Symbol"].map(volume),
+                        "Traded": hot["Symbol"].map(lambda s: closes[s][7] / 1e5 if s in closes else None),
                         "Turnover": hot["Symbol"].map(lambda s: round(closes[s][2] / 100, 1) if s in closes else None),
                         "Avg turnover": hot["Symbol"].map(avg_turnover)})
     return day, out.sort_values("Deliv %", ascending=False).reset_index(drop=True)

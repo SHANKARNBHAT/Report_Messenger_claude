@@ -1,7 +1,7 @@
 """
 The charts' 🔥 delivery, ★ OI spurt and ◆ big volume marks, shown or hidden: one choice for every chart. A chart opened in a new
 browser tab is a new visit, so the choice is kept in settings/chart-marks.json on the auto-trader-data branch as
-soon as a switch is flipped (all are shown until then).
+soon as a switch is flipped (until then all but the OI spurts are shown).
 """
 
 from __future__ import annotations
@@ -15,10 +15,11 @@ import streamlit as st
 FILE = "settings/chart-marks.json"
 MARKS = {"delivery": ("🔥 Delivery", "🔥 over the days (Weekly: weeks) of high delivery. Off hides them on every chart, "
                                      "on later visits too"),
-         "spurts": ("★ OI spurts", "The stars under the days the futures OI moved 5%+. Off hides them on every chart, "
-                                   "on later visits too"),
-         "volume": ("◆ Volume 2×", "The diamonds over the days of more than twice the volume of the 5 days before. Off "
+         "spurts": ("★ OI spurts", "The stars under the days the futures OI moved 5%+. Off unless you turn them on, "
+                                   "which shows them on every chart, on later visits too"),
+         "volume": ("◆ Volume 2×", "The diamonds under the days of more than twice the volume of the 5 days before. Off "
                                    "hides them on every chart, on later visits too")}
+OFF = {"spurts"}  # hidden until turned on
 STATE = "_chart_marks"  # this visit's choice: {mark: shown}
 
 
@@ -41,12 +42,12 @@ def _read() -> tuple[dict, str | None]:
 
 @st.cache_data(ttl=600, show_spinner=False)
 def saved() -> dict[str, bool]:
-    """{mark: shown} as last saved (all shown if never saved, or GitHub can't be read)."""
+    """{mark: shown} as last saved (all but OFF shown if never saved, or GitHub can't be read)."""
     try:
         kept = _read()[0]
     except (requests.RequestException, ValueError):
         kept = {}
-    return {m: kept.get(m) is not False for m in MARKS}
+    return {m: bool(kept.get(m, m not in OFF)) for m in MARKS}
 
 
 def save(shown: dict[str, bool]) -> str | None:
@@ -88,7 +89,7 @@ def switches(key: str, without: tuple[str, ...] = ()) -> dict[str, bool]:
     if STATE not in st.session_state:
         st.session_state[STATE] = saved()
     elif set(st.session_state[STATE]) != set(MARKS):  # a visit from before a mark was added
-        st.session_state[STATE] = {m: st.session_state[STATE].get(m, True) for m in MARKS}
+        st.session_state[STATE] = {m: st.session_state[STATE].get(m, m not in OFF) for m in MARKS}
     for mark, (label, tip) in MARKS.items():
         if mark in without:
             continue

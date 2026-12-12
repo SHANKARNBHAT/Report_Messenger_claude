@@ -543,11 +543,12 @@ def delivery_marks(fig, frame: pd.DataFrame, x: list[str], stock: str, weekly: b
                                for _, d, (p, a) in pts], hoverinfo="text")
 
 
-def volume_marks(fig, frame: pd.DataFrame, x: list[str], daily: list[tuple], over: set[int],
+def volume_marks(fig, frame: pd.DataFrame, x: list[str], daily: list[tuple],
                  unit: str = "shares") -> None:
-    """A diamond over each day of more than nse_daily.BIG_VOLUME times the average volume of the AVG_DAYS days
+    """A diamond under each day of more than nse_daily.BIG_VOLUME times the average volume of the AVG_DAYS days
     before: on its daily candle, its first one on 2H / 4H / 15m, or its week's. `daily`: (start, open, high, low,
-    close, volume), today's so far included; `over`: the candles with a 🔥 (the diamond goes above it)."""
+    close, volume), today's so far included. Drawn last: it goes below a ▲ or ★ already under its candle
+    (the 🔥 is over the candle, so the two never cover each other)."""
     import bisect
 
     n = nse_daily.AVG_DAYS
@@ -566,9 +567,18 @@ def volume_marks(fig, frame: pd.DataFrame, x: list[str], daily: list[tuple], ove
             at.setdefault(i, []).append((d, volume, times))
     if not at:
         return
-    height, highs, idx = frame["h"].max() - frame["l"].min(), list(frame["h"]), sorted(at)
+    height, lows, idx = frame["h"].max() - frame["l"].min(), list(frame["l"]), sorted(at)
+    place = {label: i for i, label in enumerate(x)}
+    under = {i: lows[i] - height * 0.035 for i in idx}
+    for d in fig.data:
+        if d.type == "scatter" and "markers" in (d.mode or ""):
+            gap = height * (0.07 if "text" in d.mode else 0.04)  # a Weekly ▲ has its W below it
+            for label, y in zip(d.x, d.y):
+                i = place.get(label)
+                if i in under and y < lows[i]:
+                    under[i] = min(under[i], y - gap)
     fig.add_scatter(x=[x[i] for i in idx], mode="markers", name=f"◆ Volume {nse_daily.BIG_VOLUME:g}×+",
-                    y=[highs[i] + height * (0.1 if i in over else 0.035) for i in idx],
+                    y=[under[i] for i in idx],
                     marker=dict(symbol="diamond", size=9, color="#0ea5e9", line=dict(width=0.5, color="#333")),
                     hovertext=["<br>".join(f"◆ {date.fromisoformat(d):%a %d %b %Y}: volume {times:.1f}× its {n}-day "
                                            f"average ({volume / 1e5:,.1f} lakh {unit})" for d, volume, times in at[i])
@@ -735,8 +745,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             spurt_marks(fig, frame, x, stock, weekly=tf == "W")
         if shown["volume"] and has_volume and (feed or sid):
             try:
-                fires = {i for d in fig.data if d.name == "🔥 High delivery" for i in map(x.index, d.x)}
-                volume_marks(fig, frame, x, feed["volume"]() if feed else stock_daily(sid, cs.bucket(15)), fires,
+                volume_marks(fig, frame, x, feed["volume"]() if feed else stock_daily(sid, cs.bucket(15)),
                              (feed or {}).get("volume_unit", "shares"))
             except Exception:  # the marks are extra: the chart shows without them
                 pass
