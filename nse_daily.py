@@ -168,8 +168,8 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
     today = datetime.now(IST).date().isoformat()
     day, frame = delivery(today)
     if not day:
-        return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Deliv 5D avg",
-                                           "Company %", "Delivered", "Delivered 5D avg", "Week %",
+        return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Company %",
+                                           "Deliv 5D avg", "Delivered", "Delivered 5D avg", "Week %",
                                            "4W avg", "Trade size", "Volume", "Turnover",
                                            "Avg turnover"])
     label, week = weekly(day)
@@ -209,9 +209,10 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
                         "🔥 on": [("Both" if d and w else "Daily" if d else "Weekly")
                                  for d, w in zip(is_daily, hot["Week 🔥"])],
                         "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
-                        "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"],
+                        "Deliv %": hot["Deliv %"],
                         "Company %": hot["Symbol"].map(lambda s: 100 * closes[s][6] / shares[s]
                                                        if s in closes and s in shares else None),
+                        "Deliv 5D avg": hot["Deliv 5D avg"],
                         "Delivered": hot["Symbol"].map(lambda s: closes[s][6] / 1e5 if s in closes else None),
                         "Delivered 5D avg": hot["Symbol"].map(usual_delivered),
                         "Week %": hot["Week %"], "4W avg": hot["4W avg"],
@@ -502,20 +503,28 @@ def delivery(today: str) -> tuple[str | None, pd.DataFrame]:
     return last_day.isoformat(), pd.DataFrame(rows)
 
 
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def company_pct(day: str) -> dict[str, float]:
+    """{symbol: the day's delivered shares as a % of all the company's shares}; empty if NSE couldn't be read."""
+    shares, full = total_shares(date.fromisoformat(day)), bhav_full(date.fromisoformat(day)) or {}
+    return {s: round(100 * v[6] / shares[s], 3) for s, v in full.items() if s in shares}
+
+
 def add_delivery(table: pd.DataFrame, key: str = "Symbol", after: str | None = None) -> pd.DataFrame:
-    """`table` with the delivery columns (delivery()) after `after` (default: `key`); as it is if it has them already,
+    """`table` with the delivery columns (delivery(), company_pct()) after `after` (default: `key`); as it is if it has them already,
     NSE can't be read or none of its symbols is a stock NSE lists."""
     if table is None or table.empty or key not in table or "Deliv %" in table:  # already has them
         return table
-    _, frame = delivery(datetime.now(IST).date().isoformat())
+    day, frame = delivery(datetime.now(IST).date().isoformat())
     if frame.empty or not table[key].isin(frame["Symbol"]).any():  # NSE can't be read, or no stocks (indices ...)
         return table
     remember(*delivery(datetime.now(IST).date().isoformat()))  # the day's 🔥 stocks, for the charts
+    frame = frame.assign(**{"Company %": frame["Symbol"].map(company_pct(day)).astype(float)})
     out = table
     merged = out.merge(frame.rename(columns={"Symbol": key}), on=key, how="left")
     where = list(out.columns).index(after or key) + 1
     cols = list(out.columns)
-    return merged[cols[:where] + ["Deliv", "Deliv %", "Deliv 5D avg"] + cols[where:]]
+    return merged[cols[:where] + ["Deliv", "Deliv %", "Company %", "Deliv 5D avg"] + cols[where:]]
 
 
 def delivery_text(symbol: str) -> str | None:
@@ -573,7 +582,10 @@ COLUMNS = {"Deliv": st.column_config.TextColumn("Deliv", width="small",
                                                          "delivered (NSE)"),
            "Deliv 5D avg": st.column_config.NumberColumn("Deliv 5D avg", format="%.1f",
                                                          help=f"Delivery % averaged over the {AVG_DAYS} trading days "
-                                                              "before")}
+                                                              "before"),
+           "Company %": st.column_config.NumberColumn("% of company delivered", format="%.3f",
+                                                      help="The last trading day's delivered shares out of all the "
+                                                           "company's shares, the promoters' included (NSE)")}
 
 
 # --- The 🔥 days remembered: delivery/hot.json on the auto-trader-data branch, {symbol: {day: [delivery %, its
