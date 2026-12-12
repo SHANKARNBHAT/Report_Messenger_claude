@@ -169,7 +169,7 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
     day, frame = delivery(today)
     if not day:
         return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Deliv 5D avg",
-                                           "Delivered", "Delivered 5D avg", "Company %", "Week %",
+                                           "Company %", "Delivered", "Delivered 5D avg", "Week %",
                                            "4W avg", "Trade size", "Volume", "Turnover",
                                            "Avg turnover"])
     label, week = weekly(day)
@@ -210,10 +210,10 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
                                  for d, w in zip(is_daily, hot["Week 🔥"])],
                         "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
                         "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"],
-                        "Delivered": hot["Symbol"].map(lambda s: closes[s][6] / 1e5 if s in closes else None),
-                        "Delivered 5D avg": hot["Symbol"].map(usual_delivered),
                         "Company %": hot["Symbol"].map(lambda s: 100 * closes[s][6] / shares[s]
                                                        if s in closes and s in shares else None),
+                        "Delivered": hot["Symbol"].map(lambda s: closes[s][6] / 1e5 if s in closes else None),
+                        "Delivered 5D avg": hot["Symbol"].map(usual_delivered),
                         "Week %": hot["Week %"], "4W avg": hot["4W avg"],
                         "Trade size": hot["Symbol"].map(trade_size),
                         "Volume": hot["Symbol"].map(volume),
