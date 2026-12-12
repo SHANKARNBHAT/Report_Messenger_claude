@@ -1080,6 +1080,11 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                     help="The day's average trade (turnover ÷ number of trades) against the "
                                          f"{nse_daily.AVG_DAYS} trading days before: 1.5×+ = bigger players than usual. "
                                          "Context only: in the Oct 2024 - Dec 2026 backtest it had no tradeable edge"),
+                                "Volume": st.column_config.NumberColumn(
+                                    "Volume vs 5D", format="%.2f×",
+                                    help=f"The day's turnover against the {nse_daily.AVG_DAYS} trading days before. Under "
+                                         "1× the day was quiet: delivery % can be high just because intraday traders "
+                                         "stayed away"),
                                 **{c: st.column_config.NumberColumn(
                                     c, format="%+.1f",
                                     help=f"% change over {n} trading days minus NIFTY's, in points")

@@ -124,13 +124,14 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
     """(the last trading day, every stock 🔥 that day or this week: Stock, Date (the 🔥 day, blank for a weekly
     one alone), 🔥 on (Daily / Weekly / Both), Price (its close), Deliv % and Deliv 5D avg (the day), Week % and
     4W avg, Trade size (the day's average trade, turnover / trades, as a multiple of the AVG_DAYS days before's),
-    Turnover (₹ crore that day), Avg turnover (₹ crore a day, the AVG_DAYS days before)): both first, then the
-    biggest jump over its average."""
+    Volume (the day's turnover as a multiple of theirs), Turnover (₹ crore that day), Avg turnover (₹ crore a
+    day, the AVG_DAYS days before)): both first, then the biggest jump over its average."""
     today = datetime.now(IST).date().isoformat()
     day, frame = delivery(today)
     if not day:
         return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Deliv 5D avg", "Week %",
-                                           "4W avg", "Trade size", "Turnover", "Avg turnover"])
+                                           "4W avg", "Trade size", "Volume", "Turnover",
+                                           "Avg turnover"])
     label, week = weekly(day)
     both = frame.merge(week, on="Symbol", how="left")
     both["Week 🔥"] = both["Week 🔥"].fillna(False).astype(bool)
@@ -153,6 +154,10 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
         usual = sum(v[2] for v in seen) / trades
         return round(closes[s][2] / closes[s][5] / usual, 2) if usual else None
 
+    def volume(s):
+        seen = [g[s][2] for g in before if s in g]
+        return round(closes[s][2] * len(seen) / sum(seen), 2) if s in closes and sum(seen) else None
+
     is_daily = hot["Deliv"] == "🔥"
     out = pd.DataFrame({"Stock": hot["Symbol"],
                         "Date": is_daily.map({True: f"{date.fromisoformat(day):%a %d %b}", False: f"Wk {label}" if label else ""}),
@@ -162,6 +167,7 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
                         "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"],
                         "Week %": hot["Week %"], "4W avg": hot["4W avg"],
                         "Trade size": hot["Symbol"].map(trade_size),
+                        "Volume": hot["Symbol"].map(volume),
                         "Turnover": hot["Symbol"].map(lambda s: round(closes[s][2] / 100, 1) if s in closes else None),
                         "Avg turnover": hot["Symbol"].map(avg_turnover)})
     out = out.assign(_b=out["🔥 on"].map({"Both": 0, "Daily": 1, "Weekly": 2}),
