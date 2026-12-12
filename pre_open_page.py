@@ -185,12 +185,13 @@ CHART_VIEW = {"15m": 75, "2H": 60, "4H": 50, "D": 120, "W": 80}
 CHART_VIEW_RIGHT = 2  # the chart's timeframe names (TABS, the page's tabs, has no Weekly)
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
-LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed"}
+LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed",
+                 "2Y": "#92400e"}
 # Short names on the chart's level labels, so labels of nearby levels overlap less.
-LEFT_LABELS = {"3M", "6M", "1Y"}  # labelled inside the chart's left edge; Weekly / Monthly in its right margin
-SHORT_PERIODS = {"Weekly": "W", "Monthly": "M", "3M": "Q", "6M": "6M", "1Y": "Y"}
+LEFT_LABELS = {"3M", "6M", "1Y", "2Y"}  # labelled inside the chart's left edge; Weekly / Monthly in its right margin
+SHORT_PERIODS = {"Weekly": "W", "Monthly": "M", "3M": "Q", "6M": "6M", "1Y": "Y", "2Y": "2Y"}
 # The levels every chart opens with (the Levels box can add 6M or take any off).
-CHART_LEVELS = ["Weekly", "Monthly", "3M", "1Y"]
+CHART_LEVELS = ["Weekly", "Monthly", "3M", "1Y", "2Y"]
 LEVEL_DASH = {"POC": "solid", "VAH": "dash", "VAL": "dash", "LV top": "dot", "LV bottom": "dot"}
 
 
@@ -390,16 +391,23 @@ def cash_bars(symbol: str, tf: str, daily: list) -> list[tuple]:
 
 def cash_feed(symbol: str) -> dict:
     """The chart's data of a CASH page stock, end of day only and not from Dhan (cash_stocks.py): Yahoo's daily
-    candles, the volume profile levels and CPRs from them."""
+    candles and the CPRs from them; the volume profile levels saved each evening (profile_rows: the futures stocks),
+    else worked out from those candles."""
     import cash_stocks
     day = po.today()
     bars = cash_daily(symbol, day)
+    try:
+        saved = profile_rows().get(symbol)
+    except (OSError, ValueError, KeyError):
+        saved = None
     return {"tfs": ["2H", "4H", "D", "W"], "bars": lambda tf: cash_bars(symbol, tf, bars),
             "marks": lambda tf: cash_trigger_marks(symbol, day) if tf == "D" else [],
-            "volume": lambda: bars, "row": cash_stocks.profile_row(symbol, bars), "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
+            "volume": lambda: bars, "row": saved or cash_stocks.profile_row(symbol, bars),
+            "cprs": cash_stocks.cprs(bars, date.fromisoformat(day)),
             "note": "Yahoo's candles: 2H / 4H from its hourly ones (the last 3 months), Weekly from the daily; the "
-                    "volume profile levels worked out from the daily candles (each day's volume spread over its "
-                    "range, so coarser than the futures stocks' hourly ones)."}
+                    "volume profile levels " + ("saved each evening from 15m and hourly bars." if saved else
+                                                "worked out from the daily candles (each day's volume spread over its "
+                                                "range, so coarser than the futures stocks' hourly ones).")}
 
 
 
@@ -653,7 +661,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                start_tf: str = "15m", levels: list[str] | None = None, start_candles: str = "Normal",
                feed: dict | None = None) -> None:
     """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
-    chosen periods (Weekly, Monthly, 3M and 1Y by default: CHART_LEVELS) and the open. With `stock` given (a row tapped in a
+    chosen periods (Weekly, Monthly, 3M, 1Y and 2Y by default: CHART_LEVELS) and the open. With `stock` given (a row tapped in a
     table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on. `feed`: the
     data of a stock or index that isn't an Options stock (index_feed, cash_feed) instead of the Dhan stock candles."""
     import plotly.graph_objects as go
@@ -746,7 +754,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
 
         def hline(y, line, text, colour, period=None):
             # Weekly / Monthly (and the open) labelled in the margin right of the chart, off the newest candles;
-            # Quarterly, 6M and Yearly inside its left edge (LEFT_LABELS). Spread apart below: spread_labels.
+            # Quarterly, 6M, Yearly and 2Y inside its left edge (LEFT_LABELS). Spread apart below: spread_labels.
             shapes.append(dict(type="line", **span(period), yref="y", y0=y, y1=y, line=line))
             left = period in LEFT_LABELS
             labels.append(dict(xref="paper", x=0 if left else 1, yref="y", y=y, text=text, showarrow=False,
@@ -881,8 +889,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                "the POC with at least 70% of its volume; price often turns at the zone's near edge), its range in "
                "the POC's label. CPR: the shaded band without a border (BC to TC) with the pivot dotted, this "
                "week's / month's / quarter's / year's. Weekly, Monthly and Quarterly levels and CPRs start at "
-               "their week's / month's / quarter's first candle; 6M and Yearly run across the chart. "
-               "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y). Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
+               "their week's / month's / quarter's first candle; 6M, Yearly and 2Y run across the chart. "
+               "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y), 2Y the last 2 years. Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
                "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. 2H / 4H "
                "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
                "levels may be off the chart." + (f" {feed['note']}" if feed else "")

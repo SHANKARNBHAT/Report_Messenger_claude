@@ -183,7 +183,7 @@ CASH_WATCHLISTS = {
 VOLUME_PROFILE_FILE = "volume_profile_levels.json"
 VOLUME_PROFILE_URL = ("https://raw.githubusercontent.com/SHANKARNBHAT/Report_Messenger_Claude/main/"
                       + VOLUME_PROFILE_FILE)
-VOLUME_PROFILE_PERIODS = ("Weekly", "Monthly", "3M", "6M", "1Y")
+VOLUME_PROFILE_PERIODS = ("Weekly", "Monthly", "3M", "6M", "1Y", "2Y")
 VOLUME_PROFILE_TAB = "VOLUME PROFILE"
 # HA TREND tab: each F&O stock's Heikin Ashi trend on four timeframes. Bullish: a green HA candle with
 # no lower wick; bearish: a red one with no upper wick. The running candle on 2H and 4H, the last
@@ -1015,8 +1015,8 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
     st.caption(f"Delivery %: the share of the day's traded shares actually delivered (taken home, not squared off "
                f"the same day). 🔥 Daily: the day's delivery % at least {nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day "
                f"average and {nse_daily.HOT_MIN:g}%+. 🔥 Weekly: this week's so far (its days together) at least "
-               f"{nse_daily.WEEK_HOT:g}× the {nse_daily.WEEK_AVG} weeks before and {nse_daily.HOT_MIN:g}%+. Both first, "
-               "then the biggest jump. NSE's figures, published about 9:40 PM. Tap a stock for its chart.")
+               f"{nse_daily.WEEK_HOT:g}× the {nse_daily.WEEK_AVG} weeks before and {nse_daily.HOT_MIN:g}%+. The day's "
+               "highest delivery % first. NSE's figures, published about 9:40 PM. Tap a stock for its chart.")
     try:
         indices = nse_daily.index_delivery(datetime.now(nse_daily.IST).date().isoformat())
     except Exception:
@@ -1074,6 +1074,16 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                 "🔥 on": st.column_config.TextColumn("🔥 on", help="Daily, Weekly or Both"),
                                 "Deliv %": st.column_config.NumberColumn("Day deliv %", format="%.1f%%"),
                                 "Deliv 5D avg": st.column_config.NumberColumn("5D avg", format="%.1f%%"),
+                                "Delivered": st.column_config.NumberColumn(
+                                    "Shares delivered (lakh)", format="%.2f",
+                                    help="The shares taken home that day, in lakh"),
+                                "Delivered 5D avg": st.column_config.NumberColumn(
+                                    "5D avg delivered (lakh)", format="%.2f",
+                                    help=f"The average day's over the {nse_daily.AVG_DAYS} trading days before"),
+                                "Company %": st.column_config.NumberColumn(
+                                    "% of company delivered", format="%.3f%%",
+                                    help="That day's delivered shares out of all the company's shares, the "
+                                         "promoters' included"),
                                 "Week %": st.column_config.NumberColumn("Week deliv %", format="%.1f%%",
                                                                         help="This week so far, its days together"),
                                 "4W avg": st.column_config.NumberColumn("4W avg", format="%.1f%%",
@@ -1273,7 +1283,7 @@ def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_pr
         st.error(f"Could not load the volume profile levels: {exc}")
         return
     periods_col, stocks_col = st.columns([3, 1], vertical_alignment="bottom")
-    periods = periods_col.multiselect("Periods", VOLUME_PROFILE_PERIODS, default=VOLUME_PROFILE_PERIODS,
+    periods = periods_col.multiselect("Periods", VOLUME_PROFILE_PERIODS, default=VOLUME_PROFILE_PERIODS[:5],
                                       key=f"{key}_periods")
     table = pd.DataFrame(levels["stocks"])
     if symbols is not None:
@@ -1283,10 +1293,10 @@ def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_pr
     dates = " · ".join(f"{period}: {pd.Timestamp(first):%d %b %Y} to {pd.Timestamp(last):%d %b %Y}"
                        for period, (first, last) in levels["periods"].items())
     st.caption(f"{len(table)} stock(s) · worked out {levels['generated']} IST · {dates}")
-    # A file from before the low volume zones were added has no LV columns.
+    # A file from before the low volume zones or 2Y were added has no such columns.
     columns = ["Symbol", "Close", *(f"{period} {level}" for period in periods
                                     for level in ("POC", "VAH", "VAL", "LV top", "LV bottom")
-                                    if level in ("POC", "VAH", "VAL") or f"{period} {level}" in table.columns)]
+                                    if f"{period} {level}" in table.columns)]
     if table.empty:
         st.info("None of the dashboard's stocks has levels." if symbols is None else "None of these stocks has levels.")
     elif nearest:
@@ -1298,7 +1308,7 @@ def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_pr
     st.caption("POC: the price with the most volume. VAH and VAL: the top and bottom of the 70% of volume around it. "
                "Low volume zones, outside the value area: from the VAH up to LV top (the period's high) and from the "
                "VAL down to LV bottom (its low). "
-               "Weekly and Monthly are the last finished week and month; 3M, 6M and 1Y are rolling, up to the last "
+               "Weekly and Monthly are the last finished week and month; 3M, 6M, 1Y and 2Y are rolling, up to the last "
                "close. From 15-minute bars (60-minute before the last 60 days), in bins of 0.25% of the price, "
                "with each bar's volume spread evenly over its range. Cash stock on NSE, so a futures chart sits apart "
                "by the premium. A blank means too little history for the period, as after a listing or demerger."

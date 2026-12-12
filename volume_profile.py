@@ -3,7 +3,7 @@ Volume profile levels of the futures stocks
 ===========================================
 
 Writes volume_profile_levels.json: the Point of Control (POC) and the 70% value
-area high and low (VAH, VAL) of each stock, over five periods. Run by the report
+area high and low (VAH, VAL) of each stock, over six periods. Run by the report
 pipeline after the close; the Chartink page shows the file. A run reads about
 600 Yahoo addresses, too many for a page to do while it opens, and the levels
 only change with a new close.
@@ -17,7 +17,7 @@ Method
             and volume are the cash stock on NSE, not the futures contract.
             Dividends are not adjusted. Bars before a demerger are dropped.
   Periods   Weekly and Monthly are the last finished calendar week and month, so
-            they stay fixed until the next one ends. 3M, 6M and 1Y are rolling,
+            they stay fixed until the next one ends. 3M, 6M, 1Y and 2Y are rolling,
             ending at the last close.
   Bins      BIN_PCT of the stock's last close in the period, at least MIN_BIN.
   Spreading A bar's volume is spread evenly from its low to its high.
@@ -69,14 +69,14 @@ OUTPUT = Path(__file__).with_name("volume_profile_levels.json")
 YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 IST = ZoneInfo("Asia/Kolkata")
-PERIODS = ("Weekly", "Monthly", "3M", "6M", "1Y")
-ROLLING_MONTHS = {"3M": 3, "6M": 6, "1Y": 12}
+PERIODS = ("Weekly", "Monthly", "3M", "6M", "1Y", "2Y")
+ROLLING_MONTHS = {"3M": 3, "6M": 6, "1Y": 12, "2Y": 24}
 VALUE_AREA = 0.70
 LEVELS = ("POC", "VAH", "VAL", "LV top", "LV bottom", "POC top", "POC bottom")
 POC_ZONE = 0.70        # a bin is in the POC zone with at least this share of the POC bin's volume
 BIN_PCT = 0.25          # bin width, in % of the last close
 MIN_BIN = 0.01          # rupees: the smallest tick
-HISTORY_DAYS = 400      # of 60-minute and daily bars: over a year, past the weekend and holidays
+HISTORY_DAYS = 729      # of 60-minute and daily bars: two years, the most Yahoo gives of 60-minute ones (730)
 SETTLED = time(15, 45)  # a session's bars count from this time on
 OPEN_BAR = time(9, 15)
 LATE_START_DAYS = 7     # a stock with no bars this long into a period is left blank for it

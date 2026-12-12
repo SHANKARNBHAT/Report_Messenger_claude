@@ -17,6 +17,7 @@ import base64
 import csv
 import io
 import json
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -46,9 +47,9 @@ def _get(url: str) -> str | None:
 
 
 @st.cache_data(ttl=3 * 3600, show_spinner=False)
-def bhav_full(day: date) -> dict[str, tuple[float, float, float, float, float, float]] | None:
-    """{symbol: (delivery %, close, turnover ₹ lakh, high, low, number of trades)} of the day's EQ series, or None
-    (no file: a holiday or not published yet). On a weekday holiday NSE serves the trading day before's file under
+def bhav_full(day: date) -> dict[str, tuple[float, float, float, float, float, float, float]] | None:
+    """{symbol: (delivery %, close, turnover ₹ lakh, high, low, number of trades, shares delivered)} of the day's
+    EQ series, or None (no file: a holiday or not published yet). On a weekday holiday NSE serves the trading day before's file under
     the holiday's name: each row's own date (DATE1) is checked, so that day isn't counted twice."""
     text = _get(BHAV.format(day))
     if not text or "DELIV_PER" not in text:
@@ -62,7 +63,7 @@ def bhav_full(day: date) -> dict[str, tuple[float, float, float, float, float, f
                     return None  # another day's file: a holiday
                 out[row["SYMBOL"]] = (float(row["DELIV_PER"]), float(row["CLOSE_PRICE"]),
                                       float(row["TURNOVER_LACS"]), float(row["HIGH_PRICE"]), float(row["LOW_PRICE"]),
-                                      float(row["NO_OF_TRADES"]))
+                                      float(row["NO_OF_TRADES"]), float(row["DELIV_QTY"]))
             except (KeyError, ValueError):  # "-": nothing delivered reported
                 continue
     return out or None
@@ -121,16 +122,54 @@ def weekly(today: str) -> tuple[str | None, pd.DataFrame]:
     return label, pd.DataFrame(rows)
 
 
+# NSE's daily reports zip: its mcap file has every company's number of shares (Issue Size).
+REPORTS = BASE + "archives/equities/bhavcopy/pr/PR{:%d%m%y}.zip"
+
+
+def total_shares(day: date) -> dict[str, float]:
+    """{symbol: all the company's shares, the promoters' included} of the day, or of the latest trading day in the
+    week before; empty if NSE couldn't be read."""
+    for d in (day - timedelta(days=k) for k in range(8)):
+        if d.weekday() < 5:
+            try:
+                return _total_shares(d)
+            except (LookupError, ValueError, zipfile.BadZipFile):
+                continue
+    return {}
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def _total_shares(day: date) -> dict[str, float]:
+    content = _get_bytes(REPORTS.format(day))
+    if not content:
+        raise LookupError(f"no reports file for {day}")  # not cached
+    with zipfile.ZipFile(io.BytesIO(content)) as z:
+        name = next((n for n in z.namelist() if n.lower().startswith("mcap")), None)
+        if not name:
+            raise LookupError(f"no market cap file for {day}")
+        text = z.read(name).decode("utf-8", "replace")
+    out = {}
+    for row in csv.DictReader(io.StringIO(text), skipinitialspace=True):
+        row = {k.strip(): (v or "").strip() for k, v in row.items() if isinstance(k, str) and isinstance(v, str)}
+        if row.get("Series") == "EQ" and float(row.get("Issue Size") or 0) > 0:
+            out[row["Symbol"]] = float(row["Issue Size"])
+    if not out:
+        raise LookupError(f"no shares in the market cap file for {day}")
+    return out
+
+
 def on_fire() -> tuple[str | None, pd.DataFrame]:
     """(the last trading day, every stock 🔥 that day or this week: Stock, Date (the 🔥 day, blank for a weekly
-    one alone), 🔥 on (Daily / Weekly / Both), Price (its close), Deliv % and Deliv 5D avg (the day), Week % and
-    4W avg, Trade size (the day's average trade, turnover / trades, as a multiple of the AVG_DAYS days before's),
+    one alone), 🔥 on (Daily / Weekly / Both), Price (its close), Deliv % and Deliv 5D avg (the day), Delivered and
+    Delivered 5D avg (lakh shares that day / a day before), Company % (the day's delivered shares as a % of all the
+    company's), Week % and 4W avg, Trade size (the day's average trade, turnover / trades, as a multiple of the AVG_DAYS days before's),
     Volume (the day's turnover as a multiple of theirs), Turnover (₹ crore that day), Avg turnover (₹ crore a
-    day, the AVG_DAYS days before)): both first, then the biggest jump over its average."""
+    day, the AVG_DAYS days before)): the day's highest delivery % first."""
     today = datetime.now(IST).date().isoformat()
     day, frame = delivery(today)
     if not day:
-        return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Deliv 5D avg", "Week %",
+        return None, pd.DataFrame(columns=["Stock", "Date", "🔥 on", "Price", "Deliv %", "Deliv 5D avg",
+                                           "Delivered", "Delivered 5D avg", "Company %", "Week %",
                                            "4W avg", "Trade size", "Volume", "Turnover",
                                            "Avg turnover"])
     label, week = weekly(day)
@@ -159,6 +198,11 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
         seen = [g[s][2] for g in before if s in g]
         return round(closes[s][2] * len(seen) / sum(seen), 2) if s in closes and sum(seen) else None
 
+    def usual_delivered(s):
+        seen = [g[s][6] for g in before if s in g]
+        return sum(seen) / len(seen) / 1e5 if seen else None
+
+    shares = total_shares(date.fromisoformat(day))
     is_daily = hot["Deliv"] == "🔥"
     out = pd.DataFrame({"Stock": hot["Symbol"],
                         "Date": is_daily.map({True: f"{date.fromisoformat(day):%a %d %b}", False: f"Wk {label}" if label else ""}),
@@ -166,15 +210,16 @@ def on_fire() -> tuple[str | None, pd.DataFrame]:
                                  for d, w in zip(is_daily, hot["Week 🔥"])],
                         "Price": hot["Symbol"].map(lambda s: closes.get(s, (None, None))[1]),
                         "Deliv %": hot["Deliv %"], "Deliv 5D avg": hot["Deliv 5D avg"],
+                        "Delivered": hot["Symbol"].map(lambda s: closes[s][6] / 1e5 if s in closes else None),
+                        "Delivered 5D avg": hot["Symbol"].map(usual_delivered),
+                        "Company %": hot["Symbol"].map(lambda s: 100 * closes[s][6] / shares[s]
+                                                       if s in closes and s in shares else None),
                         "Week %": hot["Week %"], "4W avg": hot["4W avg"],
                         "Trade size": hot["Symbol"].map(trade_size),
                         "Volume": hot["Symbol"].map(volume),
                         "Turnover": hot["Symbol"].map(lambda s: round(closes[s][2] / 100, 1) if s in closes else None),
                         "Avg turnover": hot["Symbol"].map(avg_turnover)})
-    out = out.assign(_b=out["🔥 on"].map({"Both": 0, "Daily": 1, "Weekly": 2}),
-                     _x=(out["Deliv %"] / out["Deliv 5D avg"]).fillna(out["Week %"] / out["4W avg"]))
-    out = out.sort_values(["_b", "_x"], ascending=[True, False])
-    return day, out.drop(columns=["_b", "_x"]).reset_index(drop=True)
+    return day, out.sort_values("Deliv %", ascending=False).reset_index(drop=True)
 
 
 # Futures open interest (NSE's F&O bhavcopy): a stock's futures OI is all its months together (near, next, far),
@@ -208,8 +253,6 @@ def fo_oi(day: date) -> dict[str, list[float]] | None:
 
 @st.cache_data(ttl=12 * 3600, show_spinner=False)
 def _fo_oi(day: date) -> dict[str, list[float]]:
-    import zipfile
-
     raw = _get_bytes(FO_BHAV.format(day))
     if not raw:
         raise LookupError("no F&O file")

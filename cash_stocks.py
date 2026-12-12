@@ -2,7 +2,7 @@
 A CASH page stock's chart data, end of day only and without Dhan (stock_chart_page.py, ?cash=1):
   * daily_bars()   the stock's daily candles from Yahoo (NSE, about 2 years; no login), today's while the market
                    is open included.
-  * profile_row()  its volume profile levels (Weekly, Monthly, 3M, 6M, 1Y: POC, VAH, VAL, High, Low) as
+  * profile_row()  its volume profile levels (Weekly, Monthly, 3M, 6M, 1Y, 2Y: POC, VAH, VAL, High, Low) as
                    volume_profile.py works them out, but on the daily bars: each day's volume spread evenly from
                    its low to its high, so coarser than the hourly-bar levels of the futures stocks (a week is
                    only 5 bars).
