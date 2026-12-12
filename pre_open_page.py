@@ -27,6 +27,7 @@ import dhan_data
 import futures_simulator as fs
 import nse_daily
 import candle_store as cs
+import chart_marks
 import cpr
 import pre_open as po
 import predictions
@@ -615,9 +616,11 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                                  key=f"pre-open-chart-candles-{key}") or start_candles
     # The Technical Triggers strategies' arrows: on an Options stock's chart, or a feed that has them (CASH).
     can_mark = ("marks" in feed) if feed else True
-    show_marks = can_mark and c4.toggle("Triggers ▲▼", value=True, key=f"pre-open-chart-marks-{key}",
-                                        help="Where the Technical Triggers RSI strategies (2H, 4H, Daily, "
-                                             "Weekly) would have triggered")
+    with c4.container(horizontal=True):
+        show_marks = can_mark and st.toggle("Triggers ▲▼", value=True, key=f"pre-open-chart-marks-{key}",
+                                            help="Where the Technical Triggers RSI strategies (2H, 4H, Daily, "
+                                                 "Weekly) would have triggered")
+        shown = chart_marks.switches(key)  # the 🔥 delivery and ★ OI spurt marks, on or off on every chart
     tfs = feed["tfs"] if feed else list(CHART_TFS)
     start_tf = start_tf if start_tf in tfs else tfs[-1]
     tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
@@ -661,8 +664,10 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             # reloaded dhan_data is a new class that `except dhan_data.DhanError` here may not match.)
             except Exception as e:
                 marks_note = f" Trigger arrows unavailable: {e}"
-        delivery_marks(fig, frame, x, stock, weekly=tf == "W")
-        spurt_marks(fig, frame, x, stock, weekly=tf == "W")
+        if shown["delivery"]:
+            delivery_marks(fig, frame, x, stock, weekly=tf == "W")
+        if shown["spurts"]:
+            spurt_marks(fig, frame, x, stock, weekly=tf == "W")
         low, high = frame["l"].min(), frame["h"].max()
         # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
         shapes, labels = [], []
