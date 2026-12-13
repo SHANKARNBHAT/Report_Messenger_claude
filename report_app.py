@@ -201,6 +201,10 @@ st.html(
     .st-key-menu [class*="st-key-menu-s-"] [data-testid="stPageLink"] a > :first-child:not(:last-child) { display: none; }
     .st-key-menu [class*="st-key-menu-s-"] [data-testid="stPageLink"] a * { font-size: 1.05rem; letter-spacing: .04em; }
 
+    /* Figures (st.metric) on every page: bold names, the figure only 2 points bigger than its name (0.875rem). */
+    [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p { font-weight: 700; }
+    [data-testid="stMetricValue"] { font-size: calc(0.875rem + 2pt); line-height: 1.5; }
+
     /* Phones: wrap tabs onto more lines on every page so none hide off the right edge. */
     @media (max-width: 700px) {
       [data-testid="stTabs"] [role="tablist"] { flex-wrap: wrap; gap: .3rem; overflow: visible !important; }
