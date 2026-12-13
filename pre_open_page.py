@@ -1595,12 +1595,13 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
                              "Crossed below", "Level", "From level %", "Close", "Crossed")
                  if bull is not None and c in table]
     table = table[["Stock", *bull_cols, "View", "Agree",
-                   *[c for c in ("Deliv", "Deliv %", "Company %", "HA", "Gap %", "Open", "Now") if c in table]]]
+                   *[c for c in ("Deliv", "Deliv %", nse_daily.DELIVERED_TIMES, "Company %", *nse_daily.TURNOVERS, "HA", "Gap %", "Open", "Now") if c in table]]]
     shown = table.copy()
     text = [c for c in shown if shown[c].dtype == object]  # All mixes trigger rows and Range rows: blank, not None
     shown[text] = shown[text].fillna("")
     shown["Agree"] = shown["Agree"].map(lambda n: f"{n:+d}")
-    st.dataframe(chart_links(shown).style.map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
+    big = nse_daily.big_delivered if nse_daily.DELIVERED_TIMES in shown else lambda styler: styler
+    st.dataframe(big(chart_links(shown).style).map(lambda v: "color: #16a34a; font-weight: 600" if v.startswith("+") and v != "+0"
                                                   else "color: #dc2626; font-weight: 600" if v.startswith("-") else "",
                                                   subset=["Agree"])
                  .format({c: num_fmt(f) for c, f in {"Open": "{:.2f}", "Now": "{:.2f}", "Gap %": "{:+.2f}", "VAL": "{:.2f}",

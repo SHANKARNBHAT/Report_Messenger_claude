@@ -80,6 +80,9 @@ def bhav_day(day: date) -> dict[str, float] | None:
 # least half that on the 🔥 day itself, and a price of at least MIN_PRICE (no penny stocks).
 MIN_TURNOVER_CR = 25.0
 MIN_PRICE = 50.0
+# turnovers(): the day's, the average day's of the AVG_DAYS before, the week's so far
+TURNOVERS = ["Turnover ₹ lakh", "5D avg turnover ₹ lakh", "Week turnover ₹ lakh"]
+DELIVERED_TIMES, BIG_DELIVERED = "Delivered vs usual", 2.0  # delivered_times(); green over it
 
 
 # Weekly 🔥: the week's delivery % (its days together, weighted by turnover) at least WEEK_HOT times the average
@@ -512,8 +515,46 @@ def company_pct(day: str) -> dict[str, float]:
     return {s: round(100 * v[6] / shares[s], 3) for s, v in full.items() if s in shares}
 
 
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def delivered_times(day: str) -> dict[str, float]:
+    """{symbol: what was delivered on `day` (shares x close, so a split doesn't show as a jump) as a multiple of the
+    average day's over the AVG_DAYS trading days before}: under 1, a high delivery % is only a quiet day's."""
+    end = date.fromisoformat(day)
+    before = [g for g in (bhav_full(d) for d in (end - timedelta(days=k) for k in range(1, AVG_DAYS * 2 + 6))
+                          if d.weekday() < 5) if g][:AVG_DAYS]
+    out = {}
+    for s, v in (bhav_full(end) or {}).items():
+        past = [g[s][6] * g[s][1] for g in before if s in g]
+        if sum(past) > 0:
+            out[s] = round(v[6] * v[1] * len(past) / sum(past), 2)
+    return out
+
+
+def big_delivered(styler):
+    """The styled table with the DELIVERED_TIMES over BIG_DELIVERED in green."""
+    return styler.map(lambda v: "background-color: #bbf7d0; color: #14532d; font-weight: 600"
+                      if v > BIG_DELIVERED else "", subset=[DELIVERED_TIMES])
+
+
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def turnovers(day: str) -> tuple[dict[str, float], dict[str, float], dict[str, float]]:
+    """({symbol: ₹ lakh traded on `day`}, {symbol: ₹ lakh a day on average over the AVG_DAYS trading days before},
+    {symbol: ₹ lakh traded in its week so far, Monday to `day` together})."""
+    end = date.fromisoformat(day)
+    daily = {s: round(v[2]) for s, v in (bhav_full(end) or {}).items()}
+    before = [g for g in (bhav_full(d) for d in (end - timedelta(days=k) for k in range(1, AVG_DAYS * 2 + 6))
+                          if d.weekday() < 5) if g][:AVG_DAYS]
+    seen = {s: [g[s][2] for g in before if s in g] for s in daily}
+    usual = {s: round(sum(v) / len(v)) for s, v in seen.items() if v}
+    week: dict[str, float] = {}
+    for d in (end - timedelta(days=k) for k in range(end.weekday() + 1)):
+        for s, v in (bhav_full(d) or {}).items() if d.weekday() < 5 else ():
+            week[s] = week.get(s, 0.0) + v[2]
+    return daily, usual, {s: round(v) for s, v in week.items()}
+
+
 def add_delivery(table: pd.DataFrame, key: str = "Symbol", after: str | None = None) -> pd.DataFrame:
-    """`table` with the delivery columns (delivery(), company_pct()) after `after` (default: `key`); as it is if it has them already,
+    """`table` with the delivery columns (delivery(), company_pct(), turnovers()) after `after` (default: `key`); as it is if it has them already,
     NSE can't be read or none of its symbols is a stock NSE lists."""
     if table is None or table.empty or key not in table or "Deliv %" in table:  # already has them
         return table
@@ -521,12 +562,14 @@ def add_delivery(table: pd.DataFrame, key: str = "Symbol", after: str | None = N
     if frame.empty or not table[key].isin(frame["Symbol"]).any():  # NSE can't be read, or no stocks (indices ...)
         return table
     remember(*delivery(datetime.now(IST).date().isoformat()))  # the day's 🔥 stocks, for the charts
-    frame = frame.assign(**{"Company %": frame["Symbol"].map(company_pct(day)).astype(float)})
+    frame = frame.assign(**{"Company %": frame["Symbol"].map(company_pct(day)).astype(float),
+                            DELIVERED_TIMES: frame["Symbol"].map(delivered_times(day)).astype(float),
+                            **{c: frame["Symbol"].map(t).astype(float) for c, t in zip(TURNOVERS, turnovers(day))}})
     out = table
     merged = out.merge(frame.rename(columns={"Symbol": key}), on=key, how="left")
     where = list(out.columns).index(after or key) + 1
     cols = list(out.columns)
-    return merged[cols[:where] + ["Deliv", "Deliv %", "Company %", "Deliv 5D avg"] + cols[where:]]
+    return merged[cols[:where] + ["Deliv", "Deliv %", DELIVERED_TIMES, "Company %", "Deliv 5D avg", *TURNOVERS] + cols[where:]]
 
 
 def delivery_text(symbol: str) -> str | None:
@@ -585,6 +628,20 @@ COLUMNS = {"Deliv": st.column_config.TextColumn("Deliv", width="small",
            "Deliv 5D avg": st.column_config.NumberColumn("Deliv 5D avg", format="%.1f",
                                                          help=f"Delivery % averaged over the {AVG_DAYS} trading days "
                                                               "before"),
+           DELIVERED_TIMES: st.column_config.NumberColumn(
+               DELIVERED_TIMES, format="%.1f×",
+               help=f"The value delivered that day against the average day's over the {AVG_DAYS} trading days before. "
+                    "Under 1×: less than usual was delivered, however high the delivery %. Green: more than "
+                    f"{BIG_DELIVERED:g}×. Shows size, not whether it's buying or selling"),
+           "Turnover ₹ lakh": st.column_config.NumberColumn(
+               "Turnover ₹ lakh", format="localized",
+               help="The last trading day's shares traded × price, in ₹ lakh (100 lakh = 1 crore)"),
+           "5D avg turnover ₹ lakh": st.column_config.NumberColumn(
+               "5D avg turnover ₹ lakh", format="localized",
+               help=f"The average day's over the {AVG_DAYS} trading days before, to compare the day's with"),
+           "Week turnover ₹ lakh": st.column_config.NumberColumn(
+               "Week turnover ₹ lakh", format="localized",
+               help="This week's so far: Monday to the last trading day added together, in ₹ lakh"),
            "Company %": st.column_config.NumberColumn("% of company delivered", format="%.3f",
                                                       help="The last trading day's delivered shares out of all the "
                                                            "company's shares, the promoters' included (NSE)")}

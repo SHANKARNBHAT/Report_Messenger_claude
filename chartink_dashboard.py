@@ -782,8 +782,10 @@ def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab:
     if "Chart" not in shown:  # this app's chart of the stock (stock_chart_page.py, end of day), after the Symbol
         shown.insert(shown.columns.get_loc("Symbol") + 1, "Chart",
                      table["Symbol"].map(lambda s: f"/chart?stock={quote(str(s), safe='')}&kind=cash"))
-    st.dataframe(shown, column_config=config, hide_index=True, width="stretch",
-                 height=min(600, 38 + 35 * len(shown)))
+    height = min(600, 38 + 35 * len(shown))
+    if nse_daily.DELIVERED_TIMES in shown:
+        shown = nse_daily.big_delivered(shown.reset_index(drop=True).style)
+    st.dataframe(shown, column_config=config, hide_index=True, width="stretch", height=height)
 
 
 MARKS = {"Bullish": "🟢 Bullish", "Bearish": "🔴 Bearish"}
@@ -1060,11 +1062,15 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                        f"build-up, ▲ ▼ Short covering, ▼ ▼ Long unwinding (OI flat: under {nse_daily.OI_FLAT:g}%); ⚡ an OI spurt, {nse_daily.OI_SPURT:g}%+ in a day. Trend: the same over "
                        f"{nse_daily.TREND_DAYS} trading days — Strong up / down (new positions behind the move), Weak "
                        "up (covering) / Weak down (unwinding): the move without fresh money, likely to fade.")
-    first = ["Stock", "Price", "Deliv %", "Deliv 5D avg", "Traded", "Turnover", "Company %"]
+    traded = dict(zip(nse_daily.TURNOVERS, nse_daily.turnovers(day)))
+    table = table.drop(columns=["Turnover", "Avg turnover"]).assign(  # in ₹ lakh, as on the other stock tables
+        **{c: table["Stock"].map(t).astype(float) for c, t in traded.items()})
+    table[nse_daily.DELIVERED_TIMES] = table["Stock"].map(nse_daily.delivered_times(day)).astype(float)
+    first = ["Stock", "Price", "Deliv %", nse_daily.DELIVERED_TIMES, "Deliv 5D avg", "Traded", *nse_daily.TURNOVERS, "Company %"]
     table = table[first + [c for c in table.columns if c not in first]].assign(
         Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
     # Far more volume than usual stands out: that day's high delivery % is real size, not just a quiet day.
-    shown = table.style.map(lambda v: "background-color: #bbf7d0; color: #14532d; font-weight: 600"
+    shown = nse_daily.big_delivered(table.style).map(lambda v: "background-color: #bbf7d0; color: #14532d; font-weight: 600"
                             if v > nse_daily.BIG_VOLUME else "", subset=["Volume"])
     st.dataframe(shown, hide_index=True, width="content", height=min(36 * (len(table) + 1) + 3, 800),
                  column_config={"Stock": st.column_config.LinkColumn("Stock", display_text=r"stock=([^&]+)",
@@ -1079,9 +1085,7 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                     help=f"The {nse_daily.AVG_DAYS} trading days before"),
                                 "Traded": st.column_config.NumberColumn(
                                     "Volume (lakh)", format="%.2f", help="All the shares traded that day, in lakh"),
-                                "Turnover": st.column_config.NumberColumn(
-                                    "Turnover ₹ cr", format="%.1f",
-                                    help="The day's volume × price, in ₹ crore (NSE's figure: each trade at its own price)"),
+                                **{c: nse_daily.COLUMNS[c] for c in (nse_daily.DELIVERED_TIMES, *nse_daily.TURNOVERS)},
                                 "Delivered": st.column_config.NumberColumn(
                                     "Shares delivered (lakh)", format="%.2f",
                                     help="The shares taken home that day, in lakh"),
@@ -1117,10 +1121,7 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                 "Build-up": st.column_config.TextColumn("Build-up", help="The day's price and OI"),
                                 "Trend": st.column_config.TextColumn(
                                     f"Trend {nse_daily.TREND_DAYS}D",
-                                    help=f"Price and OI over {nse_daily.TREND_DAYS} trading days"),
-                                "Avg turnover": st.column_config.NumberColumn(
-                                    "5D avg turnover ₹ cr", format="%.0f",
-                                    help=f"Average ₹ crore traded a day over the {nse_daily.AVG_DAYS} days before")})
+                                    help=f"Price and OI over {nse_daily.TREND_DAYS} trading days")})
     return day
 
 
