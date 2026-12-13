@@ -2614,8 +2614,12 @@ if __name__ == "__main__":
         ["📊 Pre open price & trend", "🎯 NIFTY predictor", "👀 Observation", "🔥 Delivery", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
          "🏭 Sector news"])
     with price_tab:
-        global_cues.show_vix()
-        global_cues.show_breadth()
+        # The figures only 2 points bigger than their names (Streamlit's names are 0.875rem).
+        st.html('<style>.st-key-market-figures [data-testid="stMetricValue"] '
+                '{ font-size: calc(0.875rem + 2pt); line-height: 1.5; }</style>')
+        with st.container(key="market-figures"):
+            global_cues.show_vix()
+            global_cues.show_breadth()
         result = latest()
         today = po.today()
         if result:
