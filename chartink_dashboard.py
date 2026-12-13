@@ -980,6 +980,65 @@ def show_oi_spurts(day: str | None) -> None:
                                 "Trend": st.column_config.TextColumn(f"Trend {nse_daily.TREND_DAYS}D")})
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def institution_lists() -> dict[str, list[str]]:
+    """Stock -> the short names of the Fundamentals page's institutional lists it is on (they change once a
+    quarter). Raises ChartinkError if they can't be read, so that a failure isn't cached."""
+    widgets = {w["name"]: w for w in fetch_dashboard(FUNDAMENTALS_DASHBOARD, FUNDAMENTALS_ROWS)["widgets"]}
+    out: dict[str, list[str]] = {}
+    for name, _, short in FUNDAMENTALS_LEVELS:
+        w = widgets.get(name)
+        if not w or w["table"] is None:
+            raise ChartinkError(f"the list {name} couldn't be read")
+        for stock in w["table"]["Symbol"]:
+            out.setdefault(stock, []).append(short)
+    return out
+
+
+def deal_names(deals: pd.DataFrame, day: str) -> dict[str, str] | None:
+    """Stock -> who bought or sold it in the day's bulk / block deals (nse_daily.deals), biggest first. Each
+    client's buys and sells are netted; one that did both about equally (a trading desk) is left out. None if
+    the deals are not that day's: NSE lists only its last trading day's."""
+    if deals.empty:
+        return None
+    dates = pd.to_datetime(deals["Date"], format="%d-%b-%Y", errors="coerce").dt.strftime("%Y-%m-%d")
+    deals = deals[dates == day]
+    if deals.empty:
+        return None
+    value = deals["Value (₹ cr)"]
+    net = (deals.assign(net=value.where(deals["Side"].eq("Buy"), -value), gross=value)
+           .groupby(["Symbol", "Client"], as_index=False)[["net", "gross"]].sum())
+    net = net[net["net"].abs() > 0.2 * net["gross"]]
+    net = net.loc[net["net"].abs().sort_values(ascending=False).index]
+    out: dict[str, list[str]] = {}
+    for stock, client, v in zip(net["Symbol"], net["Client"], net["net"]):
+        out.setdefault(stock, []).append(f"{client} {'bought' if v > 0 else 'sold'} ₹{abs(v):,.1f} cr")
+    return {stock: "; ".join(names) for stock, names in out.items()}
+
+
+def institutions(stocks: pd.Series, day: str) -> tuple[pd.Series, str]:
+    """The Institutions column of the 🔥 DELIVERY table, and what to say under it."""
+    import nse_daily
+
+    try:
+        deals = deal_names(nse_daily.deals(), day)
+    except Exception:
+        deals = None
+    try:
+        lists = institution_lists()
+    except Exception:
+        lists = None
+    said = [f"{int(stocks.isin(deals).sum())} of these stocks had a named buyer or seller in that day's bulk / block deals"
+            if deals is not None else "⚠️ that day's bulk / block deals couldn't be read",
+            f"{int(stocks.isin(lists).sum())} are on the Fundamentals page's FII / DII / mutual fund lists (last "
+            "quarter's holdings, not that day's buying)"
+            if lists is not None else "⚠️ the Fundamentals page's lists couldn't be read"]
+    deals, lists = deals or {}, lists or {}
+    column = stocks.map(lambda s: " · ".join(filter(None, [deals.get(s, ""), ", ".join(lists.get(s, []))])))
+    return column, (f"Institutions: {'; '.join(said)}. Not every name in a deal is an institution; some are traders "
+                    "or brokers.")
+
+
 def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = "", oi: bool = False) -> str | None:
     """🔥 DELIVERY tab: every NSE stock whose delivery % on the last trading day was at least 1.5× its 5-day
     average and 40%+ (nse_daily), futures or cash, on a list or not. With only: just those stocks (the Pre open
@@ -1067,7 +1126,10 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
         **{c: table["Stock"].map(t).astype(float) for c, t in traded.items()})
     table[nse_daily.DELIVERED_TIMES] = table["Stock"].map(nse_daily.delivered_times(day)).astype(float)
     table[nse_daily.DELIVERED_PREV] = table["Stock"].map(nse_daily.delivered_before(day)).astype(float)
-    first = ["Stock", "Price", "Deliv %", nse_daily.DELIVERED_TIMES, nse_daily.DELIVERED_PREV, "Deliv 5D avg", "Traded", *nse_daily.TURNOVERS, "Company %"]
+    table["Institutions"], note = institutions(table["Stock"], day)
+    st.caption(note)
+    first = ["Stock", "Price", "Deliv %", nse_daily.DELIVERED_TIMES, nse_daily.DELIVERED_PREV, "Deliv 5D avg", "Traded",
+             *nse_daily.TURNOVERS, "Company %", "Institutions"]
     table = table[first + [c for c in table.columns if c not in first]].assign(
         Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
     # Far more volume than usual stands out: that day's high delivery % is real size, not just a quiet day.
@@ -1098,6 +1160,11 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                     "% of company delivered", format="%.3f%%",
                                     help="That day's delivered shares out of all the company's shares, the "
                                          "promoters' included"),
+                                "Institutions": st.column_config.TextColumn(
+                                    "Institutions", width="medium",
+                                    help="Who bought or sold in that day's bulk / block deals (net), then the "
+                                         "Fundamentals lists it is on: grow = raising their holding, new = a new "
+                                         "interest. A clue, not proof of who took the delivery"),
                                 "Week %": st.column_config.NumberColumn("Week deliv %", format="%.1f%%",
                                                                         help="This week so far, its days together"),
                                 "4W avg": st.column_config.NumberColumn("4W avg", format="%.1f%%",
