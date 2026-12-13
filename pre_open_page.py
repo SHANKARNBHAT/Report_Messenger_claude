@@ -1595,7 +1595,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
                              "Crossed below", "Level", "From level %", "Close", "Crossed")
                  if bull is not None and c in table]
     table = table[["Stock", *bull_cols, "View", "Agree",
-                   *[c for c in ("Deliv", "Deliv %", nse_daily.DELIVERED_TIMES, "Company %", *nse_daily.TURNOVERS, "HA", "Gap %", "Open", "Now") if c in table]]]
+                   *[c for c in ("Deliv", "Deliv %", nse_daily.DELIVERED_TIMES, nse_daily.DELIVERED_PREV, "Company %", *nse_daily.TURNOVERS, "HA", "Gap %", "Open", "Now") if c in table]]]
     shown = table.copy()
     text = [c for c in shown if shown[c].dtype == object]  # All mixes trigger rows and Range rows: blank, not None
     shown[text] = shown[text].fillna("")

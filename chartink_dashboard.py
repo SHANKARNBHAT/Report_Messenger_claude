@@ -1066,7 +1066,8 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
     table = table.drop(columns=["Turnover", "Avg turnover"]).assign(  # in ₹ lakh, as on the other stock tables
         **{c: table["Stock"].map(t).astype(float) for c, t in traded.items()})
     table[nse_daily.DELIVERED_TIMES] = table["Stock"].map(nse_daily.delivered_times(day)).astype(float)
-    first = ["Stock", "Price", "Deliv %", nse_daily.DELIVERED_TIMES, "Deliv 5D avg", "Traded", *nse_daily.TURNOVERS, "Company %"]
+    table[nse_daily.DELIVERED_PREV] = table["Stock"].map(nse_daily.delivered_before(day)).astype(float)
+    first = ["Stock", "Price", "Deliv %", nse_daily.DELIVERED_TIMES, nse_daily.DELIVERED_PREV, "Deliv 5D avg", "Traded", *nse_daily.TURNOVERS, "Company %"]
     table = table[first + [c for c in table.columns if c not in first]].assign(
         Stock=table["Stock"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D"))
     # Far more volume than usual stands out: that day's high delivery % is real size, not just a quiet day.
@@ -1085,7 +1086,8 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
                                     help=f"The {nse_daily.AVG_DAYS} trading days before"),
                                 "Traded": st.column_config.NumberColumn(
                                     "Volume (lakh)", format="%.2f", help="All the shares traded that day, in lakh"),
-                                **{c: nse_daily.COLUMNS[c] for c in (nse_daily.DELIVERED_TIMES, *nse_daily.TURNOVERS)},
+                                **{c: nse_daily.COLUMNS[c] for c in (nse_daily.DELIVERED_TIMES, nse_daily.DELIVERED_PREV,
+                                                                     *nse_daily.TURNOVERS)},
                                 "Delivered": st.column_config.NumberColumn(
                                     "Shares delivered (lakh)", format="%.2f",
                                     help="The shares taken home that day, in lakh"),

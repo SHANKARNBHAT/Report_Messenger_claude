@@ -83,6 +83,7 @@ MIN_PRICE = 50.0
 # turnovers(): the day's, the average day's of the AVG_DAYS before, the week's so far
 TURNOVERS = ["Turnover ₹ lakh", "5D avg turnover ₹ lakh", "Week turnover ₹ lakh"]
 DELIVERED_TIMES, BIG_DELIVERED = "Delivered vs usual", 2.0  # delivered_times(); green over it
+DELIVERED_PREV = "Delivered vs prev day"  # delivered_before()
 
 
 # Weekly 🔥: the week's delivery % (its days together, weighted by turnover) at least WEEK_HOT times the average
@@ -530,6 +531,17 @@ def delivered_times(day: str) -> dict[str, float]:
     return out
 
 
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def delivered_before(day: str) -> dict[str, float]:
+    """{symbol: the value delivered on `day` as a multiple of the trading day before's}; without those that didn't
+    trade (or had nothing delivered) that day."""
+    end = date.fromisoformat(day)
+    prev = next((g for g in (bhav_full(d) for d in (end - timedelta(days=k) for k in range(1, 11))
+                             if d.weekday() < 5) if g), {})
+    return {s: round(v[6] * v[1] / (prev[s][6] * prev[s][1]), 2) for s, v in (bhav_full(end) or {}).items()
+            if s in prev and prev[s][6] * prev[s][1] > 0}
+
+
 def big_delivered(styler):
     """The styled table with the DELIVERED_TIMES over BIG_DELIVERED in green."""
     return styler.map(lambda v: "background-color: #bbf7d0; color: #14532d; font-weight: 600"
@@ -564,12 +576,13 @@ def add_delivery(table: pd.DataFrame, key: str = "Symbol", after: str | None = N
     remember(*delivery(datetime.now(IST).date().isoformat()))  # the day's 🔥 stocks, for the charts
     frame = frame.assign(**{"Company %": frame["Symbol"].map(company_pct(day)).astype(float),
                             DELIVERED_TIMES: frame["Symbol"].map(delivered_times(day)).astype(float),
+                            DELIVERED_PREV: frame["Symbol"].map(delivered_before(day)).astype(float),
                             **{c: frame["Symbol"].map(t).astype(float) for c, t in zip(TURNOVERS, turnovers(day))}})
     out = table
     merged = out.merge(frame.rename(columns={"Symbol": key}), on=key, how="left")
     where = list(out.columns).index(after or key) + 1
     cols = list(out.columns)
-    return merged[cols[:where] + ["Deliv", "Deliv %", DELIVERED_TIMES, "Company %", "Deliv 5D avg", *TURNOVERS] + cols[where:]]
+    return merged[cols[:where] + ["Deliv", "Deliv %", DELIVERED_TIMES, DELIVERED_PREV, "Company %", "Deliv 5D avg", *TURNOVERS] + cols[where:]]
 
 
 def delivery_text(symbol: str) -> str | None:
@@ -633,6 +646,10 @@ COLUMNS = {"Deliv": st.column_config.TextColumn("Deliv", width="small",
                help=f"The value delivered that day against the average day's over the {AVG_DAYS} trading days before. "
                     "Under 1×: less than usual was delivered, however high the delivery %. Green: more than "
                     f"{BIG_DELIVERED:g}×. Shows size, not whether it's buying or selling"),
+           DELIVERED_PREV: st.column_config.NumberColumn(
+               DELIVERED_PREV, format="%.1f×",
+               help="The value delivered that day against the trading day before's. One day can itself be unusually busy "
+                    f"or quiet: read it with {DELIVERED_TIMES}"),
            "Turnover ₹ lakh": st.column_config.NumberColumn(
                "Turnover ₹ lakh", format="localized",
                help="The last trading day's shares traded × price, in ₹ lakh (100 lakh = 1 crore)"),
