@@ -50190,5 +50190,42 @@
   "underlying": "HDFCAMC",
   "expiry": "2026-12-29",
   "strike": 2740.0
+ },
+ {
+  "id": "1797237900000-5834",
+  "symbol": "HAL 29DEC 5450 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 99.5,
+  "exit": 98.45,
+  "entry_time": 1797237900000,
+  "exit_time": 1797239040000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 95.0,
+  "tp": null,
+  "high": 102.95,
+  "low": 98.43,
+  "nifty": -0.32,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -157.5,
+  "charges": 82.11,
+  "net": -239.61,
+  "underlying": "HAL",
+  "expiry": "2026-12-29",
+  "strike": 5450.0
  }
 ]
