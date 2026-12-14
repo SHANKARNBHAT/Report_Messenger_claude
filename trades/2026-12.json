@@ -48485,5 +48485,88 @@
   "underlying": "CUMMINSIND",
   "expiry": "2026-12-29",
   "strike": 4250.0
+ },
+ {
+  "id": "1797224400000-5758",
+  "symbol": "PAGEIND 29DEC 32000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 20,
+  "entry": 547.3,
+  "exit": 673.65,
+  "entry_time": 1797224400000,
+  "exit_time": 1797233040000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 500.0,
+  "tp": null,
+  "high": 721.85,
+  "low": 547.3,
+  "nifty": -0.06,
+  "strategies": [
+   "RSI 4H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797219941816,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2527.0,
+  "charges": 77.86,
+  "net": 2449.14,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 32000.0,
+  "otm": 0,
+  "why": "RSI 4H bearish \u2192 PE 15m Higher high"
+ },
+ {
+  "id": "1797224400000-5758-S",
+  "symbol": "PAGEIND 29DEC 32000 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 20,
+  "entry": 855.0,
+  "exit": 685.15,
+  "entry_time": 1797224400000,
+  "exit_time": 1797233040000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 969.1,
+  "tp": null,
+  "high": 873.25,
+  "low": 641.15,
+  "nifty": -0.06,
+  "strategies": [
+   "sold beside PAGEIND 29DEC 32000 PE (OPT RSI): RSI 4H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 3397.0,
+  "charges": 86.03,
+  "net": 3310.97,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 32000.0,
+  "otm": 0,
+  "why": "sold beside PAGEIND 29DEC 32000 PE (OPT RSI): RSI 4H bearish \u2192 PE 15m Higher high",
+  "margin": 109172.9,
+  "mirror_of": "1797224400000-5758"
  }
 ]
