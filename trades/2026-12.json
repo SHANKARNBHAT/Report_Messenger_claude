@@ -44634,5 +44634,47 @@
   "why": "sold beside TVSMOTOR 29DEC 4300 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 54.5, SMA RSI 53.5) \u2192 CE",
   "margin": 108893.05,
   "mirror_of": "1797219900000-5721"
+ },
+ {
+  "id": "1797219900000-5707-S",
+  "symbol": "GRASIM 29DEC 3160 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 250,
+  "entry": 48.1,
+  "exit": 49.05,
+  "entry_time": 1797219900000,
+  "exit_time": 1797220620000,
+  "reason": "SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 49.05,
+  "tp": null,
+  "high": 49.05,
+  "low": 38.05,
+  "nifty": 0.16,
+  "strategies": [
+   "sold beside GRASIM 29DEC 3160 CE (OPT RSI X): 2H RSI 60 cross bullish at the candle's open (RSI 62.0, SMA RSI 58.5) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -237.5,
+  "charges": 75.67,
+  "net": -313.17,
+  "underlying": "GRASIM",
+  "expiry": "2026-12-29",
+  "strike": 3160.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside GRASIM 29DEC 3160 CE (OPT RSI X): 2H RSI 60 cross bullish at the candle's open (RSI 62.0, SMA RSI 58.5) \u2192 CE",
+  "margin": 133485.88,
+  "mirror_of": "1797219900000-5707"
  }
 ]
