@@ -44977,5 +44977,79 @@
   "underlying": "SIEMENS",
   "expiry": "2026-12-29",
   "strike": 3700.0
+ },
+ {
+  "id": "1797220800000-5725",
+  "symbol": "APOLLOHOSP 29DEC 9400 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 257.45,
+  "exit": 224.0,
+  "entry_time": 1797220800000,
+  "exit_time": 1797222540000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 213.7,
+  "tp": null,
+  "high": 266.7,
+  "low": 224.0,
+  "nifty": 0.04,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -4181.25,
+  "charges": 115.11,
+  "net": -4296.36,
+  "underlying": "APOLLOHOSP",
+  "expiry": "2026-12-29",
+  "strike": 9400.0
+ },
+ {
+  "id": "1797220800000-5730",
+  "symbol": "CUMMINSIND 29DEC 4250 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 131.75,
+  "exit": 115.3,
+  "entry_time": 1797220800000,
+  "exit_time": 1797222540000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 112.45,
+  "tp": null,
+  "high": 131.75,
+  "low": 115.3,
+  "nifty": 0.01,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -3290.0,
+  "charges": 103.06,
+  "net": -3393.06,
+  "underlying": "CUMMINSIND",
+  "expiry": "2026-12-29",
+  "strike": 4250.0
  }
 ]
