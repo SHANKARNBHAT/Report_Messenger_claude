@@ -46497,5 +46497,79 @@
   "why": "sold beside LAURUSLABS 29DEC 2760 CE (OPT RSI): RSI 2H bullish \u2192 CE 30m Higher high",
   "margin": 510404.6,
   "mirror_of": "1797223500000-5753"
+ },
+ {
+  "id": "1797220800000-5739",
+  "symbol": "CANBK 29DEC 132 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6750,
+  "entry": 3.2,
+  "exit": 3.5,
+  "entry_time": 1797220800000,
+  "exit_time": 1797226260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1.75,
+  "tp": null,
+  "high": 3.9,
+  "low": 3.2,
+  "nifty": -0.1,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2025.0,
+  "charges": 102.03,
+  "net": 1922.97,
+  "underlying": "CANBK",
+  "expiry": "2026-12-29",
+  "strike": 132.0
+ },
+ {
+  "id": "1797225300000-5762",
+  "symbol": "HEROMOTOCO 29DEC 5250 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 138.0,
+  "exit": 133.2,
+  "entry_time": 1797225300000,
+  "exit_time": 1797226320000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 121.95,
+  "tp": null,
+  "high": 140.85,
+  "low": 133.2,
+  "nifty": -0.1,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -720.0,
+  "charges": 94.65,
+  "net": -814.65,
+  "underlying": "HEROMOTOCO",
+  "expiry": "2026-12-29",
+  "strike": 5250.0
  }
 ]
