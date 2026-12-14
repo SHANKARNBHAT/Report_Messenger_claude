@@ -49800,5 +49800,79 @@
   "why": "sold beside HAL 29DEC 5450 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 58.4, SMA RSI 62.8) \u2192 CE",
   "margin": 144456.75,
   "mirror_of": "1797234300000-5814"
+ },
+ {
+  "id": "1797235200000-5825",
+  "symbol": "UPL 29DEC 530 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1355,
+  "entry": 17.0,
+  "exit": 16.25,
+  "entry_time": 1797235200000,
+  "exit_time": 1797237060000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 15.25,
+  "tp": null,
+  "high": 17.0,
+  "low": 16.25,
+  "nifty": -0.25,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1016.25,
+  "charges": 99.6,
+  "net": -1115.85,
+  "underlying": "UPL",
+  "expiry": "2026-12-29",
+  "strike": 530.0
+ },
+ {
+  "id": "1797236100000-5829",
+  "symbol": "PNB 29DEC 144 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 8000,
+  "entry": 3.75,
+  "exit": 3.65,
+  "entry_time": 1797236100000,
+  "exit_time": 1797237060000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 3.5,
+  "tp": null,
+  "high": 3.75,
+  "low": 3.63,
+  "nifty": -0.2,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -800.0,
+  "charges": 116.44,
+  "net": -916.44,
+  "underlying": "PNB",
+  "expiry": "2026-12-29",
+  "strike": 144.0
  }
 ]
