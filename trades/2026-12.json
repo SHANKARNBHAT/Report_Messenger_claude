@@ -48408,5 +48408,82 @@
   "underlying": "FORCEMOT",
   "expiry": "2026-12-29",
   "strike": 25500.0
+ },
+ {
+  "id": "1797219900000-5700",
+  "symbol": "OFSS 29DEC 9500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 295.35,
+  "exit": 277.35,
+  "entry_time": 1797219900000,
+  "exit_time": 1797232260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 276.55,
+  "tp": null,
+  "high": 318.0,
+  "low": 277.35,
+  "nifty": 0.16,
+  "strategies": [
+   "2H RSI 40 cross bearish at the candle's open (RSI 38.3, SMA RSI 47.3) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 47.26,
+  "gross": -1800.0,
+  "charges": 113.43,
+  "net": -1913.43,
+  "underlying": "OFSS",
+  "expiry": "2026-12-29",
+  "strike": 9500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H RSI 40 cross bearish at the candle's open (RSI 38.3, SMA RSI 47.3) \u2192 PE"
+ },
+ {
+  "id": "1797230700000-5796",
+  "symbol": "CUMMINSIND 29DEC 4250 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 110.0,
+  "exit": 105.0,
+  "entry_time": 1797230700000,
+  "exit_time": 1797232560000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 95.35,
+  "tp": null,
+  "high": 111.05,
+  "low": 105.0,
+  "nifty": -0.43,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1000.0,
+  "charges": 97.18,
+  "net": -1097.18,
+  "underlying": "CUMMINSIND",
+  "expiry": "2026-12-29",
+  "strike": 4250.0
  }
 ]
