@@ -410,7 +410,7 @@
    "passed": false,
    "high": 229.95,
    "low": 153.1,
-   "ltp": 175.2,
+   "ltp": 176.2,
    "nifty": 0.16,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -432,7 +432,7 @@
    "spot": 7496.0,
    "why": "2H SMA 14 cross bullish at the candle's open (RSI 57.6, SMA RSI 54.1) \u2192 CE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797219900000-5702",
@@ -455,7 +455,7 @@
    "passed": false,
    "high": 397.95,
    "low": 235.6,
-   "ltp": 283.05,
+   "ltp": 286.5,
    "nifty": 0.16,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -477,7 +477,7 @@
    "spot": 13692.0,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 39.7, SMA RSI 50.3) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797219900000-5703",
@@ -590,7 +590,7 @@
    "passed": false,
    "high": 4.24,
    "low": 2.4,
-   "ltp": 3.88,
+   "ltp": 3.57,
    "nifty": 0.16,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -612,7 +612,7 @@
    "spot": 132.4,
    "why": "2H SMA 14 cross bearish at the candle's open (RSI 49.0, SMA RSI 59.7) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797224400000-5758",
@@ -635,7 +635,7 @@
    "passed": false,
    "high": 721.85,
    "low": 547.3,
-   "ltp": 700.35,
+   "ltp": 699.85,
    "nifty": -0.06,
    "source": "Auto OPT RSI 15m",
    "timeframes": [
@@ -680,8 +680,8 @@
    "status": "open",
    "passed": false,
    "high": 873.25,
-   "low": 643.6,
-   "ltp": 646.15,
+   "low": 641.15,
+   "ltp": 666.7,
    "nifty": -0.06,
    "source": "Auto SELL RSI",
    "timeframes": [
@@ -703,88 +703,6 @@
    "why": "sold beside PAGEIND 29DEC 32000 PE (OPT RSI): RSI 4H bearish \u2192 PE 15m Higher high",
    "mirror_of": "1797224400000-5758",
    "margin": 109172.9
-  },
-  {
-   "id": "1797225300000-5763",
-   "symbol": "SIEMENS 29DEC 3700 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 175,
-   "entry": 95.9,
-   "sl": 90.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT STK HA",
-   "stop": 104.0,
-   "time": 1797225300000,
-   "status": "open",
-   "passed": false,
-   "high": 107.8,
-   "low": 94.0,
-   "ltp": 105.7,
-   "nifty": -0.11,
-   "source": "Auto OPT STK HA 15m",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "Stock ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "SIEMENS PE",
-   "underlying": "SIEMENS",
-   "instrument": "OPTSTK",
-   "security_id": 145532,
-   "expiry": "2026-12-29",
-   "strike": 3700.0,
-   "spot": 3679.3
-  },
-  {
-   "id": "1797226200000-5766",
-   "symbol": "PERSISTENT 29DEC 6400 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 125,
-   "entry": 158.5,
-   "sl": 143.6,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT STK HA",
-   "stop": 171.5,
-   "time": 1797226200000,
-   "status": "open",
-   "passed": false,
-   "high": 187.95,
-   "low": 147.75,
-   "ltp": 173.05,
-   "nifty": -0.11,
-   "source": "Auto OPT STK HA 15m",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "Stock ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "PERSISTENT PE",
-   "underlying": "PERSISTENT",
-   "instrument": "OPTSTK",
-   "security_id": 141348,
-   "expiry": "2026-12-29",
-   "strike": 6400.0,
-   "spot": 6408.0
   },
   {
    "id": "1797227100000-5771",
@@ -891,9 +809,9 @@
    "time": 1797227100000,
    "status": "open",
    "passed": false,
-   "high": 107.75,
+   "high": 109.85,
    "low": 97.95,
-   "ltp": 99.1,
+   "ltp": 109.85,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -915,7 +833,7 @@
    "spot": 5192.0,
    "why": "2H RSI 60 cross bullish at the candle's close (RSI 61.5, SMA RSI 47.9) \u2192 CE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797227100000-5775",
@@ -938,7 +856,7 @@
    "passed": false,
    "high": 43.45,
    "low": 34.65,
-   "ltp": 40.7,
+   "ltp": 40.5,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -960,7 +878,7 @@
    "spot": 3125.5,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 50.0, SMA RSI 57.7) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797227100000-5776",
@@ -983,7 +901,7 @@
    "passed": false,
    "high": 952.0,
    "low": 775.0,
-   "ltp": 851.0,
+   "ltp": 810.0,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -1005,7 +923,7 @@
    "spot": 64166.45,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 52.3, SMA RSI 54.7) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797227100000-5777",
@@ -1027,8 +945,8 @@
    "status": "open",
    "passed": false,
    "high": 4.87,
-   "low": 4.27,
-   "ltp": 4.4,
+   "low": 4.11,
+   "ltp": 4.12,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -1050,7 +968,7 @@
    "spot": 144.76,
    "why": "2H RSI 40 cross bearish at the candle's close (RSI 34.8, SMA RSI 53.2) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797227100000-5778",
@@ -1073,7 +991,7 @@
    "passed": false,
    "high": 196.25,
    "low": 173.8,
-   "ltp": 190.65,
+   "ltp": 183.5,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -1095,7 +1013,7 @@
    "spot": 12143.0,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 45.9, SMA RSI 45.9) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797227100000-5779",
@@ -1118,7 +1036,7 @@
    "passed": false,
    "high": 94.25,
    "low": 83.75,
-   "ltp": 90.5,
+   "ltp": 88.0,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -1140,7 +1058,7 @@
    "spot": 4896.5,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 47.4, SMA RSI 48.2) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797227100000-5781",
@@ -1162,8 +1080,8 @@
    "status": "open",
    "passed": false,
    "high": 102.0,
-   "low": 84.15,
-   "ltp": 85.0,
+   "low": 81.75,
+   "ltp": 81.9,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -1185,7 +1103,7 @@
    "spot": 4358.0,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 47.0, SMA RSI 46.4) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797227100000-5782",
@@ -1207,8 +1125,8 @@
    "status": "open",
    "passed": false,
    "high": 92.0,
-   "low": 82.0,
-   "ltp": 84.9,
+   "low": 81.7,
+   "ltp": 82.95,
    "nifty": -0.11,
    "source": "Auto OPT RSI X 2H",
    "timeframes": [
@@ -1230,7 +1148,7 @@
    "spot": 4753.5,
    "why": "2H SMA 14 cross bearish at the candle's close (RSI 51.4, SMA RSI 58.5) \u2192 PE",
    "otm": 0,
-   "checked": 1797231780
+   "checked": 1797232380
   },
   {
    "id": "1797228900000-5788",
@@ -1253,7 +1171,7 @@
    "passed": false,
    "high": 510.65,
    "low": 450.55,
-   "ltp": 474.4,
+   "ltp": 479.45,
    "nifty": -0.12,
    "source": "Auto OPT STK HA 15m",
    "timeframes": [
@@ -1272,47 +1190,6 @@
    "expiry": "2026-12-29",
    "strike": 24000.0,
    "spot": 23910.0
-  },
-  {
-   "id": "1797230700000-5795",
-   "symbol": "FORCEMOT 29DEC 25500 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 25,
-   "entry": 864.1,
-   "sl": 818.0,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT STK HA",
-   "stop": 835.35,
-   "time": 1797230700000,
-   "status": "open",
-   "passed": false,
-   "high": 864.2,
-   "low": 835.35,
-   "ltp": 861.65,
-   "nifty": -0.45,
-   "source": "Auto OPT STK HA 15m",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "Stock ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "FORCEMOT PE",
-   "underlying": "FORCEMOT",
-   "instrument": "OPTSTK",
-   "security_id": 43563,
-   "expiry": "2026-12-29",
-   "strike": 25500.0,
-   "spot": 25550.0
   },
   {
    "id": "1797230700000-5796",
@@ -1334,8 +1211,8 @@
    "status": "open",
    "passed": false,
    "high": 111.05,
-   "low": 107.45,
-   "ltp": 108.45,
+   "low": 105.55,
+   "ltp": 105.55,
    "nifty": -0.43,
    "source": "Auto OPT STK HA 15m",
    "timeframes": [
@@ -1374,9 +1251,9 @@
    "time": 1797231600000,
    "status": "open",
    "passed": false,
-   "high": 40.8,
-   "low": 40.15,
-   "ltp": 40.7,
+   "high": 41.5,
+   "low": 39.6,
+   "ltp": 40.5,
    "nifty": -0.22,
    "source": "Auto OPT STK HA 15m",
    "timeframes": [
@@ -1399,6 +1276,17 @@
  ],
  "seq": 5798,
  "log": [
+  "14 Dec 12:43  OPT RSI X: 0 new triggers, 0 entered",
+  "14 Dec 12:43  OPT RSI: 0 entered, 2 triggers still watched",
+  "14 Dec 12:43  OPT STK HA Pre open: 0 entered, 21 triggers watched",
+  "14 Dec 12:43  OPT STK HA Pre open: 32 triggers today, 1 new",
+  "14 Dec 12:43  OPT STK HA: 53 stocks checked, 0 entered",
+  "14 Dec 12:43  FORCEMOT 29DEC 25500 PE: Trailing SL at 835.35 (OPT STK HA)",
+  "14 Dec 12:43  PERSISTENT 29DEC 6400 PE: Trailing SL at 171.5 (OPT STK HA)",
+  "14 Dec 12:43  SIEMENS 29DEC 3700 PE: Trailing SL at 104.0 (OPT STK HA)",
+  "14 Dec 12:43  LAURUSLABS 29DEC 2720 CE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
+  "14 Dec 12:43  PAGEIND 29DEC 32000 CE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
+  "14 Dec 12:43  OFSS 29DEC 9500 PE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "14 Dec 12:33  OPT RSI X: 0 new triggers, 0 entered",
   "14 Dec 12:33  OPT RSI: 0 entered, 2 triggers still watched",
   "14 Dec 12:33  HA CE/PE alert (15m candles ending 12:30, 51 of 51 checked): KEI 29DEC 3800 CE 15m, GRASIM 29DEC 3120 PE 15m",
@@ -1687,21 +1575,10 @@
   "14 Dec 09:32  CANBK 29DEC 132 PE: OPT STK HA BUY 6750 at 3.2 (09:30, solid green HA after red), SL 1.75",
   "14 Dec 09:32  PNB 29DEC 146 PE: OPT STK HA BUY 8000 at 4.0 (09:30, solid green HA after red), SL 2.1",
   "14 Dec 09:32  HDFCAMC 29DEC 2700 PE: OPT STK HA BUY 300 at 73.65 (09:30, solid green HA after red), SL 72.1",
-  "14 Dec 09:32  LAURUSLABS 29DEC 2740 CE: OPT STK HA BUY 850 at 76.0 (09:30, solid green HA after red), SL 65.5",
-  "14 Dec 09:32  SIEMENS 29DEC 3700 CE: OPT STK HA BUY 175 at 108.9 (09:30, solid green HA after red), SL 81.25",
-  "14 Dec 09:32  TORNTPHARM 29DEC 5050 CE: OPT STK HA BUY 125 at 105.0 (09:30, solid green HA after red), SL 83.8",
-  "14 Dec 09:32  RADICO 29DEC 4650 CE: OPT STK HA BUY 150 at 148.85 (09:30, solid green HA after red), SL 119.4",
-  "14 Dec 09:32  ALKEM 29DEC 5200 CE: OPT STK HA BUY 125 at 101.0 (09:30, solid green HA after red), SL 71.25",
-  "14 Dec 09:32  TVSMOTOR 29DEC 4350 PE: OPT STK HA BUY 175 at 139.55 (09:30, solid green HA after red), SL 43.3",
-  "14 Dec 09:32  CUMMINSIND 29DEC 4250 CE: OPT STK HA BUY 200 at 131.75 (09:30, solid green HA after red), SL 112.45",
-  "14 Dec 09:32  KEI 29DEC 3800 CE: OPT STK HA BUY 175 at 107.75 (09:30, solid green HA after red), SL 94.2",
-  "14 Dec 09:32  MCX 29DEC 4050 PE: OPT STK HA BUY 225 at 139.55 (09:30, solid green HA after red), SL 96.05",
-  "14 Dec 09:32  HEROMOTOCO 29DEC 5250 PE: OPT STK HA BUY 150 at 132.45 (09:30, solid green HA after red), SL 31.65",
-  "14 Dec 09:32  ABB 29DEC 7500 CE: OPT STK HA BUY 125 at 211.5 (09:30, solid green HA after red), SL 140.0",
-  "14 Dec 09:32  APOLLOHOSP 29DEC 9400 CE: OPT STK HA BUY 125 at 257.45 (09:30, solid green HA after red), SL 213.7"
+  "14 Dec 09:32  LAURUSLABS 29DEC 2740 CE: OPT STK HA BUY 850 at 76.0 (09:30, solid green HA after red), SL 65.5"
  ],
- "page_run": 1797231788821,
- "updated": 1797231788821,
+ "page_run": 1797232408960,
+ "updated": 1797232408960,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1722,10 +1599,10 @@
  },
  "summary_day": "2026-12-11",
  "opt_checked": {
-  "NIFTY CE": 1797231788,
-  "NIFTY PE": 1797231788,
-  "BANKNIFTY CE": 1797231788,
-  "BANKNIFTY PE": 1797231788
+  "NIFTY CE": 1797232408,
+  "NIFTY PE": 1797232408,
+  "BANKNIFTY CE": 1797232408,
+  "BANKNIFTY PE": 1797232408
  },
  "alerted": {
   "dhan": "2026-12-14"
@@ -2221,7 +2098,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1797222051.608,
     "checked": 0,
@@ -2496,7 +2374,7 @@
      "2H"
     ],
     "since": 1797227219.598,
-    "checked": 1797231788,
+    "checked": 1797232408,
     "status": "watching"
    },
    "MANAPPURAM|PE": {
@@ -2552,7 +2430,7 @@
      "2H"
     ],
     "since": 1797230079.449,
-    "checked": 1797231788,
+    "checked": 1797232408,
     "status": "watching"
    },
    "AUBANK|PE": {
@@ -2609,6 +2487,28 @@
     "since": 1797231788.821,
     "checked": 0,
     "status": "ATR 12: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "OIL|PE": {
+    "symbol": "OIL",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1797232408.96,
+    "checked": 0,
+    "status": "ATR 9: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "SHRIRAMFIN|PE": {
+    "symbol": "SHRIRAMFIN",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1797232408.96,
+    "checked": 0,
+    "status": "ATR 29: \u2264 100 and \u2264 3.5\u00d7 strike"
    }
   }
  },
@@ -3782,112 +3682,112 @@
   "CANBK"
  ],
  "stk_checked": {
-  "POWERINDIA CE": 1797231788,
-  "POWERINDIA PE": 1797231788,
-  "BOSCHLTD CE": 1797231788,
-  "BOSCHLTD PE": 1797231788,
-  "FORCEMOT CE": 1797231788,
-  "FORCEMOT PE": 1797231788,
-  "PAGEIND CE": 1797231788,
-  "PAGEIND PE": 1797231788,
-  "SHREECEM CE": 1797231788,
-  "SHREECEM PE": 1797231788,
-  "SOLARINDS CE": 1797231788,
-  "SOLARINDS PE": 1797231788,
-  "DIXON CE": 1797231788,
-  "DIXON PE": 1797231788,
-  "MARUTI CE": 1797231788,
-  "MARUTI PE": 1797231788,
-  "DIVISLAB CE": 1797231788,
-  "DIVISLAB PE": 1797231788,
-  "AMBER CE": 1797231788,
-  "AMBER PE": 1797231788,
-  "ULTRACEMCO CE": 1797231788,
-  "ULTRACEMCO PE": 1797231788,
-  "OFSS CE": 1797231788,
-  "OFSS PE": 1797231788,
-  "BAJAJ-AUTO CE": 1797231788,
-  "BAJAJ-AUTO PE": 1797231788,
-  "POLYCAB CE": 1797231788,
-  "POLYCAB PE": 1797231788,
-  "EICHERMOT CE": 1797231788,
-  "EICHERMOT PE": 1797231788,
-  "APOLLOHOSP CE": 1797231788,
-  "APOLLOHOSP PE": 1797231788,
-  "PERSISTENT CE": 1797231788,
-  "PERSISTENT PE": 1797231788,
-  "ABB CE": 1797231788,
-  "ABB PE": 1797231788,
-  "GVT&D CE": 1797231788,
-  "GVT&D PE": 1797231788,
-  "HEROMOTOCO CE": 1797231788,
-  "HEROMOTOCO PE": 1797231788,
-  "MCX CE": 1797231788,
-  "MCX PE": 1797231788,
-  "KAYNES CE": 1797231788,
-  "KAYNES PE": 1797231788,
-  "INDIGO CE": 1797231788,
-  "INDIGO PE": 1797231788,
-  "KEI CE": 1797231788,
-  "KEI PE": 1797231788,
-  "BRITANNIA CE": 1797231788,
-  "BRITANNIA PE": 1797231788,
-  "ENRIN CE": 1797231788,
-  "ENRIN PE": 1797231788,
-  "CUMMINSIND CE": 1797231788,
-  "CUMMINSIND PE": 1797231788,
-  "LTM CE": 1797231788,
-  "LTM PE": 1797231788,
-  "BSE CE": 1797231788,
-  "BSE PE": 1797231788,
-  "TVSMOTOR CE": 1797231788,
-  "TVSMOTOR PE": 1797231788,
-  "HAL CE": 1797231788,
-  "HAL PE": 1797231788,
-  "TITAN CE": 1797231788,
-  "TITAN PE": 1797231788,
-  "ALKEM CE": 1797231788,
-  "ALKEM PE": 1797231788,
-  "TATAELXSI CE": 1797231788,
-  "TATAELXSI PE": 1797231788,
-  "APLAPOLLO CE": 1797231788,
-  "APLAPOLLO PE": 1797231788,
-  "RADICO CE": 1797231788,
-  "RADICO PE": 1797231788,
-  "TORNTPHARM CE": 1797231788,
-  "TORNTPHARM PE": 1797231788,
-  "SIEMENS CE": 1797231788,
-  "SIEMENS PE": 1797231788,
-  "PHOENIXLTD CE": 1797231788,
-  "PHOENIXLTD PE": 1797231788,
-  "LAURUSLABS CE": 1797231788,
-  "LAURUSLABS PE": 1797231788,
-  "COFORGE CE": 1797231788,
-  "COFORGE PE": 1797231788,
-  "HDFCAMC CE": 1797231788,
-  "HDFCAMC PE": 1797231788,
-  "TCS CE": 1797231788,
-  "TCS PE": 1797231788,
-  "GRASIM CE": 1797231788,
-  "GRASIM PE": 1797231788,
-  "PAYTM CE": 1797231788,
-  "PAYTM PE": 1797231788,
-  "WAAREEENER CE": 1797231788,
-  "WAAREEENER PE": 1797231788,
-  "ICICIBANK CE": 1797231788,
-  "ICICIBANK PE": 1797231788,
-  "AXISBANK CE": 1797231788,
-  "AXISBANK PE": 1797231788,
-  "LICHSGFIN CE": 1797231788,
-  "LICHSGFIN PE": 1797231788,
-  "UPL CE": 1797231788,
-  "UPL PE": 1797231788,
-  "ANGELONE CE": 1797231788,
-  "ANGELONE PE": 1797231788,
-  "PNB CE": 1797231788,
-  "PNB PE": 1797231788,
-  "CANBK CE": 1797231788,
-  "CANBK PE": 1797231788
+  "POWERINDIA CE": 1797232408,
+  "POWERINDIA PE": 1797232408,
+  "BOSCHLTD CE": 1797232408,
+  "BOSCHLTD PE": 1797232408,
+  "FORCEMOT CE": 1797232408,
+  "FORCEMOT PE": 1797232408,
+  "PAGEIND CE": 1797232408,
+  "PAGEIND PE": 1797232408,
+  "SHREECEM CE": 1797232408,
+  "SHREECEM PE": 1797232408,
+  "SOLARINDS CE": 1797232408,
+  "SOLARINDS PE": 1797232408,
+  "DIXON CE": 1797232408,
+  "DIXON PE": 1797232408,
+  "MARUTI CE": 1797232408,
+  "MARUTI PE": 1797232408,
+  "DIVISLAB CE": 1797232408,
+  "DIVISLAB PE": 1797232408,
+  "AMBER CE": 1797232408,
+  "AMBER PE": 1797232408,
+  "ULTRACEMCO CE": 1797232408,
+  "ULTRACEMCO PE": 1797232408,
+  "OFSS CE": 1797232408,
+  "OFSS PE": 1797232408,
+  "BAJAJ-AUTO CE": 1797232408,
+  "BAJAJ-AUTO PE": 1797232408,
+  "POLYCAB CE": 1797232408,
+  "POLYCAB PE": 1797232408,
+  "EICHERMOT CE": 1797232408,
+  "EICHERMOT PE": 1797232408,
+  "APOLLOHOSP CE": 1797232408,
+  "APOLLOHOSP PE": 1797232408,
+  "PERSISTENT CE": 1797232408,
+  "PERSISTENT PE": 1797232408,
+  "ABB CE": 1797232408,
+  "ABB PE": 1797232408,
+  "GVT&D CE": 1797232408,
+  "GVT&D PE": 1797232408,
+  "HEROMOTOCO CE": 1797232408,
+  "HEROMOTOCO PE": 1797232408,
+  "MCX CE": 1797232408,
+  "MCX PE": 1797232408,
+  "KAYNES CE": 1797232408,
+  "KAYNES PE": 1797232408,
+  "INDIGO CE": 1797232408,
+  "INDIGO PE": 1797232408,
+  "KEI CE": 1797232408,
+  "KEI PE": 1797232408,
+  "BRITANNIA CE": 1797232408,
+  "BRITANNIA PE": 1797232408,
+  "ENRIN CE": 1797232408,
+  "ENRIN PE": 1797232408,
+  "CUMMINSIND CE": 1797232408,
+  "CUMMINSIND PE": 1797232408,
+  "LTM CE": 1797232408,
+  "LTM PE": 1797232408,
+  "BSE CE": 1797232408,
+  "BSE PE": 1797232408,
+  "TVSMOTOR CE": 1797232408,
+  "TVSMOTOR PE": 1797232408,
+  "HAL CE": 1797232408,
+  "HAL PE": 1797232408,
+  "TITAN CE": 1797232408,
+  "TITAN PE": 1797232408,
+  "ALKEM CE": 1797232408,
+  "ALKEM PE": 1797232408,
+  "TATAELXSI CE": 1797232408,
+  "TATAELXSI PE": 1797232408,
+  "APLAPOLLO CE": 1797232408,
+  "APLAPOLLO PE": 1797232408,
+  "RADICO CE": 1797232408,
+  "RADICO PE": 1797232408,
+  "TORNTPHARM CE": 1797232408,
+  "TORNTPHARM PE": 1797232408,
+  "SIEMENS CE": 1797232408,
+  "SIEMENS PE": 1797232408,
+  "PHOENIXLTD CE": 1797232408,
+  "PHOENIXLTD PE": 1797232408,
+  "LAURUSLABS CE": 1797232408,
+  "LAURUSLABS PE": 1797232408,
+  "COFORGE CE": 1797232408,
+  "COFORGE PE": 1797232408,
+  "HDFCAMC CE": 1797232408,
+  "HDFCAMC PE": 1797232408,
+  "TCS CE": 1797232408,
+  "TCS PE": 1797232408,
+  "GRASIM CE": 1797232408,
+  "GRASIM PE": 1797232408,
+  "PAYTM CE": 1797232408,
+  "PAYTM PE": 1797232408,
+  "WAAREEENER CE": 1797232408,
+  "WAAREEENER PE": 1797232408,
+  "ICICIBANK CE": 1797232408,
+  "ICICIBANK PE": 1797232408,
+  "AXISBANK CE": 1797232408,
+  "AXISBANK PE": 1797232408,
+  "LICHSGFIN CE": 1797232408,
+  "LICHSGFIN PE": 1797232408,
+  "UPL CE": 1797232408,
+  "UPL PE": 1797232408,
+  "ANGELONE CE": 1797232408,
+  "ANGELONE PE": 1797232408,
+  "PNB CE": 1797232408,
+  "PNB PE": 1797232408,
+  "CANBK CE": 1797232408,
+  "CANBK PE": 1797232408
  },
  "stk_vp": {
   "day": "2026-12-14",
@@ -4294,8 +4194,21 @@
     "spot": 5046.5,
     "strike": 5050.0,
     "id": 151919
+   },
+   "ENRIN|15m|CE": {
+    "stock": "ENRIN",
+    "tf": "15m",
+    "leg": "CE",
+    "time": 1797231600,
+    "why": "VP Bullish 15m: new strong HA green between the D Low 3333.2 \u2013 VAL 3363.23 (nearest 3333.2)",
+    "status": "watching",
+    "seen": 1797232408,
+    "expiry": "2026-12-29",
+    "spot": 3353.7,
+    "strike": 3350.0,
+    "id": 89775
    }
   },
-  "scanned": "2026-12-14 13"
+  "scanned": "2026-12-14 14"
  }
 }
