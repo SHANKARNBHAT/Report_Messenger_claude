@@ -54703,5 +54703,81 @@
   "underlying": "SOLARINDS",
   "expiry": "2026-12-29",
   "strike": 20000.0
+ },
+ {
+  "id": "1797312600000-5913",
+  "symbol": "TORNTPHARM 29DEC 5050 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 83.9,
+  "exit": 78.0,
+  "entry_time": 1797312600000,
+  "exit_time": 1797315180000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 64.4,
+  "tp": null,
+  "high": 88.85,
+  "low": 78.0,
+  "nifty": -0.28,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -737.5,
+  "charges": 70.53,
+  "net": -808.03,
+  "underlying": "TORNTPHARM",
+  "expiry": "2026-12-29",
+  "strike": 5050.0
+ },
+ {
+  "id": "1797314400000-5929",
+  "symbol": "PHOENIXLTD 29DEC 2300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 350,
+  "entry": 43.85,
+  "exit": 42.5,
+  "entry_time": 1797314400000,
+  "exit_time": 1797314820000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA Pre open 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 42.5,
+  "tp": null,
+  "high": 43.85,
+  "low": 42.5,
+  "nifty": -0.11,
+  "strategies": [
+   "VP Bearish 15m: D at M VAH, crossed below the D VAL 2312.68"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -472.5,
+  "charges": 82.5,
+  "net": -555.0,
+  "underlying": "PHOENIXLTD",
+  "expiry": "2026-12-29",
+  "strike": 2300.0,
+  "frame": "15m",
+  "why": "VP Bearish 15m: D at M VAH, crossed below the D VAL 2312.68"
  }
 ]
