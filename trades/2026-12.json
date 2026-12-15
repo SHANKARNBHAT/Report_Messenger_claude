@@ -55259,5 +55259,88 @@
   "why": "sold beside MCX 29DEC 3950 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 39.0, SMA RSI 56.5) \u2192 PE",
   "margin": 263702.25,
   "mirror_of": "1797313500000-5924"
+ },
+ {
+  "id": "1797315300000-5932",
+  "symbol": "TCS 29DEC 2660 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 225,
+  "entry": 60.5,
+  "exit": 60.85,
+  "entry_time": 1797315300000,
+  "exit_time": 1797317220000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 30m",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 48.75,
+  "tp": null,
+  "high": 64.7,
+  "low": 59.0,
+  "nifty": -0.18,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 30m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797315205616,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 78.75,
+  "charges": 79.46,
+  "net": -0.71,
+  "underlying": "TCS",
+  "expiry": "2026-12-29",
+  "strike": 2660.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 30m Higher high"
+ },
+ {
+  "id": "1797311700000-5911-S",
+  "symbol": "LTM 29DEC 4400 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 150,
+  "entry": 103.3,
+  "exit": 87.95,
+  "entry_time": 1797311700000,
+  "exit_time": 1797317160000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 115.75,
+  "tp": null,
+  "high": 103.5,
+  "low": 76.15,
+  "nifty": -0.16,
+  "strategies": [
+   "sold beside LTM 29DEC 4400 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2302.5,
+  "charges": 82.73,
+  "net": 2219.77,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4400.0,
+  "otm": 0,
+  "why": "sold beside LTM 29DEC 4400 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m Higher high",
+  "margin": 128669.33,
+  "mirror_of": "1797311700000-5911"
  }
 ]
