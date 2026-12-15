@@ -54160,5 +54160,84 @@
   "why": "sold beside SHREECEM 29DEC 23500 PE (OPT RSI): RSI 2H bearish \u2192 PE 15m Higher high",
   "margin": 114870.8,
   "mirror_of": "1797309900000-5903"
+ },
+ {
+  "id": "1797310800000-5905",
+  "symbol": "DIXON 29DEC 12500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 338.1,
+  "exit": 325.15,
+  "entry_time": 1797310800000,
+  "exit_time": 1797312000000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 282.2,
+  "tp": null,
+  "high": 352.0,
+  "low": 325.15,
+  "nifty": -0.38,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -647.5,
+  "charges": 85.84,
+  "net": -733.34,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 12500.0
+ },
+ {
+  "id": "1797310800000-5906",
+  "symbol": "EICHERMOT 29DEC 8300 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 179.65,
+  "exit": 174.6,
+  "entry_time": 1797310800000,
+  "exit_time": 1797311760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 169.95,
+  "tp": null,
+  "high": 183.65,
+  "low": 174.6,
+  "nifty": -0.31,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA doji"
+  ],
+  "first_seen": {
+   "time": 1797308539953,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -505.0,
+  "charges": 88.61,
+  "net": -593.61,
+  "underlying": "EICHERMOT",
+  "expiry": "2026-12-29",
+  "strike": 8300.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA doji"
  }
 ]
