@@ -58100,5 +58100,42 @@
   "underlying": "FORCEMOT",
   "expiry": "2026-12-29",
   "strike": 25500.0
+ },
+ {
+  "id": "1797323400000-5981",
+  "symbol": "PERSISTENT 29DEC 6400 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 160.8,
+  "exit": 156.25,
+  "entry_time": 1797323400000,
+  "exit_time": 1797324780000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 152.3,
+  "tp": null,
+  "high": 173.2,
+  "low": 156.25,
+  "nifty": 0.13,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -568.75,
+  "charges": 93.53,
+  "net": -662.28,
+  "underlying": "PERSISTENT",
+  "expiry": "2026-12-29",
+  "strike": 6400.0
  }
 ]
