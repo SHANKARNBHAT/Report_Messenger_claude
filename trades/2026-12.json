@@ -58558,5 +58558,79 @@
   "why": "sold beside ENRIN 29DEC 3400 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 137106.77,
   "mirror_of": "1797314400000-5930"
+ },
+ {
+  "id": "1797323400000-5986",
+  "symbol": "WAAREEENER 29DEC 2360 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 50.35,
+  "exit": 51.05,
+  "entry_time": 1797323400000,
+  "exit_time": 1797327000000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 47.75,
+  "tp": null,
+  "high": 53.8,
+  "low": 50.35,
+  "nifty": 0.15,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 122.5,
+  "charges": 68.22,
+  "net": 54.28,
+  "underlying": "WAAREEENER",
+  "expiry": "2026-12-29",
+  "strike": 2360.0
+ },
+ {
+  "id": "1797326100000-5994",
+  "symbol": "POWERINDIA 29DEC 30500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1080.65,
+  "exit": 1060.0,
+  "entry_time": 1797326100000,
+  "exit_time": 1797326820000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1060.0,
+  "tp": null,
+  "high": 1084.7,
+  "low": 1060.0,
+  "nifty": 0.05,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -516.25,
+  "charges": 109.94,
+  "net": -626.19,
+  "underlying": "POWERINDIA",
+  "expiry": "2026-12-29",
+  "strike": 30500.0
  }
 ]
