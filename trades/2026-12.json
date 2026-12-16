@@ -64785,5 +64785,84 @@
   "strike": 9500.0,
   "frame": "15m",
   "why": "VP Bullish 15m: new strong HA green between the M Low 9200.5 \u2013 VAL 9537.16 (nearest 9200.5)"
+ },
+ {
+  "id": "1797405300000-6086",
+  "symbol": "BSE 29DEC 4050 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 96.1,
+  "exit": 99.5,
+  "entry_time": 1797405300000,
+  "exit_time": 1797409860000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 92.05,
+  "tp": null,
+  "high": 107.5,
+  "low": 93.95,
+  "nifty": -0.82,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797397518824,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 680.0,
+  "charges": 93.84,
+  "net": 586.16,
+  "underlying": "BSE",
+  "expiry": "2026-12-29",
+  "strike": 4050.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1797407100000-6096",
+  "symbol": "BSE 29DEC 4050 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 98.8,
+  "exit": 99.5,
+  "entry_time": 1797407100000,
+  "exit_time": 1797409860000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 93.95,
+  "tp": null,
+  "high": 107.5,
+  "low": 98.8,
+  "nifty": -0.66,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 140.0,
+  "charges": 94.08,
+  "net": 45.92,
+  "underlying": "BSE",
+  "expiry": "2026-12-29",
+  "strike": 4050.0
  }
 ]
