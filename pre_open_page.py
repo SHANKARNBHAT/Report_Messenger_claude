@@ -1487,35 +1487,26 @@ def daily_close_sma(stock: str, day: str, n: int = DAILY_SMA) -> tuple[float, fl
     return closes[-1], sum(closes[-n:]) / n
 
 
-# CLOSE AT VPS (a tab beside VP RULES' Rules; the Rules tab and its filters are not changed): the price at a volume
-# profile level, on the side of the daily SMA. Bullish: at the POC or VAL, or between the VAL and the period's Low
-# (its lower low volume zone), with the price above the daily SMA. Bearish: at the VAH or POC, or between the VAH
-# and the period's High, below the SMA. Range: neither.
+# CLOSE AT VPS (a tab beside VP RULES' Rules; the Rules tab and its filters are not changed): the price in a band of
+# a volume profile (below the VAH down to the POC, below the POC down to the VAL, or below the VAL down to the
+# period's Low), Bullish with the price above the daily SMA, Bearish below it. Range: in no band.
 AT_PERIODS = {"2Y": 16, "1Y": 8, "6M": 4, "3M": 2, "Monthly": 1}  # the periods, longest first, and their weights
 AT_SMA = 20  # the daily SMA
-AT_NEAR_PCT = 1.0  # "at" a level: within this % of it
 
 
-def at_zone(levels: dict, period: str, price: float, near: float, up: bool) -> str:
-    """Where the price is on the period's profile for that side ("POC", "VAL", "VAL – Low"...), else ""."""
-    poc, vah, val = (levels.get(f"{period} {k}") for k in ("POC", "VAH", "VAL"))
+def at_zone(levels: dict, period: str, price: float) -> str:
+    """The band of the period's profile the price is in ("VAH – POC", "POC – VAL", "VAL – Low"), else ""."""
+    poc, vah, val, low = (levels.get(f"{period} {k}") for k in ("POC", "VAH", "VAL", "LV bottom"))
     if any(v is None or pd.isna(v) for v in (poc, vah, val)):
         return ""
-    def at(level):
-        return abs(price / level - 1) * 100 <= near
-    edge = levels.get(f"{period} {'LV bottom' if up else 'LV top'}")
-    if up:
-        return ("VAL" if at(val) else "POC" if at(poc) else
-                "VAL – Low" if edge is not None and not pd.isna(edge) and edge <= price < val else "")
-    return ("VAH" if at(vah) else "POC" if at(poc) else
-            "VAH – High" if edge is not None and not pd.isna(edge) and vah < price <= edge else "")
+    low = None if low is None or pd.isna(low) else low
+    return ("VAH – POC" if poc <= price < vah else "POC – VAL" if val <= price < poc else
+            "VAL – Low" if low is not None and low <= price < val else "")
 
 
 def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     """CLOSE AT VPS tab: each stock's price (the live one while the market is open, else the last close) at its
     2Y, 1Y, 6M, 3M and Monthly volume profile levels, Bullish / Bearish by the daily SMA AT_SMA, in tabs."""
-    near = st.number_input("\"At\" a level: within this % of it", 0.1, 5.0, AT_NEAR_PCT, step=0.1,
-                           key=f"pre-open-at-near-{key}")
     rows = []
     with st.spinner(f"Reading the daily SMA {AT_SMA}..."):
         for r in df.to_dict("records"):
@@ -1528,7 +1519,7 @@ def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> No
                 continue
             sma = got[1]
             up = price > sma
-            zones = {p: at_zone(levels, p, price, near, up) for p in AT_PERIODS}
+            zones = {p: at_zone(levels, p, price) for p in AT_PERIODS}
             hits = [p for p, z in zones.items() if z]
             side = ("🟢 Bullish" if up else "🔴 Bearish") if hits else "⚪ Range"
             mark = "🟢" if up else "🔴"
@@ -1568,14 +1559,15 @@ def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> No
                                 for p in AT_PERIODS}} | ({"Stock": st.column_config.LinkColumn(
                              "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
     with st.expander("📖 The rules"):
-        st.caption(f"🟢 Bullish: the price above its daily SMA {AT_SMA} and, on at least one of the 2Y, 1Y, 6M, 3M and "
-                   f"Monthly volume profiles, at the POC or the VAL (within {near:g}%), or between the VAL and the "
-                   f"period's Low (the bottom of its lower low volume zone). 🔴 Bearish: below the SMA {AT_SMA} and at "
-                   "the VAH or the POC, or between the VAH and the period's High. ⚪ Range: neither. The price: the "
-                   "live one while the market is open, else the last close; the SMA: of the daily closes before "
-                   "today. Periods: how many profiles agree; the most first, then the longer periods (2Y counts "
-                   "most), then the furthest from the SMA. Monthly: the last finished month; 3M to 2Y up to the "
-                   "last close. The VP RULES tab and its filters are separate and unchanged.")
+        st.caption(f"The bands of each of the 2Y, 1Y, 6M, 3M and Monthly volume profiles: below the VAH down to the "
+                   "POC (VAH – POC), below the POC down to the VAL (POC – VAL), and below the VAL down to the period's "
+                   f"Low, the bottom of its lower low volume zone (VAL – Low). 🟢 Bullish: in a band of at least one "
+                   f"profile with the price above its daily SMA {AT_SMA}; 🔴 Bearish: the same, below the SMA. ⚪ Range: "
+                   "in no band (above every VAH or below every Low). The price: the live one while the market is "
+                   "open, else the last close; the SMA: of the daily closes before today. Periods: how many profiles "
+                   "have it in a band; the most first, then the longer periods (2Y counts most), then the furthest "
+                   "from the SMA. Monthly: the last finished month; 3M to 2Y up to the last close. The VP RULES tab "
+                   "and its filters are separate and unchanged.")
 
 
 def with_daily_sma(rows: pd.DataFrame, day: str, up: bool) -> pd.DataFrame:
