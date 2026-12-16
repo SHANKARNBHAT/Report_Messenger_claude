@@ -60891,5 +60891,45 @@
   "gross": -13750.0,
   "charges": 556.58,
   "net": -14306.58
+ },
+ {
+  "id": "1797392700000-6001",
+  "symbol": "GRASIM 29DEC 3140 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 250,
+  "entry": 45.0,
+  "exit": 36.3,
+  "entry_time": 1797392700000,
+  "exit_time": 1797395340000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 36.3,
+  "tp": null,
+  "high": 45.0,
+  "low": 36.3,
+  "nifty": -0.23,
+  "strategies": [
+   "2H SMA 14 cross bearish at the candle's open (RSI 51.0, SMA RSI 54.6) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 54.57,
+  "gross": -2175.0,
+  "charges": 69.58,
+  "net": -2244.58,
+  "underlying": "GRASIM",
+  "expiry": "2026-12-29",
+  "strike": 3140.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.0, SMA RSI 54.6) \u2192 PE"
  }
 ]
