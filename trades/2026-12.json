@@ -62144,5 +62144,47 @@
   "why": "sold beside POWERINDIA 29DEC 31000 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m Higher high",
   "margin": 208152.38,
   "mirror_of": "1797396300000-6045"
+ },
+ {
+  "id": "1797399900000-6063-S",
+  "symbol": "OFSS 29DEC 9500 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 100,
+  "entry": 211.0,
+  "exit": 211.05,
+  "entry_time": 1797399900000,
+  "exit_time": 1797399960000,
+  "reason": "SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 211.05,
+  "tp": null,
+  "high": 211.05,
+  "low": 209.3,
+  "nifty": -0.44,
+  "strategies": [
+   "sold beside OFSS 29DEC 9500 PE (OPT RSI X): 2H RSI 40 cross bearish at the candle's close (RSI 37.8, SMA RSI 41.8) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -5.0,
+  "charges": 96.98,
+  "net": -101.98,
+  "underlying": "OFSS",
+  "expiry": "2026-12-29",
+  "strike": 9500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside OFSS 29DEC 9500 PE (OPT RSI X): 2H RSI 40 cross bearish at the candle's close (RSI 37.8, SMA RSI 41.8) \u2192 PE",
+  "margin": 207136.5,
+  "mirror_of": "1797399900000-6063"
  }
 ]
