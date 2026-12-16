@@ -378,18 +378,19 @@ def show_new(history: pd.DataFrame, positions: list[dict]) -> None:
     st.dataframe(table, width="stretch",
                  column_config={c: st.column_config.NumberColumn(format="%d") for c in
                                 ("Net P&L closed ₹", "Open P&L ₹", "Total ₹")})
-    st.caption(f"Trades entered from {NEW_SINCE:%d %b %Y} only, 1 lot each, after charges (closed) and at the LTP "
-               "(open). HA pure: the HA entry pattern without the SMA trend on 4H (2H and Daily retired), SL trailed on "
-               "30-minute candles, out at the first HA doji, held overnight. HA IDX · no SMA: the same on 15-minute "
-               "NIFTY / BANKNIFTY, intraday, only with the previous 4H HA candle solid green / red (also on the "
-               "Auto Options Buying tab). HA breakout: a wickless HA "
-               "candle (green no lower wick / red no upper wick) closing past the previous HA high / low, no SMA "
-               "filter, SL trailed to the previous HA candle's low / high, no other exit, on 15-minute NIFTY / "
-               "BANKNIFTY intraday with the same 4H filter (the 2H / 4H / Daily stock version retired). RSI: with the 30-minute RSI "
-               "SMA exit (below 40 long, above 60 short) added this day. HA weekly breakout (from 18 Nov): last week's Weekly HA "
-               "candle red (green), armed when a 4H HA close goes above its HA high (below its HA low), entered on a "
-               "pullback to the 30-minute SMA 8; SL the 30-minute candle's low (high), at least 1% away, moved to "
-               "breakeven at +1R and then trailed on 30-minute lows (highs); held to expiry.")
+    with st.expander("📖 The rules"):
+        st.caption(f"Trades entered from {NEW_SINCE:%d %b %Y} only, 1 lot each, after charges (closed) and at the LTP "
+                   "(open). HA pure: the HA entry pattern without the SMA trend on 4H (2H and Daily retired), SL trailed on "
+                   "30-minute candles, out at the first HA doji, held overnight. HA IDX · no SMA: the same on 15-minute "
+                   "NIFTY / BANKNIFTY, intraday, only with the previous 4H HA candle solid green / red (also on the "
+                   "Auto Options Buying tab). HA breakout: a wickless HA "
+                   "candle (green no lower wick / red no upper wick) closing past the previous HA high / low, no SMA "
+                   "filter, SL trailed to the previous HA candle's low / high, no other exit, on 15-minute NIFTY / "
+                   "BANKNIFTY intraday with the same 4H filter (the 2H / 4H / Daily stock version retired). RSI: with the 30-minute RSI "
+                   "SMA exit (below 40 long, above 60 short) added this day. HA weekly breakout (from 18 Nov): last week's Weekly HA "
+                   "candle red (green), armed when a 4H HA close goes above its HA high (below its HA low), entered on a "
+                   "pullback to the 30-minute SMA 8; SL the 30-minute candle's low (high), at least 1% away, moved to "
+                   "breakeven at +1R and then trailed on 30-minute lows (highs); held to expiry.")
 
 
 def show_sma_filter(trades: pd.DataFrame) -> None:
@@ -491,11 +492,12 @@ def show_stocks(trades: pd.DataFrame) -> None:
                                    for c in table.columns if c.endswith("win %")},
                                 **{c: st.column_config.NumberColumn(c, format="%d")
                                    for c in table.columns if c.endswith("trades")}})
-    st.caption(f"avg %: the average return of the trades, as % of the entry price (lot sizes differ, so ₹ would "
-               f"favour the big ones); win %: trades in profit after charges. Best timeframe: the one with the "
-               f"highest avg %, among those with at least {MIN_TRADES} trades ('2H = 4H': the same; often the same "
-               "trades, as a trade on stocks found on several timeframes counts under each). With All bot styles, each signal counts once per exit style: pick "
-               "one style for one trade per signal.")
+    with st.expander("📖 How to read it"):
+        st.caption(f"avg %: the average return of the trades, as % of the entry price (lot sizes differ, so ₹ would "
+                   f"favour the big ones); win %: trades in profit after charges. Best timeframe: the one with the "
+                   f"highest avg %, among those with at least {MIN_TRADES} trades ('2H = 4H': the same; often the same "
+                   "trades, as a trade on stocks found on several timeframes counts under each). With All bot styles, each signal counts once per exit style: pick "
+                   "one style for one trade per signal.")
     by_tf = summary(rows, "Timeframe").reindex([tf for tf in order])
     by_tf.insert(2, "Avg return %", rows.groupby("Timeframe")["Made %"].mean().round(2))
     st.markdown("**All stocks, by timeframe**")

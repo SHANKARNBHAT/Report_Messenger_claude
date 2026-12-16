@@ -894,19 +894,20 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                           dragmode=False)
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}",
                         config={"displayModeBar": False, "scrollZoom": False})
-    st.caption("POC zone: the band with a thin border around each POC (its high volume node: the prices next to "
-               "the POC with at least 70% of its volume; price often turns at the zone's near edge), its range in "
-               "the POC's label. CPR: the shaded band without a border (BC to TC) with the pivot dotted, this "
-               "week's / month's / quarter's / year's. Weekly, Monthly and Quarterly levels and CPRs start at "
-               "their week's / month's / quarter's first candle; 6M, Yearly and 2Y run across the chart. "
-               "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y), 2Y the last 2 years. Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
-               "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. 2H / 4H "
-               "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
-               "levels may be off the chart." + (f" {feed['note']}" if feed else "")
-               + (" ▲ / ▼: where a Technical Triggers RSI strategy would have triggered (bullish under the candle, "
-                  "bearish over it; W: the Weekly one, on its week's last candle; the name on hover), on 2H, 4H and "
-                  "Daily, the rules worked out from the candles with volume (trigger_marks.py), so one right at a "
-                  "threshold may differ from other charting sites'." if show_marks else "") + marks_note)
+    with st.expander("📖 How to read it"):
+        st.caption("POC zone: the band with a thin border around each POC (its high volume node: the prices next to "
+                   "the POC with at least 70% of its volume; price often turns at the zone's near edge), its range in "
+                   "the POC's label. CPR: the shaded band without a border (BC to TC) with the pivot dotted, this "
+                   "week's / month's / quarter's / year's. Weekly, Monthly and Quarterly levels and CPRs start at "
+                   "their week's / month's / quarter's first candle; 6M, Yearly and 2Y run across the chart. "
+                   "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y), 2Y the last 2 years. Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
+                   "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. 2H / 4H "
+                   "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
+                   "levels may be off the chart." + (f" {feed['note']}" if feed else "")
+                   + (" ▲ / ▼: where a Technical Triggers RSI strategy would have triggered (bullish under the candle, "
+                      "bearish over it; W: the Weekly one, on its week's last candle; the name on hover), on 2H, 4H and "
+                      "Daily, the rules worked out from the candles with volume (trigger_marks.py), so one right at a "
+                      "threshold may differ from other charting sites'." if show_marks else "") + marks_note)
 
 
 SHOW_SMA_TABS = False  # the SMA / RSI cross tabs (15m, 2H, 4H, Daily, Common) hidden; True shows them again
@@ -1123,13 +1124,14 @@ def show_poc_setups(df: pd.DataFrame, profile: dict, key: str) -> None:
                        levels=list(SETUP_PERIODS))
         else:
             st.caption("Tap a row (the box at its left) to see the stock's chart here.")
-    st.caption(f"Long: the last finished {TABS[tf]} candle closed below a Yearly / 6M / Quarterly / Monthly POC and "
-               f"crossed above the SMA {SETUP_SMA} (the candle before closed at or below it) or is a strong green "
-               f"Heikin Ashi candle (body at least {HA_BODY:.0%} of its range). Short: closed above a POC and crossed "
-               f"below the SMA {SETUP_SMA} or a strong red HA candle. Priority: the longest period's POC it is "
-               "below (long) / above (short); Below / above POCs: all of them; POC and From POC %: the priority "
-               "POC. Within a priority: both triggers first, then the most POCs, then the nearest. Daily: "
-               "yesterday's candle until 3:30 PM. Refresh to update.")
+    with st.expander("📖 The rules"):
+        st.caption(f"Long: the last finished {TABS[tf]} candle closed below a Yearly / 6M / Quarterly / Monthly POC and "
+                   f"crossed above the SMA {SETUP_SMA} (the candle before closed at or below it) or is a strong green "
+                   f"Heikin Ashi candle (body at least {HA_BODY:.0%} of its range). Short: closed above a POC and crossed "
+                   f"below the SMA {SETUP_SMA} or a strong red HA candle. Priority: the longest period's POC it is "
+                   "below (long) / above (short); Below / above POCs: all of them; POC and From POC %: the priority "
+                   "POC. Within a priority: both triggers first, then the most POCs, then the nearest. Daily: "
+                   "yesterday's candle until 3:30 PM. Refresh to update.")
 
 
 def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
@@ -1184,12 +1186,13 @@ def show_ha_levels(df: pd.DataFrame, profile: dict, key: str) -> None:
             st.caption("Tap a row (the box at its left) to see the stock's chart here, in Heikin Ashi.")
         render_ai_brief(table, f"Pre open HA AT LEVELS {TABS[tf]} (strong Heikin Ashi candles at volume profile "
                         f"{periods} levels)", key=f"pre-open-ha-{key}-{tf}", link=lambda s: chart_url(s, tf))
-    st.caption(f"Strong: the Heikin Ashi body is at least {HA_BODY:.0%} of the HA candle's range. Green: its HA low "
-               f"within {HA_NEAR_PCT:g}% of a POC, VAL or the period's Low; red: its HA high within {HA_NEAR_PCT:g}% "
-               "of a VAH, POC or the period's High. Off %: how far from the level (the nearest one; Also near: the "
-               "others). Levels per timeframe: 15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. The last finished "
-               "candle: Daily is yesterday's until 3:30 PM. 2H / 4H built from hourly bars "
-               "from 9:15; refresh to update.")
+    with st.expander("📖 The rules"):
+        st.caption(f"Strong: the Heikin Ashi body is at least {HA_BODY:.0%} of the HA candle's range. Green: its HA low "
+                   f"within {HA_NEAR_PCT:g}% of a POC, VAL or the period's Low; red: its HA high within {HA_NEAR_PCT:g}% "
+                   "of a VAH, POC or the period's High. Off %: how far from the level (the nearest one; Also near: the "
+                   "others). Levels per timeframe: 15m Weekly, 2H / 4H Monthly, Daily 3M and 1Y. The last finished "
+                   "candle: Daily is yesterday's until 3:30 PM. 2H / 4H built from hourly bars "
+                   "from 9:15; refresh to update.")
 
 
 RSI_ZONE_TAB = "RSI 50-60"
@@ -1555,10 +1558,12 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     n = len(f["periods"])
     on = [f"SMA {x}" for x in f["smas"]] + ([f"delivery ≥ {f['deliv']}%"] if f["deliv"] else []) + (["strong HA green"] if f["green"] else []) + \
          (["strong HA red"] if f["red"] else [])
-    st.caption(f"{len(table)} stock(s) · View: on which periods ({', '.join(f['periods'])}) the rules say "
-               f"bullish, bearish or range · Agree: the bullish periods minus the bearish ones (+{n} to −{n}), the "
-               "strongest first" + (f" · filters: {', '.join(on)}" if on else "")
+    st.caption(f"{len(table)} stock(s)" + (f" · filters: {', '.join(on)}" if on else "")
                + ("" if today else " · the market isn't open: the open only"))
+    # The rules in words, closed until opened: the count and the table stay in view.
+    rules = st.expander("📖 The rules")
+    rules.caption(f"View: on which periods ({', '.join(f['periods'])}) the rules say bullish, bearish or range · "
+                  f"Agree: the bullish periods minus the bearish ones (+{n} to −{n}), the strongest first")
     if bull is not None:
         up = side == "🟢 Bullish"
         which = list(TABS) if tf == ALL_TF else [tf]
@@ -1578,7 +1583,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
              f"VAL, or a new strong red HA candle closing below the Daily and Weekly Lows while both are above the "
              f"Monthly / 3M / 6M / 1Y POCs (one of the last {back} candles); "
              "then ⚪ Range: the old Range filter (Agree 0, with the Filters panel)")
-        st.caption(f"{side} ({'every timeframe, a row per trigger' if tf == ALL_TF else TABS[tf]}): {rule} "
+        rules.caption(f"{side} ({'every timeframe, a row per trigger' if tf == ALL_TF else TABS[tf]}): {rule} "
                    "(the candle before on the other side). "
                    + " · ".join(f"{TABS[t]}: {BREAK_PERIODS[t][0]} at {' / '.join(BREAK_PERIODS[t][1])}, "
                                 f"{BREAK_NEAR_PCT[t]:g}%, HA vs {' / '.join(HA_RULE_PERIODS[t])}" for t in which)
@@ -1618,7 +1623,7 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
                     key=f"pre-open-rules-{key}", system=rules_prompt(),
                     label="🤖 AI prediction (volume profile + CPR rules)",
                     button="Predict", auto=True, link=chart_url)  # once as the page opens, then kept until Predict is pressed
-    st.caption("The rules: open inside value → range between VAL and VAH. Open outside value and holding "
+    rules.caption("The rules: open inside value → range between VAL and VAH. Open outside value and holding "
                "(acceptance) → trend, to the period's High / Low. Open outside and back inside (rejection) → back "
                "across value, to the far edge; 80% rule (Dalton): two 30-minute candles closed back inside → high "
                "odds of reaching the far edge. Beyond the High / Low: low volume, moves fast. Value area: VAL to VAH "
@@ -1706,13 +1711,14 @@ def show_cpr(df: pd.DataFrame, key: str, day: str) -> None:
                  hide_index=True, width="stretch", height=min(700, 40 + 35 * len(shown)), key=f"pre-open-cpr-{key}",
                  column_config=STOCK_LINK | ({"Stock": st.column_config.LinkColumn(
                      "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
-    st.caption("CPR (Frank Ochoa, Secrets of a Pivot Boss) from the previous week's / month's / calendar quarter's / "
-               "calendar year's high, low and close: Pivot = (H+L+C)/3, BC = (H+L)/2, TC = 2×Pivot − BC. Above / "
-               "below: the price (the last, else the open) above the CPR = bullish, below = bearish, the CPR as "
-               "support / resistance. Higher / lower value, overlapping, inside (a breakout is coming), outside "
-               "(sideways): this CPR against the last one. Narrow / wide: for this stock and period (its lowest / "
-               "highest quarter of past widths): narrow → trending, wide → range. Virgin: last period's CPR never "
-               "traded through, a magnet. Rules-based, not advice.")
+    with st.expander("📖 The rules"):
+        st.caption("CPR (Frank Ochoa, Secrets of a Pivot Boss) from the previous week's / month's / calendar quarter's / "
+                   "calendar year's high, low and close: Pivot = (H+L+C)/3, BC = (H+L)/2, TC = 2×Pivot − BC. Above / "
+                   "below: the price (the last, else the open) above the CPR = bullish, below = bearish, the CPR as "
+                   "support / resistance. Higher / lower value, overlapping, inside (a breakout is coming), outside "
+                   "(sideways): this CPR against the last one. Narrow / wide: for this stock and period (its lowest / "
+                   "highest quarter of past widths): narrow → trending, wide → range. Virgin: last period's CPR never "
+                   "traded through, a magnet. Rules-based, not advice.")
 
 
 PRED_TAB = "PREDICTIONS"
@@ -1847,11 +1853,12 @@ def show_predictions(key: str) -> None:
         st.markdown(pr.get("summary", ""))
     with st.expander(f"The VP RULES table at {pr.get('at')}"):
         st.dataframe(pd.DataFrame(pr.get("rules", [])), hide_index=True, width="stretch")
-    st.caption(f"Each setup followed {predictions.FOLLOW_DAYS} trading days from the prediction time on 15-minute "
-               "candles: ✅ Target: reached before the invalidation level; ❌ Invalidated: the other way; ❔ both "
-               "within one candle; ⏳ still open; ➖ neither. Range: ✅ when price held the range all day. Best %: "
-               "the furthest it went in the predicted direction. Rules alone: the same rules with no AI, for "
-               "comparison. Rules-based, not advice.")
+    with st.expander("📖 The rules"):
+        st.caption(f"Each setup followed {predictions.FOLLOW_DAYS} trading days from the prediction time on 15-minute "
+                   "candles: ✅ Target: reached before the invalidation level; ❌ Invalidated: the other way; ❔ both "
+                   "within one candle; ⏳ still open; ➖ neither. Range: ✅ when price held the range all day. Best %: "
+                   "the furthest it went in the predicted direction. Rules alone: the same rules with no AI, for "
+                   "comparison. Rules-based, not advice.")
 
 
 CROSSES_TAB = "VP CROSSES"
@@ -1938,11 +1945,12 @@ def show_crosses(df: pd.DataFrame, profile: dict, key: str) -> None:
         st.caption("Tap a row (the box at its left) to see the stock's chart here.")
     render_ai_brief(table, f"Pre open VP CROSSES {move} (volume profile levels crossed; ▲ up, ▼ down)",
                     key=f"pre-open-crosses-{key}", link=lambda s: chart_url(s, "2H"))
-    st.caption("▲POC = crossed above the period's POC, ▼ = below; High / Low: the period's high and low (the ends of "
-               "its low volume zones). At the open: from the previous close to the open; Open → now and Prev close "
-               "→ now: to the last price (today only, refresh to update). Weekly and Monthly: the last finished week "
-               "and month; Quarterly (3M) and Yearly (1Y): rolling, up to the last close. The levels as on the VOLUME "
-               "PROFILE tab.")
+    with st.expander("📖 How to read it"):
+        st.caption("▲POC = crossed above the period's POC, ▼ = below; High / Low: the period's high and low (the ends of "
+                   "its low volume zones). At the open: from the previous close to the open; Open → now and Prev close "
+                   "→ now: to the last price (today only, refresh to update). Weekly and Monthly: the last finished week "
+                   "and month; Quarterly (3M) and Yearly (1Y): rolling, up to the last close. The levels as on the VOLUME "
+                   "PROFILE tab.")
 
 
 def show_targets(df: pd.DataFrame, profile: dict, key: str = "saved") -> None:
@@ -1965,10 +1973,11 @@ def show_targets(df: pd.DataFrame, profile: dict, key: str = "saved") -> None:
                              f"VAH or VAL {'above' if c.endswith('UT') else 'below'} the open (past them the "
                              f"{c.split()[0].lower()} {'high' if c.endswith('UT') else 'low'})")
                      for c in table.columns[2:]})
-    st.caption("UT / LT: the nearest volume profile POC, VAH or VAL above / below the open; past all three the "
-               "period's high / low (the end of its low volume zone); blank when the open is past that too, or "
-               "the period has too little history. Weekly and Monthly: the last finished week and month; Quarterly "
-               "(3M) and Yearly (1Y): rolling, up to the last close. The levels as on the VOLUME PROFILE tab.")
+    with st.expander("📖 How to read it"):
+        st.caption("UT / LT: the nearest volume profile POC, VAH or VAL above / below the open; past all three the "
+                   "period's high / low (the end of its low volume zone); blank when the open is past that too, or "
+                   "the period has too little history. Weekly and Monthly: the last finished week and month; Quarterly "
+                   "(3M) and Yearly (1Y): rolling, up to the last close. The levels as on the VOLUME PROFILE tab.")
 
 
 def with_vp(frame: pd.DataFrame, tf: str, profile: dict) -> pd.DataFrame:
@@ -2279,15 +2288,16 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
                 part, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
                 ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}-{s}"), only_checked,
                 f"the first {name} candle (9:15 to {FRAMES[tf][0]})")
-            st.caption(f"{name} candles: ▲20 = the open crossed above the {name} SMA 20 (the last {name} close was "
-                       f"below it), ▼ = below. RSI: the last {name} candle's RSI (14) → the RSI at the open; ▲60 = "
-                       f"crossed above 60, ▼40 = below 40. Open = Low / High and Held {FRAMES[tf][0]}: the day's first {name} "
-                       f"candle (9:15 to {FRAMES[tf][0]}) opened at its low / high, and closed past every level the "
-                       "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
-                       "Holding now: the last price still is (refresh to update). "
-                       f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
-                       "below the open, and how far in %." + (" Daily SMAs use the daily closes, 2H / 4H "
-                       "their own candles." if tf == "D" else ""))
+            with st.expander("📖 How to read it"):
+                st.caption(f"{name} candles: ▲20 = the open crossed above the {name} SMA 20 (the last {name} close was "
+                           f"below it), ▼ = below. RSI: the last {name} candle's RSI (14) → the RSI at the open; ▲60 = "
+                           f"crossed above 60, ▼40 = below 40. Open = Low / High and Held {FRAMES[tf][0]}: the day's first {name} "
+                           f"candle (9:15 to {FRAMES[tf][0]}) opened at its low / high, and closed past every level the "
+                           "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
+                           "Holding now: the last price still is (refresh to update). "
+                           f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
+                           "below the open, and how far in %." + (" Daily SMAs use the daily closes, 2H / 4H "
+                           "their own candles." if tf == "D" else ""))
     for tab, above in zip([named[t] for t in POC_TABS if t in named], POC_TABS.values()):
         with tab:
             if profile:

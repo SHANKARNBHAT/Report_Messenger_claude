@@ -125,10 +125,11 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
     ATM CE / PE once its 15m / 30m candle agrees. Totals, open positions, today's watched triggers, trades."""
     st.divider()
     st.subheader("OPT RSI · RSI trigger, confirmed on the ATM option")
-    st.caption(f"An F&O stock with a {rsi_opt.oha.ATR_RULE}, or NIFTY / BANKNIFTY, on the RSI 2H, 4H or Daily scans today: bullish → its ATM CE, bearish → its ATM PE. "
-               "Bought (1 lot) at the close of the option's first 15m or 30m candle after the trigger that is a strong HA "
-               "candle (as the HA CE / PE alerts) or a green candle with a higher high. SL the previous HA candle's low, "
-               "trailed to each 15-minute HA low; squared off at 3:15 PM. Same-day triggers only, one entry per side a day.")
+    with st.expander("📖 The rules"):
+        st.caption(f"An F&O stock with a {rsi_opt.oha.ATR_RULE}, or NIFTY / BANKNIFTY, on the RSI 2H, 4H or Daily scans today: bullish → its ATM CE, bearish → its ATM PE. "
+                   "Bought (1 lot) at the close of the option's first 15m or 30m candle after the trigger that is a strong HA "
+                   "candle (as the HA CE / PE alerts) or a green candle with a higher high. SL the previous HA candle's low, "
+                   "trailed to each 15-minute HA low; squared off at 3:15 PM. Same-day triggers only, one entry per side a day.")
     trades = history[history["System"] == rsi_opt.SYSTEM]
     positions = [p for p in account["positions"] if p.get("system") == rsi_opt.SYSTEM]
     open_pnl = sum((p["ltp"] - p["entry"]) * p["qty"] for p in positions if p.get("ltp"))
@@ -163,16 +164,17 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
     the ATM CE / PE. Totals, open positions, today's triggers, trades, by timeframe and days to expiry."""
     st.divider()
     st.subheader(f"{rsi_cross.SYSTEM} · stock RSI / SMA 14 cross, straight into the ATM option")
-    st.caption(f"NIFTY, BANKNIFTY and F&O stocks with a {rsi_cross.oha.ATR_RULE}, on their own 2H, 4H or Daily candle. "
-               "CE: SMA 14 of the RSI 14 above 40, and the previous candle closed at or below the price's SMA 14 (or RSI 60) "
-               "while this one is above it. PE: the mirror (SMA of RSI below 60; below the SMA 14, or RSI under 40). "
-               "Bought (1 lot) at the candle's open if it opens past the level, else at its close (a close after 3 PM: "
-               "the next 9:15 AM open). No CE on a day it opens above the previous day's high, no PE below its low. "
-               "2H: SL the option's previous 2H HA candle low, trailed; out at 3:15 PM. 4H / Daily: held with the futures RSI exit on the "
-               "option's premium (SL its previous 2H low or 1.5% below; at +3% a 1.5% trail; profit lock at 1.5R trailing 2.5x its "
-               "daily ATR; out when its 30m SMA RSI is below 40); out by "
-               f"3:15 PM of the day before expiry. Stock options roll to the next month with {rsi_cross.ROLL_DAYS} days or fewer left. "
-               "Run beside OPT RSI to compare.")
+    with st.expander("📖 The rules"):
+        st.caption(f"NIFTY, BANKNIFTY and F&O stocks with a {rsi_cross.oha.ATR_RULE}, on their own 2H, 4H or Daily candle. "
+                   "CE: SMA 14 of the RSI 14 above 40, and the previous candle closed at or below the price's SMA 14 (or RSI 60) "
+                   "while this one is above it. PE: the mirror (SMA of RSI below 60; below the SMA 14, or RSI under 40). "
+                   "Bought (1 lot) at the candle's open if it opens past the level, else at its close (a close after 3 PM: "
+                   "the next 9:15 AM open). No CE on a day it opens above the previous day's high, no PE below its low. "
+                   "2H: SL the option's previous 2H HA candle low, trailed; out at 3:15 PM. 4H / Daily: held with the futures RSI exit on the "
+                   "option's premium (SL its previous 2H low or 1.5% below; at +3% a 1.5% trail; profit lock at 1.5R trailing 2.5x its "
+                   "daily ATR; out when its 30m SMA RSI is below 40); out by "
+                   f"3:15 PM of the day before expiry. Stock options roll to the next month with {rsi_cross.ROLL_DAYS} days or fewer left. "
+                   "Run beside OPT RSI to compare.")
     trades = history[history["System"] == rsi_cross.SYSTEM]
     positions = [p for p in account["positions"] if p.get("system") == rsi_cross.SYSTEM]
     open_pnl = sum((p["ltp"] - p["entry"]) * p["qty"] for p in positions if p.get("ltp"))
@@ -331,10 +333,11 @@ def trader_body(account: dict | None, error: str) -> None:
         st.info(error)
         return
 
-    st.caption(f"**{opt_atm.NAME}** (NIFTY and BANKNIFTY, nearest expiry, 1 lot): buys the ATM CE or PE at the close "
-               "of the Option chain page's star: a 15-minute Heikin Ashi candle that completes solid green (no "
-               "lower wick) right after a red one. SL at the previous HA candle's low, moved up to each completed "
-               "HA candle's low; squared off at 3:15 PM. Prices: 1-minute bars, LTP as of the last run.")
+    with st.expander("📖 The rules"):
+        st.caption(f"**{opt_atm.NAME}** (NIFTY and BANKNIFTY, nearest expiry, 1 lot): buys the ATM CE or PE at the close "
+                   "of the Option chain page's star: a 15-minute Heikin Ashi candle that completes solid green (no "
+                   "lower wick) right after a red one. SL at the previous HA candle's low, moved up to each completed "
+                   "HA candle's low; squared off at 3:15 PM. Prices: 1-minute bars, LTP as of the last run.")
     # One index for the whole page: the totals, positions, trades, the index chart and the CE / PE charts.
     name = st.segmented_control("Index", list(dd.INDICES), default="NIFTY", key="index-page-symbol") or "NIFTY"
     otm_choice(account, name)
@@ -402,11 +405,12 @@ def stock_choice(account: dict) -> list[str]:
 def stocks_body(account: dict) -> None:
     """The Stocks tab: the stocks to trade, OPT STK HA's open positions and closed trades, and a stock's CE / PE
     charts."""
-    st.caption(f"**{opt_stk.NAME}**: the NIFTY tab's rule on each picked stock's ATM CE and PE (this month's "
-               "expiry; the next month's from 5 days before it), 1 lot: bought at the close of a 15-minute Heikin "
-               "Ashi candle that completes solid green (no lower wick) right after a red one. SL at the previous HA "
-               "candle's low, moved up to each completed HA candle's low; squared off at 3:15 PM, no entries from "
-               "3 PM.")
+    with st.expander("📖 The rules"):
+        st.caption(f"**{opt_stk.NAME}**: the NIFTY tab's rule on each picked stock's ATM CE and PE (this month's "
+                   "expiry; the next month's from 5 days before it), 1 lot: bought at the close of a 15-minute Heikin "
+                   "Ashi candle that completes solid green (no lower wick) right after a red one. SL at the previous HA "
+                   "candle's low, moved up to each completed HA candle's low; squared off at 3:15 PM, no entries from "
+                   "3 PM.")
     saved = stock_choice(account)
     pre_open_triggers(account)
     history = atp.load_trades("trades")
@@ -480,12 +484,13 @@ def pre_open_triggers(account: dict) -> None:
             st.toast("Saved by a run in about a minute; reload then.")
     st.toggle("Also trade the Pre open VP RULES triggers (Bullish → CE, Bearish → PE, on the trigger's timeframe)",
               value=on, key=f"stk-vp-{on}", on_change=changed)
-    st.caption("Once every 15-minute candle the runs find each stock's VP RULES Bullish / Bearish break of today "
-               "(Daily: yesterday's candle) on 15m, 2H, 4H and Daily, and take that moment's ATM CE (Bullish) or PE "
-               "(Bearish). It is bought at the first Heikin Ashi candle of the option on the same timeframe that "
-               "completes solid green right after a red one, at or after the trigger; SL: the previous HA candle's "
-               "low, trailed to each completed HA candle's low. 15m and 2H: squared off at 3:15 PM, no entries "
-               "from 3 PM; 4H and Daily: held to the SL or the day before expiry. A stock's CE / PE is held once.")
+    with st.expander("📖 The rules"):
+        st.caption("Once every 15-minute candle the runs find each stock's VP RULES Bullish / Bearish break of today "
+                   "(Daily: yesterday's candle) on 15m, 2H, 4H and Daily, and take that moment's ATM CE (Bullish) or PE "
+                   "(Bearish). It is bought at the first Heikin Ashi candle of the option on the same timeframe that "
+                   "completes solid green right after a red one, at or after the trigger; SL: the previous HA candle's "
+                   "low, trailed to each completed HA candle's low. 15m and 2H: squared off at 3:15 PM, no entries "
+                   "from 3 PM; 4H and Daily: held to the SL or the day before expiry. A stock's CE / PE is held once.")
     state = account.get("stk_vp") or {}
     watch = state.get("watch") or {}
     if state.get("day") != datetime.now(dd.IST).date().isoformat() or not watch:
@@ -582,10 +587,11 @@ def stock_results() -> None:
     """The Stock results tab: every stock's opening-ATM CE and PE with the NIFTY tab's rule replayed over a
     session, the top gainers and losers by net rupees (1 lot)."""
     import candle_store as cs
-    st.caption("Each F&O option stock's CE and PE at the session's opening ATM strike (the expiry OPT STK HA "
-               "trades), with the rule replayed over the session: bought at the close of each 15-minute HA candle "
-               "that completes solid green after a red one, out at the trailing HA-low SL or 3:15 PM, then the "
-               "next one, 1 lot. Net ₹ after charges. A replay of the rule, not trades made.")
+    with st.expander("📖 The rules"):
+        st.caption("Each F&O option stock's CE and PE at the session's opening ATM strike (the expiry OPT STK HA "
+                   "trades), with the rule replayed over the session: bought at the close of each 15-minute HA candle "
+                   "that completes solid green after a red one, out at the trailing HA-low SL or 3:15 PM, then the "
+                   "next one, 1 lot. Net ₹ after charges. A replay of the rule, not trades made.")
     c1, c2 = st.columns([2, 3])
     back = c1.selectbox("Session", [0, 1, 2, 3], format_func=lambda n: "The last one" if n == 0 else f"{n} back",
                         key="stk-res-day", help="The 1-minute option bars go back 4 days")

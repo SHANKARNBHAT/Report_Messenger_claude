@@ -42,13 +42,14 @@ def main() -> None:
     if account is None:
         st.info(error)
         return
-    st.caption("**Paper option selling, same signals as the buying page.** Whenever OPT ATM HA, OPT RSI or OPT RSI X "
-               "buys an option, the opposite one is SOLD (naked, the same quantity and expiry): a bullish signal "
-               "(the buyer's CE) sells the PE, a bearish one (the buyer's PE) sells the CE, at the strikes-out setting "
-               "of the buying page (BANKNIFTY 2 out: ATM 63200 → the PE 63000 sold). Sold at the option's price at the "
-               "buyer's entry. SL: the sold option's 15-minute Heikin Ashi high, trailed down to each completed "
-               "candle's HA high; bought back at the SL or at 3:15 PM the same day (none carried overnight). "
-               "Margin: the broker's margin calculator at the entry.")
+    with st.expander("📖 The rules"):
+        st.caption("**Paper option selling, same signals as the buying page.** Whenever OPT ATM HA, OPT RSI or OPT RSI X "
+                   "buys an option, the opposite one is SOLD (naked, the same quantity and expiry): a bullish signal "
+                   "(the buyer's CE) sells the PE, a bearish one (the buyer's PE) sells the CE, at the strikes-out setting "
+                   "of the buying page (BANKNIFTY 2 out: ATM 63200 → the PE 63000 sold). Sold at the option's price at the "
+                   "buyer's entry. SL: the sold option's 15-minute Heikin Ashi high, trailed down to each completed "
+                   "candle's HA high; bought back at the SL or at 3:15 PM the same day (none carried overnight). "
+                   "Margin: the broker's margin calculator at the entry.")
 
     history = atp.load_trades("trades")
     sells = history[history["System"].isin(SELL_NAMES)].copy()

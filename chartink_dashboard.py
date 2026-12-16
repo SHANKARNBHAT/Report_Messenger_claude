@@ -1073,8 +1073,9 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
     when = f"{datetime.fromisoformat(day):%a %d %b %Y}" + (f" (week {week})" if week else "")
     st.caption(f"{len(table)} tradeable {what}stocks of the {every} on fire on {when}" if least
                else f"{every} {what}stocks on fire on {when}")
-    st.caption(f"Delivery %: the share of the day's traded shares actually delivered (taken home, not squared off "
-               f"the same day). 🔥 Daily: the day's delivery % at least {nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day "
+    rules = st.expander("📖 The rules")  # the rules and legends below, closed until opened
+    rules.caption(f"Delivery %: the share of the day's traded shares actually delivered (taken home, not squared off "
+                  f"the same day). 🔥 Daily: the day's delivery % at least {nse_daily.HOT:g}× its {nse_daily.AVG_DAYS}-day "
                f"average and {nse_daily.HOT_MIN:g}%+. 🔥 Weekly: this week's so far (its days together) at least "
                f"{nse_daily.WEEK_HOT:g}× the {nse_daily.WEEK_AVG} weeks before and {nse_daily.HOT_MIN:g}%+. The day's "
                "highest delivery % first. NSE's figures, published about 9:40 PM. Tap a stock for its chart.")
@@ -1101,7 +1102,7 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
         for c in list(nse_daily.RS_DAYS)[::-1]:
             cols.insert(cols.index("🔥 on") + 1, cols.pop(cols.index(c)))
         table = table[cols]
-        st.caption("RS: relative strength vs NIFTY — the stock's % change minus NIFTY's over 1 week / 1 month, in "
+        rules.caption("RS: relative strength vs NIFTY — the stock's % change minus NIFTY's over 1 week / 1 month, in "
                    "points. + leading the market (buyers stepping in even when NIFTY is weak), − lagging. A 🔥 day "
                    "with RS + is more likely buying; with RS − more likely selling.")
     if oi:
@@ -1117,7 +1118,7 @@ def show_on_fire(only: set[str] | None = None, key: str = "fire", what: str = ""
             for c in ("Price %", "OI %", "Build-up", "Trend")[::-1]:
                 cols.insert(cols.index("🔥 on") + 1, cols.pop(cols.index(c)))
             table = table[cols]
-            st.caption(f"Build-up (the day): price and futures OI (all months together) — ▲ ▲ Long build-up, ▼ ▲ Short "
+            rules.caption(f"Build-up (the day): price and futures OI (all months together) — ▲ ▲ Long build-up, ▼ ▲ Short "
                        f"build-up, ▲ ▼ Short covering, ▼ ▼ Long unwinding (OI flat: under {nse_daily.OI_FLAT:g}%); ⚡ an OI spurt, {nse_daily.OI_SPURT:g}%+ in a day. Trend: the same over "
                        f"{nse_daily.TREND_DAYS} trading days — Strong up / down (new positions behind the move), Weak "
                        "up (covering) / Weak down (unwinding): the move without fresh money, likely to fade.")
@@ -1383,15 +1384,16 @@ def show_volume_profile(widgets: list[dict], symbols=None, key: str = "volume_pr
                            for c, word in (("▲ %", "above"), ("▼ %", "below"))}, link=link)
     else:
         show_table(table[columns], link=link)
-    st.caption("POC: the price with the most volume. VAH and VAL: the top and bottom of the 70% of volume around it. "
-               "Low volume zones, outside the value area: from the VAH up to LV top (the period's high) and from the "
-               "VAL down to LV bottom (its low). "
-               "Weekly and Monthly are the last finished week and month; 3M, 6M, 1Y and 2Y are rolling, up to the last "
-               "close. From 15-minute bars (60-minute before the last 60 days), in bins of 0.25% of the price, "
-               "with each bar's volume spread evenly over its range. Cash stock on NSE, so a futures chart sits apart "
-               "by the premium. A blank means too little history for the period, as after a listing or demerger."
-               + (" ▲ / ▼ Nearest: the closest POC, VAH or VAL of the chosen periods above / below the close, and how "
-                  "far in %." if nearest else ""))
+    with st.expander("📖 How to read it"):
+        st.caption("POC: the price with the most volume. VAH and VAL: the top and bottom of the 70% of volume around it. "
+                   "Low volume zones, outside the value area: from the VAH up to LV top (the period's high) and from the "
+                   "VAL down to LV bottom (its low). "
+                   "Weekly and Monthly are the last finished week and month; 3M, 6M, 1Y and 2Y are rolling, up to the last "
+                   "close. From 15-minute bars (60-minute before the last 60 days), in bins of 0.25% of the price, "
+                   "with each bar's volume spread evenly over its range. Cash stock on NSE, so a futures chart sits apart "
+                   "by the premium. A blank means too little history for the period, as after a listing or demerger."
+                   + (" ▲ / ▼ Nearest: the closest POC, VAH or VAL of the chosen periods above / below the close, and how "
+                      "far in %." if nearest else ""))
 
 
 def show_ha_trend() -> None:
@@ -1439,13 +1441,14 @@ def show_ha_trend() -> None:
         st.info("No stock matches.")
     else:
         show_table(shown)
-    st.caption("Bullish 🟢: a green Heikin Ashi candle with no lower wick (HA low = HA open). Bearish 🔴: a red one "
-               "with no upper wick (HA high = HA open). A blank: neither, as a candle with wicks on both sides. 2H and "
-               "4H read the running candle, so they can change before it closes; Daily and Weekly the last finished "
-               "candle (today's after 3:30 PM, this week's after Friday 3:30 PM). Daily since / Weekly since: the "
-               f"candles of that colour in a row so far, 1 the first (a {HA_TREND_HISTORY} may be more). Bullish or "
-               "Bearish with a side chosen: only stocks with none the other way. F&O stocks, NIFTY and BANKNIFTY, "
-               "from Technical.")
+    with st.expander("📖 The rules"):
+        st.caption("Bullish 🟢: a green Heikin Ashi candle with no lower wick (HA low = HA open). Bearish 🔴: a red one "
+                   "with no upper wick (HA high = HA open). A blank: neither, as a candle with wicks on both sides. 2H and "
+                   "4H read the running candle, so they can change before it closes; Daily and Weekly the last finished "
+                   "candle (today's after 3:30 PM, this week's after Friday 3:30 PM). Daily since / Weekly since: the "
+                   f"candles of that colour in a row so far, 1 the first (a {HA_TREND_HISTORY} may be more). Bullish or "
+                   "Bearish with a side chosen: only stocks with none the other way. F&O stocks, NIFTY and BANKNIFTY, "
+                   "from Technical.")
 
 
 @st.cache_data(ttl=50, show_spinner=False)
