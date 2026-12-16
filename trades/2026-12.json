@@ -65831,5 +65831,42 @@
   "underlying": "SHREECEM",
   "expiry": "2026-12-29",
   "strike": 23500.0
+ },
+ {
+  "id": "1797409800000-6113",
+  "symbol": "TVSMOTOR 29DEC 4350 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 93.2,
+  "exit": 92.7,
+  "entry_time": 1797409800000,
+  "exit_time": 1797414060000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 84.15,
+  "tp": null,
+  "high": 98.3,
+  "low": 88.35,
+  "nifty": -0.85,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -87.5,
+  "charges": 85.51,
+  "net": -173.01,
+  "underlying": "TVSMOTOR",
+  "expiry": "2026-12-29",
+  "strike": 4350.0
  }
 ]
