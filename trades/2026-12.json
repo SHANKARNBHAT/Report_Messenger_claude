@@ -63762,5 +63762,42 @@
   "why": "sold beside HEROMOTOCO 29DEC 5250 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 40.5, SMA RSI 43.9) \u2192 PE",
   "margin": 161001.83,
   "mirror_of": "1797399900000-6067"
+ },
+ {
+  "id": "1797399900000-6054",
+  "symbol": "BOSCHLTD 29DEC 58000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1354.0,
+  "exit": 1571.2,
+  "entry_time": 1797399900000,
+  "exit_time": 1797406260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1275.0,
+  "tp": null,
+  "high": 1676.2,
+  "low": 1349.85,
+  "nifty": -0.48,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 5430.0,
+  "charges": 137.45,
+  "net": 5292.55,
+  "underlying": "BOSCHLTD",
+  "expiry": "2026-12-29",
+  "strike": 58000.0
  }
 ]
