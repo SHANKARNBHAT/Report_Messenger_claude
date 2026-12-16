@@ -301,63 +301,11 @@
    "spot": 4411.5,
    "frame": "D",
    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W Low 4586.4"
-  },
-  {
-   "id": "1797407100000-6106",
-   "symbol": "TATAELXSI 29DEC 3650 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 125,
-   "entry": 110.2,
-   "sl": 90.95,
-   "tp": 113.5,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 1.65,
-    "step": 0.55
-   },
-   "style": "opt_ha",
-   "system": "OPT RSI X",
-   "stop": 90.95,
-   "time": 1797407100000,
-   "status": "open",
-   "passed": false,
-   "high": 112.8,
-   "low": 98.7,
-   "ltp": 111.1,
-   "nifty": -0.69,
-   "source": "Auto OPT RSI X 4H",
-   "timeframes": [
-    "4H"
-   ],
-   "frame": "4H",
-   "strategies": [
-    "4H RSI 40 cross bearish at the candle's close (RSI 37.1, SMA RSI 52.5) \u2192 PE"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": 52.49,
-   "first_seen": null,
-   "leg": "TATAELXSI|PE",
-   "underlying": "TATAELXSI",
-   "instrument": "OPTSTK",
-   "security_id": 150074,
-   "expiry": "2026-12-29",
-   "strike": 3650.0,
-   "spot": 3662.8,
-   "why": "4H RSI 40 cross bearish at the candle's close (RSI 37.1, SMA RSI 52.5) \u2192 PE",
-   "otm": 0,
-   "checked": 1797415850,
-   "protect": {
-    "atr": 26.15,
-    "cost": 0.69,
-    "since": 1797407100000
-   }
   }
  ],
  "seq": 6131,
  "log": [
+  "16 Dec 15:45  TATAELXSI 29DEC 3650 PE: TSL after target at 110.15 (OPT RSI X)",
   "16 Dec 15:25  OPT STK HA Pre open: 0 entered, 6 triggers watched",
   "16 Dec 15:25  CANBK 29DEC 132 PE: no bars (The data feed did not answer: HTTPSConnectionPool(host='api.dhan.co', port=443): Read timed out. (read timeout=15))",
   "16 Dec 15:25  ALKEM 29DEC 5200 CE: no bars (The data feed did not answer: HTTPSConnectionPool(host='api.dhan.co', port=443): Read timed out. (read timeout=15))",
@@ -656,11 +604,10 @@
   "16 Dec 11:58  MARUTI 29DEC 13600 PE: Trailing SL at 214.15 (OPT STK HA)",
   "16 Dec 11:48  OPT RSI X: 0 new triggers, 0 entered",
   "16 Dec 11:48  OPT RSI: 0 entered, 2 triggers still watched",
-  "16 Dec 11:48  HA CE/PE alert (15m/30m candles ending 11:45, 52 of 52 checked): BOSCHLTD 29DEC 58000 PE 30m, FORCEMOT 29DEC 25250 PE 30m, SOLARINDS 29DEC 20000 PE 15m, ULTRACEMCO 29DEC 12100 PE 30m, AMBER 29DEC 6700 PE 30m, ABB 29DEC 7400 PE 30m, MCX 29DEC 3950 PE 30m, HAL 29DEC 5500 PE 15m, GLENMARK 29DEC 3120 PE 15m, LAURUSLABS 29DEC 2740 PE 30m, GRASIM 29DEC 3140 PE 30m, LICHSGFIN 29DEC 560 PE 30m",
-  "16 Dec 11:48  OPT STK HA Pre open: 0 entered, 26 triggers watched"
+  "16 Dec 11:48  HA CE/PE alert (15m/30m candles ending 11:45, 52 of 52 checked): BOSCHLTD 29DEC 58000 PE 30m, FORCEMOT 29DEC 25250 PE 30m, SOLARINDS 29DEC 20000 PE 15m, ULTRACEMCO 29DEC 12100 PE 30m, AMBER 29DEC 6700 PE 30m, ABB 29DEC 7400 PE 30m, MCX 29DEC 3950 PE 30m, HAL 29DEC 5500 PE 15m, GLENMARK 29DEC 3120 PE 15m, LAURUSLABS 29DEC 2740 PE 30m, GRASIM 29DEC 3140 PE 30m, LICHSGFIN 29DEC 560 PE 30m"
  ],
- "page_run": 1797415850479,
- "updated": 1797415850479,
+ "page_run": 1797416146407,
+ "updated": 1797416146407,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
