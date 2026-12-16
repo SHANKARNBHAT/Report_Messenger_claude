@@ -1,9 +1,9 @@
-Generated on: 2026-12-15 12:05:05
+Generated on: 2026-12-16 11:58:36
 • Market Baseline: Nifty 50 is currently Bullish (Close vs 200 SMA & SMA 20 vs SMA 50).
 
 ## bullish_overlaps
     symbol  lot_size last_close active
-   DRREDDY       625    1378.30      -
+   DRREDDY       625    1405.00      -
    HCLTECH       400    1438.80      -
   HDFCLIFE      1100     591.85      -
        IOC      4875     147.70      -
@@ -13,24 +13,13 @@ Generated on: 2026-12-15 12:05:05
 OBEROIRLTY       350    1934.00      -
 PHOENIXLTD       350    2273.00      -
 TATACONSUM       550    1125.80      -
-     TECHM       600     913.90 ACTIVE
+     TECHM       600     913.90      -
  ZYDUSLIFE       900    1205.80      -
 
 ## bearish_overlaps
 
 ## signal_log
     symbol signal_date strategy_type    bias  lot_size
-       ABB  2026-12-01  RSI_Strategy BULLISH       125
-ADANIGREEN  2026-12-01  RSI_Strategy BEARISH       600
-     DABUR  2026-12-01  RSI_Strategy BULLISH      1250
-   DRREDDY  2026-12-01  RSI_Strategy BULLISH       625
-   HDFCAMC  2026-12-01 SMA_Crossover BULLISH       300
-KALYANKJIL  2026-12-01  RSI_Strategy BULLISH      1350
- LICHSGFIN  2026-12-01  RSI_Strategy BULLISH      1000
-   MPHASIS  2026-12-01 SMA_Crossover BULLISH       275
-      NMDC  2026-12-01 SMA_Crossover BEARISH      6750
-       OIL  2026-12-01 SMA_Crossover BEARISH      1400
-POWERINDIA  2026-12-01  RSI_Strategy BULLISH        25
 BHARATFORG  2026-12-02 SMA_Crossover BEARISH       500
      ENRIN  2026-12-02  RSI_Strategy BULLISH       175
 GODFRYPHLP  2026-12-02 SMA_Crossover BEARISH       275
@@ -167,3 +156,8 @@ PERSISTENT  2026-12-15  RSI_Strategy BULLISH       125
       PGEL  2026-12-15 SMA_Crossover BULLISH       950
   TVSMOTOR  2026-12-15 SMA_Crossover BULLISH       175
        UPL  2026-12-15  RSI_Strategy BEARISH      1355
+    FORTIS  2026-12-16  RSI_Strategy BULLISH       775
+  JUBLFOOD  2026-12-16 SMA_Crossover BEARISH      1250
+   MAZDOCK  2026-12-16 SMA_Crossover BEARISH       225
+  RELIANCE  2026-12-16  RSI_Strategy BEARISH       500
+      TMPV  2026-12-16 SMA_Crossover BEARISH      1600
