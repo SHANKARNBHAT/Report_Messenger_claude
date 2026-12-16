@@ -64070,5 +64070,79 @@
   "underlying": "WAAREEENER",
   "expiry": "2026-12-29",
   "strike": 2340.0
+ },
+ {
+  "id": "1797406200000-6089",
+  "symbol": "DIXON 29DEC 12750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 249.3,
+  "exit": 241.0,
+  "entry_time": 1797406200000,
+  "exit_time": 1797407760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 231.0,
+  "tp": null,
+  "high": 273.65,
+  "low": 241.0,
+  "nifty": -0.78,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -415.0,
+  "charges": 75.81,
+  "net": -490.81,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 12750.0
+ },
+ {
+  "id": "1797406200000-6094",
+  "symbol": "TITAN 29DEC 4750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 87.55,
+  "exit": 87.25,
+  "entry_time": 1797406200000,
+  "exit_time": 1797407760000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 80.8,
+  "tp": null,
+  "high": 91.3,
+  "low": 87.25,
+  "nifty": -0.72,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -52.5,
+  "charges": 83.24,
+  "net": -135.74,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4750.0
  }
 ]
