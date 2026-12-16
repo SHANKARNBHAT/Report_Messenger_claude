@@ -65022,5 +65022,81 @@
   "why": "sold beside BSE 29DEC 4050 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 195070.8,
   "mirror_of": "1797405300000-6086"
+ },
+ {
+  "id": "1797408000000-6109",
+  "symbol": "TATAELXSI 29DEC 3650 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 108.3,
+  "exit": 107.3,
+  "entry_time": 1797408000000,
+  "exit_time": 1797410640000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 97.75,
+  "tp": null,
+  "high": 113.1,
+  "low": 107.2,
+  "nifty": -0.72,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -125.0,
+  "charges": 78.9,
+  "net": -203.9,
+  "underlying": "TATAELXSI",
+  "expiry": "2026-12-29",
+  "strike": 3650.0
+ },
+ {
+  "id": "1797408000000-6120",
+  "symbol": "TATAELXSI 29DEC 3700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 86.05,
+  "exit": 86.25,
+  "entry_time": 1797408000000,
+  "exit_time": 1797410040000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 78.0,
+  "tp": null,
+  "high": 90.5,
+  "low": 85.3,
+  "nifty": -0.94,
+  "strategies": [
+   "VP Bullish 15m: new strong HA green between the M Low 3642.1 \u2013 VAL 3817.33 (nearest 3642.1)"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 25.0,
+  "charges": 72.62,
+  "net": -47.62,
+  "underlying": "TATAELXSI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0,
+  "frame": "15m",
+  "why": "VP Bullish 15m: new strong HA green between the M Low 3642.1 \u2013 VAL 3817.33 (nearest 3642.1)"
  }
 ]
