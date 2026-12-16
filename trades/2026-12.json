@@ -65448,5 +65448,45 @@
   "strike": 10700.0,
   "frame": "15m",
   "why": "VP Bearish 15m: D at M VAH, crossed below the D VAL 10706.2"
+ },
+ {
+  "id": "1797399900000-6062",
+  "symbol": "AMBER 29DEC 6700 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 162.5,
+  "exit": 150.2,
+  "entry_time": 1797399900000,
+  "exit_time": 1797413100000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 137.45,
+  "tp": null,
+  "high": 175.05,
+  "low": 150.2,
+  "nifty": -0.44,
+  "strategies": [
+   "2H RSI 40 cross bearish at the candle's close (RSI 39.2, SMA RSI 44.7) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 44.7,
+  "gross": -1230.0,
+  "charges": 83.18,
+  "net": -1313.18,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6700.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H RSI 40 cross bearish at the candle's close (RSI 39.2, SMA RSI 44.7) \u2192 PE"
  }
 ]
