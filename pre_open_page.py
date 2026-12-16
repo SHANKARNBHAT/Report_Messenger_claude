@@ -1476,15 +1476,106 @@ def apply_rule_filters(table: pd.DataFrame, df: pd.DataFrame, f: dict, side: str
 DAILY_SMA = 5  # VP RULES: a Bullish trigger only with the last daily close at or above its SMA 5, a Bearish one at or below
 
 
-def daily_close_sma(stock: str, day: str) -> tuple[float, float] | None:
-    """(the last daily close before `day`, the SMA DAILY_SMA of the daily closes to it), from the stored candles."""
+def daily_close_sma(stock: str, day: str, n: int = DAILY_SMA) -> tuple[float, float] | None:
+    """(the last daily close before `day`, the SMA n of the daily closes to it), from the stored candles."""
     sid = po.stock_ids().get(stock)
     if sid is None:
         return None
     closes = [b[4] for b in past_of(stock, sid)[1].get("D", []) if cs.ist_date(b[0]) < day]
-    if len(closes) < DAILY_SMA:
+    if len(closes) < n:
         return None
-    return closes[-1], sum(closes[-DAILY_SMA:]) / DAILY_SMA
+    return closes[-1], sum(closes[-n:]) / n
+
+
+# CLOSE AT VPS (a tab beside VP RULES' Rules; the Rules tab and its filters are not changed): the price at a volume
+# profile level, on the side of the daily SMA. Bullish: at the POC or VAL, or between the VAL and the period's Low
+# (its lower low volume zone), with the price above the daily SMA. Bearish: at the VAH or POC, or between the VAH
+# and the period's High, below the SMA. Range: neither.
+AT_PERIODS = {"2Y": 16, "1Y": 8, "6M": 4, "3M": 2, "Monthly": 1}  # the periods, longest first, and their weights
+AT_SMA = 20  # the daily SMA
+AT_NEAR_PCT = 1.0  # "at" a level: within this % of it
+
+
+def at_zone(levels: dict, period: str, price: float, near: float, up: bool) -> str:
+    """Where the price is on the period's profile for that side ("POC", "VAL", "VAL – Low"...), else ""."""
+    poc, vah, val = (levels.get(f"{period} {k}") for k in ("POC", "VAH", "VAL"))
+    if any(v is None or pd.isna(v) for v in (poc, vah, val)):
+        return ""
+    def at(level):
+        return abs(price / level - 1) * 100 <= near
+    edge = levels.get(f"{period} {'LV bottom' if up else 'LV top'}")
+    if up:
+        return ("VAL" if at(val) else "POC" if at(poc) else
+                "VAL – Low" if edge is not None and not pd.isna(edge) and edge <= price < val else "")
+    return ("VAH" if at(vah) else "POC" if at(poc) else
+            "VAH – High" if edge is not None and not pd.isna(edge) and vah < price <= edge else "")
+
+
+def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
+    """CLOSE AT VPS tab: each stock's price (the live one while the market is open, else the last close) at its
+    2Y, 1Y, 6M, 3M and Monthly volume profile levels, Bullish / Bearish by the daily SMA AT_SMA, in tabs."""
+    near = st.number_input("\"At\" a level: within this % of it", 0.1, 5.0, AT_NEAR_PCT, step=0.1,
+                           key=f"pre-open-at-near-{key}")
+    rows = []
+    with st.spinner(f"Reading the daily SMA {AT_SMA}..."):
+        for r in df.to_dict("records"):
+            stock, levels = r["Stock"], profile.get(r["Stock"]) or {}
+            now = r.get("_now")
+            live = now is not None and not pd.isna(now)
+            price = now if live else levels.get("Close")
+            got = daily_close_sma(stock, day, AT_SMA)
+            if price is None or pd.isna(price) or not got:
+                continue
+            sma = got[1]
+            up = price > sma
+            zones = {p: at_zone(levels, p, price, near, up) for p in AT_PERIODS}
+            hits = [p for p, z in zones.items() if z]
+            side = ("🟢 Bullish" if up else "🔴 Bearish") if hits else "⚪ Range"
+            mark = "🟢" if up else "🔴"
+            rows.append({"Stock": stock, "Side": side, "Periods": len(hits),
+                         "_weight": sum(AT_PERIODS[p] for p in hits), "Price": price,
+                         "Price is": "Live" if live else "Last close", f"SMA {AT_SMA}": sma,
+                         f"vs SMA {AT_SMA} %": 100 * (price / sma - 1),
+                         **{p: f"{mark} {z}" if z else "" for p, z in zones.items()}})
+    if not rows:
+        st.info("No stock has both a price and enough daily candles.")
+        return
+    table = pd.DataFrame(rows).sort_values(["Periods", "_weight", f"vs SMA {AT_SMA} %"], ascending=False,
+                                           key=lambda c: c.abs() if c.name == f"vs SMA {AT_SMA} %" else c,
+                                           kind="stable").drop(columns="_weight").reset_index(drop=True)
+    table = nse_daily.add_delivery(table, key="Stock")
+    first = ["Stock", "Side", "Periods", *AT_PERIODS, "Price", "Price is", f"SMA {AT_SMA}", f"vs SMA {AT_SMA} %"]
+    table = table[first + [c for c in table.columns if c not in first]]  # the delivery columns after
+    sides = ["🟢 Bullish", "🔴 Bearish", "⚪ Range"]
+    phone = on_phone()
+    for tab, side in zip(st.tabs([f"{x} ({int((table['Side'] == x).sum())})" for x in sides] + [f"All ({len(table)})"]),
+                         sides + ["All"]):
+        with tab:
+            part = table if side == "All" else table[table["Side"] == side]
+            if part.empty:
+                st.info("No stock right now.")
+                continue
+            big = nse_daily.big_delivered if nse_daily.DELIVERED_TIMES in part else lambda styler: styler
+            st.dataframe(big(chart_links(part.reset_index(drop=True), "D").style)
+                         .format({"Price": "{:.2f}", f"SMA {AT_SMA}": "{:.2f}", f"vs SMA {AT_SMA} %": "{:+.2f}"},
+                                 na_rep=""),
+                         hide_index=True, width="stretch", height=min(700, 40 + 35 * len(part)),
+                         key=f"pre-open-at-{key}-{side}",
+                         column_config=STOCK_LINK | nse_daily.COLUMNS | {
+                             "Periods": st.column_config.NumberColumn(
+                                 "Periods", help="How many of the 5 periods have the price at a level on its side"),
+                             **{p: st.column_config.TextColumn(p, help=f"Where the price is on the {p} volume profile")
+                                for p in AT_PERIODS}} | ({"Stock": st.column_config.LinkColumn(
+                             "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
+    with st.expander("📖 The rules"):
+        st.caption(f"🟢 Bullish: the price above its daily SMA {AT_SMA} and, on at least one of the 2Y, 1Y, 6M, 3M and "
+                   f"Monthly volume profiles, at the POC or the VAL (within {near:g}%), or between the VAL and the "
+                   f"period's Low (the bottom of its lower low volume zone). 🔴 Bearish: below the SMA {AT_SMA} and at "
+                   "the VAH or the POC, or between the VAH and the period's High. ⚪ Range: neither. The price: the "
+                   "live one while the market is open, else the last close; the SMA: of the daily closes before "
+                   "today. Periods: how many profiles agree; the most first, then the longer periods (2Y counts "
+                   "most), then the furthest from the SMA. Monthly: the last finished month; 3M to 2Y up to the "
+                   "last close. The VP RULES tab and its filters are separate and unchanged.")
 
 
 def with_daily_sma(rows: pd.DataFrame, day: str, up: bool) -> pd.DataFrame:
@@ -2235,12 +2326,19 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             st.caption(stamp)
         show_rsi_zone(df, key)
     with named[RULES_TAB]:  # VP RULES, with VP CROSSES and PREDICTIONS inside it
-        rules_tab, crosses_tab, pred_tab = st.tabs(["Rules", "Crosses", "Predictions"])
+        rules_tab, at_tab, crosses_tab, pred_tab = st.tabs(["Rules", "Close at VPs", "Crosses", "Predictions"])
         with rules_tab:
             if stamp:
                 st.caption(stamp)
             if profile:
                 show_vp_rules(df, profile, key, day or po.today())
+            else:
+                st.info("Could not load the volume profile levels.")
+        with at_tab:
+            if stamp:
+                st.caption(stamp)
+            if profile:
+                show_close_at_vps(df, profile, key, day or po.today())
             else:
                 st.info("Could not load the volume profile levels.")
         with crosses_tab:
