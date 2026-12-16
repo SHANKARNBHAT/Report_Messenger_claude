@@ -60502,5 +60502,158 @@
   "strike": 5300.0,
   "frame": "D",
   "why": "VP Bearish D: W at Q Y VAH, crossed below the W VAL + Low 5400.8"
+ },
+ {
+  "id": "1797392700000-6017-S",
+  "symbol": "CUMMINSIND 29DEC 4300 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 200,
+  "entry": 91.0,
+  "exit": 92.8,
+  "entry_time": 1797392700000,
+  "exit_time": 1797394020000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 97.05,
+  "tp": null,
+  "high": 92.8,
+  "low": 71.55,
+  "nifty": -0.15,
+  "strategies": [
+   "sold beside CUMMINSIND 29DEC 4300 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 51.5, SMA RSI 48.4) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -360.0,
+  "charges": 90.3,
+  "net": -450.3,
+  "underlying": "CUMMINSIND",
+  "expiry": "2026-12-29",
+  "strike": 4300.0,
+  "otm": 0,
+  "frame": "Daily",
+  "why": "sold beside CUMMINSIND 29DEC 4300 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 51.5, SMA RSI 48.4) \u2192 CE",
+  "margin": 171463.0,
+  "mirror_of": "1797392700000-6017"
+ },
+ {
+  "id": "1797393243834-6019",
+  "symbol": "PATANJALI",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 1075,
+  "entry": 333.1,
+  "exit": 341.2,
+  "entry_time": 1797393243834,
+  "exit_time": 1797393300000,
+  "reason": "Stop loss",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 338.1,
+  "tp": 323.1,
+  "high": 341.2,
+  "low": 333.1,
+  "nifty": -0.35,
+  "strategies": [
+   "WEEKLY RSI BEARISH"
+  ],
+  "first_seen": {
+   "time": 1797393243834,
+   "price": 333.1
+  },
+  "agrees": "Yes",
+  "sma_rsi": null,
+  "gross": -8707.5,
+  "charges": 249.23,
+  "net": -8956.73
+ },
+ {
+  "id": "1797393243834-6020",
+  "symbol": "PATANJALI",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 1075,
+  "entry": 333.1,
+  "exit": 341.2,
+  "entry_time": 1797393243834,
+  "exit_time": 1797393300000,
+  "reason": "Stop loss",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma8",
+  "passed": false,
+  "carried": false,
+  "sl": 338.1,
+  "tp": null,
+  "high": 341.2,
+  "low": 333.1,
+  "nifty": -0.35,
+  "strategies": [
+   "WEEKLY RSI BEARISH"
+  ],
+  "first_seen": {
+   "time": 1797393243834,
+   "price": 333.1
+  },
+  "agrees": "Yes",
+  "sma_rsi": null,
+  "gross": -8707.5,
+  "charges": 249.23,
+  "net": -8956.73
+ },
+ {
+  "id": "1797393243834-6021",
+  "symbol": "PATANJALI",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 1075,
+  "entry": 333.1,
+  "exit": 341.2,
+  "entry_time": 1797393243834,
+  "exit_time": 1797393300000,
+  "reason": "Stop loss",
+  "source": "Auto Weekly",
+  "timeframes": [
+   "WEEKLY"
+  ],
+  "system": "RSI Weekly",
+  "style": "sma20",
+  "passed": false,
+  "carried": false,
+  "sl": 338.1,
+  "tp": null,
+  "high": 341.2,
+  "low": 333.1,
+  "nifty": -0.35,
+  "strategies": [
+   "WEEKLY RSI BEARISH"
+  ],
+  "first_seen": {
+   "time": 1797393243834,
+   "price": 333.1
+  },
+  "agrees": "Yes",
+  "sma_rsi": null,
+  "gross": -8707.5,
+  "charges": 249.23,
+  "net": -8956.73
  }
 ]
