@@ -1492,6 +1492,25 @@ def daily_close_sma(stock: str, day: str, n: int = DAILY_SMA) -> tuple[float, fl
 # period's Low), Bullish with the price above the daily SMA, Bearish below it. Range: in no band.
 AT_PERIODS = {"2Y": 16, "1Y": 8, "6M": 4, "3M": 2, "Monthly": 1}  # the periods, longest first, and their weights
 AT_SMA = 20  # the daily SMA
+AT_PROMPT = f"""You are a concise market analyst for an Indian stock / F&O trader (NSE). You get the trader's CLOSE AT
+VPS table: each stock's price (live in market hours, else the last close), its daily SMA {AT_SMA}, and its 2Y, 1Y, 6M,
+3M and Monthly volume profile levels (POC, VAH, VAL, Low: the bottom of the lower low volume zone).
+
+The rules the table is sorted by:
+1. A band of a profile: below the VAH down to the POC, below the POC down to the VAL, below the VAL down to the Low.
+2. Bullish: the price in a band of at least one profile and above its daily SMA {AT_SMA}; Bearish: the same, below
+   the SMA. Range: in no band.
+3. More profiles with the price in a band = a stronger setup; the longer periods count more (2Y most, then 1Y, 6M,
+   3M, Monthly). Bands of several profiles close together make a strong zone.
+4. Bullish: the level just below (the band's floor: POC, VAL or Low) is support, the next level above (POC, VAH, or
+   a longer period's level) the target. Bearish: the band's ceiling is resistance, the next level below the target.
+5. Far from the SMA = stretched; a price near the SMA can flip sides.
+
+Write, readable on a phone:
+- **Best calls** (up to 6): Stock - Bullish / Bearish - which band(s) and periods - target level - invalidation
+  level (where the call is wrong: e.g. a close back across the SMA {AT_SMA} or through the band's floor / ceiling).
+- **Avoid**: stocks whose signals conflict, one line.
+Use only the numbers in the table, no news. Under 250 words. End with one line: rules-based, not advice."""
 
 
 def at_zone(levels: dict, period: str, price: float) -> str:
@@ -1535,7 +1554,7 @@ def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> No
                                            key=lambda c: c.abs() if c.name == f"vs SMA {AT_SMA} %" else c,
                                            kind="stable").drop(columns="_weight").reset_index(drop=True)
     table = nse_daily.add_delivery(table, key="Stock")
-    first = ["Stock", "Side", "Periods", *AT_PERIODS, "Price", "Price is", f"SMA {AT_SMA}", f"vs SMA {AT_SMA} %"]
+    first = ["Stock", "Price", "Side", "Periods", *AT_PERIODS, f"SMA {AT_SMA}", f"vs SMA {AT_SMA} %", "Price is"]
     table = table[first + [c for c in table.columns if c not in first]]  # the delivery columns after
     sides = ["🟢 Bullish", "🔴 Bearish", "⚪ Range"]
     phone = on_phone()
@@ -1553,11 +1572,29 @@ def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> No
                          hide_index=True, width="stretch", height=min(700, 40 + 35 * len(part)),
                          key=f"pre-open-at-{key}-{side}",
                          column_config=STOCK_LINK | nse_daily.COLUMNS | {
+                             "Price": st.column_config.NumberColumn(
+                                 "Close", help="The current price while the market is open, else the last close "
+                                               "(Price is says which)"),
                              "Periods": st.column_config.NumberColumn(
                                  "Periods", help="How many of the 5 periods have the price at a level on its side"),
                              **{p: st.column_config.TextColumn(p, help=f"Where the price is on the {p} volume profile")
                                 for p in AT_PERIODS}} | ({"Stock": st.column_config.LinkColumn(
                              "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
+    # The AI: the Bullish and Bearish stocks (strongest first, as sorted) with the level prices of each period.
+    calls = table[table["Side"] != "⚪ Range"]
+    ai_rows = []
+    for r in calls.to_dict("records"):
+        levels = profile.get(r["Stock"]) or {}
+        ai_rows.append({"Stock": r["Stock"], "Side": r["Side"].split(" ", 1)[1], "Periods": r["Periods"],
+                        "Price": r["Price"], f"SMA {AT_SMA}": r[f"SMA {AT_SMA}"],
+                        f"vs SMA {AT_SMA} %": r[f"vs SMA {AT_SMA} %"],
+                        **{f"{p} band": r[p].split(" ", 1)[1] if r[p] else "" for p in AT_PERIODS},
+                        **{f"{p} {name}": levels.get(f"{p} {lv}") for p in AT_PERIODS
+                           for name, lv in (("VAH", "VAH"), ("POC", "POC"), ("VAL", "VAL"), ("Low", "LV bottom"))}})
+    render_ai_brief(pd.DataFrame(ai_rows), f"Pre open CLOSE AT VPS ({day}, price "
+                    f"{'live' if (table['Price is'] == 'Live').any() else 'last close'})",
+                    key=f"pre-open-at-{key}", system=AT_PROMPT, label="🤖 AI prediction (close at volume profiles)",
+                    button="Predict", link=lambda s: chart_url(s, "D"))
     with st.expander("📖 The rules"):
         st.caption(f"The bands of each of the 2Y, 1Y, 6M, 3M and Monthly volume profiles: below the VAH down to the "
                    "POC (VAH – POC), below the POC down to the VAL (POC – VAL), and below the VAL down to the period's "
