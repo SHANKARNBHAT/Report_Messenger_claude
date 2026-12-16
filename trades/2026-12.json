@@ -60424,5 +60424,83 @@
   "gross": 15057.5,
   "charges": 649.82,
   "net": 14407.68
+ },
+ {
+  "id": "1797236100000-5830",
+  "symbol": "POWERINDIA 29DEC 30500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 755.0,
+  "exit": 736.85,
+  "entry_time": 1797236100000,
+  "exit_time": 1797393600000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open D",
+  "timeframes": [
+   "D"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 351.9,
+  "tp": null,
+  "high": 908.1,
+  "low": 717.75,
+  "nifty": -0.2,
+  "strategies": [
+   "VP Bearish D: W at Q VAH, crossed below the W VAL 31018.4"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -453.75,
+  "charges": 90.86,
+  "net": -544.61,
+  "underlying": "POWERINDIA",
+  "expiry": "2026-12-29",
+  "strike": 30500.0,
+  "frame": "D",
+  "why": "VP Bearish D: W at Q VAH, crossed below the W VAL 31018.4"
+ },
+ {
+  "id": "1797243300000-5853",
+  "symbol": "HEROMOTOCO 29DEC 5300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 143.05,
+  "exit": 70.8,
+  "entry_time": 1797243300000,
+  "exit_time": 1797393600000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open D",
+  "timeframes": [
+   "D"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 40.0,
+  "tp": null,
+  "high": 143.05,
+  "low": 70.8,
+  "nifty": 0.44,
+  "strategies": [
+   "VP Bearish D: W at Q Y VAH, crossed below the W VAL + Low 5400.8"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -10837.5,
+  "charges": 77.07,
+  "net": -10914.57,
+  "underlying": "HEROMOTOCO",
+  "expiry": "2026-12-29",
+  "strike": 5300.0,
+  "frame": "D",
+  "why": "VP Bearish D: W at Q Y VAH, crossed below the W VAL + Low 5400.8"
  }
 ]
