@@ -63132,5 +63132,88 @@
   "strike": 2300.0,
   "frame": "15m",
   "why": "VP Bearish 15m: D at M VAH, crossed below the D Low 2302.7"
+ },
+ {
+  "id": "1797402600000-6081",
+  "symbol": "GLENMARK 29DEC 3120 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 375,
+  "entry": 90.0,
+  "exit": 84.1,
+  "entry_time": 1797402600000,
+  "exit_time": 1797404280000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 71.45,
+  "tp": null,
+  "high": 93.95,
+  "low": 84.1,
+  "nifty": -0.72,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797401917294,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2212.5,
+  "charges": 122.58,
+  "net": -2335.08,
+  "underlying": "GLENMARK",
+  "expiry": "2026-12-29",
+  "strike": 3120.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1797402600000-6081-S",
+  "symbol": "GLENMARK 29DEC 3120 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 375,
+  "entry": 81.0,
+  "exit": 83.0,
+  "entry_time": 1797402600000,
+  "exit_time": 1797404460000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 95.25,
+  "tp": null,
+  "high": 83.0,
+  "low": 74.4,
+  "nifty": -0.72,
+  "strategies": [
+   "sold beside GLENMARK 29DEC 3120 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -750.0,
+  "charges": 119.19,
+  "net": -869.19,
+  "underlying": "GLENMARK",
+  "expiry": "2026-12-29",
+  "strike": 3120.0,
+  "otm": 0,
+  "why": "sold beside GLENMARK 29DEC 3120 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m Higher high",
+  "margin": 415179.38,
+  "mirror_of": "1797402600000-6081"
  }
 ]
