@@ -430,10 +430,1783 @@
    "spot": 5081.0,
    "frame": "D",
    "why": "VP Bullish D: closed above the 1Y VAH + 6M VAH + 3M VAH 5069.92"
+  },
+  {
+   "id": "1797329700000-5999",
+   "symbol": "PETRONET 29DEC 332.5 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 1900,
+   "entry": 6.2,
+   "sl": 2.65,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT STK HA",
+   "stop": 2.65,
+   "time": 1797329700000,
+   "status": "open",
+   "passed": false,
+   "high": 6.2,
+   "low": 6.2,
+   "ltp": 6.2,
+   "nifty": -0.23,
+   "source": "Auto OPT STK HA Pre open D",
+   "timeframes": [
+    "D"
+   ],
+   "strategies": [
+    "VP Bearish D: new strong HA red below the D + W Low (above M Q 6M Y POC) (nearest 334.8)"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "PETRONET|D|PE",
+   "underlying": "PETRONET",
+   "instrument": "OPTSTK",
+   "security_id": 51998,
+   "expiry": "2026-12-29",
+   "strike": 332.5,
+   "spot": 331.8,
+   "frame": "D",
+   "why": "VP Bearish D: new strong HA red below the D + W Low (above M Q 6M Y POC) (nearest 334.8)"
+  },
+  {
+   "id": "1797329700000-6000",
+   "symbol": "RADICO 29DEC 4400 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 150,
+   "entry": 108.15,
+   "sl": 27.3,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT STK HA",
+   "stop": 27.3,
+   "time": 1797329700000,
+   "status": "open",
+   "passed": false,
+   "high": 108.15,
+   "low": 108.15,
+   "ltp": 108.15,
+   "nifty": -0.23,
+   "source": "Auto OPT STK HA Pre open D",
+   "timeframes": [
+    "D"
+   ],
+   "strategies": [
+    "VP Bearish D: W at Q 6M VAH, crossed below the W Low 4586.4"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "RADICO|D|PE",
+   "underlying": "RADICO",
+   "instrument": "OPTSTK",
+   "security_id": 143880,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "spot": 4411.5,
+   "frame": "D",
+   "why": "VP Bearish D: W at Q 6M VAH, crossed below the W Low 4586.4"
+  },
+  {
+   "id": "1797392700000-6001",
+   "symbol": "GRASIM 29DEC 3140 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 250,
+   "entry": 45.0,
+   "sl": 36.3,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 36.3,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 45.0,
+   "low": 45.0,
+   "ltp": 45.0,
+   "nifty": -0.23,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H SMA 14 cross bearish at the candle's open (RSI 51.0, SMA RSI 54.6) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 54.57,
+   "first_seen": null,
+   "leg": "GRASIM|PE",
+   "underlying": "GRASIM",
+   "instrument": "OPTSTK",
+   "security_id": 93748,
+   "expiry": "2026-12-29",
+   "strike": 3140.0,
+   "spot": 3141.3,
+   "why": "2H SMA 14 cross bearish at the candle's open (RSI 51.0, SMA RSI 54.6) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392880
+  },
+  {
+   "id": "1797392700000-6002",
+   "symbol": "POLYCAB 29DEC 7500 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 173.0,
+   "sl": 166.35,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 166.35,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 173.0,
+   "low": 173.0,
+   "ltp": 173.0,
+   "nifty": -0.23,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H SMA 14 cross bearish at the candle's open (RSI 47.1, SMA RSI 47.0) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 46.98,
+   "first_seen": null,
+   "leg": "POLYCAB|PE",
+   "underlying": "POLYCAB",
+   "instrument": "OPTSTK",
+   "security_id": 128933,
+   "expiry": "2026-12-29",
+   "strike": 7500.0,
+   "spot": 7476.5,
+   "why": "2H SMA 14 cross bearish at the candle's open (RSI 47.1, SMA RSI 47.0) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392700
+  },
+  {
+   "id": "1797392700000-6002-S",
+   "symbol": "POLYCAB 29DEC 7500 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 125,
+   "entry": 154.0,
+   "sl": 165.05,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 165.05,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 154.0,
+   "low": 154.0,
+   "ltp": 154.0,
+   "nifty": -0.23,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "2H"
+   ],
+   "strategies": [
+    "sold beside POLYCAB 29DEC 7500 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 47.1, SMA RSI 47.0) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "POLYCAB|PE|SELL",
+   "underlying": "POLYCAB",
+   "instrument": "OPTSTK",
+   "security_id": 128932,
+   "expiry": "2026-12-29",
+   "strike": 7500.0,
+   "otm": 0,
+   "why": "sold beside POLYCAB 29DEC 7500 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 47.1, SMA RSI 47.0) \u2192 PE",
+   "mirror_of": "1797392700000-6002",
+   "margin": 181473.75,
+   "frame": "2H"
+  },
+  {
+   "id": "1797392700000-6003",
+   "symbol": "LTM 29DEC 4400 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 150,
+   "entry": 105.55,
+   "sl": 78.3,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 78.3,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 105.55,
+   "low": 105.55,
+   "ltp": 105.55,
+   "nifty": -0.23,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H SMA 14 cross bearish at the candle's open (RSI 45.1, SMA RSI 50.7) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 50.74,
+   "first_seen": null,
+   "leg": "LTM|PE",
+   "underlying": "LTM",
+   "instrument": "OPTSTK",
+   "security_id": 136150,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "spot": 4392.1,
+   "why": "2H SMA 14 cross bearish at the candle's open (RSI 45.1, SMA RSI 50.7) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392700
+  },
+  {
+   "id": "1797392700000-6003-S",
+   "symbol": "LTM 29DEC 4400 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 150,
+   "entry": 150.0,
+   "sl": 158.55,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 158.55,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 150.0,
+   "low": 150.0,
+   "ltp": 150.0,
+   "nifty": -0.23,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "2H"
+   ],
+   "strategies": [
+    "sold beside LTM 29DEC 4400 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 45.1, SMA RSI 50.7) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "LTM|PE|SELL",
+   "underlying": "LTM",
+   "instrument": "OPTSTK",
+   "security_id": 136149,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "otm": 0,
+   "why": "sold beside LTM 29DEC 4400 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 45.1, SMA RSI 50.7) \u2192 PE",
+   "mirror_of": "1797392700000-6003",
+   "margin": 148317.0,
+   "frame": "2H"
+  },
+  {
+   "id": "1797392700000-6004",
+   "symbol": "PERSISTENT 29DEC 6300 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 103.75,
+   "sl": 85.8,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 85.8,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 103.75,
+   "low": 103.75,
+   "ltp": 103.75,
+   "nifty": -0.23,
+   "source": "Auto OPT RSI X 2H",
+   "timeframes": [
+    "2H"
+   ],
+   "frame": "2H",
+   "strategies": [
+    "2H SMA 14 cross bearish at the candle's open (RSI 45.4, SMA RSI 53.3) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 53.27,
+   "first_seen": null,
+   "leg": "PERSISTENT|PE",
+   "underlying": "PERSISTENT",
+   "instrument": "OPTSTK",
+   "security_id": 123441,
+   "expiry": "2026-12-29",
+   "strike": 6300.0,
+   "spot": 6336.0,
+   "why": "2H SMA 14 cross bearish at the candle's open (RSI 45.4, SMA RSI 53.3) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392700
+  },
+  {
+   "id": "1797392700000-6004-S",
+   "symbol": "PERSISTENT 29DEC 6300 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 125,
+   "entry": 217.5,
+   "sl": 238.7,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 238.7,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 217.5,
+   "low": 217.5,
+   "ltp": 217.5,
+   "nifty": -0.23,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "2H"
+   ],
+   "strategies": [
+    "sold beside PERSISTENT 29DEC 6300 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 45.4, SMA RSI 53.3) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "PERSISTENT|PE|SELL",
+   "underlying": "PERSISTENT",
+   "instrument": "OPTSTK",
+   "security_id": 123440,
+   "expiry": "2026-12-29",
+   "strike": 6300.0,
+   "otm": 0,
+   "why": "sold beside PERSISTENT 29DEC 6300 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 45.4, SMA RSI 53.3) \u2192 PE",
+   "mirror_of": "1797392700000-6004",
+   "margin": 183615.31,
+   "frame": "2H"
+  },
+  {
+   "id": "1797392700000-6005",
+   "symbol": "GLENMARK 29DEC 3100 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 375,
+   "entry": 76.6,
+   "sl": 75.45,
+   "tp": 78.9,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.15,
+    "step": 0.4
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 75.45,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 76.6,
+   "low": 76.6,
+   "ltp": 76.6,
+   "nifty": -0.23,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H SMA 14 cross bullish at the candle's close (RSI 67.5, SMA RSI 65.9) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 65.91,
+   "first_seen": null,
+   "leg": "GLENMARK|CE",
+   "underlying": "GLENMARK",
+   "instrument": "OPTSTK",
+   "security_id": 41090,
+   "expiry": "2026-12-29",
+   "strike": 3100.0,
+   "spot": 3104.0,
+   "why": "4H SMA 14 cross bullish at the candle's close (RSI 67.5, SMA RSI 65.9) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 40.92,
+    "cost": 0.36,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6005-S",
+   "symbol": "GLENMARK 29DEC 3100 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 375,
+   "entry": 79.15,
+   "sl": 91.8,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 91.8,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 79.15,
+   "low": 79.15,
+   "ltp": 79.15,
+   "nifty": -0.23,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "4H"
+   ],
+   "strategies": [
+    "sold beside GLENMARK 29DEC 3100 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 67.5, SMA RSI 65.9) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "GLENMARK|CE|SELL",
+   "underlying": "GLENMARK",
+   "instrument": "OPTSTK",
+   "security_id": 41091,
+   "expiry": "2026-12-29",
+   "strike": 3100.0,
+   "otm": 0,
+   "why": "sold beside GLENMARK 29DEC 3100 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 67.5, SMA RSI 65.9) \u2192 CE",
+   "mirror_of": "1797392700000-6005",
+   "margin": 406658.53,
+   "frame": "4H"
+  },
+  {
+   "id": "1797392700000-6006",
+   "symbol": "BRITANNIA 29DEC 4900 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 79.95,
+   "sl": 74.6,
+   "tp": 82.35,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.2,
+    "step": 0.4
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 74.6,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 79.95,
+   "low": 79.95,
+   "ltp": 79.95,
+   "nifty": -0.23,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H SMA 14 cross bullish at the candle's close (RSI 50.6, SMA RSI 50.3) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 50.31,
+   "first_seen": null,
+   "leg": "BRITANNIA|CE",
+   "underlying": "BRITANNIA",
+   "instrument": "OPTSTK",
+   "security_id": 92463,
+   "expiry": "2026-12-29",
+   "strike": 4900.0,
+   "spot": 4899.0,
+   "why": "4H SMA 14 cross bullish at the candle's close (RSI 50.6, SMA RSI 50.3) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 62.85,
+    "cost": 0.62,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6006-S",
+   "symbol": "BRITANNIA 29DEC 4900 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 125,
+   "entry": 90.95,
+   "sl": 99.6,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 99.6,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 90.95,
+   "low": 90.95,
+   "ltp": 90.95,
+   "nifty": -0.23,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "4H"
+   ],
+   "strategies": [
+    "sold beside BRITANNIA 29DEC 4900 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 50.6, SMA RSI 50.3) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BRITANNIA|CE|SELL",
+   "underlying": "BRITANNIA",
+   "instrument": "OPTSTK",
+   "security_id": 92464,
+   "expiry": "2026-12-29",
+   "strike": 4900.0,
+   "otm": 0,
+   "why": "sold beside BRITANNIA 29DEC 4900 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 50.6, SMA RSI 50.3) \u2192 CE",
+   "mirror_of": "1797392700000-6006",
+   "margin": 108591.66,
+   "frame": "4H"
+  },
+  {
+   "id": "1797392700000-6007",
+   "symbol": "BRITANNIA 29DEC 4900 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 75.0,
+   "sl": 73.9,
+   "tp": 77.25,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.1,
+    "step": 0.4
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 73.9,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 75.0,
+   "low": 75.0,
+   "ltp": 75.0,
+   "nifty": -0.23,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H SMA 14 cross bearish at the candle's open (RSI 45.2, SMA RSI 50.0) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 49.99,
+   "first_seen": null,
+   "leg": "BRITANNIA|PE",
+   "underlying": "BRITANNIA",
+   "instrument": "OPTSTK",
+   "security_id": 92464,
+   "expiry": "2026-12-29",
+   "strike": 4900.0,
+   "spot": 4899.0,
+   "why": "4H SMA 14 cross bearish at the candle's open (RSI 45.2, SMA RSI 50.0) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 46.5,
+    "cost": 0.6,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6007-S",
+   "symbol": "BRITANNIA 29DEC 4900 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 125,
+   "entry": 83.0,
+   "sl": 91.75,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 91.75,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 83.0,
+   "low": 83.0,
+   "ltp": 83.0,
+   "nifty": -0.23,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "4H"
+   ],
+   "strategies": [
+    "sold beside BRITANNIA 29DEC 4900 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's open (RSI 45.2, SMA RSI 50.0) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BRITANNIA|PE|SELL",
+   "underlying": "BRITANNIA",
+   "instrument": "OPTSTK",
+   "security_id": 92463,
+   "expiry": "2026-12-29",
+   "strike": 4900.0,
+   "otm": 0,
+   "why": "sold beside BRITANNIA 29DEC 4900 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's open (RSI 45.2, SMA RSI 50.0) \u2192 PE",
+   "mirror_of": "1797392700000-6007",
+   "margin": 104295.62,
+   "frame": "4H"
+  },
+  {
+   "id": "1797392700000-6008",
+   "symbol": "SOLARINDS 29DEC 20250 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 50,
+   "entry": 463.65,
+   "sl": 412.45,
+   "tp": 477.55,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 6.95,
+    "step": 2.3
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 412.45,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 463.65,
+   "low": 463.65,
+   "ltp": 463.65,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H SMA 14 cross bullish at the candle's open (RSI 57.1, SMA RSI 55.5) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 55.51,
+   "first_seen": null,
+   "leg": "SOLARINDS|CE",
+   "underlying": "SOLARINDS",
+   "instrument": "OPTSTK",
+   "security_id": 140361,
+   "expiry": "2026-12-29",
+   "strike": 20250.0,
+   "spot": 20290.0,
+   "why": "4H SMA 14 cross bullish at the candle's open (RSI 57.1, SMA RSI 55.5) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 274.48,
+    "cost": 2.09,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6008-S",
+   "symbol": "SOLARINDS 29DEC 20250 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 50,
+   "entry": 558.35,
+   "sl": 594.8,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 594.8,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 558.35,
+   "low": 558.35,
+   "ltp": 558.35,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "4H"
+   ],
+   "strategies": [
+    "sold beside SOLARINDS 29DEC 20250 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's open (RSI 57.1, SMA RSI 55.5) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "SOLARINDS|CE|SELL",
+   "underlying": "SOLARINDS",
+   "instrument": "OPTSTK",
+   "security_id": 140362,
+   "expiry": "2026-12-29",
+   "strike": 20250.0,
+   "otm": 0,
+   "why": "sold beside SOLARINDS 29DEC 20250 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's open (RSI 57.1, SMA RSI 55.5) \u2192 CE",
+   "mirror_of": "1797392700000-6008",
+   "margin": 228462.61,
+   "frame": "4H"
+  },
+  {
+   "id": "1797392700000-6009",
+   "symbol": "ULTRACEMCO 29DEC 12200 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 50,
+   "entry": 232.7,
+   "sl": 209.0,
+   "tp": 239.7,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 3.5,
+    "step": 1.15
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 209.0,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 232.7,
+   "low": 232.7,
+   "ltp": 232.7,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H SMA 14 cross bearish at the candle's close (RSI 45.9, SMA RSI 45.6) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 45.64,
+   "first_seen": null,
+   "leg": "ULTRACEMCO|PE",
+   "underlying": "ULTRACEMCO",
+   "instrument": "OPTSTK",
+   "security_id": 148822,
+   "expiry": "2026-12-29",
+   "strike": 12200.0,
+   "spot": 12179.0,
+   "why": "4H SMA 14 cross bearish at the candle's close (RSI 45.9, SMA RSI 45.6) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 106.8,
+    "cost": 1.54,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6009-S",
+   "symbol": "ULTRACEMCO 29DEC 12200 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 50,
+   "entry": 206.4,
+   "sl": 213.45,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 213.45,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 206.4,
+   "low": 206.4,
+   "ltp": 206.4,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "4H"
+   ],
+   "strategies": [
+    "sold beside ULTRACEMCO 29DEC 12200 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 45.9, SMA RSI 45.6) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "ULTRACEMCO|PE|SELL",
+   "underlying": "ULTRACEMCO",
+   "instrument": "OPTSTK",
+   "security_id": 148821,
+   "expiry": "2026-12-29",
+   "strike": 12200.0,
+   "otm": 0,
+   "why": "sold beside ULTRACEMCO 29DEC 12200 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 45.9, SMA RSI 45.6) \u2192 PE",
+   "mirror_of": "1797392700000-6009",
+   "margin": 103609.7,
+   "frame": "4H"
+  },
+  {
+   "id": "1797392700000-6010",
+   "symbol": "HAL 29DEC 5550 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 150,
+   "entry": 90.0,
+   "sl": 88.65,
+   "tp": 92.7,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.35,
+    "step": 0.45
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 88.65,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 90.0,
+   "low": 90.0,
+   "ltp": 90.0,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H SMA 14 cross bullish at the candle's close (RSI 68.2, SMA RSI 70.3) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 70.32,
+   "first_seen": null,
+   "leg": "HAL|CE",
+   "underlying": "HAL",
+   "instrument": "OPTSTK",
+   "security_id": 94448,
+   "expiry": "2026-12-29",
+   "strike": 5550.0,
+   "spot": 5543.5,
+   "why": "4H SMA 14 cross bullish at the candle's close (RSI 68.2, SMA RSI 70.3) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 42.61,
+    "cost": 0.58,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6010-S",
+   "symbol": "HAL 29DEC 5550 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 150,
+   "entry": 124.7,
+   "sl": 136.4,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 136.4,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 124.7,
+   "low": 124.7,
+   "ltp": 124.7,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "4H"
+   ],
+   "strategies": [
+    "sold beside HAL 29DEC 5550 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 68.2, SMA RSI 70.3) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "HAL|CE|SELL",
+   "underlying": "HAL",
+   "instrument": "OPTSTK",
+   "security_id": 94449,
+   "expiry": "2026-12-29",
+   "strike": 5550.0,
+   "otm": 0,
+   "why": "sold beside HAL 29DEC 5550 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 68.2, SMA RSI 70.3) \u2192 CE",
+   "mirror_of": "1797392700000-6010",
+   "margin": 155220.67,
+   "frame": "4H"
+  },
+  {
+   "id": "1797392700000-6011",
+   "symbol": "PERSISTENT 29DEC 6300 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 125,
+   "entry": 182.6,
+   "sl": 179.85,
+   "tp": 188.1,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 2.75,
+    "step": 0.9
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 179.85,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 182.6,
+   "low": 182.6,
+   "ltp": 182.6,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X 4H",
+   "timeframes": [
+    "4H"
+   ],
+   "frame": "4H",
+   "strategies": [
+    "4H RSI 60 cross bullish at the candle's close (RSI 61.9, SMA RSI 60.7) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 60.74,
+   "first_seen": null,
+   "leg": "PERSISTENT|CE",
+   "underlying": "PERSISTENT",
+   "instrument": "OPTSTK",
+   "security_id": 123440,
+   "expiry": "2026-12-29",
+   "strike": 6300.0,
+   "spot": 6334.5,
+   "why": "4H RSI 60 cross bullish at the candle's close (RSI 61.9, SMA RSI 60.7) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 77.74,
+    "cost": 0.86,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6011-S",
+   "symbol": "PERSISTENT 29DEC 6300 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 125,
+   "entry": 93.3,
+   "sl": 104.8,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 104.8,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 93.3,
+   "low": 93.3,
+   "ltp": 93.3,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "4H"
+   ],
+   "strategies": [
+    "sold beside PERSISTENT 29DEC 6300 CE (OPT RSI X): 4H RSI 60 cross bullish at the candle's close (RSI 61.9, SMA RSI 60.7) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "PERSISTENT|CE|SELL",
+   "underlying": "PERSISTENT",
+   "instrument": "OPTSTK",
+   "security_id": 123441,
+   "expiry": "2026-12-29",
+   "strike": 6300.0,
+   "otm": 0,
+   "why": "sold beside PERSISTENT 29DEC 6300 CE (OPT RSI X): 4H RSI 60 cross bullish at the candle's close (RSI 61.9, SMA RSI 60.7) \u2192 CE",
+   "mirror_of": "1797392700000-6011",
+   "margin": 150953.19,
+   "frame": "4H"
+  },
+  {
+   "id": "1797392700000-6012",
+   "symbol": "SOLARINDS 29DEC 20250 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 50,
+   "entry": 554.75,
+   "sl": 546.45,
+   "tp": 571.4,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 8.3,
+    "step": 2.75
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 546.45,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 554.75,
+   "low": 554.75,
+   "ltp": 554.75,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily SMA 14 cross bearish at the candle's open (RSI 54.6, SMA RSI 58.2) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 58.21,
+   "first_seen": null,
+   "leg": "SOLARINDS|PE",
+   "underlying": "SOLARINDS",
+   "instrument": "OPTSTK",
+   "security_id": 140362,
+   "expiry": "2026-12-29",
+   "strike": 20250.0,
+   "spot": 20245.0,
+   "why": "Daily SMA 14 cross bearish at the candle's open (RSI 54.6, SMA RSI 58.2) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 260.96,
+    "cost": 2.3,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6013",
+   "symbol": "PAGEIND 29DEC 31000 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 20,
+   "entry": 489.9,
+   "sl": 410.0,
+   "tp": 504.6,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 7.35,
+    "step": 2.45
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 410.0,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 489.9,
+   "low": 489.9,
+   "ltp": 489.9,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily SMA 14 cross bearish at the candle's close (RSI 40.4, SMA RSI 40.9) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 40.88,
+   "first_seen": null,
+   "leg": "PAGEIND|PE",
+   "underlying": "PAGEIND",
+   "instrument": "OPTSTK",
+   "security_id": 140927,
+   "expiry": "2026-12-29",
+   "strike": 31000.0,
+   "spot": 31125.0,
+   "why": "Daily SMA 14 cross bearish at the candle's close (RSI 40.4, SMA RSI 40.9) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 237.28,
+    "cost": 3.57,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6013-S",
+   "symbol": "PAGEIND 29DEC 31000 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 20,
+   "entry": 840.5,
+   "sl": 910.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 910.0,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 840.5,
+   "low": 840.5,
+   "ltp": 840.5,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "Daily"
+   ],
+   "strategies": [
+    "sold beside PAGEIND 29DEC 31000 PE (OPT RSI X): Daily SMA 14 cross bearish at the candle's close (RSI 40.4, SMA RSI 40.9) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "PAGEIND|PE|SELL",
+   "underlying": "PAGEIND",
+   "instrument": "OPTSTK",
+   "security_id": 140926,
+   "expiry": "2026-12-29",
+   "strike": 31000.0,
+   "otm": 0,
+   "why": "sold beside PAGEIND 29DEC 31000 PE (OPT RSI X): Daily SMA 14 cross bearish at the candle's close (RSI 40.4, SMA RSI 40.9) \u2192 PE",
+   "mirror_of": "1797392700000-6013",
+   "margin": 120820.35,
+   "frame": "Daily"
+  },
+  {
+   "id": "1797392700000-6014",
+   "symbol": "MARUTI 29DEC 13700 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 50,
+   "entry": 263.7,
+   "sl": 251.9,
+   "tp": 271.6,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 3.95,
+    "step": 1.3
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 251.9,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 263.7,
+   "low": 263.7,
+   "ltp": 263.7,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily SMA 14 cross bullish at the candle's open (RSI 59.3, SMA RSI 61.2) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 61.18,
+   "first_seen": null,
+   "leg": "MARUTI|CE",
+   "underlying": "MARUTI",
+   "instrument": "OPTSTK",
+   "security_id": 112724,
+   "expiry": "2026-12-29",
+   "strike": 13700.0,
+   "spot": 13701.0,
+   "why": "Daily SMA 14 cross bullish at the candle's open (RSI 59.3, SMA RSI 61.2) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 145.11,
+    "cost": 1.62,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6014-S",
+   "symbol": "MARUTI 29DEC 13700 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 50,
+   "entry": 238.85,
+   "sl": 239.65,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 239.65,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 238.85,
+   "low": 238.85,
+   "ltp": 238.85,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "Daily"
+   ],
+   "strategies": [
+    "sold beside MARUTI 29DEC 13700 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's open (RSI 59.3, SMA RSI 61.2) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "MARUTI|CE|SELL",
+   "underlying": "MARUTI",
+   "instrument": "OPTSTK",
+   "security_id": 112725,
+   "expiry": "2026-12-29",
+   "strike": 13700.0,
+   "otm": 0,
+   "why": "sold beside MARUTI 29DEC 13700 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's open (RSI 59.3, SMA RSI 61.2) \u2192 CE",
+   "mirror_of": "1797392700000-6014",
+   "margin": 117478.48,
+   "frame": "Daily"
+  },
+  {
+   "id": "1797392700000-6015",
+   "symbol": "TVSMOTOR 29DEC 4400 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 175,
+   "entry": 88.0,
+   "sl": 86.7,
+   "tp": 90.65,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.3,
+    "step": 0.45
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 86.7,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 88.0,
+   "low": 88.0,
+   "ltp": 88.0,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily SMA 14 cross bullish at the candle's close (RSI 53.8, SMA RSI 51.9) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 51.85,
+   "first_seen": null,
+   "leg": "TVSMOTOR|CE",
+   "underlying": "TVSMOTOR",
+   "instrument": "OPTSTK",
+   "security_id": 148395,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "spot": 4409.7,
+   "why": "Daily SMA 14 cross bullish at the candle's close (RSI 53.8, SMA RSI 51.9) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 64.36,
+    "cost": 0.53,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6015-S",
+   "symbol": "TVSMOTOR 29DEC 4400 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 175,
+   "entry": 51.45,
+   "sl": 53.95,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 53.95,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 51.45,
+   "low": 51.45,
+   "ltp": 51.45,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "Daily"
+   ],
+   "strategies": [
+    "sold beside TVSMOTOR 29DEC 4400 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 53.8, SMA RSI 51.9) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "TVSMOTOR|CE|SELL",
+   "underlying": "TVSMOTOR",
+   "instrument": "OPTSTK",
+   "security_id": 148396,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "otm": 0,
+   "why": "sold beside TVSMOTOR 29DEC 4400 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 53.8, SMA RSI 51.9) \u2192 CE",
+   "mirror_of": "1797392700000-6015",
+   "margin": 124871.38,
+   "frame": "Daily"
+  },
+  {
+   "id": "1797392700000-6016",
+   "symbol": "KEI 29DEC 3800 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 175,
+   "entry": 121.75,
+   "sl": 114.05,
+   "tp": 125.4,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.85,
+    "step": 0.6
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 114.05,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 121.75,
+   "low": 121.75,
+   "ltp": 121.75,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily SMA 14 cross bearish at the candle's close (RSI 43.0, SMA RSI 41.2) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 41.21,
+   "first_seen": null,
+   "leg": "KEI|PE",
+   "underlying": "KEI",
+   "instrument": "OPTSTK",
+   "security_id": 134674,
+   "expiry": "2026-12-29",
+   "strike": 3800.0,
+   "spot": 3765.9,
+   "why": "Daily SMA 14 cross bearish at the candle's close (RSI 43.0, SMA RSI 41.2) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 60.98,
+    "cost": 0.61,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6016-S",
+   "symbol": "KEI 29DEC 3800 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 175,
+   "entry": 83.5,
+   "sl": 86.5,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 86.5,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 83.5,
+   "low": 83.5,
+   "ltp": 83.5,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "Daily"
+   ],
+   "strategies": [
+    "sold beside KEI 29DEC 3800 PE (OPT RSI X): Daily SMA 14 cross bearish at the candle's close (RSI 43.0, SMA RSI 41.2) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "KEI|PE|SELL",
+   "underlying": "KEI",
+   "instrument": "OPTSTK",
+   "security_id": 134673,
+   "expiry": "2026-12-29",
+   "strike": 3800.0,
+   "otm": 0,
+   "why": "sold beside KEI 29DEC 3800 PE (OPT RSI X): Daily SMA 14 cross bearish at the candle's close (RSI 43.0, SMA RSI 41.2) \u2192 PE",
+   "mirror_of": "1797392700000-6016",
+   "margin": 145630.19,
+   "frame": "Daily"
+  },
+  {
+   "id": "1797392700000-6017",
+   "symbol": "CUMMINSIND 29DEC 4300 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 200,
+   "entry": 98.95,
+   "sl": 92.5,
+   "tp": 101.9,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.5,
+    "step": 0.5
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 92.5,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 98.95,
+   "low": 98.95,
+   "ltp": 98.95,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily SMA 14 cross bullish at the candle's close (RSI 51.5, SMA RSI 48.4) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 48.37,
+   "first_seen": null,
+   "leg": "CUMMINSIND|CE",
+   "underlying": "CUMMINSIND",
+   "instrument": "OPTSTK",
+   "security_id": 101601,
+   "expiry": "2026-12-29",
+   "strike": 4300.0,
+   "spot": 4319.9,
+   "why": "Daily SMA 14 cross bullish at the candle's close (RSI 51.5, SMA RSI 48.4) \u2192 CE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 46.49,
+    "cost": 0.52,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6017-S",
+   "symbol": "CUMMINSIND 29DEC 4300 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 200,
+   "entry": 91.0,
+   "sl": 97.05,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 97.05,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 91.0,
+   "low": 91.0,
+   "ltp": 91.0,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "Daily"
+   ],
+   "strategies": [
+    "sold beside CUMMINSIND 29DEC 4300 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 51.5, SMA RSI 48.4) \u2192 CE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "CUMMINSIND|CE|SELL",
+   "underlying": "CUMMINSIND",
+   "instrument": "OPTSTK",
+   "security_id": 101602,
+   "expiry": "2026-12-29",
+   "strike": 4300.0,
+   "otm": 0,
+   "why": "sold beside CUMMINSIND 29DEC 4300 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 51.5, SMA RSI 48.4) \u2192 CE",
+   "mirror_of": "1797392700000-6017",
+   "margin": 171463.0,
+   "frame": "Daily"
+  },
+  {
+   "id": "1797392700000-6018",
+   "symbol": "RADICO 29DEC 4400 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 150,
+   "entry": 112.85,
+   "sl": 104.2,
+   "tp": 116.25,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 1.7,
+    "step": 0.55
+   },
+   "style": "opt_ha",
+   "system": "OPT RSI X",
+   "stop": 104.2,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 112.85,
+   "low": 112.85,
+   "ltp": 112.85,
+   "nifty": -0.15,
+   "source": "Auto OPT RSI X Daily",
+   "timeframes": [
+    "Daily"
+   ],
+   "frame": "Daily",
+   "strategies": [
+    "Daily RSI 40 cross bearish at the candle's close (RSI 39.9, SMA RSI 53.9) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": 53.91,
+   "first_seen": null,
+   "leg": "RADICO|PE",
+   "underlying": "RADICO",
+   "instrument": "OPTSTK",
+   "security_id": 143880,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "spot": 4398.6,
+   "why": "Daily RSI 40 cross bearish at the candle's close (RSI 39.9, SMA RSI 53.9) \u2192 PE",
+   "otm": 0,
+   "checked": 1797392742,
+   "protect": {
+    "atr": 29.84,
+    "cost": 0.63,
+    "since": 1797392700000
+   }
+  },
+  {
+   "id": "1797392700000-6018-S",
+   "symbol": "RADICO 29DEC 4400 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 150,
+   "entry": 119.65,
+   "sl": 122.75,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI X",
+   "stop": 122.75,
+   "time": 1797392700000,
+   "status": "open",
+   "passed": false,
+   "high": 119.65,
+   "low": 119.65,
+   "ltp": 119.65,
+   "nifty": -0.15,
+   "source": "Auto SELL RSI X",
+   "timeframes": [
+    "Daily"
+   ],
+   "strategies": [
+    "sold beside RADICO 29DEC 4400 PE (OPT RSI X): Daily RSI 40 cross bearish at the candle's close (RSI 39.9, SMA RSI 53.9) \u2192 PE"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "RADICO|PE|SELL",
+   "underlying": "RADICO",
+   "instrument": "OPTSTK",
+   "security_id": 143879,
+   "expiry": "2026-12-29",
+   "strike": 4400.0,
+   "otm": 0,
+   "why": "sold beside RADICO 29DEC 4400 PE (OPT RSI X): Daily RSI 40 cross bearish at the candle's close (RSI 39.9, SMA RSI 53.9) \u2192 PE",
+   "mirror_of": "1797392700000-6018",
+   "margin": 136759.16,
+   "frame": "Daily"
   }
  ],
- "seq": 5998,
+ "seq": 6018,
  "log": [
+  "16 Dec 09:15  OPT RSI X: 33 new triggers, 18 entered",
+  "16 Dec 09:15  RADICO 29DEC 4400 CE: SELL RSI X SELL 150 at 119.65, SL 122.75, margin \u20b9136,759",
+  "16 Dec 09:15  RADICO 29DEC 4400 PE: OPT RSI X BUY 150 at 112.85 (09:15, Daily RSI 40 cross bearish at the candle's close (RSI 39.9, SMA RSI 53.9) \u2192 PE), SL 104.2",
+  "16 Dec 09:15  CUMMINSIND 29DEC 4300 PE: SELL RSI X SELL 200 at 91.0, SL 97.05, margin \u20b9171,463",
+  "16 Dec 09:15  CUMMINSIND 29DEC 4300 CE: OPT RSI X BUY 200 at 98.95 (09:15, Daily SMA 14 cross bullish at the candle's close (RSI 51.5, SMA RSI 48.4) \u2192 CE), SL 92.5",
+  "16 Dec 09:15  KEI 29DEC 3800 CE: SELL RSI X SELL 175 at 83.5, SL 86.5, margin \u20b9145,630",
+  "16 Dec 09:15  KEI 29DEC 3800 PE: OPT RSI X BUY 175 at 121.75 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 43.0, SMA RSI 41.2) \u2192 PE), SL 114.05",
+  "16 Dec 09:15  TVSMOTOR 29DEC 4400 PE: SELL RSI X SELL 175 at 51.45, SL 53.95, margin \u20b9124,871",
+  "16 Dec 09:15  TVSMOTOR 29DEC 4400 CE: OPT RSI X BUY 175 at 88.0 (09:15, Daily SMA 14 cross bullish at the candle's close (RSI 53.8, SMA RSI 51.9) \u2192 CE), SL 86.7",
+  "16 Dec 09:15  MARUTI 29DEC 13700 PE: SELL RSI X SELL 50 at 238.85, SL 239.65, margin \u20b9117,478",
+  "16 Dec 09:15  MARUTI 29DEC 13700 CE: OPT RSI X BUY 50 at 263.7 (09:15, Daily SMA 14 cross bullish at the candle's open (RSI 59.3, SMA RSI 61.2) \u2192 CE), SL 251.9",
+  "16 Dec 09:15  PAGEIND 29DEC 31000 CE: SELL RSI X SELL 20 at 840.5, SL 910.0, margin \u20b9120,820",
+  "16 Dec 09:15  PAGEIND 29DEC 31000 PE: OPT RSI X BUY 20 at 489.9 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 40.4, SMA RSI 40.9) \u2192 PE), SL 410.0",
+  "16 Dec 09:15  SELL RSI X SOLARINDS CE: no price or HA high above it at 09:15",
+  "16 Dec 09:15  SOLARINDS 29DEC 20250 PE: OPT RSI X BUY 50 at 554.75 (09:15, Daily SMA 14 cross bearish at the candle's open (RSI 54.6, SMA RSI 58.2) \u2192 PE), SL 546.45",
+  "16 Dec 09:15  PERSISTENT 29DEC 6300 PE: SELL RSI X SELL 125 at 93.3, SL 104.8, margin \u20b9150,953",
+  "16 Dec 09:15  PERSISTENT 29DEC 6300 CE: OPT RSI X BUY 125 at 182.6 (09:15, 4H RSI 60 cross bullish at the candle's close (RSI 61.9, SMA RSI 60.7) \u2192 CE), SL 179.85",
+  "16 Dec 09:15  HAL 29DEC 5550 PE: SELL RSI X SELL 150 at 124.7, SL 136.4, margin \u20b9155,221",
+  "16 Dec 09:15  HAL 29DEC 5550 CE: OPT RSI X BUY 150 at 90.0 (09:15, 4H SMA 14 cross bullish at the candle's close (RSI 68.2, SMA RSI 70.3) \u2192 CE), SL 88.65",
+  "16 Dec 09:15  ULTRACEMCO 29DEC 12200 CE: SELL RSI X SELL 50 at 206.4, SL 213.45, margin \u20b9103,610",
+  "16 Dec 09:15  ULTRACEMCO 29DEC 12200 PE: OPT RSI X BUY 50 at 232.7 (09:15, 4H SMA 14 cross bearish at the candle's close (RSI 45.9, SMA RSI 45.6) \u2192 PE), SL 209.0",
+  "16 Dec 09:15  SOLARINDS 29DEC 20250 PE: SELL RSI X SELL 50 at 558.35, SL 594.8, margin \u20b9228,463",
+  "16 Dec 09:15  SOLARINDS 29DEC 20250 CE: OPT RSI X BUY 50 at 463.65 (09:15, 4H SMA 14 cross bullish at the candle's open (RSI 57.1, SMA RSI 55.5) \u2192 CE), SL 412.45",
+  "16 Dec 09:15  BRITANNIA 29DEC 4900 CE: SELL RSI X SELL 125 at 83.0, SL 91.75, margin \u20b9104,296",
+  "16 Dec 09:15  BRITANNIA 29DEC 4900 PE: OPT RSI X BUY 125 at 75.0 (09:15, 4H SMA 14 cross bearish at the candle's open (RSI 45.2, SMA RSI 50.0) \u2192 PE), SL 73.9",
+  "16 Dec 09:15  BRITANNIA 29DEC 4900 PE: SELL RSI X SELL 125 at 90.95, SL 99.6, margin \u20b9108,592",
+  "16 Dec 09:15  BRITANNIA 29DEC 4900 CE: OPT RSI X BUY 125 at 79.95 (09:15, 4H SMA 14 cross bullish at the candle's close (RSI 50.6, SMA RSI 50.3) \u2192 CE), SL 74.6",
+  "16 Dec 09:15  GLENMARK 29DEC 3100 PE: SELL RSI X SELL 375 at 79.15, SL 91.8, margin \u20b9406,659",
+  "16 Dec 09:15  GLENMARK 29DEC 3100 CE: OPT RSI X BUY 375 at 76.6 (09:15, 4H SMA 14 cross bullish at the candle's close (RSI 67.5, SMA RSI 65.9) \u2192 CE), SL 75.45",
+  "16 Dec 09:15  PERSISTENT 29DEC 6300 CE: SELL RSI X SELL 125 at 217.5, SL 238.7, margin \u20b9183,615",
+  "16 Dec 09:15  PERSISTENT 29DEC 6300 PE: OPT RSI X BUY 125 at 103.75 (09:15, 2H SMA 14 cross bearish at the candle's open (RSI 45.4, SMA RSI 53.3) \u2192 PE), SL 85.8",
+  "16 Dec 09:15  LTM 29DEC 4400 CE: SELL RSI X SELL 150 at 150.0, SL 158.55, margin \u20b9148,317",
+  "16 Dec 09:15  LTM 29DEC 4400 PE: OPT RSI X BUY 150 at 105.55 (09:15, 2H SMA 14 cross bearish at the candle's open (RSI 45.1, SMA RSI 50.7) \u2192 PE), SL 78.3",
+  "16 Dec 09:15  POLYCAB 29DEC 7500 CE: SELL RSI X SELL 125 at 154.0, SL 165.05, margin \u20b9181,474",
+  "16 Dec 09:15  POLYCAB 29DEC 7500 PE: OPT RSI X BUY 125 at 173.0 (09:15, 2H SMA 14 cross bearish at the candle's open (RSI 47.1, SMA RSI 47.0) \u2192 PE), SL 166.35",
+  "16 Dec 09:15  SELL RSI X GRASIM CE: no price or HA high above it at 09:15",
+  "16 Dec 09:15  GRASIM 29DEC 3140 PE: OPT RSI X BUY 250 at 45.0 (09:15, 2H SMA 14 cross bearish at the candle's open (RSI 51.0, SMA RSI 54.6) \u2192 PE), SL 36.3",
+  "16 Dec 09:15  OPT RSI: 0 entered, 0 triggers still watched",
+  "16 Dec 09:15  OPT STK HA Pre open: 2 entered, 6 triggers watched",
+  "16 Dec 09:15  RADICO 29DEC 4400 PE: OPT STK HA BUY 150 at 108.15 (15 Dec 15:45, VP Bearish D: W at Q 6M VAH, crossed below the W Low 4586.4), SL 27.3",
+  "16 Dec 09:15  PETRONET 29DEC 332.5 PE: OPT STK HA BUY 1900 at 6.2 (15 Dec 15:45, VP Bearish D: new strong HA red below the D + W Low (above M Q 6M Y POC) (nearest 334.8)), SL 2.65",
+  "16 Dec 09:15  OPT STK HA Pre open: 8 triggers today, 8 new",
+  "16 Dec 09:15  OPT STK HA: 53 stocks checked, 0 entered",
+  "16 Dec 09:15  No 30-minute RSI for the RSI exits: No 30-minute RSI",
+  "16 Dec 09:15  No 2H candles for the SMA exits: No 2H candles",
   "15 Dec 15:25  OPT STK HA Pre open: 0 entered, 5 triggers watched",
   "15 Dec 15:20  OPT STK HA Pre open: 0 entered, 5 triggers watched",
   "15 Dec 15:19  OPT STK HA Pre open: 0 entered, 5 triggers watched",
@@ -688,55 +2461,10 @@
   "15 Dec 13:04  TITAN 29DEC 4800 CE: OPT STK HA BUY 175 at 85.55 (13:00, solid green HA after red), SL 81.2",
   "15 Dec 13:04  SOLARINDS 29DEC 20000 PE: Trailing SL at 454.3 (SELL RSI)",
   "15 Dec 13:04  LTM 29DEC 4500 PE: Trailing SL at 129.6 (OPT STK HA)",
-  "15 Dec 13:04  SOLARINDS 29DEC 20000 CE: Trailing SL at 533.45 (OPT RSI)",
-  "15 Dec 13:04  ICICIBANK 29DEC 1660 CE: Trailing SL at 28.35 (OPT STK HA)",
-  "15 Dec 13:04  KEI 29DEC 3800 PE: Trailing SL at 112.5 (OPT RSI)",
-  "15 Dec 13:04  LAURUSLABS 29DEC 2760 CE: Trailing SL at 80.75 (OPT STK HA)",
-  "15 Dec 12:57  OPT RSI X: 0 new triggers, 0 entered",
-  "15 Dec 12:57  OPT RSI: 0 entered, 2 triggers still watched",
-  "15 Dec 12:57  OPT STK HA Pre open: 0 entered, 20 triggers watched",
-  "15 Dec 12:57  OPT STK HA Pre open: 32 triggers today, 0 new",
-  "15 Dec 12:57  OPT STK HA: 53 stocks checked, 0 entered",
-  "15 Dec 12:57  BANKNIFTY: no ATM option (Data feed /optionchain: HTTP 429 {'805': 'Too many requests. Further requests may result in the user being blocked.'})",
-  "15 Dec 12:57  KEI 29DEC 3800 CE: Trailing SL at 91.0 (SELL RSI)",
-  "15 Dec 12:57  EICHERMOT 29DEC 8300 PE: Trailing SL at 72.2 (SELL RSI)",
-  "15 Dec 12:57  EICHERMOT 29DEC 8300 PE: Trailing SL at 72.2 (SELL RSI X)",
-  "15 Dec 12:46  OPT RSI X: 0 new triggers, 0 entered",
-  "15 Dec 12:46  OPT RSI: 1 entered, 1 triggers still watched",
-  "15 Dec 12:46  TITAN 29DEC 4800 PE: SELL RSI SELL 175 at 85.05, SL 89.45, margin \u20b9151,150",
-  "15 Dec 12:46  TITAN 29DEC 4800 CE: OPT RSI BUY 175 at 84.3 (12:45, RSI 2H bullish \u2192 CE 15m Higher high), SL 81.0",
-  "15 Dec 12:46  HA CE/PE alert (15m/30m candles ending 12:45, 51 of 51 checked): OFSS 29DEC 9500 CE 15m, PERSISTENT 29DEC 6400 CE 15m, EICHERMOT 29DEC 8500 CE 15m, BRITANNIA 29DEC 4900 PE 15m, INDIGO 29DEC 5800 CE 15m, ALKEM 29DEC 5150 PE 15m, GLENMARK 29DEC 2980 CE 15m, GLENMARK 29DEC 2980 CE 30m, ICICIBANK 29DEC 1670 CE 30m, LICHSGFIN 29DEC 565 CE 15m, PNB 29DEC 145 CE 15m",
-  "15 Dec 12:46  OPT STK HA Pre open: 2 entered, 20 triggers watched",
-  "15 Dec 12:46  SHREECEM 29DEC 23500 CE: Trailing SL at 681.0 (OPT STK HA)",
-  "15 Dec 12:46  SHREECEM 29DEC 23500 CE: OPT STK HA BUY 25 at 468.0 (15 Dec 10:30, VP Bullish 15m: closed above the 3M VAH 23490.6), SL 342.25",
-  "15 Dec 12:46  OFSS 29DEC 9500 PE: SL at 232.0 (OPT STK HA)",
-  "15 Dec 12:46  OFSS 29DEC 9500 PE: OPT STK HA BUY 100 at 242.5 (15 Dec 12:30, VP Bearish 15m: closed below the 3M VAL 9508.71), SL 232.0",
-  "15 Dec 12:46  OPT STK HA Pre open: 32 triggers today, 1 new",
-  "15 Dec 12:46  OPT STK HA: 53 stocks checked, 4 entered",
-  "15 Dec 12:46  ALKEM 29DEC 5150 PE: OPT STK HA BUY 125 at 73.9 (12:45, solid green HA after red), SL 71.15",
-  "15 Dec 12:46  BRITANNIA 29DEC 4900 PE: OPT STK HA BUY 125 at 83.1 (12:45, solid green HA after red), SL 77.0",
-  "15 Dec 12:46  INDIGO 29DEC 5750 CE: OPT STK HA BUY 150 at 133.2 (12:45, solid green HA after red), SL 123.75",
-  "15 Dec 12:46  EICHERMOT 29DEC 8500 CE: OPT STK HA BUY 100 at 143.65 (12:45, solid green HA after red), SL 132.5",
-  "15 Dec 12:46  OFSS 29DEC 9500 PE: SL at 232.0 (OPT STK HA)",
-  "15 Dec 12:46  TITAN 29DEC 4800 PE: Trailing SL at 84.2 (OPT STK HA)",
-  "15 Dec 12:46  PAYTM 29DEC 1660 CE: Trailing SL at 43.5 (OPT STK HA)",
-  "15 Dec 12:46  SHREECEM 29DEC 23500 CE: Trailing SL at 681.0 (OPT STK HA)",
-  "15 Dec 12:35  OPT RSI X: 0 new triggers, 0 entered",
-  "15 Dec 12:35  OPT RSI: 0 entered, 1 triggers still watched",
-  "15 Dec 12:35  HA CE/PE alert (15m candles ending 12:30, 51 of 51 checked): OFSS 29DEC 9500 PE 15m, LTM 29DEC 4500 PE 15m, GLENMARK 29DEC 2980 CE 15m, GRASIM 29DEC 3160 CE 15m",
-  "15 Dec 12:35  OPT STK HA Pre open: 0 entered, 21 triggers watched",
-  "15 Dec 12:35  OPT STK HA: 53 stocks checked, 3 entered",
-  "15 Dec 12:35  GRASIM 29DEC 3160 CE: OPT STK HA BUY 250 at 51.9 (12:30, solid green HA after red), SL 48.35",
-  "15 Dec 12:35  LTM 29DEC 4500 PE: OPT STK HA BUY 150 at 135.3 (12:30, solid green HA after red), SL 122.6",
-  "15 Dec 12:35  OFSS 29DEC 9500 PE: OPT STK HA BUY 100 at 242.5 (12:30, solid green HA after red), SL 232.0",
-  "15 Dec 12:35  WAAREEENER 29DEC 2360 PE: Trailing SL at 53.65 (OPT STK HA)",
-  "15 Dec 12:29  OPT RSI X: 0 new triggers, 0 entered",
-  "15 Dec 12:29  OPT RSI: 0 entered, 1 triggers still watched",
-  "15 Dec 12:29  OPT STK HA Pre open: 0 entered, 21 triggers watched",
-  "15 Dec 12:29  OPT STK HA Pre open: 31 triggers today, 0 new"
+  "15 Dec 13:04  SOLARINDS 29DEC 20000 CE: Trailing SL at 533.45 (OPT RSI)"
  ],
- "page_run": 1797392451499,
- "updated": 1797392451499,
+ "page_run": 1797392742923,
+ "updated": 1797392742923,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -757,1766 +2485,419 @@
  },
  "summary_day": "2026-12-15",
  "opt_checked": {
-  "NIFTY CE": 1797328538,
-  "NIFTY PE": 1797328538,
-  "BANKNIFTY CE": 1797328538,
-  "BANKNIFTY PE": 1797328538
+  "NIFTY CE": 1797392742,
+  "NIFTY PE": 1797392742,
+  "BANKNIFTY CE": 1797392742,
+  "BANKNIFTY PE": 1797392742
  },
  "alerted": {
   "dhan": "2026-12-15"
  },
  "rsi_opt": {
-  "day": "2026-12-15",
-  "watch": {
-   "LUPIN|CE": {
-    "symbol": "LUPIN",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797306348.336,
-    "checked": 0,
-    "status": "ATR 44: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "TORNTPHARM|CE": {
-    "symbol": "TORNTPHARM",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1797306348.336,
-    "checked": 1797307444,
-    "status": "entered"
-   },
-   "LTM|CE": {
-    "symbol": "LTM",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797306348.336,
-    "checked": 1797311717,
-    "status": "entered"
-   },
-   "ABB|CE": {
-    "symbol": "ABB",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797306348.336,
-    "checked": 1797307444,
-    "status": "entered"
-   },
-   "LTF|PE": {
-    "symbol": "LTF",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797306348.336,
-    "checked": 0,
-    "status": "ATR 8: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "PAYTM|PE": {
-    "symbol": "PAYTM",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797306348.336,
-    "checked": 0,
-    "status": "ATR 57: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "BANKNIFTY|CE": {
-    "symbol": "BANKNIFTY",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797306348,
-    "checked": 1797307444,
-    "status": "entered"
-   },
-   "NIFTY|CE": {
-    "symbol": "NIFTY",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797306348,
-    "checked": 1797308539,
-    "status": "entered"
-   },
-   "MOTHERSON|CE": {
-    "symbol": "MOTHERSON",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797307444.801,
-    "checked": 0,
-    "status": "ATR 6: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "KALYANKJIL|CE": {
-    "symbol": "KALYANKJIL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797307444.801,
-    "checked": 0,
-    "status": "ATR 30: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "ENRIN|CE": {
-    "symbol": "ENRIN",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797308539.953,
-    "checked": 1797314469,
-    "status": "entered"
-   },
-   "EICHERMOT|CE": {
-    "symbol": "EICHERMOT",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797308539.953,
-    "checked": 1797311081,
-    "status": "entered"
-   },
-   "SHREECEM|PE": {
-    "symbol": "SHREECEM",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797308539.953,
-    "checked": 1797309952,
-    "status": "entered"
-   },
-   "PETRONET|CE": {
-    "symbol": "PETRONET",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797309185.087,
-    "checked": 0,
-    "status": "ATR 8: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "MPHASIS|CE": {
-    "symbol": "MPHASIS",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1797309185.087,
-    "checked": 0,
-    "status": "ATR 86: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "MARICO|CE": {
-    "symbol": "MARICO",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797309185.087,
-    "checked": 0,
-    "status": "ATR 18: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "BANDHANBNK|PE": {
-    "symbol": "BANDHANBNK",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H",
-     "Daily"
-    ],
-    "since": 1797309185.087,
-    "checked": 0,
-    "status": "ATR 5: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "SHRIRAMFIN|PE": {
-    "symbol": "SHRIRAMFIN",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797309185.087,
-    "checked": 0,
-    "status": "ATR 29: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "NATIONALUM|PE": {
-    "symbol": "NATIONALUM",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797309185.087,
-    "checked": 0,
-    "status": "ATR 9: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "SRF|CE": {
-    "symbol": "SRF",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797310657.184,
-    "checked": 0,
-    "status": "ATR 61: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "JUBLFOOD|PE": {
-    "symbol": "JUBLFOOD",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797310657.184,
-    "checked": 0,
-    "status": "ATR 10: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "KEI|PE": {
-    "symbol": "KEI",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1797311081.686,
-    "checked": 1797316257,
-    "status": "entered"
-   },
-   "VBL|PE": {
-    "symbol": "VBL",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797311081.686,
-    "checked": 0,
-    "status": "ATR 12: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "BLUESTARCO|CE": {
-    "symbol": "BLUESTARCO",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1797311717.849,
-    "checked": 0,
-    "status": "ATR 49: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "TATASTEEL|PE": {
-    "symbol": "TATASTEEL",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797311717.849,
-    "checked": 0,
-    "status": "ATR 4: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "TITAN|CE": {
-    "symbol": "TITAN",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797312374.582,
-    "checked": 1797318979,
-    "status": "entered"
-   },
-   "RADICO|PE": {
-    "symbol": "RADICO",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797312374.582,
-    "checked": 1797312778,
-    "status": "entered"
-   },
-   "DMART|PE": {
-    "symbol": "DMART",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797312374.582,
-    "checked": 0,
-    "status": "ATR 93: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "LICI|CE": {
-    "symbol": "LICI",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797312778.467,
-    "checked": 0,
-    "status": "ATR 7: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "UNOMINDA|CE": {
-    "symbol": "UNOMINDA",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797312778.467,
-    "checked": 0,
-    "status": "ATR 39: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "SAGILITY|CE": {
-    "symbol": "SAGILITY",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797313397.856,
-    "checked": 0,
-    "status": "ATR 1: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "OIL|PE": {
-    "symbol": "OIL",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1797313397.856,
-    "checked": 0,
-    "status": "ATR 9: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "COCHINSHIP|PE": {
-    "symbol": "COCHINSHIP",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797313397.856,
-    "checked": 0,
-    "status": "ATR 29: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "TCS|CE": {
-    "symbol": "TCS",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797315205.616,
-    "checked": 1797315619,
-    "status": "entered"
-   },
-   "AUBANK|PE": {
-    "symbol": "AUBANK",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797315205.616,
-    "checked": 0,
-    "status": "ATR 30: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "SWIGGY|CE": {
-    "symbol": "SWIGGY",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797316257.484,
-    "checked": 0,
-    "status": "ATR 11: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "SOLARINDS|CE": {
-    "symbol": "SOLARINDS",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797316257.484,
-    "checked": 1797317320,
-    "status": "entered"
-   },
-   "BHARATFORG|CE": {
-    "symbol": "BHARATFORG",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1797316909.382,
-    "checked": 0,
-    "status": "ATR 62: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "HINDPETRO|CE": {
-    "symbol": "HINDPETRO",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H",
-     "Daily"
-    ],
-    "since": 1797316909.382,
-    "checked": 0,
-    "status": "ATR 8: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "NAUKRI|CE": {
-    "symbol": "NAUKRI",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797316909.382,
-    "checked": 0,
-    "status": "ATR 36: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "MFSL|CE": {
-    "symbol": "MFSL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797316909.382,
-    "checked": 0,
-    "status": "ATR 45: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "LODHA|CE": {
-    "symbol": "LODHA",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "Daily"
-    ],
-    "since": 1797316909.382,
-    "checked": 0,
-    "status": "ATR 53: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "RVNL|PE": {
-    "symbol": "RVNL",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797317320.253,
-    "checked": 0,
-    "status": "ATR 5: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "UNITDSPR|PE": {
-    "symbol": "UNITDSPR",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797317320.253,
-    "checked": 0,
-    "status": "ATR 32: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "NTPC|PE": {
-    "symbol": "NTPC",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797317320.253,
-    "checked": 0,
-    "status": "ATR 8: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "ICICIBANK|CE": {
-    "symbol": "ICICIBANK",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797318979.52,
-    "checked": 1797321106,
-    "status": "entered"
-   },
-   "BHEL|CE": {
-    "symbol": "BHEL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797318979.52,
-    "checked": 0,
-    "status": "ATR 13: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "RELIANCE|PE": {
-    "symbol": "RELIANCE",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797318979.52,
-    "checked": 0,
-    "status": "ATR 30: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "PGEL|CE": {
-    "symbol": "PGEL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "Daily"
-    ],
-    "since": 1797318979.52,
-    "checked": 0,
-    "status": "ATR 19: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "M&M|CE": {
-    "symbol": "M&M",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797319647.376,
-    "checked": 0,
-    "status": "ATR 85: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "VOLTAS|CE": {
-    "symbol": "VOLTAS",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797319647.376,
-    "checked": 0,
-    "status": "ATR 37: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "MARUTI|CE": {
-    "symbol": "MARUTI",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1797319647.376,
-    "checked": 1797320062,
-    "status": "entered"
-   },
-   "BANKINDIA|CE": {
-    "symbol": "BANKINDIA",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797319647.376,
-    "checked": 0,
-    "status": "ATR 6: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "IOC|CE": {
-    "symbol": "IOC",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797319647.376,
-    "checked": 0,
-    "status": "ATR 3: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "WAAREEENER|PE": {
-    "symbol": "WAAREEENER",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797319647.376,
-    "checked": 0,
-    "status": "ATR 61: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "ATHERENERG|CE": {
-    "symbol": "ATHERENERG",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797320062.868,
-    "checked": 0,
-    "status": "ATR 64: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "LT|CE": {
-    "symbol": "LT",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1797320062.868,
-    "checked": 0,
-    "status": "ATR 68: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "TATACONSUM|CE": {
-    "symbol": "TATACONSUM",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797320693.582,
-    "checked": 0,
-    "status": "ATR 29: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "MCX|CE": {
-    "symbol": "MCX",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797320693.582,
-    "checked": 1797321106,
-    "status": "entered"
-   },
-   "NAM-INDIA|PE": {
-    "symbol": "NAM-INDIA",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "Daily"
-    ],
-    "since": 1797323223.459,
-    "checked": 0,
-    "status": "ATR 32: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "GLENMARK|CE": {
-    "symbol": "GLENMARK",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797324267.108,
-    "checked": 1797324684,
-    "status": "entered"
-   },
-   "AMBUJACEM|PE": {
-    "symbol": "AMBUJACEM",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797325762.547,
-    "checked": 0,
-    "status": "ATR 8: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "CGPOWER|PE": {
-    "symbol": "CGPOWER",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797325762.547,
-    "checked": 0,
-    "status": "ATR 19: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "JINDALSTEL|PE": {
-    "symbol": "JINDALSTEL",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H",
-     "4H"
-    ],
-    "since": 1797326663.068,
-    "checked": 0,
-    "status": "ATR 26: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "TIINDIA|PE": {
-    "symbol": "TIINDIA",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797326663.068,
-    "checked": 0,
-    "status": "ATR 0: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "TECHM|PE": {
-    "symbol": "TECHM",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797326663.068,
-    "checked": 0,
-    "status": "ATR 31: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "BEL|CE": {
-    "symbol": "BEL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327018.308,
-    "checked": 0,
-    "status": "ATR 10: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "ALKEM|CE": {
-    "symbol": "ALKEM",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327018.308,
-    "checked": 0,
-    "status": "watching"
-   },
-   "AUROPHARMA|CE": {
-    "symbol": "AUROPHARMA",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327260.989,
-    "checked": 0,
-    "status": "ATR 45: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "PIDILITIND|CE": {
-    "symbol": "PIDILITIND",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327260.989,
-    "checked": 0,
-    "status": "ATR 0: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "HAL|CE": {
-    "symbol": "HAL",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327339.136,
-    "checked": 0,
-    "status": "watching"
-   },
-   "NYKAA|CE": {
-    "symbol": "NYKAA",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327643.19,
-    "checked": 0,
-    "status": "ATR 10: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "PERSISTENT|CE": {
-    "symbol": "PERSISTENT",
-    "leg": "CE",
-    "bias": "Bullish",
-    "timeframes": [
-     "4H",
-     "Daily"
-    ],
-    "since": 1797327643.19,
-    "checked": 0,
-    "status": "ATR 0: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "HAVELLS|PE": {
-    "symbol": "HAVELLS",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327643.19,
-    "checked": 0,
-    "status": "ATR 0: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "ASHOKLEY|PE": {
-    "symbol": "ASHOKLEY",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327721.122,
-    "checked": 0,
-    "status": "ATR 4: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "CHOLAFIN|PE": {
-    "symbol": "CHOLAFIN",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797327940.959,
-    "checked": 0,
-    "status": "ATR 43: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "SAGILITY|PE": {
-    "symbol": "SAGILITY",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327940.959,
-    "checked": 0,
-    "status": "ATR 1: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "OFSS|PE": {
-    "symbol": "OFSS",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797327940.959,
-    "checked": 0,
-    "status": "ATR 0: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "NESTLEIND|PE": {
-    "symbol": "NESTLEIND",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "4H"
-    ],
-    "since": 1797328189.059,
-    "checked": 0,
-    "status": "ATR 0: \u2264 100 and \u2264 3.5\u00d7 strike"
-   },
-   "POLYCAB|PE": {
-    "symbol": "POLYCAB",
-    "leg": "PE",
-    "bias": "Bearish",
-    "timeframes": [
-     "2H"
-    ],
-    "since": 1797328189.059,
-    "checked": 0,
-    "status": "ATR 0: \u2264 100 and \u2264 3.5\u00d7 strike"
-   }
-  }
+  "day": "2026-12-16",
+  "watch": {}
  },
  "rsi_cross": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "seen": [
    {
-    "symbol": "EICHERMOT",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 62.08,
-    "sma_rsi": 60.52,
-    "status": "entered"
-   },
-   {
-    "symbol": "BSE",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 60.68,
-    "sma_rsi": 54.61,
-    "status": "entered"
-   },
-   {
     "symbol": "BRITANNIA",
-    "leg": "CE",
+    "leg": "PE",
     "frame": "2H",
-    "bias": "Bullish",
+    "bias": "Bearish",
     "when": "open",
     "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 50.64,
-    "sma_rsi": 47.35,
-    "status": "option's previous 2H HA low 90.1 not below the entry 85.05: skipped"
+    "moment": 1797392700,
+    "rsi": 44.07,
+    "sma_rsi": 47.5,
+    "status": "option's previous 2H HA low 82.0 not below the entry 75.0: skipped"
    },
    {
-    "symbol": "RADICO",
-    "leg": "CE",
+    "symbol": "NIFTY",
+    "leg": "PE",
     "frame": "2H",
-    "bias": "Bullish",
+    "bias": "Bearish",
     "when": "open",
     "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 50.68,
-    "sma_rsi": 47.47,
-    "status": "entered"
-   },
-   {
-    "symbol": "ICICIBANK",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 60.08,
-    "sma_rsi": 56.73,
-    "status": "entered"
-   },
-   {
-    "symbol": "MARUTI",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 54.03,
-    "sma_rsi": 51.43,
-    "status": "option's previous 2H HA low 169.0 not below the entry 159.15: skipped"
-   },
-   {
-    "symbol": "KEI",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 49.02,
-    "sma_rsi": 47.13,
-    "status": "entered"
-   },
-   {
-    "symbol": "OFSS",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 48.95,
-    "sma_rsi": 43.4,
-    "status": "gap up: skipped"
+    "moment": 1797392700,
+    "rsi": 47.09,
+    "sma_rsi": 52.31,
+    "status": "gap down: skipped"
    },
    {
     "symbol": "TVSMOTOR",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 55.17,
-    "sma_rsi": 48.78,
-    "status": "gap up: skipped"
-   },
-   {
-    "symbol": "CUMMINSIND",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 48.59,
-    "sma_rsi": 45.8,
-    "status": "entered"
-   },
-   {
-    "symbol": "SHREECEM",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "open",
-    "rule": "RSI 40",
-    "moment": 1797306300,
-    "rsi": 35.97,
-    "sma_rsi": 39.02,
-    "status": "entered"
-   },
-   {
-    "symbol": "TITAN",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 57.89,
-    "sma_rsi": 55.58,
-    "status": "entered"
-   },
-   {
-    "symbol": "AMBER",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 50.34,
-    "sma_rsi": 47.56,
-    "status": "entered"
-   },
-   {
-    "symbol": "MCX",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 60.87,
-    "sma_rsi": 58.04,
-    "status": "entered"
-   },
-   {
-    "symbol": "ENRIN",
     "leg": "PE",
     "frame": "2H",
     "bias": "Bearish",
     "when": "open",
     "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 55.77,
-    "sma_rsi": 59.3,
-    "status": "no option price at the trigger"
+    "moment": 1797392700,
+    "rsi": 47.44,
+    "sma_rsi": 52.69,
+    "status": "gap down: skipped"
    },
    {
-    "symbol": "ULTRACEMCO",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 62.33,
-    "sma_rsi": 48.07,
-    "status": "entered"
-   },
-   {
-    "symbol": "HAL",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 60.69,
-    "sma_rsi": 60.63,
-    "status": "entered"
-   },
-   {
-    "symbol": "BSE",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 60.87,
-    "sma_rsi": 59.7,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "BRITANNIA",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 50.59,
-    "sma_rsi": 50.2,
-    "status": "entered"
-   },
-   {
-    "symbol": "BAJAJ-AUTO",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 60.34,
-    "sma_rsi": 45.51,
-    "status": "entered"
-   },
-   {
-    "symbol": "RADICO",
+    "symbol": "GRASIM",
     "leg": "PE",
-    "frame": "4H",
+    "frame": "2H",
     "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 44.21,
-    "sma_rsi": 51.93,
-    "status": "entered"
-   },
-   {
-    "symbol": "MARUTI",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
     "when": "open",
     "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 55.22,
-    "sma_rsi": 54.45,
+    "moment": 1797392700,
+    "rsi": 51.02,
+    "sma_rsi": 54.57,
     "status": "entered"
-   },
-   {
-    "symbol": "ALKEM",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 61.44,
-    "sma_rsi": 49.15,
-    "status": "gap up: skipped"
    },
    {
     "symbol": "OFSS",
-    "leg": "PE",
-    "frame": "4H",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "RSI 40",
-    "moment": 1797306300,
-    "rsi": 39.63,
-    "sma_rsi": 47.63,
-    "status": "entered"
-   },
-   {
-    "symbol": "INDIGO",
     "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 62.12,
-    "sma_rsi": 57.62,
-    "status": "entered"
-   },
-   {
-    "symbol": "NIFTY",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 60.06,
-    "sma_rsi": 58.5,
-    "status": "entered"
-   },
-   {
-    "symbol": "HAL",
-    "leg": "CE",
-    "frame": "4H",
+    "frame": "2H",
     "bias": "Bullish",
     "when": "open",
     "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 67.95,
-    "sma_rsi": 71.26,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "GODREJPROP",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 57.69,
-    "sma_rsi": 57.17,
-    "status": "entered"
-   },
-   {
-    "symbol": "PERSISTENT",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "RSI 60",
-    "moment": 1797306300,
-    "rsi": 60.14,
-    "sma_rsi": 60.26,
-    "status": "entered"
-   },
-   {
-    "symbol": "BRITANNIA",
-    "leg": "PE",
-    "frame": "Daily",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 50.31,
-    "sma_rsi": 54.74,
-    "status": "entered"
-   },
-   {
-    "symbol": "GRASIM",
-    "leg": "PE",
-    "frame": "Daily",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 51.49,
-    "sma_rsi": 53.29,
-    "status": "entered"
-   },
-   {
-    "symbol": "GRASIM",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 53.68,
-    "sma_rsi": 52.94,
-    "status": "entered"
-   },
-   {
-    "symbol": "SOLARINDS",
-    "leg": "PE",
-    "frame": "Daily",
-    "bias": "Bearish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 54.18,
-    "sma_rsi": 57.05,
-    "status": "entered"
-   },
-   {
-    "symbol": "MARUTI",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 60.23,
-    "sma_rsi": 62.21,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "CUMMINSIND",
-    "leg": "PE",
-    "frame": "Daily",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 46.63,
-    "sma_rsi": 47.47,
-    "status": "entered"
-   },
-   {
-    "symbol": "CANBK",
-    "leg": "PE",
-    "frame": "Daily",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 50.16,
-    "sma_rsi": 56.57,
-    "status": "entered"
-   },
-   {
-    "symbol": "TORNTPHARM",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 62.43,
-    "sma_rsi": 63.96,
+    "moment": 1797392700,
+    "rsi": 56.1,
+    "sma_rsi": 43.06,
     "status": "gap up: skipped"
-   },
-   {
-    "symbol": "ULTRACEMCO",
-    "leg": "CE",
-    "frame": "Daily",
-    "bias": "Bullish",
-    "when": "open",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 54.81,
-    "sma_rsi": 54.35,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "TATAELXSI",
-    "leg": "PE",
-    "frame": "Daily",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797306300,
-    "rsi": 47.79,
-    "sma_rsi": 57.08,
-    "status": "entered"
-   },
-   {
-    "symbol": "PAGEIND",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 47.78,
-    "sma_rsi": 50.97,
-    "status": "entered"
-   },
-   {
-    "symbol": "BSE",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 48.13,
-    "sma_rsi": 53.72,
-    "status": "entered"
-   },
-   {
-    "symbol": "TCS",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 54.67,
-    "sma_rsi": 53.41,
-    "status": "entered"
-   },
-   {
-    "symbol": "BANKNIFTY",
-    "leg": "PE",
-    "frame": "2H",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 50.47,
-    "sma_rsi": 53.36,
-    "status": "entered"
    },
    {
     "symbol": "POLYCAB",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 55.57,
-    "sma_rsi": 47.04,
-    "status": "entered"
-   },
-   {
-    "symbol": "APLAPOLLO",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 52.68,
-    "sma_rsi": 47.06,
-    "status": "entered"
-   },
-   {
-    "symbol": "MCX",
     "leg": "PE",
     "frame": "2H",
     "bias": "Bearish",
-    "when": "close",
+    "when": "open",
     "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 38.96,
-    "sma_rsi": 56.48,
+    "moment": 1797392700,
+    "rsi": 47.13,
+    "sma_rsi": 46.98,
     "status": "entered"
    },
    {
-    "symbol": "ICICIBANK",
+    "symbol": "LTM",
     "leg": "PE",
     "frame": "2H",
     "bias": "Bearish",
-    "when": "close",
+    "when": "open",
     "rule": "SMA 14",
-    "moment": 1797313500,
-    "rsi": 50.96,
-    "sma_rsi": 56.08,
+    "moment": 1797392700,
+    "rsi": 45.06,
+    "sma_rsi": 50.74,
     "status": "entered"
    },
    {
-    "symbol": "SOLARINDS",
-    "leg": "CE",
+    "symbol": "POWERINDIA",
+    "leg": "PE",
     "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 52.41,
-    "sma_rsi": 50.06,
-    "status": "entered"
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "RSI 40",
+    "moment": 1797392700,
+    "rsi": 37.86,
+    "sma_rsi": 41.25,
+    "status": "gap down: skipped"
    },
    {
     "symbol": "BANKNIFTY",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 53.88,
-    "sma_rsi": 53.2,
-    "status": "entered"
-   },
-   {
-    "symbol": "ICICIBANK",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 55.57,
-    "sma_rsi": 56.06,
-    "status": "entered"
-   },
-   {
-    "symbol": "OFSS",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 48.3,
-    "sma_rsi": 42.75,
-    "status": "gap up: skipped"
-   },
-   {
-    "symbol": "KEI",
     "leg": "PE",
     "frame": "2H",
     "bias": "Bearish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 47.27,
-    "sma_rsi": 46.64,
-    "status": "entered"
-   },
-   {
-    "symbol": "KEI",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
     "when": "open",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 47.32,
-    "sma_rsi": 46.24,
-    "status": "entered"
+    "moment": 1797392700,
+    "rsi": 45.21,
+    "sma_rsi": 52.29,
+    "status": "gap down: skipped"
    },
    {
-    "symbol": "GRASIM",
-    "leg": "CE",
+    "symbol": "PERSISTENT",
+    "leg": "PE",
     "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
+    "bias": "Bearish",
+    "when": "open",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 60.44,
-    "sma_rsi": 57.08,
-    "status": "entered"
-   },
-   {
-    "symbol": "BSE",
-    "leg": "CE",
-    "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 51.64,
+    "moment": 1797392700,
+    "rsi": 45.35,
     "sma_rsi": 53.27,
     "status": "entered"
    },
    {
-    "symbol": "TVSMOTOR",
-    "leg": "CE",
+    "symbol": "MCX",
+    "leg": "PE",
     "frame": "2H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "RSI 60",
-    "moment": 1797320700,
-    "rsi": 63.03,
-    "sma_rsi": 50.31,
-    "status": "gap up: skipped"
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "RSI 40",
+    "moment": 1797392700,
+    "rsi": 37.89,
+    "sma_rsi": 51.22,
+    "status": "gap down: skipped"
    },
    {
-    "symbol": "LTM",
+    "symbol": "GLENMARK",
     "leg": "CE",
-    "frame": "2H",
+    "frame": "4H",
     "bias": "Bullish",
     "when": "close",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 54.58,
-    "sma_rsi": 51.58,
+    "moment": 1797392700,
+    "rsi": 67.53,
+    "sma_rsi": 65.91,
     "status": "entered"
    },
    {
     "symbol": "BRITANNIA",
     "leg": "CE",
-    "frame": "2H",
+    "frame": "4H",
     "bias": "Bullish",
     "when": "close",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 50.22,
-    "sma_rsi": 47.21,
+    "moment": 1797392700,
+    "rsi": 50.61,
+    "sma_rsi": 50.31,
+    "status": "entered"
+   },
+   {
+    "symbol": "BRITANNIA",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 45.21,
+    "sma_rsi": 49.99,
+    "status": "entered"
+   },
+   {
+    "symbol": "SOLARINDS",
+    "leg": "CE",
+    "frame": "4H",
+    "bias": "Bullish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 57.08,
+    "sma_rsi": 55.51,
+    "status": "entered"
+   },
+   {
+    "symbol": "NIFTY",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 51.71,
+    "sma_rsi": 58.01,
+    "status": "gap down: skipped"
+   },
+   {
+    "symbol": "TVSMOTOR",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 47.94,
+    "sma_rsi": 47.0,
+    "status": "gap down: skipped"
+   },
+   {
+    "symbol": "OFSS",
+    "leg": "CE",
+    "frame": "4H",
+    "bias": "Bullish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 52.3,
+    "sma_rsi": 48.42,
+    "status": "gap up: skipped"
+   },
+   {
+    "symbol": "ULTRACEMCO",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 45.91,
+    "sma_rsi": 45.64,
+    "status": "entered"
+   },
+   {
+    "symbol": "POLYCAB",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 46.44,
+    "sma_rsi": 47.79,
+    "status": "already holding this side"
+   },
+   {
+    "symbol": "HAL",
+    "leg": "CE",
+    "frame": "4H",
+    "bias": "Bullish",
+    "when": "close",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 68.15,
+    "sma_rsi": 70.32,
+    "status": "entered"
+   },
+   {
+    "symbol": "BANKNIFTY",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 51.21,
+    "sma_rsi": 58.74,
+    "status": "gap down: skipped"
+   },
+   {
+    "symbol": "PERSISTENT",
+    "leg": "CE",
+    "frame": "4H",
+    "bias": "Bullish",
+    "when": "close",
+    "rule": "RSI 60",
+    "moment": 1797392700,
+    "rsi": 61.89,
+    "sma_rsi": 60.74,
+    "status": "entered"
+   },
+   {
+    "symbol": "PERSISTENT",
+    "leg": "PE",
+    "frame": "4H",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 50.19,
+    "sma_rsi": 59.61,
+    "status": "already holding this side"
+   },
+   {
+    "symbol": "SOLARINDS",
+    "leg": "PE",
+    "frame": "Daily",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 54.6,
+    "sma_rsi": 58.21,
     "status": "entered"
    },
    {
     "symbol": "PAGEIND",
     "leg": "PE",
-    "frame": "4H",
+    "frame": "Daily",
     "bias": "Bearish",
     "when": "close",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 46.13,
-    "sma_rsi": 49.16,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "RADICO",
-    "leg": "PE",
-    "frame": "4H",
-    "bias": "Bearish",
-    "when": "close",
-    "rule": "RSI 40",
-    "moment": 1797320700,
-    "rsi": 32.23,
-    "sma_rsi": 50.65,
+    "moment": 1797392700,
+    "rsi": 40.37,
+    "sma_rsi": 40.88,
     "status": "entered"
    },
    {
-    "symbol": "TCS",
+    "symbol": "MARUTI",
     "leg": "CE",
-    "frame": "4H",
+    "frame": "Daily",
+    "bias": "Bullish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 59.27,
+    "sma_rsi": 61.18,
+    "status": "entered"
+   },
+   {
+    "symbol": "TVSMOTOR",
+    "leg": "CE",
+    "frame": "Daily",
     "bias": "Bullish",
     "when": "close",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 59.25,
-    "sma_rsi": 61.89,
-    "status": "already holding this side"
+    "moment": 1797392700,
+    "rsi": 53.81,
+    "sma_rsi": 51.85,
+    "status": "entered"
    },
    {
-    "symbol": "BSE",
+    "symbol": "TVSMOTOR",
     "leg": "PE",
-    "frame": "4H",
+    "frame": "Daily",
+    "bias": "Bearish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 47.32,
+    "sma_rsi": 50.93,
+    "status": "gap down: skipped"
+   },
+   {
+    "symbol": "OFSS",
+    "leg": "CE",
+    "frame": "Daily",
+    "bias": "Bullish",
+    "when": "open",
+    "rule": "SMA 14",
+    "moment": 1797392700,
+    "rsi": 48.0,
+    "sma_rsi": 44.07,
+    "status": "gap up: skipped"
+   },
+   {
+    "symbol": "KEI",
+    "leg": "PE",
+    "frame": "Daily",
     "bias": "Bearish",
     "when": "close",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 55.2,
-    "sma_rsi": 59.3,
-    "status": "already holding this side"
-   },
-   {
-    "symbol": "POLYCAB",
-    "leg": "CE",
-    "frame": "4H",
-    "bias": "Bullish",
-    "when": "close",
-    "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 51.13,
-    "sma_rsi": 46.06,
-    "status": "already holding this side"
+    "moment": 1797392700,
+    "rsi": 42.98,
+    "sma_rsi": 41.21,
+    "status": "entered"
    },
    {
     "symbol": "CUMMINSIND",
     "leg": "CE",
-    "frame": "4H",
+    "frame": "Daily",
     "bias": "Bullish",
     "when": "close",
     "rule": "SMA 14",
-    "moment": 1797320700,
-    "rsi": 53.35,
-    "sma_rsi": 52.45,
+    "moment": 1797392700,
+    "rsi": 51.55,
+    "sma_rsi": 48.37,
+    "status": "entered"
+   },
+   {
+    "symbol": "RADICO",
+    "leg": "PE",
+    "frame": "Daily",
+    "bias": "Bearish",
+    "when": "close",
+    "rule": "RSI 40",
+    "moment": 1797392700,
+    "rsi": 39.92,
+    "sma_rsi": 53.91,
     "status": "entered"
    }
   ],
   "done": {
-   "UPL|CE|2H|1796701500": "2026-12-08",
-   "FORCEMOT|CE|2H|1796701500": "2026-12-08",
-   "AXISBANK|CE|2H|1796701500": "2026-12-08",
-   "DIXON|CE|2H|1796701500": "2026-12-08",
-   "EICHERMOT|CE|2H|1796701500": "2026-12-08",
-   "HAL|CE|2H|1796701500": "2026-12-08",
-   "ICICIBANK|CE|2H|1796701500": "2026-12-08",
-   "BRITANNIA|CE|4H|1796701500": "2026-12-08",
-   "NIFTY|CE|4H|1796701500": "2026-12-08",
-   "PNB|CE|4H|1796701500": "2026-12-08",
-   "HDFCAMC|CE|4H|1796701500": "2026-12-08",
-   "AXISBANK|CE|4H|1796701500": "2026-12-08",
-   "MARUTI|CE|4H|1796701500": "2026-12-08",
-   "EICHERMOT|CE|4H|1796701500": "2026-12-08",
-   "INDIGO|CE|4H|1796701500": "2026-12-08",
-   "BANKNIFTY|CE|4H|1796701500": "2026-12-08",
-   "MAXHEALTH|CE|4H|1796701500": "2026-12-08",
-   "HEROMOTOCO|CE|4H|1796701500": "2026-12-08",
-   "TITAN|CE|4H|1796701500": "2026-12-08",
-   "BRITANNIA|CE|Daily|1796701500": "2026-12-08",
-   "PNB|CE|Daily|1796701500": "2026-12-08",
-   "UPL|CE|Daily|1796701500": "2026-12-08",
-   "CANBK|CE|Daily|1796701500": "2026-12-08",
-   "LICHSGFIN|CE|Daily|1796701500": "2026-12-08",
-   "RADICO|CE|Daily|1796701500": "2026-12-08",
-   "MARUTI|CE|Daily|1796701500": "2026-12-08",
-   "DIXON|CE|Daily|1796701500": "2026-12-08",
-   "PERSISTENT|CE|Daily|1796701500": "2026-12-08",
-   "LTM|CE|Daily|1796701500": "2026-12-08",
-   "TATAELXSI|CE|Daily|1796701500": "2026-12-08",
-   "TITAN|CE|Daily|1796701500": "2026-12-08",
-   "TCS|CE|Daily|1796701500": "2026-12-08",
-   "SOLARINDS|CE|2H|1796708700": "2026-12-08",
-   "ALKEM|CE|2H|1796708700": "2026-12-08",
-   "POLYCAB|CE|2H|1796708700": "2026-12-08",
-   "BRITANNIA|CE|2H|1796708700": "2026-12-08",
-   "PNB|CE|2H|1796708700": "2026-12-08",
-   "CUMMINSIND|CE|2H|1796708700": "2026-12-08",
-   "TITAN|CE|2H|1796708700": "2026-12-08",
-   "PAYTM|CE|2H|1796708700": "2026-12-08",
-   "KEI|CE|2H|1796708700": "2026-12-08",
-   "MAXHEALTH|PE|2H|1796708700": "2026-12-08",
-   "INDIGO|CE|2H|1796708700": "2026-12-08",
-   "BANKNIFTY|CE|2H|1796708700": "2026-12-08",
-   "OFSS|CE|2H|1796708700": "2026-12-08",
-   "PHOENIXLTD|CE|2H|1796708700": "2026-12-08",
-   "GVT&D|PE|2H|1796708700": "2026-12-08",
-   "RADICO|CE|2H|1796708700": "2026-12-08",
-   "NIFTY|CE|2H|1796708700": "2026-12-08",
-   "KAYNES|CE|2H|1796715900": "2026-12-08",
-   "BSE|PE|2H|1796715900": "2026-12-08",
-   "POLYCAB|CE|2H|1796715900": "2026-12-08",
-   "KEI|CE|2H|1796715900": "2026-12-08",
-   "AMBER|CE|2H|1796715900": "2026-12-08",
-   "SOLARINDS|CE|2H|1796715900": "2026-12-08",
-   "GRASIM|CE|4H|1796715900": "2026-12-08",
-   "DIXON|CE|4H|1796715900": "2026-12-08",
-   "PHOENIXLTD|CE|4H|1796715900": "2026-12-08",
-   "ENRIN|CE|4H|1796715900": "2026-12-08",
-   "POLYCAB|CE|4H|1796715900": "2026-12-08",
-   "ALKEM|CE|4H|1796715900": "2026-12-08",
-   "KEI|CE|4H|1796715900": "2026-12-08",
-   "AMBER|CE|4H|1796715900": "2026-12-08",
-   "SOLARINDS|CE|4H|1796715900": "2026-12-08",
-   "INDIGO|CE|4H|1796715900": "2026-12-08",
-   "PAYTM|CE|4H|1796715900": "2026-12-08",
-   "UPL|CE|4H|1796715900": "2026-12-08",
    "SOLARINDS|CE|2H|1796787900": "2026-12-09",
    "ICICIBANK|CE|2H|1796787900": "2026-12-09",
    "ALKEM|PE|2H|1796787900": "2026-12-09",
@@ -2845,7 +3226,40 @@
    "TCS|CE|4H|1797320700": "2026-12-15",
    "BSE|PE|4H|1797320700": "2026-12-15",
    "POLYCAB|CE|4H|1797320700": "2026-12-15",
-   "CUMMINSIND|CE|4H|1797320700": "2026-12-15"
+   "CUMMINSIND|CE|4H|1797320700": "2026-12-15",
+   "BRITANNIA|PE|2H|1797392700": "2026-12-16",
+   "NIFTY|PE|2H|1797392700": "2026-12-16",
+   "TVSMOTOR|PE|2H|1797392700": "2026-12-16",
+   "GRASIM|PE|2H|1797392700": "2026-12-16",
+   "OFSS|CE|2H|1797392700": "2026-12-16",
+   "POLYCAB|PE|2H|1797392700": "2026-12-16",
+   "LTM|PE|2H|1797392700": "2026-12-16",
+   "POWERINDIA|PE|2H|1797392700": "2026-12-16",
+   "BANKNIFTY|PE|2H|1797392700": "2026-12-16",
+   "PERSISTENT|PE|2H|1797392700": "2026-12-16",
+   "MCX|PE|2H|1797392700": "2026-12-16",
+   "GLENMARK|CE|4H|1797392700": "2026-12-16",
+   "BRITANNIA|CE|4H|1797392700": "2026-12-16",
+   "BRITANNIA|PE|4H|1797392700": "2026-12-16",
+   "SOLARINDS|CE|4H|1797392700": "2026-12-16",
+   "NIFTY|PE|4H|1797392700": "2026-12-16",
+   "TVSMOTOR|PE|4H|1797392700": "2026-12-16",
+   "OFSS|CE|4H|1797392700": "2026-12-16",
+   "ULTRACEMCO|PE|4H|1797392700": "2026-12-16",
+   "POLYCAB|PE|4H|1797392700": "2026-12-16",
+   "HAL|CE|4H|1797392700": "2026-12-16",
+   "BANKNIFTY|PE|4H|1797392700": "2026-12-16",
+   "PERSISTENT|CE|4H|1797392700": "2026-12-16",
+   "PERSISTENT|PE|4H|1797392700": "2026-12-16",
+   "SOLARINDS|PE|Daily|1797392700": "2026-12-16",
+   "PAGEIND|PE|Daily|1797392700": "2026-12-16",
+   "MARUTI|CE|Daily|1797392700": "2026-12-16",
+   "TVSMOTOR|CE|Daily|1797392700": "2026-12-16",
+   "TVSMOTOR|PE|Daily|1797392700": "2026-12-16",
+   "OFSS|CE|Daily|1797392700": "2026-12-16",
+   "KEI|PE|Daily|1797392700": "2026-12-16",
+   "CUMMINSIND|CE|Daily|1797392700": "2026-12-16",
+   "RADICO|PE|Daily|1797392700": "2026-12-16"
   }
  },
  "opt_ha_alert": {
@@ -2950,780 +3364,221 @@
   "CANBK"
  ],
  "stk_checked": {
-  "POWERINDIA CE": 1797328538,
-  "POWERINDIA PE": 1797328538,
-  "BOSCHLTD CE": 1797328538,
-  "BOSCHLTD PE": 1797328538,
-  "FORCEMOT CE": 1797328538,
-  "FORCEMOT PE": 1797328538,
-  "PAGEIND CE": 1797328538,
-  "PAGEIND PE": 1797328538,
-  "SHREECEM CE": 1797328538,
-  "SHREECEM PE": 1797328538,
-  "SOLARINDS CE": 1797328538,
-  "SOLARINDS PE": 1797328538,
-  "DIXON CE": 1797328538,
-  "DIXON PE": 1797328538,
-  "MARUTI CE": 1797328538,
-  "MARUTI PE": 1797328538,
-  "DIVISLAB CE": 1797328538,
-  "DIVISLAB PE": 1797328538,
-  "AMBER CE": 1797328538,
-  "AMBER PE": 1797328538,
-  "ULTRACEMCO CE": 1797328538,
-  "ULTRACEMCO PE": 1797328538,
-  "OFSS CE": 1797328538,
-  "OFSS PE": 1797328538,
-  "BAJAJ-AUTO CE": 1797328538,
-  "BAJAJ-AUTO PE": 1797328538,
-  "POLYCAB CE": 1797328538,
-  "POLYCAB PE": 1797328538,
-  "EICHERMOT CE": 1797328538,
-  "EICHERMOT PE": 1797328538,
-  "APOLLOHOSP CE": 1797328538,
-  "APOLLOHOSP PE": 1797328538,
-  "PERSISTENT CE": 1797328538,
-  "PERSISTENT PE": 1797328538,
-  "ABB CE": 1797328538,
-  "ABB PE": 1797328538,
-  "GVT&D CE": 1797328538,
-  "GVT&D PE": 1797328538,
-  "HEROMOTOCO CE": 1797328538,
-  "HEROMOTOCO PE": 1797328538,
-  "MCX CE": 1797328538,
-  "MCX PE": 1797328538,
-  "KAYNES CE": 1797328538,
-  "KAYNES PE": 1797328538,
-  "INDIGO CE": 1797328538,
-  "INDIGO PE": 1797328538,
-  "KEI CE": 1797328538,
-  "KEI PE": 1797328538,
-  "BRITANNIA CE": 1797328538,
-  "BRITANNIA PE": 1797328538,
-  "ENRIN CE": 1797328538,
-  "ENRIN PE": 1797328538,
-  "CUMMINSIND CE": 1797328538,
-  "CUMMINSIND PE": 1797328538,
-  "LTM CE": 1797328538,
-  "LTM PE": 1797328538,
-  "BSE CE": 1797328538,
-  "BSE PE": 1797328538,
-  "TVSMOTOR CE": 1797328538,
-  "TVSMOTOR PE": 1797328538,
-  "HAL CE": 1797328538,
-  "HAL PE": 1797328538,
-  "TITAN CE": 1797328538,
-  "TITAN PE": 1797328538,
-  "ALKEM CE": 1797328538,
-  "ALKEM PE": 1797328538,
-  "TATAELXSI CE": 1797328538,
-  "TATAELXSI PE": 1797328538,
-  "APLAPOLLO CE": 1797328538,
-  "APLAPOLLO PE": 1797328538,
-  "RADICO CE": 1797328538,
-  "RADICO PE": 1797328538,
-  "TORNTPHARM CE": 1797328538,
-  "TORNTPHARM PE": 1797328538,
-  "SIEMENS CE": 1797328538,
-  "SIEMENS PE": 1797328538,
-  "PHOENIXLTD CE": 1797328538,
-  "PHOENIXLTD PE": 1797328538,
-  "LAURUSLABS CE": 1797328538,
-  "LAURUSLABS PE": 1797328538,
-  "COFORGE CE": 1797328538,
-  "COFORGE PE": 1797328538,
-  "HDFCAMC CE": 1797328538,
-  "HDFCAMC PE": 1797328538,
-  "TCS CE": 1797328538,
-  "TCS PE": 1797328538,
-  "GRASIM CE": 1797328538,
-  "GRASIM PE": 1797328538,
-  "PAYTM CE": 1797328538,
-  "PAYTM PE": 1797328538,
-  "WAAREEENER CE": 1797328538,
-  "WAAREEENER PE": 1797328538,
-  "ICICIBANK CE": 1797328538,
-  "ICICIBANK PE": 1797328538,
-  "AXISBANK CE": 1797328538,
-  "AXISBANK PE": 1797328538,
-  "LICHSGFIN CE": 1797328538,
-  "LICHSGFIN PE": 1797328538,
-  "UPL CE": 1797328538,
-  "UPL PE": 1797328538,
-  "ANGELONE CE": 1797328538,
-  "ANGELONE PE": 1797328538,
-  "PNB CE": 1797328538,
-  "PNB PE": 1797328538,
-  "CANBK CE": 1797328538,
-  "CANBK PE": 1797328538
+  "POWERINDIA CE": 1797392742,
+  "POWERINDIA PE": 1797392742,
+  "BOSCHLTD CE": 1797392742,
+  "BOSCHLTD PE": 1797392742,
+  "FORCEMOT CE": 1797392742,
+  "FORCEMOT PE": 1797392742,
+  "PAGEIND CE": 1797392742,
+  "PAGEIND PE": 1797392742,
+  "SHREECEM CE": 1797392742,
+  "SHREECEM PE": 1797392742,
+  "SOLARINDS CE": 1797392742,
+  "SOLARINDS PE": 1797392742,
+  "DIXON CE": 1797392742,
+  "DIXON PE": 1797392742,
+  "MARUTI CE": 1797392742,
+  "MARUTI PE": 1797392742,
+  "DIVISLAB CE": 1797392742,
+  "DIVISLAB PE": 1797392742,
+  "AMBER CE": 1797392742,
+  "AMBER PE": 1797392742,
+  "ULTRACEMCO CE": 1797392742,
+  "ULTRACEMCO PE": 1797392742,
+  "OFSS CE": 1797392742,
+  "OFSS PE": 1797392742,
+  "BAJAJ-AUTO CE": 1797392742,
+  "BAJAJ-AUTO PE": 1797392742,
+  "POLYCAB CE": 1797392742,
+  "POLYCAB PE": 1797392742,
+  "EICHERMOT CE": 1797392742,
+  "EICHERMOT PE": 1797392742,
+  "APOLLOHOSP CE": 1797392742,
+  "APOLLOHOSP PE": 1797392742,
+  "PERSISTENT CE": 1797392742,
+  "PERSISTENT PE": 1797392742,
+  "ABB CE": 1797392742,
+  "ABB PE": 1797392742,
+  "GVT&D CE": 1797392742,
+  "GVT&D PE": 1797392742,
+  "HEROMOTOCO CE": 1797392742,
+  "HEROMOTOCO PE": 1797392742,
+  "MCX CE": 1797392742,
+  "MCX PE": 1797392742,
+  "KAYNES CE": 1797392742,
+  "KAYNES PE": 1797392742,
+  "INDIGO CE": 1797392742,
+  "INDIGO PE": 1797392742,
+  "KEI CE": 1797392742,
+  "KEI PE": 1797392742,
+  "BRITANNIA CE": 1797392742,
+  "BRITANNIA PE": 1797392742,
+  "ENRIN CE": 1797392742,
+  "ENRIN PE": 1797392742,
+  "CUMMINSIND CE": 1797392742,
+  "CUMMINSIND PE": 1797392742,
+  "LTM CE": 1797392742,
+  "LTM PE": 1797392742,
+  "BSE CE": 1797392742,
+  "BSE PE": 1797392742,
+  "TVSMOTOR CE": 1797392742,
+  "TVSMOTOR PE": 1797392742,
+  "HAL CE": 1797392742,
+  "HAL PE": 1797392742,
+  "TITAN CE": 1797392742,
+  "TITAN PE": 1797392742,
+  "ALKEM CE": 1797392742,
+  "ALKEM PE": 1797392742,
+  "TATAELXSI CE": 1797392742,
+  "TATAELXSI PE": 1797392742,
+  "APLAPOLLO CE": 1797392742,
+  "APLAPOLLO PE": 1797392742,
+  "RADICO CE": 1797392742,
+  "RADICO PE": 1797392742,
+  "TORNTPHARM CE": 1797392742,
+  "TORNTPHARM PE": 1797392742,
+  "SIEMENS CE": 1797392742,
+  "SIEMENS PE": 1797392742,
+  "PHOENIXLTD CE": 1797392742,
+  "PHOENIXLTD PE": 1797392742,
+  "LAURUSLABS CE": 1797392742,
+  "LAURUSLABS PE": 1797392742,
+  "COFORGE CE": 1797392742,
+  "COFORGE PE": 1797392742,
+  "HDFCAMC CE": 1797392742,
+  "HDFCAMC PE": 1797392742,
+  "TCS CE": 1797392742,
+  "TCS PE": 1797392742,
+  "GRASIM CE": 1797392742,
+  "GRASIM PE": 1797392742,
+  "PAYTM CE": 1797392742,
+  "PAYTM PE": 1797392742,
+  "WAAREEENER CE": 1797392742,
+  "WAAREEENER PE": 1797392742,
+  "ICICIBANK CE": 1797392742,
+  "ICICIBANK PE": 1797392742,
+  "AXISBANK CE": 1797392742,
+  "AXISBANK PE": 1797392742,
+  "LICHSGFIN CE": 1797392742,
+  "LICHSGFIN PE": 1797392742,
+  "UPL CE": 1797392742,
+  "UPL PE": 1797392742,
+  "ANGELONE CE": 1797392742,
+  "ANGELONE PE": 1797392742,
+  "PNB CE": 1797392742,
+  "PNB PE": 1797392742,
+  "CANBK CE": 1797392742,
+  "CANBK PE": 1797392742
  },
  "stk_vp": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "watch": {
-   "ALKEM|D|CE": {
-    "stock": "ALKEM",
+   "BRITANNIA|D|PE": {
+    "stock": "BRITANNIA",
     "tf": "D",
-    "leg": "CE",
-    "time": 1797242400,
-    "why": "VP Bullish D: W at Q 6M Y VAL, crossed above the W VAH + High 5135.81",
-    "status": "entered",
-    "seen": 1797306348,
-    "expiry": "2026-12-29",
-    "spot": 5214.5,
-    "strike": 5200.0,
-    "id": 74021
-   },
-   "BAJAJ-AUTO|D|CE": {
-    "stock": "BAJAJ-AUTO",
-    "tf": "D",
-    "leg": "CE",
-    "time": 1797242400,
-    "why": "VP Bullish D: W at Q VAL, crossed above the W High 10490",
+    "leg": "PE",
+    "time": 1797328800,
+    "why": "VP Bearish D: W at Q VAH, crossed below the W VAL 4880.67",
     "status": "watching",
-    "seen": 1797306348,
+    "seen": 1797392742,
     "expiry": "2026-12-29",
-    "spot": 10630.0,
-    "strike": 10600.0,
-    "id": 84799
+    "spot": 4891.8,
+    "strike": 4900.0,
+    "id": 92464
    },
    "CANBK|D|PE": {
     "stock": "CANBK",
     "tf": "D",
     "leg": "PE",
-    "time": 1797242400,
-    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W VAL 133.16",
-    "status": "entered",
-    "seen": 1797306348,
+    "time": 1797328800,
+    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W Low 130.68",
+    "status": "watching",
+    "seen": 1797392742,
     "expiry": "2026-12-29",
-    "spot": 131.84,
-    "strike": 132.0,
-    "id": 95074
+    "spot": 129.18,
+    "strike": 129.0,
+    "id": 79708
    },
-   "GODREJPROP|D|CE": {
-    "stock": "GODREJPROP",
+   "EICHERMOT|D|CE": {
+    "stock": "EICHERMOT",
     "tf": "D",
     "leg": "CE",
-    "time": 1797242400,
-    "why": "VP Bullish D: closed above the 3M VAH 1855.63",
-    "status": "entered",
-    "seen": 1797306348,
+    "time": 1797328800,
+    "why": "VP Bullish D: closed above the 3M VAH 8399.68",
+    "status": "watching",
+    "seen": 1797392742,
     "expiry": "2026-12-29",
-    "spot": 1906.3,
-    "strike": 1900.0,
-    "id": 93319
+    "spot": 8485.5,
+    "strike": 8500.0,
+    "id": 89354
    },
-   "HEROMOTOCO|D|PE": {
-    "stock": "HEROMOTOCO",
+   "LICHSGFIN|D|PE": {
+    "stock": "LICHSGFIN",
     "tf": "D",
     "leg": "PE",
-    "time": 1797242400,
-    "why": "VP Bearish D: W at Q Y VAH, crossed below the W VAL + Low 5400.8",
-    "status": "entered",
-    "seen": 1797306348,
+    "time": 1797328800,
+    "why": "VP Bearish D: W at 6M VAH, crossed below the W Low 567.85",
+    "status": "watching",
+    "seen": 1797392742,
     "expiry": "2026-12-29",
-    "spot": 5282.0,
-    "strike": 5300.0,
-    "id": 118410
+    "spot": 562.6,
+    "strike": 565.0,
+    "id": 109075
+   },
+   "PATANJALI|D|PE": {
+    "stock": "PATANJALI",
+    "tf": "D",
+    "leg": "PE",
+    "time": 1797328800,
+    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W Low 333.1",
+    "status": "watching",
+    "seen": 1797392742,
+    "expiry": "2026-12-29",
+    "spot": 337.65,
+    "strike": 340.0,
+    "id": 141058
+   },
+   "PETRONET|D|PE": {
+    "stock": "PETRONET",
+    "tf": "D",
+    "leg": "PE",
+    "time": 1797328800,
+    "why": "VP Bearish D: new strong HA red below the D + W Low (above M Q 6M Y POC) (nearest 334.8)",
+    "status": "entered",
+    "seen": 1797392742,
+    "expiry": "2026-12-29",
+    "spot": 331.8,
+    "strike": 332.5,
+    "id": 51998
    },
    "RADICO|D|PE": {
     "stock": "RADICO",
     "tf": "D",
     "leg": "PE",
-    "time": 1797242400,
-    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W VAL 4628.4",
-    "status": "watching",
-    "seen": 1797306348,
-    "expiry": "2026-12-29",
-    "spot": 4598.6,
-    "strike": 4600.0,
-    "id": 143884
-   },
-   "SOLARINDS|D|PE": {
-    "stock": "SOLARINDS",
-    "tf": "D",
-    "leg": "PE",
-    "time": 1797242400,
-    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W VAL 19900.1",
-    "status": "watching",
-    "seen": 1797306348,
-    "expiry": "2026-12-29",
-    "spot": 19755.0,
-    "strike": 19750.0,
-    "id": 140348
-   },
-   "TATAELXSI|D|PE": {
-    "stock": "TATAELXSI",
-    "tf": "D",
-    "leg": "PE",
-    "time": 1797242400,
-    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W Low 3825.9",
-    "status": "watching",
-    "seen": 1797306348,
-    "expiry": "2026-12-29",
-    "spot": 3813.3,
-    "strike": 3800.0,
-    "id": 146994
-   },
-   "TCS|D|PE": {
-    "stock": "TCS",
-    "tf": "D",
-    "leg": "PE",
-    "time": 1797242400,
-    "why": "VP Bearish D: W at Q Y VAH, crossed below the W VAL 2639.98",
+    "time": 1797328800,
+    "why": "VP Bearish D: W at Q 6M VAH, crossed below the W Low 4586.4",
     "status": "entered",
-    "seen": 1797306348,
+    "seen": 1797392742,
     "expiry": "2026-12-29",
-    "spot": 2624.4,
-    "strike": 2620.0,
-    "id": 151310
-   },
-   "TORNTPHARM|D|CE": {
-    "stock": "TORNTPHARM",
-    "tf": "D",
-    "leg": "CE",
-    "time": 1797242400,
-    "why": "VP Bullish D: closed above the 1Y VAH + 6M VAH + 3M VAH 5069.92",
-    "status": "entered",
-    "seen": 1797306348,
-    "expiry": "2026-12-29",
-    "spot": 5081.0,
-    "strike": 5100.0,
-    "id": 148096
-   },
-   "ULTRACEMCO|D|CE": {
-    "stock": "ULTRACEMCO",
-    "tf": "D",
-    "leg": "CE",
-    "time": 1797242400,
-    "why": "VP Bullish D: closed above the 3M VAH 12200",
-    "status": "watching",
-    "seen": 1797306348,
-    "expiry": "2026-12-29",
-    "spot": 12324.0,
-    "strike": 12300.0,
-    "id": 152377
-   },
-   "CANBK|15m|CE": {
-    "stock": "CANBK",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797307200,
-    "why": "VP Bullish 15m: new strong HA green between the W Low 130.68 \u2013 VAL 133.16 (nearest 130.68)",
-    "status": "no entry by 3 PM",
-    "seen": 1797308094,
-    "expiry": "2026-12-29",
-    "spot": 130.61,
-    "strike": 131.0,
-    "id": 79709
-   },
-   "LICHSGFIN|15m|CE": {
-    "stock": "LICHSGFIN",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797307200,
-    "why": "VP Bullish 15m: D at M VAL, crossed above the D VAH 570.84",
-    "status": "entered",
-    "seen": 1797308094,
-    "expiry": "2026-12-29",
-    "spot": 567.6,
-    "strike": 570.0,
-    "id": 135525
-   },
-   "OFSS|15m|CE": {
-    "stock": "OFSS",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797307200,
-    "why": "VP Bullish 15m: new strong HA green between the W Low 9451 \u2013 VAL 9603.56 (nearest 9451)",
-    "status": "no entry by 3 PM",
-    "seen": 1797308094,
-    "expiry": "2026-12-29",
-    "spot": 9509.0,
-    "strike": 9500.0,
-    "id": 140460
-   },
-   "TVSMOTOR|15m|CE": {
-    "stock": "TVSMOTOR",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797307200,
-    "why": "VP Bullish 15m: D at M VAL, crossed above the D VAH + High 4386.4",
-    "status": "no entry by 3 PM",
-    "seen": 1797308094,
-    "expiry": "2026-12-29",
-    "spot": 4408.1,
+    "spot": 4411.5,
     "strike": 4400.0,
-    "id": 148395
+    "id": 143880
    },
-   "ULTRACEMCO|15m|CE": {
-    "stock": "ULTRACEMCO",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797307200,
-    "why": "VP Bullish 15m: D at M VAL, crossed above the D VAH 12200",
-    "status": "entered",
-    "seen": 1797308094,
-    "expiry": "2026-12-29",
-    "spot": 12223.0,
-    "strike": 12200.0,
-    "id": 148821
-   },
-   "OFSS|15m|PE": {
-    "stock": "OFSS",
-    "tf": "15m",
-    "leg": "PE",
-    "time": 1797308100,
-    "why": "VP Bearish 15m: closed below the 3M VAL 9508.71",
-    "status": "entered",
-    "seen": 1797309185,
-    "expiry": "2026-12-29",
-    "spot": 9464.0,
-    "strike": 9500.0,
-    "id": 140462
-   },
-   "PHOENIXLTD|15m|PE": {
-    "stock": "PHOENIXLTD",
-    "tf": "15m",
-    "leg": "PE",
-    "time": 1797308100,
-    "why": "VP Bearish 15m: D at M VAH, crossed below the D VAL 2312.68",
-    "status": "entered",
-    "seen": 1797309185,
-    "expiry": "2026-12-29",
-    "spot": 2305.5,
-    "strike": 2300.0,
-    "id": 125509
-   },
-   "TCS|15m|CE": {
-    "stock": "TCS",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797309000,
-    "why": "VP Bullish 15m: new strong HA green between the W Low 2571.4 \u2013 VAL 2639.98 (nearest 2571.4)",
-    "status": "entered",
-    "seen": 1797309185,
-    "expiry": "2026-12-29",
-    "spot": 2629.3,
-    "strike": 2620.0,
-    "id": 151309
-   },
-   "SHREECEM|15m|CE": {
+   "SHREECEM|D|PE": {
     "stock": "SHREECEM",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797310800,
-    "why": "VP Bullish 15m: closed above the 3M VAH 23490.6",
-    "status": "entered",
-    "seen": 1797311717,
-    "expiry": "2026-12-29",
-    "spot": 23570.0,
-    "strike": 23500.0,
-    "id": 145285
-   },
-   "TORNTPHARM|15m|CE": {
-    "stock": "TORNTPHARM",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797310800,
-    "why": "VP Bullish 15m: closed above the 1Y VAH + 6M VAH + 3M VAH 5069.92",
-    "status": "no entry by 3 PM",
-    "seen": 1797311717,
-    "expiry": "2026-12-29",
-    "spot": 5063.5,
-    "strike": 5050.0,
-    "id": 151919
-   },
-   "BAJAJ-AUTO|15m|CE": {
-    "stock": "BAJAJ-AUTO",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797312600,
-    "why": "VP Bullish 15m: D at M VAL, crossed above the D VAH + High 10653",
-    "status": "no entry by 3 PM",
-    "seen": 1797313397,
-    "expiry": "2026-12-29",
-    "spot": 10718.0,
-    "strike": 10700.0,
-    "id": 74245
-   },
-   "EICHERMOT|15m|CE": {
-    "stock": "EICHERMOT",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797312600,
-    "why": "VP Bullish 15m: closed above the 3M VAH 8355.84",
-    "status": "entered",
-    "seen": 1797313397,
-    "expiry": "2026-12-29",
-    "spot": 8402.5,
-    "strike": 8400.0,
-    "id": 105635
-   },
-   "ALKEM|15m|PE": {
-    "stock": "ALKEM",
-    "tf": "15m",
+    "tf": "D",
     "leg": "PE",
-    "time": 1797314400,
-    "why": "VP Bearish 15m: closed below the 1Y VAL 5161.42",
-    "status": "entered",
-    "seen": 1797314469,
+    "time": 1797328800,
+    "why": "VP Bearish D: W at Q VAH, crossed below the W VAL 23790.2",
+    "status": "watching",
+    "seen": 1797392742,
     "expiry": "2026-12-29",
-    "spot": 5152.0,
-    "strike": 5150.0,
-    "id": 69690
-   },
-   "HEROMOTOCO|15m|CE": {
-    "stock": "HEROMOTOCO",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797313500,
-    "why": "VP Bullish 15m: new strong HA green between the M Low 5108.5 \u2013 VAL 5359.42 (nearest 5108.5)",
-    "status": "no entry by 3 PM",
-    "seen": 1797314469,
-    "expiry": "2026-12-29",
-    "spot": 5361.5,
-    "strike": 5350.0,
-    "id": 96979
-   },
-   "TATAELXSI|15m|CE": {
-    "stock": "TATAELXSI",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797313500,
-    "why": "VP Bullish 15m: new strong HA green between the M Low 3642.1 \u2013 VAL 3817.33 (nearest 3642.1)",
-    "status": "no entry by 3 PM",
-    "seen": 1797314469,
-    "expiry": "2026-12-29",
-    "spot": 3818.1,
-    "strike": 3800.0,
-    "id": 146993
-   },
-   "CANBK|2H|PE": {
-    "stock": "CANBK",
-    "tf": "2H",
-    "leg": "PE",
-    "time": 1797313500,
-    "why": "VP Bearish 2H: W at Q 6M VAH, crossed below the W Low 130.68",
-    "status": "no entry by 3 PM",
-    "seen": 1797314469,
-    "expiry": "2026-12-29",
-    "spot": 130.43,
-    "strike": 130.0,
-    "id": 95072
-   },
-   "EICHERMOT|2H|CE": {
-    "stock": "EICHERMOT",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797313500,
-    "why": "VP Bullish 2H: closed above the 3M VAH 8355.84",
-    "status": "no entry by 3 PM",
-    "seen": 1797314469,
-    "expiry": "2026-12-29",
-    "spot": 8478.0,
-    "strike": 8500.0,
-    "id": 89354
-   },
-   "LICHSGFIN|2H|PE": {
-    "stock": "LICHSGFIN",
-    "tf": "2H",
-    "leg": "PE",
-    "time": 1797313500,
-    "why": "VP Bearish 2H: W at 6M VAH, crossed below the W Low 567.85",
-    "status": "no entry by 3 PM",
-    "seen": 1797314469,
-    "expiry": "2026-12-29",
-    "spot": 567.55,
-    "strike": 570.0,
-    "id": 135526
-   },
-   "TVSMOTOR|2H|CE": {
-    "stock": "TVSMOTOR",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797313500,
-    "why": "VP Bullish 2H: W at M VAL, crossed above the W VAH 4403.56",
-    "status": "no entry by 3 PM",
-    "seen": 1797314469,
-    "expiry": "2026-12-29",
-    "spot": 4485.8,
-    "strike": 4500.0,
-    "id": 148397
-   },
-   "ULTRACEMCO|2H|CE": {
-    "stock": "ULTRACEMCO",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797313500,
-    "why": "VP Bullish 2H: W at M VAL, crossed above the W VAH 12261",
-    "status": "no entry by 3 PM",
-    "seen": 1797314469,
-    "expiry": "2026-12-29",
-    "spot": 12348.0,
-    "strike": 12300.0,
-    "id": 152377
-   },
-   "BSE|15m|CE": {
-    "stock": "BSE",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797318900,
-    "why": "VP Bullish 15m: new strong HA green between the D Low 4035.1 \u2013 VAL 4079.47 (nearest 4035.1)",
-    "status": "no entry by 3 PM",
-    "seen": 1797318979,
-    "expiry": "2026-12-29",
-    "spot": 4072.8,
-    "strike": 4050.0,
-    "id": 78957
-   },
-   "MCX|15m|CE": {
-    "stock": "MCX",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797319800,
-    "why": "VP Bullish 15m: new strong HA green between the W Low 3980 \u2013 VAL 4053.59 (nearest 3980)",
-    "status": "no entry by 3 PM",
-    "seen": 1797320693,
-    "expiry": "2026-12-29",
-    "spot": 4015.1,
-    "strike": 4000.0,
-    "id": 137948
-   },
-   "BAJAJ-AUTO|2H|CE": {
-    "stock": "BAJAJ-AUTO",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 2H: closed above the 1Y VAH 10830.2",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 10868.0,
-    "strike": 10900.0,
-    "id": 74247
-   },
-   "LICHSGFIN|2H|CE": {
-    "stock": "LICHSGFIN",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 2H: closed above the 1Y VAH 565.67",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 567.0,
-    "strike": 565.0,
-    "id": 109074
-   },
-   "OFSS|2H|CE": {
-    "stock": "OFSS",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 2H: new strong HA green between the W Low 9451 \u2013 VAL 9603.56 (nearest 9451)",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 9514.0,
-    "strike": 9500.0,
-    "id": 140460
-   },
-   "TORNTPHARM|2H|CE": {
-    "stock": "TORNTPHARM",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 2H: closed above the 1Y VAH + 6M VAH + 3M VAH 5069.92",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 5096.0,
-    "strike": 5100.0,
-    "id": 148096
-   },
-   "BAJAJ-AUTO|4H|CE": {
-    "stock": "BAJAJ-AUTO",
-    "tf": "4H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 4H: closed above the 1Y VAH 10830.2",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 10868.0,
-    "strike": 10900.0,
-    "id": 74247
-   },
-   "CANBK|4H|PE": {
-    "stock": "CANBK",
-    "tf": "4H",
-    "leg": "PE",
-    "time": 1797320700,
-    "why": "VP Bearish 4H: W at Q 6M VAH, crossed below the W Low 130.68",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 130.55,
-    "strike": 131.0,
-    "id": 79710
-   },
-   "EICHERMOT|4H|CE": {
-    "stock": "EICHERMOT",
-    "tf": "4H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 4H: closed above the 3M VAH 8355.84",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 8477.5,
-    "strike": 8500.0,
-    "id": 89354
-   },
-   "LICHSGFIN|4H|PE": {
-    "stock": "LICHSGFIN",
-    "tf": "4H",
-    "leg": "PE",
-    "time": 1797320700,
-    "why": "VP Bearish 4H: W at 6M VAH, crossed below the W Low 567.85",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 566.65,
-    "strike": 565.0,
-    "id": 109075
-   },
-   "TVSMOTOR|4H|CE": {
-    "stock": "TVSMOTOR",
-    "tf": "4H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 4H: W at M VAL, crossed above the W VAH + High 4403.56",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 4509.4,
-    "strike": 4500.0,
-    "id": 148397
-   },
-   "ULTRACEMCO|4H|CE": {
-    "stock": "ULTRACEMCO",
-    "tf": "4H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 4H: W at M VAL, crossed above the W VAH 12261",
-    "status": "no entry by 3 PM",
-    "seen": 1797321804,
-    "expiry": "2026-12-29",
-    "spot": 12218.0,
-    "strike": 12200.0,
-    "id": 148821
-   },
-   "HDFCAMC|15m|CE": {
-    "stock": "HDFCAMC",
-    "tf": "15m",
-    "leg": "CE",
-    "time": 1797323400,
-    "why": "VP Bullish 15m: new strong HA green between the D Low 2684.2 \u2013 VAL 2727.05 (nearest 2684.2)",
-    "status": "no entry by 3 PM",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 2715.0,
-    "strike": 2720.0,
-    "id": 116790
-   },
-   "HDFCAMC|15m|PE": {
-    "stock": "HDFCAMC",
-    "tf": "15m",
-    "leg": "PE",
-    "time": 1797308100,
-    "why": "VP Bearish 15m: D at M VAH, crossed below the D VAL 2727.05",
-    "status": "no entry by 3 PM",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 2716.5,
-    "strike": 2720.0,
-    "id": 116791
-   },
-   "PETRONET|15m|PE": {
-    "stock": "PETRONET",
-    "tf": "15m",
-    "leg": "PE",
-    "time": 1797307200,
-    "why": "VP Bearish 15m: new strong HA red below the D + W Low (above M Q 6M Y POC) (nearest 334.8)",
-    "status": "entered",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 336.1,
-    "strike": 335.0,
-    "id": 52000
-   },
-   "PRESTIGE|15m|PE": {
-    "stock": "PRESTIGE",
-    "tf": "15m",
-    "leg": "PE",
-    "time": 1797311700,
-    "why": "VP Bearish 15m: D at M VAH, crossed below the D Low 1765.1",
-    "status": "entered",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 1749.4,
-    "strike": 1740.0,
-    "id": 131084
-   },
-   "PRESTIGE|2H|PE": {
-    "stock": "PRESTIGE",
-    "tf": "2H",
-    "leg": "PE",
-    "time": 1797320700,
-    "why": "VP Bearish 2H: W at M VAH, crossed below the W VAL 1740.84",
-    "status": "no entry by 3 PM",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 1749.4,
-    "strike": 1740.0,
-    "id": 131084
-   },
-   "TCS|2H|CE": {
-    "stock": "TCS",
-    "tf": "2H",
-    "leg": "CE",
-    "time": 1797313500,
-    "why": "VP Bullish 2H: closed above the 1Y VAH 2621.04",
-    "status": "no entry by 3 PM",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 2656.5,
-    "strike": 2660.0,
-    "id": 151311
-   },
-   "PRESTIGE|4H|PE": {
-    "stock": "PRESTIGE",
-    "tf": "4H",
-    "leg": "PE",
-    "time": 1797320700,
-    "why": "VP Bearish 4H: W at M VAH, crossed below the W VAL 1740.84",
-    "status": "no entry by 3 PM",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 1749.4,
-    "strike": 1740.0,
-    "id": 131084
-   },
-   "TCS|4H|CE": {
-    "stock": "TCS",
-    "tf": "4H",
-    "leg": "CE",
-    "time": 1797320700,
-    "why": "VP Bullish 4H: closed above the 1Y VAH 2621.04",
-    "status": "no entry by 3 PM",
-    "seen": 1797324267,
-    "expiry": "2026-12-29",
-    "spot": 2655.4,
-    "strike": 2660.0,
-    "id": 151311
+    "spot": 23630.0,
+    "strike": 23750.0,
+    "id": 137806
    }
   },
-  "scanned": "2026-12-15 22"
+  "scanned": "2026-12-16 0"
  }
 }
