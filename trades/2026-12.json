@@ -62980,5 +62980,42 @@
   "why": "sold beside MARUTI 29DEC 13600 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 47.2, SMA RSI 51.7) \u2192 PE",
   "margin": 123735.25,
   "mirror_of": "1797399900000-6064"
+ },
+ {
+  "id": "1797399900000-6057",
+  "symbol": "ENRIN 29DEC 3400 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 80.25,
+  "exit": 81.95,
+  "entry_time": 1797399900000,
+  "exit_time": 1797402780000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 73.2,
+  "tp": null,
+  "high": 86.0,
+  "low": 79.8,
+  "nifty": -0.46,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 297.5,
+  "charges": 80.9,
+  "net": 216.6,
+  "underlying": "ENRIN",
+  "expiry": "2026-12-29",
+  "strike": 3400.0
  }
 ]
