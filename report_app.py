@@ -236,11 +236,11 @@ pages = {
     "OPTIONS": [
         st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
         st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
-        st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
         st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
         st.Page("index_selling_page.py", title="Auto Options selling", icon="📉",
                 url_path="auto-index-selling"),
-        st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),
+        # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
+        st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
     ],
     "COMMODITIES": [
         st.Page("commodities_page.py", title="Commodities", icon="🌍", url_path="commodities"),

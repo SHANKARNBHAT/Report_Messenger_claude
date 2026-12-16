@@ -2614,8 +2614,6 @@ if __name__ == "__main__":
         ["📊 Pre open price & trend", "🎯 NIFTY predictor", "👀 Observation", "🔥 Delivery", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
          "🏭 Sector news"])
     with price_tab:
-        global_cues.show_vix()
-        global_cues.show_breadth()
         result = latest()
         today = po.today()
         if result:
@@ -2631,6 +2629,8 @@ if __name__ == "__main__":
         with st.expander("Run it here instead (if the morning run was missed)"):
             run_here()
     with predictor_tab:
+        global_cues.show_vix()
+        global_cues.show_breadth()
         show_index_predictor()
     with global_tab:
         global_cues.show_global()

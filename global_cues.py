@@ -408,15 +408,13 @@ def show_vix() -> None:
     if not v:
         st.caption("India VIX couldn't be read right now.")
         return
-    m = st.columns(4)
+    m = st.columns(3)
     m[0].metric("India VIX", f"{v['price']:.2f}", f"{v['pct']:+.1f}% today", delta_color="inverse",
                 help="NIFTY's expected volatility over the next 30 days, % a year, from NIFTY's option prices. "
                      "Rising means fear (inverse colours: up is red).")
     m[1].metric("5-day change", f"{v['week']:+.1f}%", delta_color="off")
-    m[2].metric("In its 1-year range", f"{v['rank']:.0f}th pct", f"{v['low']:.1f} – {v['high']:.1f}", delta_color="off",
-                help="The share of the last year's closes at or below today's: under 30 calm, over 70 fearful.")
     if v["move"]:
-        m[3].metric("NIFTY's expected day move", f"±{v['move']:.0f} pts", f"±{v['price'] / 365 ** 0.5:.2f}%",
+        m[2].metric("NIFTY's expected day move", f"±{v['move']:.0f} pts", f"±{v['price'] / 365 ** 0.5:.2f}%",
                     delta_color="off", help="VIX ÷ √365 of NIFTY: about 2 days in 3 stay inside it.")
     st.caption(f"📉 **{vix_reading(v)}** · as of {v['at']:%a %d %b %H:%M} IST")
 
@@ -481,6 +479,3 @@ def show_breadth() -> None:
         st.markdown(f"- {line}")
     with st.expander(f"The last {len(b)} days"):
         st.line_chart(b.set_index("Day")[["Above SMA20 %", "Above SMA50 %"]], height=220)
-        st.dataframe(b.iloc[::-1], hide_index=True, width="content",
-                     column_config={"Day": st.column_config.DateColumn("Day", format="ddd DD MMM"),
-                                    "NIFTY": st.column_config.NumberColumn("NIFTY", format="%.0f")})
