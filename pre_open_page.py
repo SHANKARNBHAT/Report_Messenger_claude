@@ -1526,9 +1526,19 @@ def at_zone(levels: dict, period: str, price: float) -> str:
             "VAL – Low" if low is not None and low <= price < val else "")
 
 
-def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
-    """CLOSE AT VPS tab: each stock's price (the live one while the market is open, else the last close) at its
-    2Y, 1Y, 6M, 3M and Monthly volume profile levels, Bullish / Bearish by the daily SMA AT_SMA, in tabs."""
+# VP RULES' AI prediction reads the Close at VPs table too: its columns get this prefix, and its rules this text.
+AT_AI_PREFIX = "CAV "
+AT_RULES_FOR_VP = ("\n\nThe table also has each stock's CLOSE AT VPS columns (prefixed \"CAV \"): the price (live in "
+                   f"market hours, else the last close), its daily SMA {AT_SMA}, the band it is in on each of the 2Y, "
+                   "1Y, 6M, 3M and Monthly volume profiles and those profiles' VAH, POC, VAL and Low. Its rules:"
+                   + AT_PROMPT.split("The rules the table is sorted by:", 1)[1].split("\n\nWrite, readable", 1)[0]
+                   + "\nRead both: a stock whose VP RULES Agree and CLOSE AT VPS side point the same way is the "
+                   "strongest call; when they disagree, say so and prefer to avoid it. A stock in only one of them "
+                   "is judged on that one's rules. In each call, say which table(s) back it.")
+
+
+def close_at_table(df: pd.DataFrame, profile: dict, day: str) -> pd.DataFrame:
+    """The Close at VPs rows (no delivery columns), the most profiles in a band first; empty if none."""
     rows = []
     with st.spinner(f"Reading the daily SMA {AT_SMA}..."):
         for r in df.to_dict("records"):
@@ -1551,11 +1561,36 @@ def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> No
                          f"vs SMA {AT_SMA} %": 100 * (price / sma - 1),
                          **{p: f"{mark} {z}" if z else "" for p, z in zones.items()}})
     if not rows:
+        return pd.DataFrame()
+    return pd.DataFrame(rows).sort_values(["Periods", "_weight", f"vs SMA {AT_SMA} %"], ascending=False,
+                                          key=lambda c: c.abs() if c.name == f"vs SMA {AT_SMA} %" else c,
+                                          kind="stable").drop(columns="_weight").reset_index(drop=True)
+
+
+def close_at_ai_rows(table: pd.DataFrame, profile: dict) -> pd.DataFrame:
+    """The AI's rows of the Close at VPs table: the Bullish and Bearish stocks (strongest first, as sorted) with
+    the level prices of each period."""
+    if table.empty:
+        return pd.DataFrame()
+    ai_rows = []
+    for r in table[table["Side"] != "⚪ Range"].to_dict("records"):
+        levels = profile.get(r["Stock"]) or {}
+        ai_rows.append({"Stock": r["Stock"], "Side": r["Side"].split(" ", 1)[1], "Periods": r["Periods"],
+                        "Price": r["Price"], f"SMA {AT_SMA}": r[f"SMA {AT_SMA}"],
+                        f"vs SMA {AT_SMA} %": r[f"vs SMA {AT_SMA} %"],
+                        **{f"{p} band": r[p].split(" ", 1)[1] if r[p] else "" for p in AT_PERIODS},
+                        **{f"{p} {name}": levels.get(f"{p} {lv}") for p in AT_PERIODS
+                           for name, lv in (("VAH", "VAH"), ("POC", "POC"), ("VAL", "VAL"), ("Low", "LV bottom"))}})
+    return pd.DataFrame(ai_rows)
+
+
+def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
+    """CLOSE AT VPS tab: each stock's price (the live one while the market is open, else the last close) at its
+    2Y, 1Y, 6M, 3M and Monthly volume profile levels, Bullish / Bearish by the daily SMA AT_SMA, in tabs."""
+    table = close_at_table(df, profile, day)
+    if table.empty:
         st.info("No stock has both a price and enough daily candles.")
         return
-    table = pd.DataFrame(rows).sort_values(["Periods", "_weight", f"vs SMA {AT_SMA} %"], ascending=False,
-                                           key=lambda c: c.abs() if c.name == f"vs SMA {AT_SMA} %" else c,
-                                           kind="stable").drop(columns="_weight").reset_index(drop=True)
     table = nse_daily.add_delivery(table, key="Stock")
     first = ["Stock", "Price", "Side", "Periods", *AT_PERIODS, f"SMA {AT_SMA}", f"vs SMA {AT_SMA} %", "Price is"]
     table = table[first + [c for c in table.columns if c not in first]]  # the delivery columns after
@@ -1584,17 +1619,7 @@ def show_close_at_vps(df: pd.DataFrame, profile: dict, key: str, day: str) -> No
                                 for p in AT_PERIODS}} | ({"Stock": st.column_config.LinkColumn(
                              "Stock", display_text=r"[?&]symbol=([^&]+)$", pinned=True)} if phone else {}))
     # The AI: the Bullish and Bearish stocks (strongest first, as sorted) with the level prices of each period.
-    calls = table[table["Side"] != "⚪ Range"]
-    ai_rows = []
-    for r in calls.to_dict("records"):
-        levels = profile.get(r["Stock"]) or {}
-        ai_rows.append({"Stock": r["Stock"], "Side": r["Side"].split(" ", 1)[1], "Periods": r["Periods"],
-                        "Price": r["Price"], f"SMA {AT_SMA}": r[f"SMA {AT_SMA}"],
-                        f"vs SMA {AT_SMA} %": r[f"vs SMA {AT_SMA} %"],
-                        **{f"{p} band": r[p].split(" ", 1)[1] if r[p] else "" for p in AT_PERIODS},
-                        **{f"{p} {name}": levels.get(f"{p} {lv}") for p in AT_PERIODS
-                           for name, lv in (("VAH", "VAH"), ("POC", "POC"), ("VAL", "VAL"), ("Low", "LV bottom"))}})
-    render_ai_brief(pd.DataFrame(ai_rows), f"Pre open CLOSE AT VPS ({day}, price "
+    render_ai_brief(close_at_ai_rows(table, profile), f"Pre open CLOSE AT VPS ({day}, price "
                     f"{'live' if (table['Price is'] == 'Live').any() else 'last close'})",
                     key=f"pre-open-at-{key}", system=AT_PROMPT, label="🤖 AI prediction (close at volume profiles)",
                     button="Predict", link=lambda s: chart_url(s, "D"))
@@ -1742,9 +1767,18 @@ def show_vp_rules(df: pd.DataFrame, profile: dict, key: str, day: str) -> None:
     ai_table = pd.DataFrame(ai_rows)
     ai_table = ai_table[ai_table["Stock"].isin(table["Stock"])]
     ai_table = ai_table.reindex(ai_table["Agree"].abs().sort_values(ascending=False).index)
-    render_ai_brief(ai_table, f"Pre open VP RULES ({day}, {'market open' if today else 'open only'})",
-                    key=f"pre-open-rules-{key}", system=rules_prompt(),
-                    label="🤖 AI prediction (volume profile + CPR rules)",
+    # With the Close at VPs table's Bullish / Bearish stocks (CAV columns): a stock in both is one row, and the
+    # ones in both come first, then the rest of VP RULES (by Agree), then the rest of Close at VPs.
+    at = close_at_ai_rows(close_at_table(df, profile, day), profile)
+    if not at.empty:
+        at = at.rename(columns={c: AT_AI_PREFIX + c for c in at.columns if c != "Stock"})
+        both = ai_table["Stock"].isin(at["Stock"])
+        ai_table = pd.concat([pd.concat([ai_table[both], ai_table[~both]]).merge(at, on="Stock", how="left"),
+                              at[~at["Stock"].isin(ai_table["Stock"])]], ignore_index=True)
+    render_ai_brief(ai_table, f"Pre open VP RULES + CLOSE AT VPS ({day}, {'market open' if today else 'open only'})",
+                    key=f"pre-open-rules-{key}", system=rules_prompt().replace(
+                        "\n\nWrite, readable on a phone:", AT_RULES_FOR_VP + "\n\nWrite, readable on a phone:", 1),
+                    label="🤖 AI prediction (volume profile + CPR rules + close at VPs)",
                     button="Predict", auto=True, link=chart_url)  # once as the page opens, then kept until Predict is pressed
     rules.caption("The rules: open inside value → range between VAL and VAH. Open outside value and holding "
                "(acceptance) → trend, to the period's High / Low. Open outside and back inside (rejection) → back "
