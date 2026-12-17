@@ -67415,5 +67415,83 @@
   "why": "sold beside PAGEIND 29DEC 30500 PE (OPT RSI X): Daily RSI 40 cross bearish at the candle's close (RSI 35.8, SMA RSI 41.0) \u2192 PE",
   "margin": 113412.3,
   "mirror_of": "1797479100000-6147"
+ },
+ {
+  "id": "1797243300000-5850",
+  "symbol": "ALKEM 29DEC 5200 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 108.4,
+  "exit": 76.25,
+  "entry_time": 1797243300000,
+  "exit_time": 1797480000000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open D",
+  "timeframes": [
+   "D"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 49.25,
+  "tp": null,
+  "high": 125.0,
+  "low": 74.2,
+  "nifty": 0.44,
+  "strategies": [
+   "VP Bullish D: W at Q 6M Y VAL, crossed above the W VAH + High 5135.81"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -4018.75,
+  "charges": 71.47,
+  "net": -4090.22,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5200.0,
+  "frame": "D",
+  "why": "VP Bullish D: W at Q 6M Y VAL, crossed above the W VAH + High 5135.81"
+ },
+ {
+  "id": "1797243300000-5852",
+  "symbol": "GODREJPROP 29DEC 1900 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 325,
+  "entry": 63.9,
+  "exit": 50.0,
+  "entry_time": 1797243300000,
+  "exit_time": 1797480000000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open D",
+  "timeframes": [
+   "D"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 26.1,
+  "tp": null,
+  "high": 75.0,
+  "low": 43.0,
+  "nifty": 0.44,
+  "strategies": [
+   "VP Bullish D: closed above the 3M VAH 1855.63"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -4517.5,
+  "charges": 87.54,
+  "net": -4605.04,
+  "underlying": "GODREJPROP",
+  "expiry": "2026-12-29",
+  "strike": 1900.0,
+  "frame": "D",
+  "why": "VP Bullish D: closed above the 3M VAH 1855.63"
  }
 ]
