@@ -69146,5 +69146,84 @@
   "why": "sold beside LTM 29DEC 4300 CE (OPT RSI): RSI 4H/Daily bullish \u2192 CE 15m Higher high",
   "margin": 128485.58,
   "mirror_of": "1797484500000-6185"
+ },
+ {
+  "id": "1797482700000-6172",
+  "symbol": "MCX 29DEC 4000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 225,
+  "entry": 112.3,
+  "exit": 118.1,
+  "entry_time": 1797482700000,
+  "exit_time": 1797486480000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 30m",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 95.0,
+  "tp": null,
+  "high": 136.7,
+  "low": 107.0,
+  "nifty": -0.42,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 30m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797482058478,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1305.0,
+  "charges": 109.31,
+  "net": 1195.69,
+  "underlying": "MCX",
+  "expiry": "2026-12-29",
+  "strike": 4000.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 30m Higher high"
+ },
+ {
+  "id": "1797484500000-6183",
+  "symbol": "OFSS 29DEC 9250 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 277.85,
+  "exit": 264.75,
+  "entry_time": 1797484500000,
+  "exit_time": 1797486360000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 250.05,
+  "tp": null,
+  "high": 282.25,
+  "low": 264.75,
+  "nifty": -0.2,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1310.0,
+  "charges": 110.24,
+  "net": -1420.24,
+  "underlying": "OFSS",
+  "expiry": "2026-12-29",
+  "strike": 9250.0
  }
 ]
