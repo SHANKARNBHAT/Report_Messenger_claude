@@ -70672,5 +70672,42 @@
   "why": "sold beside DIVISLAB 29DEC 12700 CE (OPT RSI): RSI 4H bullish \u2192 CE 15m Higher high",
   "margin": 236061.7,
   "mirror_of": "1797489900000-6209"
+ },
+ {
+  "id": "1797490800000-6210",
+  "symbol": "AXISBANK 29DEC 1430 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 625,
+  "entry": 17.05,
+  "exit": 17.1,
+  "entry_time": 1797490800000,
+  "exit_time": 1797493680000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 14.75,
+  "tp": null,
+  "high": 18.85,
+  "low": 16.4,
+  "nifty": -0.15,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 31.25,
+  "charges": 72.4,
+  "net": -41.15,
+  "underlying": "AXISBANK",
+  "expiry": "2026-12-29",
+  "strike": 1430.0
  }
 ]
