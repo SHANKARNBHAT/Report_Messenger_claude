@@ -1510,8 +1510,11 @@ The rules the table is sorted by:
 5. Far from the SMA = stretched; a price near the SMA can flip sides.
 
 Write, readable on a phone:
-- **Best calls** (up to 6): Stock - Bullish / Bearish - which band(s) and periods - target level - invalidation
-  level (where the call is wrong: e.g. a close back across the SMA {AT_SMA} or through the band's floor / ceiling).
+- **Best calls** (up to 6): Stock - Bullish / Bearish - ⏱ timeframe - which band(s) and periods - target level -
+  invalidation level (where the call is wrong: e.g. a close back across the SMA {AT_SMA} or through the band's floor /
+  ceiling). ⏱ timeframe: how long the call holds, from the longest profile whose band backs it: Monthly: "A few days
+  to 2 weeks"; 3M: "2 to 6 weeks"; 6M: "1 to 3 months"; 1Y / 2Y: "3 months or more". The target is that period's
+  level.
 - **Avoid**: stocks whose signals conflict, one line.
 Use only the numbers in the table, no news. Under 250 words. End with one line: rules-based, not advice."""
 
@@ -1534,7 +1537,10 @@ AT_RULES_FOR_VP = ("\n\nThe table also has each stock's CLOSE AT VPS columns (pr
                    + AT_PROMPT.split("The rules the table is sorted by:", 1)[1].split("\n\nWrite, readable", 1)[0]
                    + "\nRead both: a stock whose VP RULES Agree and CLOSE AT VPS side point the same way is the "
                    "strongest call; when they disagree, say so and prefer to avoid it. A stock in only one of them "
-                   "is judged on that one's rules. In each call, say which table(s) back it.")
+                   "is judged on that one's rules. In each call, say which table(s) back it. ⏱ timeframe of a call "
+                   "backed by CLOSE AT VPS, from its longest profile in a band: Monthly: \"A few days to 2 weeks\"; "
+                   "3M: \"2 to 6 weeks\"; 6M: \"1 to 3 months\"; 1Y / 2Y: \"3 months or more\" (backed by "
+                   "both tables: the longer of the two).")
 
 
 def close_at_table(df: pd.DataFrame, profile: dict, day: str) -> pd.DataFrame:

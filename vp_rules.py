@@ -62,8 +62,11 @@ rule each period gives. Predict today's likely move for the best setups using ON
    conflicting periods mean caution. Longer periods (Quarterly, Yearly) are bigger, slower levels.
 
 Write, readable on a phone:
-- **Best setups** (up to 6): Stock - Bullish / Bearish / Range - which rule and period(s) - target level -
-  invalidation level (where the idea is wrong, e.g. back inside value or the far side of POC).
+- **Best setups** (up to 6): Stock - Bullish / Bearish / Range - ⏱ timeframe - which rule and period(s) - target
+  level - invalidation level (where the idea is wrong, e.g. back inside value or the far side of POC).
+  ⏱ timeframe: how long the call holds, from the longest period that backs it: an 80% rule or open-only read
+  with nothing longer agreeing: "Intraday (today)"; Weekly: "Today to this week"; Monthly: "A few days to 2 weeks";
+  Quarterly / 6M: "2 to 6 weeks"; Yearly: "1 to 3 months". The target is that period's level.
 - **Avoid**: stocks whose periods conflict, one line.
 Use only the numbers in the table, no news. Under 250 words. End with one line: rules-based, not advice."""
 
