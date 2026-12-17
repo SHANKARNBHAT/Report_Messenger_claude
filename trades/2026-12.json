@@ -70435,5 +70435,79 @@
   "strike": 4000.0,
   "frame": "15m",
   "why": "VP Bullish 15m: new strong HA green between the W Low 3980 \u2013 VAL 4053.59 (nearest 3980)"
+ },
+ {
+  "id": "1797489000000-6203",
+  "symbol": "TVSMOTOR 29DEC 4350 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 84.35,
+  "exit": 83.4,
+  "entry_time": 1797489000000,
+  "exit_time": 1797492120000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 80.65,
+  "tp": null,
+  "high": 89.35,
+  "low": 81.0,
+  "nifty": -0.07,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -166.25,
+  "charges": 81.7,
+  "net": -247.95,
+  "underlying": "TVSMOTOR",
+  "expiry": "2026-12-29",
+  "strike": 4350.0
+ },
+ {
+  "id": "1797491700000-6213",
+  "symbol": "PERSISTENT 29DEC 6300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 145.6,
+  "exit": 135.7,
+  "entry_time": 1797491700000,
+  "exit_time": 1797492360000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 135.7,
+  "tp": null,
+  "high": 145.6,
+  "low": 135.7,
+  "nifty": -0.08,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1237.5,
+  "charges": 87.77,
+  "net": -1325.27,
+  "underlying": "PERSISTENT",
+  "expiry": "2026-12-29",
+  "strike": 6300.0
  }
 ]
