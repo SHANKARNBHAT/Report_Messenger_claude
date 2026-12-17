@@ -11,6 +11,7 @@ from datetime import date, datetime, timedelta
 
 import pandas as pd
 import requests
+from urllib.parse import quote
 import streamlit as st
 
 import chartink_dashboard as cd
@@ -18,10 +19,16 @@ import dhan_data as dd
 import futures_simulator as fs
 
 SYSTEMS = {"RSI": "2H", "RSI 4H": "4H", "RSI Daily": "Daily"}  # the signal log's strategies, and their timeframe
-DM_TF = {"2H": "120", "4H": "240", "Daily": "D"}  # DM Charts opens on the signal's timeframe
-DM_COLUMN = st.column_config.LinkColumn("DM", display_text="📈", width="small",
-                                        help="Opens the stock on DM Charts, on the signal's timeframe")
+CHART_TF = {"2H": "2H", "4H": "4H", "Daily": "D"}  # the app's chart opens on the signal's timeframe
+CHART_COLUMN = st.column_config.LinkColumn("Chart", display_text="📈", width="small",
+                                           help="Opens this app's chart of the stock (volume profile, CPR, SMAs) "
+                                                "in a new tab, on the signal's timeframe")
 DAYS_BACK = 10  # calendar days searched for logged signals
+
+
+def app_chart(symbol: str, tf: str) -> str:
+    """This app's chart of the stock (stock_chart_page.py) on the signal's timeframe."""
+    return f"/chart?stock={quote(symbol, safe='')}&tf={CHART_TF[tf]}"
 
 
 def chartink_link(symbol: str) -> str:
@@ -90,7 +97,7 @@ def show_common(common: list[dict], day: str, target_key: str, picked_key: str) 
     table = pd.DataFrame({
         "Price": [r["signal"]["price"] for r in common],
         "Symbol": [chartink_link(r["symbol"]) for r in common],
-        "DM": [cd.dm_chart(r["symbol"], DM_TF[SYSTEMS[r["signal"]["system"]]]) for r in common],
+        "Chart": [app_chart(r["symbol"], SYSTEMS[r["signal"]["system"]]) for r in common],
         "On": [f"{len(r['frames'])} of {len(SYSTEMS)}" for r in common],
         "Bias": [next(iter(b)) if len(b := {s["bias"] for s in r["frames"].values()}) == 1 else "Mixed"
                  for r in common],
@@ -110,7 +117,7 @@ def show_common(common: list[dict], day: str, target_key: str, picked_key: str) 
                                 "Symbol": st.column_config.LinkColumn(
                                     "Symbol", display_text=r"#(.+)$",
                                     help="Opens the stock's chart with your indicators"),
-                                "DM": DM_COLUMN})
+                                "Chart": CHART_COLUMN})
     st.caption("Stocks with a signal on two or more timeframes, those on all three first. Each timeframe shows "
                "its first signal's bias and time. Ticking a row shows the stock with its highest timeframe's signal.")
 
@@ -144,7 +151,7 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
             table = pd.DataFrame({
                 "Price": [s["price"] for s in signals],
                 "Symbol": [chartink_link(s["symbol"]) for s in signals],
-                "DM": [cd.dm_chart(s["symbol"], DM_TF[tf]) for s in signals],
+                "Chart": [app_chart(s["symbol"], tf) for s in signals],
                 "Bias": [("🟢 " if s["bias"] == "Bullish" else "🔴 ") + s["bias"] for s in signals],
                 "Time": [datetime.fromtimestamp(s["time"] / 1000, dd.IST).strftime("%H:%M") for s in signals],
                 "Status": [s.get("status") or "seen" for s in signals],
@@ -163,8 +170,8 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
                                         "Symbol": st.column_config.LinkColumn(
                                             "Symbol", display_text=r"#(.+)$",
                                             help="Opens the stock's chart with your indicators"),
-                                        "DM": DM_COLUMN})
-    st.caption("The Auto trader's signal log. Tap a stock name for its chart, 📈 for it on DM Charts; tap a column heading to sort by it. Tick a row to show its stock "
+                                        "Chart": CHART_COLUMN})
+    st.caption("The Auto trader's signal log. Tap a stock name for its Chartink chart, 📈 for this app's chart; tap a column heading to sort by it. Tick a row to show its stock "
                "below: CE for a bullish signal, PE for a bearish one.")
     picked = st.session_state.get(picked_key)
     return picked[1] if picked and picked[0] == day else None
