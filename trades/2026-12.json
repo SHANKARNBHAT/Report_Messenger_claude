@@ -71532,5 +71532,79 @@
   "strike": 4400.0,
   "frame": "15m",
   "why": "VP Bullish 15m: new strong HA green between the M Low 4056.9 \u2013 VAL 4459.98 (nearest 4056.9)"
+ },
+ {
+  "id": "1797495300000-6232",
+  "symbol": "DIVISLAB 29DEC 12700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 309.95,
+  "exit": 287.95,
+  "entry_time": 1797495300000,
+  "exit_time": 1797496260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 286.25,
+  "tp": null,
+  "high": 311.45,
+  "low": 287.95,
+  "nifty": -1.18,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2200.0,
+  "charges": 116.11,
+  "net": -2316.11,
+  "underlying": "DIVISLAB",
+  "expiry": "2026-12-29",
+  "strike": 12700.0
+ },
+ {
+  "id": "1797495300000-6238",
+  "symbol": "ANGELONE 29DEC 400 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 2500,
+  "entry": 11.5,
+  "exit": 11.3,
+  "entry_time": 1797495300000,
+  "exit_time": 1797496260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 10.95,
+  "tp": null,
+  "high": 12.3,
+  "low": 11.3,
+  "nifty": -1.22,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -500.0,
+  "charges": 114.07,
+  "net": -614.07,
+  "underlying": "ANGELONE",
+  "expiry": "2026-12-29",
+  "strike": 400.0
  }
 ]
