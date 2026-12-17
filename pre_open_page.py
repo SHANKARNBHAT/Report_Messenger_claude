@@ -185,6 +185,7 @@ CHART_VIEW = {"15m": 75, "2H": 60, "4H": 50, "D": 120, "W": 80}
 CHART_VIEW_RIGHT = 2  # the chart's timeframe names (TABS, the page's tabs, has no Weekly)
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
+DAILY_ONLY_SMAS = {200: ("#111827", 3)}  # the Daily chart's SMA 200 (colour, width): on no other timeframe
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed",
                  "2Y": "#92400e"}
 # Short names on the chart's level labels, so labels of nearby levels overlap less.
@@ -670,7 +671,7 @@ def spread_labels(labels: list[dict], bottom: float, top: float, pixels: float, 
 def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: str | None = None,
                start_tf: str = "15m", levels: list[str] | None = None, start_candles: str = "Normal",
                feed: dict | None = None) -> None:
-    """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50, the volume profile levels of the
+    """A stock's candles on 15m / 2H / 4H / Daily with SMA 8 / 20 / 50 (and 200 on Daily), the volume profile levels of the
     chosen periods (Weekly, Monthly, 3M, 1Y and 2Y by default: CHART_LEVELS) and the open. With `stock` given (a row tapped in a
     table) that stock is charted, without the stock picker; `start_tf` is the timeframe it opens on. `feed`: the
     data of a stock or index that isn't an Options stock (index_feed, cash_feed) instead of the Dhan stock candles."""
@@ -718,7 +719,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         if not bars:
             return None
         frame = pd.DataFrame(bars, columns=["t", "o", "h", "l", "c"])
-        for n in CHART_SMAS:  # on the normal closes, whichever candles are drawn
+        smas = {n: (colour, SMA_WIDTHS[n]) for n, colour in CHART_SMAS.items()} | (DAILY_ONLY_SMAS if tf == "D" else {})
+        for n in smas:  # on the normal closes, whichever candles are drawn
             frame[f"sma{n}"] = frame["c"].rolling(n).mean()
         if style == "Heikin Ashi":
             frame[["o", "h", "l", "c"]] = [list(b[1:]) for b in heikin_ashi(bars)]
@@ -727,8 +729,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         x = [datetime.fromtimestamp(t, dhan_data.IST).strftime(fmt) for t in frame["t"]]
         fig = go.Figure(go.Candlestick(x=x, open=frame["o"], high=frame["h"], low=frame["l"], close=frame["c"],
                                        name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
-        for n, colour in CHART_SMAS.items():
-            fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=SMA_WIDTHS[n]))
+        for n, (colour, width) in smas.items():
+            fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=width))
         marks_note = ""
         if show_marks and tf in TRIGGER_TFS:
             try:
@@ -2747,9 +2749,15 @@ if __name__ == "__main__":
     import observation
     import sector_watch
 
-    price_tab, predictor_tab, watch_tab, fire_tab, global_tab, fii_tab, gift_tab, sector_tab = st.tabs(
-        ["📊 Pre open price & trend", "🎯 NIFTY predictor", "👀 Observation", "🔥 Delivery", "🌍 Global news", "🏦 FII / DII activity", "📡 GIFT NIFTY",
-         "🏭 Sector news"])
+    global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab = st.tabs(
+        ["🌍 Global news", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Futures / Options / Predictions", "🎯 NIFTY predictor",
+         "🏭 Sector news", "👀 Observation", "🔥 Delivery"])
+    with global_tab:  # the first tabs drawn first: they show while the rest of the page still loads
+        global_cues.show_global()
+    with gift_tab:
+        global_cues.show_gift()
+    with fii_tab:
+        fii_oi.show(datetime.now(dhan_data.IST).date().isoformat())
     with price_tab:
         result = latest()
         today = po.today()
@@ -2769,12 +2777,6 @@ if __name__ == "__main__":
         global_cues.show_vix()
         global_cues.show_breadth()
         show_index_predictor()
-    with global_tab:
-        global_cues.show_global()
-    with fii_tab:
-        fii_oi.show(datetime.now(dhan_data.IST).date().isoformat())
-    with gift_tab:
-        global_cues.show_gift()
     with sector_tab:
         world, india = st.tabs(["🌍 Global", "🇮🇳 Local"])
         with world:

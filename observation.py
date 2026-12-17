@@ -29,6 +29,17 @@ HOT_LOOKBACK = 120  # days: the latest 🔥 day within this is the default level
 AUTO_DAYS = 20      # trading days an auto entry stays unless it closed above its 🔥 high
 
 
+def fno() -> set[str]:
+    """The futures (F&O) stocks (strike_steps.json, as the Pre open page's), empty if it can't be read."""
+    import pre_open as po
+
+    try:
+        with open(po.IDS_FILE, encoding="utf-8") as f:
+            return set(json.load(f)["ids"])
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
 def _url() -> str:
     import dhan_data as dd
 
@@ -175,8 +186,16 @@ def show() -> None:
     if not items:
         st.info("Nothing under observation yet: add a stock above.")
         return
+    futures = fno()
+    hidden = sorted(s for s in items if futures and s not in futures)
+    shown = [s for s in sorted(items) if s not in hidden]
+    if hidden:
+        st.caption(f"Futures stocks only: {len(hidden)} other stock(s) on the list not shown ({', '.join(hidden)}).")
+    if not shown:
+        st.info("No futures stock under observation: add one above.")
+        return
     with st.spinner("Prices..."):
-        table = pd.DataFrame([row(s, items[s], today) for s in sorted(items)])
+        table = pd.DataFrame([row(s, items[s], today) for s in shown])
     order = {"✅ confirmed": 0, "⏳ watching": 1, "❌ broken": 2}
     table = table.sort_values("Status", key=lambda s: s.map(order).fillna(3))
     st.dataframe(table, hide_index=True, width="stretch",
@@ -189,7 +208,7 @@ def show() -> None:
     st.caption("✅ confirmed: the last close is above the confirm level and the SMA 20. ❌ broken: below the invalid "
                "level. ⏳ watching: in between. Without your own levels, the high / low of the stock's latest 🔥 "
                f"delivery day (last {HOT_LOOKBACK} days) are used. Prices: Yahoo's daily candles (end of day).")
-    gone = st.multiselect("Remove", sorted(items), key="observation-remove")
+    gone = st.multiselect("Remove", shown + hidden, key="observation-remove")
     if gone and st.button(f"Remove {len(gone)}"):
         def drop(saved):
             for s in gone:
@@ -210,6 +229,9 @@ def auto_update() -> str:
     day, fire = nse_daily.on_fire()
     if not day:
         return "NSE's delivery file couldn't be read: nothing added"
+    futures = fno()
+    if futures:  # the futures stocks only (the tab shows only those)
+        fire = fire[fire["Stock"].isin(futures)]
     fire = fire[(fire["🔥 on"] != "Weekly")  # a day's 🔥: its high / low are the levels
                 & (fire["Avg turnover"] >= nse_daily.MIN_TURNOVER_CR) & (fire["Turnover"] >= nse_daily.MIN_TURNOVER_CR / 2)
                 & (fire["Price"] >= nse_daily.MIN_PRICE)]

@@ -154,6 +154,118 @@ def headlines(hours: int = 18, most: int = 15) -> list[dict]:
     return out[:most]
 
 
+# Reading a headline (from its words alone, no AI): what it is about, what that means for Indian stocks, which way
+# it points and how important it is. UP / DOWN: words for a rise / a fall.
+UP = (r"(rise[sn]?|rising|rose|jump(s|ed)?|surge[sd]?|soar(s|ed)?|spike[sd]?|climb(s|ed)?|gain(s|ed)?|rall(y|ies|ied)|"
+      r"higher|record high|hits? high|up|strengthens?|firm(s|er)?|hot(ter)?|accelerat\w*|spirals?)")
+DOWN = (r"(fall(s|en)?|fell|drop(s|ped)?|slide[s]?|slid|slump(s|ed)?|plunge[sd]?|tumble[sd]?|sink(s)?|sank|"
+        r"decline[sd]?|lower|record low|hits? low|down|crash(es|ed)?|sell-?off|weak(ens|er)?|cool(s|ed|ing)?|"
+        r"ease[sd]?|eases|slow(s|ed|ing)?|retreat(s|ed)?)")
+
+
+def _near(subject: str, move: str) -> str:
+    """A regex: `move` within a few words after `subject` ("oil prices surge"), or right before it ("higher
+    oil"); not across a clause ("rupee falls as crude rises": the rupee falls, crude rises)."""
+    return (rf"\b{subject}\w*\b(\W+(?!as\b|while\b|after\b|but\b|amid\b)\w+){{0,4}}?\W+{move}\b|"
+            rf"\b{move}\W+{subject}")
+
+
+# (topic, regex, weight 1-3, what it means for India, good regex, bad regex): the first topic found that gives a
+# direction sets the headline's 🟢 / 🔴.
+NEWS_TOPICS = [
+    ("War / geopolitics", r"\b(war|attack|missile|strike[sd]? on|invasion|ukraine|russia|israel|iran|gaza|houthi|"
+                          r"red sea|taiwan|sanction\w*|ceasefire|truce|peace)\b", 3,
+     "risk-off worldwide and dearer oil: FIIs sell, OMCs, paints and airlines hurt; a ceasefire / peace eases it",
+     r"\b(ceasefire|truce|peace|de-?escalat\w*|talks)\b", r"\b(war|attack\w*|missile\w*|strikes?|invasion|escalat\w*|"
+                                                          r"sanction\w*)\b"),
+    ("Fed / US rates", r"\b(fed|fomc|powell|warsh|federal reserve|rate (cut|hike)s?|interest rates?)\b", 3,
+     "Fed cuts weaken the dollar and bring FII money to India; hikes or a hawkish Fed pull it out",
+     r"\b(cuts?|dovish|eas(e|es|ing)|lower rates)\b", r"\b(hikes?|hawkish|raises?|higher for longer|no (rate )?cuts?|rules? out)\b"),
+    ("RBI", r"\b(rbi|repo rate|monetary policy committee|mpc)\b", 3,
+     "an RBI cut helps banks, NBFCs, autos and realty; a hike or a hawkish RBI hurts them",
+     r"\b(cuts?|dovish|eas(e|es|ing))\b", r"\b(hikes?|hawkish|raises?)\b"),
+    ("FII flows", r"\b(fiis?|fpis?|foreign (investors?|inflows?|outflows?|funds?))\b", 3,
+     "FIIs move the large caps and NIFTY: their selling drags it, buying lifts it",
+     r"\b(buy(s|ing|ers)?|bought|inflows?|return|pump\w*|invest(s|ed)?)\b", r"\b(sell(s|ing)?|sold|outflows?|pull(s|ed)? out|exit\w*|dump\w*)\b"),
+    ("Tariffs / trade", r"\b(tariffs?|trade (war|deal|pact|talks)|duties|duty)\b", 3,
+     "tariffs hit exporters (IT, pharma, textiles, autos) and global growth; a deal or a pause helps",
+     r"\b(deal|pact|pause[sd]?|cut[s]?|eases?|exempt\w*|relief|truce)\b",
+     r"\b(hikes?|new tariffs?|impose[sd]?|threat\w*|escalat\w*|war)\b"),
+    ("Crude oil", r"\b(crude|oil|opec\+?|brent)\b", 2,
+     "India imports most of its oil: dearer crude hurts inflation, the rupee, OMCs, paints and airlines",
+     _near(r"(crude|oil|brent)", DOWN), _near(r"(crude|oil|brent)", UP)),
+    ("Rupee", r"\b(rupee|inr)\b", 2, "a weaker rupee makes FIIs sell (IT and pharma exporters gain); a stronger one "
+                                     "brings them back",
+     _near("rupee", UP) + r"|\brupee\w*\b.*\bgains?\b", _near("rupee", DOWN) + r"|\brecord low\b"),
+    ("Dollar", r"\b(dollar|dxy)\b", 2, "a stronger dollar pulls FII money out of emerging markets like India",
+     _near("dollar", DOWN), _near("dollar", UP)),
+    ("US yields", r"\b(yields?|treasur\w*|bonds?)\b", 2,
+     "higher US yields make US bonds more attractive than Indian stocks for FIIs",
+     _near(r"(yields?|treasur\w*)", DOWN), _near(r"(yields?|treasur\w*)", UP)),
+    ("Inflation / jobs", r"\b(inflation|cpi|ppi|jobs|payrolls?|unemployment|gdp|recession)\b", 2,
+     "hot inflation keeps rates high (bad for stocks); cooler data brings rate cuts closer; a recession is risk-off",
+     _near(r"(inflation|cpi|ppi)", DOWN) + r"|\b(soft landing|beats?)\b",
+     _near(r"(inflation|cpi|ppi)", UP) + r"|\brecession\b|\bmiss(es|ed)?\b"),
+    ("China", r"\bchina'?s?\b|\bchinese\b|\bbeijing\b", 1,
+     "China stimulus lifts metals (Tata Steel, Hindalco, Vedanta); a slowdown hurts them",
+     r"\b(stimulus|rebound\w*|recover\w*|boost\w*|" + UP[1:-1] + r")\b",
+     r"\b(slowdown|slows?|deflation|weak\w*|" + DOWN[1:-1] + r")\b"),
+    ("Global markets", r"\b(wall street|s&p|nasdaq|dow|nikkei|hang seng|kospi|asian (markets|shares|stocks)|"
+                       r"global (markets|stocks|shares)|world stocks)\b", 1,
+     "the overnight mood the Indian open usually follows", rf"\b{UP}\b", rf"\b{DOWN}\b"),
+    ("Indian market", r"\b(sensex|nifty|gift nifty|dalal street|indian (shares|stocks|markets?))\b", 1,
+     "the Indian market itself", rf"\b{UP}\b", rf"\b{DOWN}\b"),
+    ("Tech / AI", r"\b(nvidia|ai stocks|tech stocks|chip\w*|semiconductor\w*|accenture|cognizant)\b", 1,
+     "US tech moves Indian IT (TCS, Infosys, Wipro, HCL Tech)", rf"\b{UP}\b", rf"\b{DOWN}\b"),
+]
+# Words that make a headline bigger news; and a move of 2% or more.
+NEWS_BIG = re.compile(r"\b(crash\w*|plunge[sd]?|tumble[sd]?|soar(s|ed)?|record|biggest|worst|best|turmoil|panic|"
+                      r"emergency|surprise\w*|shock\w*|sell-?off|rout|historic|unexpected\w*|collapse[sd]?|"
+                      r"escalat\w*|halt\w*)\b", re.I)
+NEWS_PCT = re.compile(r"(\d+(\.\d+)?)\s?(%|per ?cent)", re.I)
+NEWS_IMPORTANT = 6  # importance (0-10) at which a headline is highlighted, by default
+
+
+def news_side(side: int) -> str:
+    return "🟢 likely good for Indian stocks" if side > 0 else "🔴 likely bad for Indian stocks" if side < 0 \
+        else "⚪ direction unclear"
+
+
+def news_read(item: dict, now: datetime | None = None) -> dict:
+    """A headline's {"topics", "meaning", "side" (+1 good / -1 bad / 0 unclear for Indian stocks), "importance" (0-10),
+    "why" (what added to it)}."""
+    title = item["title"]
+    found = [t for t in NEWS_TOPICS if re.search(t[1], title, re.I)]
+    side = 0
+    for _, _, _, _, good, bad in sorted(found, key=lambda t: -t[2]):
+        g, b = re.search(good, title, re.I), re.search(bad, title, re.I)
+        if g or b:  # both: the word that comes first ("turns hawkish, rules out a rate cut": bad)
+            side = 1 if g and (not b or g.start() < b.start()) else -1
+            break
+    why, score = [], 0
+    if found:
+        top = max(t[2] for t in found)
+        score += 2 * top
+        why.append(f"{max(found, key=lambda t: t[2])[0]} +{2 * top}")
+        if len(found) > 1:
+            score += 1
+            why.append("several topics +1")
+    if NEWS_BIG.search(title):
+        score += 2
+        why.append(f"“{NEWS_BIG.search(title).group(0).lower()}” +2")
+    pcts = [float(m.group(1)) for m in NEWS_PCT.finditer(title)]
+    if pcts and max(pcts) >= 2:
+        score += 1
+        why.append(f"{max(pcts):g}% move +1")
+    now = now or datetime.now(IST)
+    if now - item["at"] <= timedelta(hours=3):
+        score += 1
+        why.append("last 3 hours +1")
+    return {"topics": [t[0] for t in sorted(found, key=lambda t: -t[2])],
+            "meaning": next((t[3] for t in sorted(found, key=lambda t: -t[2])), ""),
+            "side": side, "importance": min(score, 10), "why": ", ".join(why)}
+
+
 def direction(symbol: str, pct: float) -> int:
     """+1 up, -1 down, 0 flat (FLAT)."""
     flat = FLAT.get(symbol, FLAT_DEFAULT)
@@ -318,7 +430,26 @@ def show_gift() -> None:
 
 
 def show_global() -> None:
-    """Global news tab: the mood for India's open, what each cue says, every market, and the news."""
+    """Global news tab: the important news highlighted, the mood for India's open, what each cue says, every market,
+    and all the news, each headline read for what it means for Indian stocks."""
+    with st.spinner("Headlines..."):
+        news = headlines(most=30)
+    if not news:
+        headlines.clear()
+    now = datetime.now(IST)
+    read = [(n, news_read(n, now)) for n in news]
+    top_row = st.columns([3, 1], vertical_alignment="bottom")
+    limit = top_row[1].number_input("Highlight at importance", 1, 10, NEWS_IMPORTANT, key="global-news-limit",
+                                    help="Headlines scoring this or more (out of 10) are highlighted at the top")
+    big = sorted([x for x in read if x[1]["importance"] >= limit], key=lambda x: (-x[1]["importance"], -x[0]["at"].timestamp()))
+    top_row[0].markdown(f"#### 🚨 Important news ({len(big)})" if big else
+                        f"#### 🚨 Important news: none scoring {limit} or more")
+    for n, r in big:
+        box = st.success if r["side"] > 0 else st.error if r["side"] < 0 else st.warning
+        box(f"**[{n['title']}]({n['link']})**  \n"
+            f"{news_side(r['side'])} · importance **{r['importance']}/10** · {' · '.join(r['topics'])} · "
+            f"*{n['source']}, {n['at']:%a %H:%M}*  \n"
+            f"**Why it matters:** {r['meaning']}.", icon="🟢" if r["side"] > 0 else "🔴" if r["side"] < 0 else "⚠️")
     with st.spinner("Global markets..."):
         q = quotes()
     if not q:
@@ -342,16 +473,25 @@ def show_global() -> None:
                     col.metric(n, f"{v['price']:,.2f}", f"{v['pct']:+.2f}%",
                                delta_color="inverse" if g < 0 else "off" if g == 0 else "normal",
                                help=f"vs the previous close {v['prev']:,.2f}; as of {v['at']:%a %d %b %H:%M} IST")
-    with st.expander("📰 Market news that can move Indian stocks (last 18 hours)", expanded=True):
-        with st.spinner("Headlines..."):
-            news = headlines()
+    with st.expander(f"📰 All market news that can move Indian stocks (last 18 hours, {len(news)})", expanded=True):
         if not news:
-            headlines.clear()
             st.caption("No headlines could be read just now.")
-        for n in news:
-            st.markdown(f"- [{n['title']}]({n['link']}) · *{n['source']}, {n['at']:%a %H:%M}*")
+        for n, r in read:
+            mark = "**" if r["importance"] >= limit else ""
+            st.markdown(f"- {news_side(r['side'])[:1]} {mark}[{n['title']}]({n['link']}){mark} · "
+                        f"*{n['source']}, {n['at']:%a %H:%M}*  \n"
+                        + (f"  <small>{r['importance']}/10 · {' · '.join(r['topics'])}: {r['meaning']}</small>"
+                           if r["topics"] else f"  <small>{r['importance']}/10</small>"), unsafe_allow_html=True)
+    with st.expander("📖 How the news is read"):
         st.caption("From ET Markets, Livemint, CNBC and BBC, kept when about rates, inflation, oil, the dollar, rupee, "
-                   "China, trade, wars, global indices, FIIs or the RBI.")
+                   "China, trade, wars, global indices, FIIs or the RBI; newest first. Each headline is read from its "
+                   "words alone (no AI): its topics, what the main one means for Indian stocks, and which way it "
+                   "points: 🟢 likely good, 🔴 likely bad, ⚪ unclear (e.g. \"crude falls\" 🟢, \"rupee hits record "
+                   "low\" 🔴). Importance out of 10: the main topic (war, Fed, RBI, FII flows, tariffs 6; oil, rupee, "
+                   "dollar, US yields, inflation 4; China, global and Indian markets, tech 2), +1 for more than one "
+                   "topic, +2 for strong words (crash, plunge, record, sell-off...), +1 for a move of 2% or more, +1 "
+                   "when in the last 3 hours. Those at the importance chosen or more are highlighted at the top. "
+                   "A reading of words, not a forecast: open the story before acting on it.")
 
 
 # India VIX: NIFTY's expected volatility over the next 30 days, % a year (from NIFTY option prices). Read against

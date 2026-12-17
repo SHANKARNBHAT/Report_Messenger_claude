@@ -223,8 +223,17 @@ st.html(
 
 # The pages by section, as the menu shows them.
 pages = {
+    "OPTIONS": [
+        st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open", default=True),
+        st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
+        st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
+        st.Page("index_selling_page.py", title="Auto Options selling", icon="📉",
+                url_path="auto-index-selling"),
+        # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
+        st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
+    ],
     "CASH": [
-        st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers", default=True),
+        st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers"),
         # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
         st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
     ],
@@ -232,15 +241,6 @@ pages = {
         st.Page("futures_simulator.py", title="Futures simulator", icon="🧪", url_path="simulator"),
         st.Page("auto_trader_page.py", title="Auto trader", icon="🤖", url_path="auto"),
         # st.Page("atr_strikes_page.py", title="F&O ATR", icon="📏", url_path="fno-atr"),  # retired 28 Nov 2026: ATR lags (code kept)
-    ],
-    "OPTIONS": [
-        st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
-        st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
-        st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
-        st.Page("index_selling_page.py", title="Auto Options selling", icon="📉",
-                url_path="auto-index-selling"),
-        # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
-        st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
     ],
     "COMMODITIES": [
         st.Page("commodities_page.py", title="Commodities", icon="🌍", url_path="commodities"),
