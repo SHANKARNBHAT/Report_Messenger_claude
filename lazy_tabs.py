@@ -26,8 +26,10 @@ PERSISTED = ["selectbox", "multiselect", "radio", "toggle", "checkbox", "segment
 
 
 def tabs(labels: list[str], key: str):
-    """st.tabs that rerun the page when another tab is picked; each tab's .open says whether it is the one shown."""
-    return st.tabs(labels, key=key, on_change="rerun")
+    """st.tabs that rerun the page when another tab is picked; each tab's .open says whether it is the one shown.
+    The open tab is in the address bar (?key=label), so a browser refresh comes back to it; without it (the app's
+    plain address) the first tab opens."""
+    return st.tabs(labels, key=key, on_change="rerun", bind="query-params")
 
 
 def _persisting(method):

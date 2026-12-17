@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time, timedelta
 from pathlib import Path
 from urllib.parse import quote
@@ -27,6 +28,7 @@ import streamlit as st
 from bs4 import BeautifulSoup
 
 import chart_choice
+import lazy_tabs
 from page_settings import remember
 
 try:
@@ -340,6 +342,9 @@ def widget_payload(session: requests.Session, url: str, token: str, widget: dict
     return response.json()
 
 
+WIDGET_WORKERS = 4  # the dashboard's widgets fetched at once (more risks Chartink turning requests away)
+
+
 # Shorter than the quickest refresh, so every refresh gets new results.
 @st.cache_data(ttl=50, show_spinner=False)
 def fetch_dashboard(link: str, min_rows: int = 0) -> dict:
@@ -351,8 +356,7 @@ def fetch_dashboard(link: str, min_rows: int = 0) -> dict:
         session.headers.update(CHARTINK_HEADERS)
         url, token, details, raw_widgets = open_dashboard(session, link)
 
-        widgets = []
-        for widget in raw_widgets:
+        def one(widget: dict) -> dict:
             groups = (widget.get("jsondetails") or {}).get("groups") or {}
             name = (widget.get("name") or f"Widget {widget.get('id')}").strip()
             prices = bool(re.search(PRICE_WIDGETS, name, re.IGNORECASE))
@@ -368,7 +372,11 @@ def fetch_dashboard(link: str, min_rows: int = 0) -> dict:
                 result["table"], result["as_of"] = widget_table(widget.get("query") or "", payload)
             except (requests.RequestException, ValueError, ChartinkError) as exc:
                 result["error"] = str(exc) or type(exc).__name__
-            widgets.append(result)
+            return result
+
+        # A few at a time (each takes about a quarter second; one after another, 40 took over 10 seconds).
+        with ThreadPoolExecutor(WIDGET_WORKERS) as pool:
+            widgets = list(pool.map(one, raw_widgets))
 
     return {
         "name": details["name"],
@@ -908,8 +916,11 @@ def live_dashboard(link: str, refresh: str) -> None:
     names.insert(1, FIRE_TAB)
     names.insert(2, HA_TREND_TAB)
     names.append(VOLUME_PROFILE_TAB)
-    for tab, timeframe in zip(st.tabs(names), names):
+    # Only the open tab runs (lazy_tabs), and it's in the address bar: a browser refresh comes back to it.
+    for tab, timeframe in zip(lazy_tabs.tabs(names, key="view"), names):
         with tab:
+            if not tab.open:
+                continue
             if timeframe == FIRE_TAB:
                 show_on_fire()
                 continue

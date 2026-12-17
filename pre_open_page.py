@@ -2351,7 +2351,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
     extra = [RULES_TAB, RSI_ZONE_TAB, CPR_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                 if SHOW_SMA_TABS else [])
-    tabs = lazy_tabs.tabs(sma_tabs + extra, key=f"pre-open-sub-tabs-{key}")  # only the open one runs
+    tabs = lazy_tabs.tabs(sma_tabs + extra, key="sub" if key == "saved" else f"sub-{key}")  # only the open one runs
     named = dict(zip(extra, tabs[len(sma_tabs):]))
     with named[RSI_ZONE_TAB]:
         if named[RSI_ZONE_TAB].open:
@@ -2360,7 +2360,7 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
             show_rsi_zone(df, key)
     with named[RULES_TAB]:  # VP RULES, with VP CROSSES and PREDICTIONS inside it
         if named[RULES_TAB].open:
-            rules_tab, at_tab, crosses_tab, pred_tab = lazy_tabs.tabs(["Rules", "Close at VPs", "Crosses", "Predictions"], key=f"pre-open-rules-tabs-{key}")
+            rules_tab, at_tab, crosses_tab, pred_tab = lazy_tabs.tabs(["Rules", "Close at VPs", "Crosses", "Predictions"], key="vp" if key == "saved" else f"vp-{key}")
             with rules_tab:
                 if rules_tab.open:
                     if stamp:
@@ -2762,16 +2762,18 @@ if __name__ == "__main__":
     import fii_oi
     import global_cues
     import observation
+    import sector_trend
     import sector_watch
 
     # Only the open tab runs (lazy_tabs): the page does the work of the tab shown, not of all eight.
     lazy_tabs.persist_widgets()  # report_app.py does it too; here for this page run on its own
     global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab = lazy_tabs.tabs(
-        ["🌍 Global news", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Futures / Options / Predictions", "🎯 NIFTY predictor",
-         "🏭 Sector news", "👀 Observation", "🔥 Delivery"], key="pre-open-tabs")
+        ["🏭 Industry Sector news", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Futures / Options / Predictions", "🎯 NIFTY predictor",
+         "📰 Sector news", "👀 Observation", "🔥 Delivery"], key="tab")
+    # Global news (global_cues.show_global) is off the page from 17 Dec 2026 (code kept): the sector trends instead.
     with global_tab:
         if global_tab.open:
-            global_cues.show_global()
+            sector_trend.show()
     with gift_tab:
         if gift_tab.open:
             global_cues.show_gift()
@@ -2801,7 +2803,7 @@ if __name__ == "__main__":
             show_index_predictor()
     with sector_tab:
         if sector_tab.open:
-            world, india = lazy_tabs.tabs(["🌍 Global", "🇮🇳 Local"], key="pre-open-sector-tabs")
+            world, india = lazy_tabs.tabs(["🌍 Global", "🇮🇳 Local"], key="sector")
             with world:
                 if world.open:
                     sector_watch.show_global()

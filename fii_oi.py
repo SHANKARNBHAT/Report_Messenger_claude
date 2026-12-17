@@ -140,17 +140,18 @@ def show(today: str) -> None:
     client = long_pct(last["Client"])
     m[3].metric("Retail long %", f"{client:.1f}%",
                 f"{client - long_pct(prev['Client']):+.1f} pts" if prev else None, delta_color="off")
-    with st.expander("FII / DII / Client / Pro index futures: last 10 trading days"):
-        import pandas as pd
+    import pandas as pd
 
-        table = pd.DataFrame([{"Day": f"{date.fromisoformat(d):%a %d %b}",
-                               **{f"{LABELS.get(p, p)} long %": round(long_pct(g[p]), 1) for p in PARTIES},
-                               "FII L/S": round(g["FII"]["long"] / g["FII"]["short"], 2) if g["FII"]["short"] else None,
-                               "FII net (L)": round((g["FII"]["long"] - g["FII"]["short"]) / 1e5, 2),
-                               "FII index puts long - short (L)": round((g["FII"]["put_long"] - g["FII"]["put_short"]) / 1e5, 2),
-                               "FII index calls long - short (L)": round((g["FII"]["call_long"] - g["FII"]["call_short"]) / 1e5, 2)}
-                              for d, g in reversed(days)])
+    st.markdown("**FII / DII / Client / Pro index futures: last 10 trading days**")
+    table = pd.DataFrame([{"Day": f"{date.fromisoformat(d):%a %d %b}",
+                           **{f"{LABELS.get(p, p)} long %": round(long_pct(g[p]), 1) for p in PARTIES},
+                           "FII L/S": round(g["FII"]["long"] / g["FII"]["short"], 2) if g["FII"]["short"] else None,
+                           "FII net (L)": round((g["FII"]["long"] - g["FII"]["short"]) / 1e5, 2),
+                           "FII index puts long - short (L)": round((g["FII"]["put_long"] - g["FII"]["put_short"]) / 1e5, 2),
+                           "FII index calls long - short (L)": round((g["FII"]["call_long"] - g["FII"]["call_short"]) / 1e5, 2)}
+                          for d, g in reversed(days)])
+    st.dataframe(table, hide_index=True, width="stretch",
+                 column_config={c: st.column_config.NumberColumn(c, format="%+.2f", help="Lakh contracts")
+                                for c in table if c.endswith("(L)")})
+    with st.expander("📖 How to read it"):
         st.markdown("  \n".join(reading(days)))
-        st.dataframe(table, hide_index=True, width="stretch",
-                     column_config={c: st.column_config.NumberColumn(c, format="%+.2f", help="Lakh contracts")
-                                    for c in table if c.endswith("(L)")})
