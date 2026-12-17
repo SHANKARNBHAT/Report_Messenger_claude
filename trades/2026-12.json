@@ -68040,5 +68040,163 @@
   "strike": 3500.0,
   "frame": "15m",
   "why": "VP Bullish 15m: closed above the 1Y VAH + 3M VAH 3447.66"
+ },
+ {
+  "id": "1797480900000-6157",
+  "symbol": "PHOENIXLTD 29DEC 2280 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 350,
+  "entry": 44.9,
+  "exit": 44.75,
+  "entry_time": 1797480900000,
+  "exit_time": 1797482460000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 36.7,
+  "tp": null,
+  "high": 48.6,
+  "low": 44.73,
+  "nifty": -0.67,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -52.5,
+  "charges": 84.17,
+  "net": -136.67,
+  "underlying": "PHOENIXLTD",
+  "expiry": "2026-12-29",
+  "strike": 2280.0
+ },
+ {
+  "id": "1797480900000-6159",
+  "symbol": "POWERINDIA 29DEC 32000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1186.6,
+  "exit": 945.2,
+  "entry_time": 1797480900000,
+  "exit_time": 1797482400000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 540.2,
+  "tp": null,
+  "high": 1186.6,
+  "low": 945.19,
+  "nifty": -0.81,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797480674056,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -6035.0,
+  "charges": 105.63,
+  "net": -6140.63,
+  "underlying": "POWERINDIA",
+  "expiry": "2026-12-29",
+  "strike": 32000.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1797481800000-6164",
+  "symbol": "PAGEIND 29DEC 30500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 20,
+  "entry": 640.6,
+  "exit": 514.5,
+  "entry_time": 1797481800000,
+  "exit_time": 1797482400000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 514.5,
+  "tp": null,
+  "high": 645.75,
+  "low": 514.5,
+  "nifty": -0.53,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2522.0,
+  "charges": 72.6,
+  "net": -2594.6,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 30500.0
+ },
+ {
+  "id": "1797481800000-6167",
+  "symbol": "PAGEIND 29DEC 30500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 20,
+  "entry": 640.6,
+  "exit": 514.5,
+  "entry_time": 1797481800000,
+  "exit_time": 1797482400000,
+  "reason": "SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 514.5,
+  "tp": null,
+  "high": 645.75,
+  "low": 514.5,
+  "nifty": -0.61,
+  "strategies": [
+   "RSI Daily bearish \u2192 PE 15m HA solid green"
+  ],
+  "first_seen": {
+   "time": 1797479145410,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2522.0,
+  "charges": 72.6,
+  "net": -2594.6,
+  "underlying": "PAGEIND",
+  "expiry": "2026-12-29",
+  "strike": 30500.0,
+  "otm": 0,
+  "why": "RSI Daily bearish \u2192 PE 15m HA solid green"
  }
 ]
