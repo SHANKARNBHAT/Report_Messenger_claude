@@ -1,32 +1,29 @@
-Generated on: 2026-12-16 11:58:36
+Generated on: 2026-12-17 17:14:20
 • Market Baseline: Nifty 50 is currently Bullish (Close vs 200 SMA & SMA 20 vs SMA 50).
 
 ## bullish_overlaps
     symbol  lot_size last_close active
+ANANDRATHI       250    2505.00 ACTIVE
+      BHEL      2625     433.75      -
    DRREDDY       625    1405.00      -
    HCLTECH       400    1438.80      -
   HDFCLIFE      1100     591.85      -
+ ICICIBANK       700    1659.50      -
        IOC      4875     147.70      -
-        LT       175    4160.00 ACTIVE
-       LTM       150    4260.80      -
+       ITC      1725     302.15      -
+        LT       175    4160.00      -
+       LTM       150    4260.80 ACTIVE
        M&M       200    3480.00      -
 OBEROIRLTY       350    1934.00      -
 PHOENIXLTD       350    2273.00      -
 TATACONSUM       550    1125.80      -
      TECHM       600     913.90      -
- ZYDUSLIFE       900    1205.80      -
+ ZYDUSLIFE       900    1205.80 ACTIVE
 
 ## bearish_overlaps
 
 ## signal_log
     symbol signal_date strategy_type    bias  lot_size
-BHARATFORG  2026-12-02 SMA_Crossover BEARISH       500
-     ENRIN  2026-12-02  RSI_Strategy BULLISH       175
-GODFRYPHLP  2026-12-02 SMA_Crossover BEARISH       275
- MAXHEALTH  2026-12-02  RSI_Strategy BULLISH       525
-SUPREMEIND  2026-12-02 SMA_Crossover BEARISH       175
-   TIINDIA  2026-12-02 SMA_Crossover BEARISH       200
-       VMM  2026-12-02 SMA_Crossover BEARISH      4850
 ADANIPORTS  2026-12-03 SMA_Crossover BULLISH       475
 ADANIPOWER  2026-12-03 SMA_Crossover BULLISH      3550
 AUROPHARMA  2026-12-03  RSI_Strategy BULLISH       550
@@ -161,3 +158,23 @@ PERSISTENT  2026-12-15  RSI_Strategy BULLISH       125
    MAZDOCK  2026-12-16 SMA_Crossover BEARISH       225
   RELIANCE  2026-12-16  RSI_Strategy BEARISH       500
       TMPV  2026-12-16 SMA_Crossover BEARISH      1600
+    360ONE  2026-12-17  RSI_Strategy BULLISH       500
+       ABB  2026-12-17  RSI_Strategy BULLISH       125
+ANANDRATHI  2026-12-17 SMA_Crossover BULLISH       250
+ANANDRATHI  2026-12-17  RSI_Strategy BULLISH       250
+AUROPHARMA  2026-12-17  RSI_Strategy BULLISH       550
+BANKBARODA  2026-12-17  RSI_Strategy BULLISH      2925
+      BHEL  2026-12-17  RSI_Strategy BULLISH      2625
+     DIXON  2026-12-17 SMA_Crossover BULLISH        50
+   DRREDDY  2026-12-17 SMA_Crossover BULLISH       625
+ ICICIBANK  2026-12-17 SMA_Crossover BULLISH       700
+ ICICIBANK  2026-12-17  RSI_Strategy BULLISH       700
+IDFCFIRSTB  2026-12-17 SMA_Crossover BULLISH      9275
+       ITC  2026-12-17 SMA_Crossover BULLISH      1725
+     LUPIN  2026-12-17  RSI_Strategy BULLISH       425
+       MCX  2026-12-17  RSI_Strategy BULLISH       225
+ NAM-INDIA  2026-12-17 SMA_Crossover BEARISH       625
+  PETRONET  2026-12-17 SMA_Crossover BULLISH      1900
+PHOENIXLTD  2026-12-17  RSI_Strategy BULLISH       350
+POWERINDIA  2026-12-17 SMA_Crossover BULLISH        25
+ ZYDUSLIFE  2026-12-17  RSI_Strategy BULLISH       900
