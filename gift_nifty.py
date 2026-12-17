@@ -89,7 +89,11 @@ def live() -> dict | None:
         except (KeyError, ValueError):
             return datetime.max
     r = min(rows, key=expiry)
-    num = lambda k: float(str(r.get(k) or 0).replace(",", ""))  # noqa: E731
+    def num(k):  # NSE IX sends "-" or "" for a value it doesn't have (between sessions)
+        try:
+            return float(str(r.get(k) or 0).replace(",", ""))
+        except ValueError:
+            return 0.0
     return {"price": num("LASTPRICE"), "change": num("CHANGE"), "pct": num("PERCHANGE"), "prev": num("CLOSE"),
             "open": num("OPEN"), "high": num("HIGH"), "low": num("LOW"), "expiry": r.get("EXPIRYDATE"),
             "at": r.get("LTT")}

@@ -3,19 +3,28 @@ Industry sectors (the Pre open page's Industry Sector news tab): each NSE sector
 (price, SMA 20, SMA 50; SMA 200 for the long term) and where it stands against its daily, weekly and monthly CPR.
 
 Data: Dhan's daily candles of each index (IDX_I; the ids from Dhan's scrip master) and one quote request for the
-live prices. CPR: cpr.py (Frank Ochoa).
+live prices. CPR: cpr.py (Frank Ochoa). Top stocks: each index's members (niftyindices.com's constituent lists),
+the largest by market cap (NSE's share counts, nse_daily.total_shares, times Dhan's price), Chartink chart links.
 """
 
 from __future__ import annotations
 
+import csv
+import io
+import json
+import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
+from urllib.parse import quote
 
 import pandas as pd
+import requests
 import streamlit as st
 
 import cpr
 import dhan_data
+import nse_daily
 
 # (Dhan security id, name): NIFTY 50 first, as the benchmark.
 SECTORS = [
@@ -27,6 +36,28 @@ SECTORS = [
     (493, "Defence"), (41, "PSE"), (45, "CPSE"), (44, "MNC"), (46, "Services"), (30, "Media"), (815, "Tourism"),
     (830, "Transport & Logistics"),
 ]
+# Each sector's members: niftyindices.com/IndexConstituent/<file>.csv
+MEMBERS = {
+    "NIFTY 50": "ind_nifty50list", "Bank": "ind_niftybanklist", "Private Bank": "ind_nifty_privatebanklist",
+    "PSU Bank": "ind_niftypsubanklist", "Financial Services": "ind_niftyfinancelist",
+    "Fin Services ex Bank": "ind_niftyfinancialservicesexbank_list", "Capital Markets": "ind_niftycapitalmarkets_list",
+    "IT": "ind_niftyitlist", "India Digital": "ind_niftyindiadigital_list", "Pharma": "ind_niftypharmalist",
+    "Healthcare": "ind_niftyhealthcarelist", "Auto": "ind_niftyautolist",
+    "EV & New Age Auto": "ind_niftyEv_NewAgeAutomotive_list", "Mobility": "ind_niftymobility_list",
+    "FMCG": "ind_niftyfmcglist", "Consumer Durables": "ind_niftyconsumerdurableslist",
+    "Consumption": "ind_niftyconsumptionlist", "Rural": "ind_niftyrural_list", "Metal": "ind_niftymetallist",
+    "Commodities": "ind_niftycommoditieslist", "Energy": "ind_niftyenergylist", "Oil & Gas": "ind_niftyoilgaslist",
+    "Realty": "ind_niftyrealtylist", "Housing": "ind_niftyhousing_list", "Infra": "ind_niftyinfralist",
+    "Manufacturing": "ind_niftyindiamanufacturing_list", "Defence": "ind_niftyindiadefence_list",
+    "PSE": "ind_niftypselist", "CPSE": "ind_niftycpselist", "MNC": "ind_niftymnclist",
+    "Services": "ind_niftyservicelist", "Media": "ind_niftymedialist", "Tourism": "ind_niftyindiatourism_list",
+    "Transport & Logistics": "ind_niftytransportationandlogistics%20_list",  # (sic: a space in NSE's file name)
+}
+MEMBERS_URL = "https://www.niftyindices.com/IndexConstituent/{}.csv"
+TOP_IN_TABLE = 3   # the Top stocks column
+TOP_LIST = 10      # a picked sector's list
+CHARTINK = "https://chartink.com/stocks-new?symbol={}"
+IDS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nse_equity_ids.json")  # nse_ids.py
 SMAS = (20, 50, 200)
 HISTORY_DAYS = 450  # calendar days of daily candles: enough for the SMA 200 and the monthly CPR's history
 DAILY_WIDTHS = 30   # the last days' CPR widths a daily CPR is called narrow / wide against
@@ -58,6 +89,77 @@ def live(ids: tuple[int, ...]) -> dict[int, float]:
         return {}
     quotes = (data.get("data") or {}).get("IDX_I") or {}
     return {sid: float(quotes[str(sid)]["last_price"]) for sid in ids if (quotes.get(str(sid)) or {}).get("last_price")}
+
+
+@st.cache_data(ttl=7 * 24 * 3600, show_spinner=False)
+def members(name: str) -> list[tuple[str, str]]:
+    """[(symbol, company)] of a sector's index. Raises if niftyindices can't be read (so it isn't cached)."""
+    reply = requests.get(MEMBERS_URL.format(MEMBERS[name]), headers=nse_daily.HEADERS, timeout=20)
+    if reply.status_code != 200 or not reply.text.startswith("Company"):
+        raise LookupError(f"{name}: no member list (HTTP {reply.status_code})")
+    return [(r["Symbol"].strip(), (r.get("Company Name") or r.get("Company") or "").strip())  # Housing: "Company"
+            for r in csv.DictReader(io.StringIO(reply.text)) if r.get("Symbol")]
+
+
+def safe_members(name: str) -> list[tuple[str, str]]:
+    try:
+        return members(name)
+    except (LookupError, requests.RequestException):
+        return []
+
+
+@st.cache_data(show_spinner=False)
+def equity_ids() -> dict[str, int]:
+    with open(IDS_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def stock_quotes(ids: tuple[int, ...]) -> dict[int, tuple[float, float | None]]:
+    """{id: (last price, day %)} from one Dhan quote request ({} if it fails)."""
+    data = {}
+    for attempt in range(2):
+        try:
+            data = dhan_data.post("/marketfeed/quote", {"NSE_EQ": list(ids)})
+            break
+        except dhan_data.DhanError as exc:
+            if "429" not in str(exc) or attempt:
+                return {}
+            time.sleep(1.2)  # Dhan: one quote request a second (the sector indices' came just before)
+    quotes = (data.get("data") or {}).get("NSE_EQ") or {}
+    out = {}
+    for sid in ids:
+        q = quotes.get(str(sid)) or {}
+        price = q.get("last_price")
+        if not price:
+            continue
+        change = q.get("net_change")
+        prev = float(price) - float(change) if change is not None else None
+        out[sid] = (float(price), round(100 * float(change) / prev, 2) if prev else None)
+    return out
+
+
+def top_stocks(names: list[str], today: date) -> dict[str, pd.DataFrame]:
+    """{sector: its members, the largest by market cap first: Stock (Chartink link), Company, Price, Day %, Mcap ₹ cr}."""
+    with ThreadPoolExecutor(4) as pool:
+        lists = dict(zip(names, pool.map(safe_members, names)))
+    ids = equity_ids()
+    wanted = tuple(sorted({ids[s] for got in lists.values() for s, _ in got if s in ids}))
+    quotes = stock_quotes(wanted) if wanted else {}
+    shares = nse_daily.total_shares(today)
+    out = {}
+    for name, got in lists.items():
+        rows = []
+        for symbol, company in got:
+            if symbol not in ids:
+                continue  # no longer listed under that name (NSE's lists lag: HDFC, TATAMOTORS ...)
+            price, day = quotes.get(ids.get(symbol), (None, None))
+            mcap = price * shares[symbol] / 1e7 if price and symbol in shares else None
+            rows.append({"Stock": CHARTINK.format(quote(symbol, safe="")) + f"#{symbol}", "Company": company,
+                         "Price": price, "Day %": day, "Mcap ₹ cr": mcap})
+        if rows:
+            out[name] = pd.DataFrame(rows).sort_values("Mcap ₹ cr", ascending=False, na_position="last")
+    return out
 
 
 def market_open(now: datetime) -> bool:
@@ -159,6 +261,17 @@ def show() -> None:
                " · the strongest bullish sectors first, the weakest bearish last")
     order = t["State"].map(STATE_ORDER).where(t["Sector"] != "NIFTY 50", -1)
     t = t.assign(_o=order, _v=-t["vs SMA 20 %"]).sort_values(["_o", "_v"]).drop(columns=["_o", "_v"])
+    t = t.reset_index(drop=True)
+    with st.spinner("Reading the sectors' top stocks..."):
+        tops = top_stocks(list(t["Sector"]), today)
+
+    def leaders(name):
+        top = tops.get(name)
+        if top is None:
+            return ""
+        return " · ".join(f"{r['Stock'].rsplit('#', 1)[1]} {r['Price']:,.2f}" if pd.notna(r["Price"])
+                          else r["Stock"].rsplit("#", 1)[1] for _, r in top.head(TOP_IN_TABLE).iterrows())
+    t.insert(t.columns.get_loc("Why") + 1, "Top stocks", t["Sector"].map(leaders))
 
     def colour(v):
         if not isinstance(v, str):
@@ -171,8 +284,13 @@ def show() -> None:
     styled = (t.style.map(colour).map(lambda v: "" if pd.isna(v) else "color: #15803d" if v > 0 else "color: #b91c1c"
                                       if v < 0 else "", subset=[c for c in pct if c in t])
               .format({c: "{:+.2f}" for c in pct if c in t} | {c: "{:,.2f}" for c in levels if c in t}, na_rep=""))
-    st.dataframe(styled, hide_index=True, width="stretch", height=min(1250, 40 + 35 * len(t)),
-                 column_config={"Sector": st.column_config.TextColumn("Sector", pinned=True),
+    st.caption("👆 Click a sector's row to see its top stocks below, with their Chartink charts.")
+    picked = st.dataframe(
+        styled, hide_index=True, width="stretch", height=min(1250, 40 + 35 * len(t)), key="sector-pick",
+        on_select="rerun", selection_mode="single-row",
+        column_config={"Sector": st.column_config.TextColumn("Sector", pinned=True),
+                                "Top stocks": st.column_config.TextColumn(
+                                    "Top stocks", help=f"The {TOP_IN_TABLE} largest by market cap, with their price"),
                                 "State": st.column_config.TextColumn("State", help="By the SMA rules (📖 below)"),
                                 "Daily CPR": st.column_config.TextColumn(
                                     "Daily CPR", help="Where the price is against today's CPR; its width against the "
@@ -183,6 +301,22 @@ def show() -> None:
                                     "vs yesterday's CPR", help="Higher value / overlapping higher: bullish; lower: "
                                                                "bearish; inside: a breakout is coming; outside: "
                                                                "sideways")})
+    rows = picked.selection.rows if picked else []
+    if rows:
+        name = t.iloc[rows[0]]["Sector"]
+        top = tops.get(name)
+        if top is None:
+            st.info(f"{name}: its member list couldn't be read from niftyindices.com just now.")
+        else:
+            st.markdown(f"**{name}: top {min(TOP_LIST, len(top))} of its {len(top)} stocks by market cap**")
+            st.dataframe(
+                top.head(TOP_LIST).style.map(
+                    lambda v: "" if pd.isna(v) else "color: #15803d" if v > 0 else "color: #b91c1c" if v < 0 else "",
+                    subset=["Day %"]).format({"Price": "{:,.2f}", "Day %": "{:+.2f}", "Mcap ₹ cr": "{:,.0f}"},
+                                             na_rep=""),
+                hide_index=True, width="stretch",
+                column_config={"Stock": st.column_config.LinkColumn("Stock", display_text=r"#(.+)$",
+                                                                     help="Opens its Chartink chart")})
     with st.expander("📖 The rules"):
         st.caption("State, from the daily closes (today's price as today's): 🟢 Bullish: the price above its SMA 20 "
                    "and the SMA 20 above the SMA 50 (an uptrend); 🔴 Bearish: the price below its SMA 20 and the SMA "
