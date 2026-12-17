@@ -716,6 +716,10 @@ SPURTS_FILE = "delivery/oi_spurts.json"
 # average, the last day it was worked out on]}}. A week in progress is worked out again each day: a stock 🔥 on
 # Tuesday but not by Friday is taken out. Backfilled from June 2026 once.
 WEEKS_FILE = "delivery/hot_weeks.json"
+# The days a stock's delivered value was more than BIG_DELIVERED times its usual (delivered_times), for the charts'
+# ■ marks: {symbol: {day: [times, delivery %]}}. Added once a day; backfilled from June 2026 once.
+BIG_FILE = "delivery/big_delivered.json"
+BIG_MIN_TURNOVER = 500.0  # ₹ lakh traded that day at least (₹5 crore): the thinly traded stocks' "2×" is noise
 
 
 def _hot_url(file: str = HOT_FILE) -> str:
@@ -758,6 +762,45 @@ def hot_weeks() -> dict[str, dict[str, list]]:
         return _hot_read(WEEKS_FILE)[0]
     except (requests.RequestException, ValueError):
         return {}
+
+
+@st.cache_data(ttl=15 * 60, show_spinner=False)
+def big_days() -> dict[str, dict[str, list[float]]]:
+    """{symbol: {day: [delivered vs usual ×, delivery %]}} of the big delivery days saved ({} if it can't be read)."""
+    try:
+        return _hot_read(BIG_FILE)[0]
+    except (requests.RequestException, ValueError):
+        return {}
+
+
+def day_big(day: str) -> dict[str, list[float]] | None:
+    """{symbol: [delivered vs usual ×, delivery %]} of `day`'s stocks over BIG_DELIVERED (and BIG_MIN_TURNOVER
+    traded), or None (no file yet)."""
+    full = bhav_full(date.fromisoformat(day))
+    if not full:
+        return None
+    return {s: [t, full[s][0]] for s, t in delivered_times(day).items()
+            if t > BIG_DELIVERED and s in full and full[s][2] >= BIG_MIN_TURNOVER}
+
+
+@st.cache_resource
+def _big_saved() -> set[str]:
+    return set()  # the days this app process has saved (or found saved) already
+
+
+def remember_big(day: str) -> None:
+    """Save `day`'s big delivery days to BIG_FILE once (quietly: the page goes on if GitHub fails)."""
+    if day in _big_saved():
+        return
+    _big_saved().add(day)
+    if any(day in days for days in big_days().values()):
+        return
+    try:
+        rows = day_big(day)
+    except Exception:
+        return
+    if rows:
+        save_hot({s: {day: v} for s, v in rows.items()}, f"Delivered {BIG_DELIVERED:g}x+: {day}", BIG_FILE)
 
 
 @st.cache_data(ttl=15 * 60, show_spinner=False)
@@ -849,7 +892,7 @@ def save_hot(new: dict[str, dict[str, list[float]]], message: str, file: str = H
         except (requests.RequestException, ValueError) as e:
             return str(e)
         if reply.status_code in (200, 201):
-            {WEEKS_FILE: hot_weeks, SPURTS_FILE: oi_spurts}.get(file, hot_days).clear()
+            {WEEKS_FILE: hot_weeks, SPURTS_FILE: oi_spurts, BIG_FILE: big_days}.get(file, hot_days).clear()
             return None
         if reply.status_code not in (409, 422):
             return f"HTTP {reply.status_code}"
@@ -865,6 +908,7 @@ def remember(day: str | None, frame: pd.DataFrame) -> None:
     """Add `day`'s 🔥 stocks to HOT_FILE, once a day (quietly: the page goes on if GitHub fails)."""
     if day:
         remember_spurts(day)  # its own once-a-day check: NSE's F&O file can come out after the cash one
+        remember_big(day)
     if not day or day in _remembered() or frame.empty:
         return
     _remembered().add(day)

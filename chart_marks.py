@@ -1,5 +1,5 @@
 """
-The charts' 🔥 delivery, ★ OI spurt and ◆ big volume marks, shown or hidden: one choice for every chart. A chart opened in a new
+The charts' 🔥 delivery, ★ OI spurt, ■ big delivered and ◆ big volume marks, shown or hidden: one choice for every chart. A chart opened in a new
 browser tab is a new visit, so the choice is kept in settings/chart-marks.json on the auto-trader-data branch as
 soon as a switch is flipped (until then all but the OI spurts are shown).
 """
@@ -17,6 +17,9 @@ MARKS = {"delivery": ("🔥 Delivery", "🔥 over the days (Weekly: weeks) of hi
                                      "on later visits too"),
          "spurts": ("★ OI spurts", "The stars under the days the futures OI moved 5%+. Off unless you turn them on, "
                                    "which shows them on every chart, on later visits too"),
+         "delivered": ("■ Delivered 2×", "The purple squares under the days a stock's delivered value (shares delivered × "
+                                         "price) was more than twice its usual day's (the 5 days before). Not a "
+                                         "direction. Off hides them on every chart, on later visits too"),
          "volume": ("◆ Volume 2×", "The diamonds under the days of more than twice the volume of the 5 days before. Off "
                                    "hides them on every chart, on later visits too")}
 OFF = {"spurts"}  # hidden until turned on

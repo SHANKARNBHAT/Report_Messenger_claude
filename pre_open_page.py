@@ -587,6 +587,45 @@ def volume_marks(fig, frame: pd.DataFrame, x: list[str], daily: list[tuple],
                                for i in idx], hoverinfo="text")
 
 
+def delivered_marks(fig, frame: pd.DataFrame, x: list[str], stock: str) -> None:
+    """A purple square under each day whose delivered value was more than nse_daily.BIG_DELIVERED times its usual
+    (nse_daily.big_days): on its daily candle, its first one on 2H / 4H / 15m, or its week's (every such day of
+    the week on hover). Below a ▲ or ★ already under its candle; the ◆ volume mark goes below it."""
+    import bisect
+
+    try:
+        big = nse_daily.big_days().get(stock) or {}
+    except Exception:  # the marks are extra: the chart shows without them
+        return
+    if not big:
+        return
+    starts = [datetime.fromtimestamp(t, dhan_data.IST).date().isoformat() for t in frame["t"]]
+    weekly = len(starts) > 1 and (date.fromisoformat(starts[-1]) - date.fromisoformat(starts[0])).days / len(starts) > 5
+    at: dict[int, list[str]] = {}
+    for d in sorted(big):
+        i = bisect.bisect_right(starts, d) - 1 if weekly else bisect.bisect_left(starts, d)
+        if 0 <= i < len(starts) and (weekly or starts[i] == d):
+            at.setdefault(i, []).append(d)
+    if not at:
+        return
+    height, lows, idx = frame["h"].max() - frame["l"].min(), list(frame["l"]), sorted(at)
+    place = {label: i for i, label in enumerate(x)}
+    under = {i: lows[i] - height * 0.035 for i in idx}
+    for d in fig.data:
+        if d.type == "scatter" and "markers" in (d.mode or ""):
+            gap = height * (0.07 if "text" in d.mode else 0.04)
+            for label, y in zip(d.x, d.y):
+                i = place.get(label)
+                if i in under and y < lows[i]:
+                    under[i] = min(under[i], y - gap)
+    fig.add_scatter(x=[x[i] for i in idx], mode="markers", name=f"■ Delivered {nse_daily.BIG_DELIVERED:g}×+",
+                    y=[under[i] for i in idx],
+                    marker=dict(symbol="square", size=8, color="#a855f7", line=dict(width=0.5, color="#333")),
+                    hovertext=["<br>".join(f"■ {date.fromisoformat(d):%a %d %b %Y}: delivered {big[d][0]:.1f}× its "
+                                           f"usual day (delivery {big[d][1]:.1f}%)" for d in at[i]) for i in idx],
+                    hoverinfo="text")
+
+
 SPURT_COLOURS = {"Long build-up": "#16a34a", "Short covering": "#86efac", "Short build-up": "#dc2626",
                  "Long unwinding": "#fdba74"}  # the ⚡ marks: fresh positions dark, exits light
 
@@ -697,7 +736,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                                                  "Weekly) would have triggered")
         # The 🔥 delivery, ★ OI spurt and ◆ big volume marks, on or off on every chart (when their volume is known).
         has_volume = feed is None or "volume" in feed
-        shown = chart_marks.switches(key, without=() if has_volume else ("volume",))
+        shown = chart_marks.switches(key, without=() if has_volume else ("volume", "delivered"))
     tfs = feed["tfs"] if feed else list(CHART_TFS)
     start_tf = start_tf if start_tf in tfs else tfs[-1]
     tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
@@ -746,6 +785,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             delivery_marks(fig, frame, x, stock, weekly=tf == "W")
         if shown["spurts"]:
             spurt_marks(fig, frame, x, stock, weekly=tf == "W")
+        if shown.get("delivered"):
+            delivered_marks(fig, frame, x, stock)
         if shown["volume"] and has_volume and (feed or sid):
             try:
                 volume_marks(fig, frame, x, feed["volume"]() if feed else stock_daily(sid, cs.bucket(15)),

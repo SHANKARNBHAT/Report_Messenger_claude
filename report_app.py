@@ -53,6 +53,7 @@ def _reload_changed() -> None:
 _reload_changed()
 
 import app_switch  # noqa: E402
+import fire_alerts  # noqa: E402
 import lazy_tabs  # noqa: E402
 from page_settings import restore  # noqa: E402
 
@@ -268,4 +269,5 @@ with st.container(key="menu"):
     for column, item in zip(st.columns(len(pages[section])), pages[section]):
         with column.container(key=f"menu-p-{'on' if item.title == page.title else 'off'}-{item.url_path or 'home'}"):
             st.page_link(item, width="stretch")
+fire_alerts.show(section)  # the latest day's and week's 🔥 delivery stocks, a pop-up bottom right (OPTIONS, CASH)
 page.run()
