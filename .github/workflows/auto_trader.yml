@@ -25,14 +25,21 @@ on:
 permissions:
   contents: write  # pushes the account to the auto-trader-data branch
 
-# One run at a time: each reads the account the last one saved.
-concurrency:
-  group: auto-trader
-  cancel-in-progress: false
-
 jobs:
+  # Two parts at the same time, so the slow stock option checks (6-10 minutes) never hold up the index
+  # options: "index" (OPT ATM HA on NIFTY / BANKNIFTY, about a minute) and "stocks" (all the rest). A request
+  # on a position or a setting runs as "stocks". One run of each part at a time (its own queue).
   trade:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON((inputs.action || 'run') == 'run' && '["index","stocks"]' || '["stocks"]') }}
+    name: trade (${{ matrix.part }})
     runs-on: ubuntu-latest
+    timeout-minutes: 25  # a run stuck past this is stopped, so it can't hold up the next ones
+    concurrency:
+      group: auto-trader-${{ matrix.part }}
+      cancel-in-progress: false
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -43,6 +50,8 @@ jobs:
           git fetch --depth 1 origin auto-trader-data
           git worktree add data FETCH_HEAD
           git -C data switch -c auto-trader-data
+          # The account as this run read it: what the run changed is merged from it (auto_merge.py).
+          mkdir base && git -C data archive HEAD | tar -x -C base
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -69,7 +78,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python auto_trader.py data/auto_trades.json --action "$ACTION" --position "$POSITION" $SCHEDULED
+          python auto_trader.py data/auto_trades.json --action "$ACTION" --position "$POSITION" --part "${{ matrix.part }}" $SCHEDULED
 
       - name: Save the account
         working-directory: data
@@ -77,14 +86,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Auto trader: ${{ inputs.action || 'run' }} $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
-          # The branch may have moved since this run checked it out: put this run's
-          # account on top (it is the newest) and retry.
-          for i in 1 2 3; do
-            git push origin auto-trader-data && exit 0
-            git fetch origin auto-trader-data
-            git rebase -X theirs FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Auto trader: save"; }
-            sleep 3
+          git commit -q -m "Auto trader (${{ matrix.part }}): ${{ inputs.action || 'run' }} $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
+          git push -q origin auto-trader-data && exit 0
+          # The branch moved since this run checked it out (the other part, or a request, saved): put this
+          # run's changes on top of it (auto_merge.py) and try again.
+          for i in 1 2 3 4 5; do
+            git fetch -q origin auto-trader-data
+            git worktree remove --force ../theirs 2>/dev/null || true
+            git worktree add -q --detach ../theirs FETCH_HEAD
+            python ../auto_merge.py ../base . ../theirs
+            git -C ../theirs add -A
+            git -C ../theirs commit -q -m "Auto trader (${{ matrix.part }}): ${{ inputs.action || 'run' }} $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
+            git -C ../theirs push -q origin HEAD:auto-trader-data && exit 0
+            sleep $((RANDOM % 4 + 2))
           done
           echo "Could not save the account"
           exit 1
@@ -100,4 +114,4 @@ jobs:
           [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
           curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⚠️ Auto trader run failed: ${RUN_URL}"
+            --data-urlencode "text=⚠️ Auto trader run failed (${{ matrix.part }}): ${RUN_URL}"

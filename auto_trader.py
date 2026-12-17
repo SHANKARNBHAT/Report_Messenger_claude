@@ -541,6 +541,10 @@ RETIRED = {"HA PURE 2H", "HA PURE Daily", "HA BRK 2H", "HA BRK 4H", "HA BRK Dail
            "HA PURE 4H", "HA WK BRK",  # these two on 24 Nov 2026
            "HA IDX", "HA IDX PURE", "HA IDX BRK",  # the 15-minute index strategies, also on 24 Nov 2026
            "RSI", "RSI 4H"}  # RSI 2H and 4H on 27 Nov 2026 (RSI Daily kept); the page still shows them
+# --part index (its own quick GitHub job, every run): OPT ATM HA on NIFTY / BANKNIFTY, its paper sells and the
+# 15-minute index strategies. --part stocks: everything else (the slow stock option checks). Each part settles
+# and enters only its own positions; auto_merge.py puts the two parts' saves together.
+INDEX_PART = {*INDEX_SYSTEMS, opt_atm.SYSTEM, opt_sell.SYSTEMS[opt_atm.SYSTEM]}
 
 
 def index_bars(note) -> dict[str, list]:
@@ -778,7 +782,7 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
     month = trades_of(files, now.strftime("%Y-%m"))
     for name in opt_atm.UNDERLYINGS:
         try:
-            legs = opt_atm.atm_legs(name)
+            legs = opt_stk.retry(opt_atm.atm_legs, name)  # the stocks part may be asking Dhan at the same time
         except (opt_atm.dd.DhanError, IndexError) as exc:
             note(f"{name}: no ATM option ({exc})")
             alert_problem(account, "dhan", f"Data feed: no ATM options, so no {opt_atm.SYSTEM} entries ({exc})", now)
@@ -793,7 +797,7 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
                 note(f"{key}: no security id for the {legs['strikes'][leg]:g} {leg} in the option chain")
                 continue
             try:
-                bars = opt_atm.bars_of(legs[leg])
+                bars = opt_stk.retry(opt_atm.bars_of, legs[leg])
             except opt_atm.dd.DhanError as exc:
                 note(f"{key}: no bars ({exc})")
                 continue
@@ -1964,6 +1968,8 @@ def main() -> None:
     parser.add_argument("--action", default="run", choices=ACTIONS)
     parser.add_argument("--position", default="")
     parser.add_argument("--scheduled", action="store_true", help="a run of the schedule, not one the page started")
+    parser.add_argument("--part", default="all", choices=("all", "index", "stocks"),
+                        help="index: only the INDEX_PART strategies; stocks: all the others (see INDEX_PART)")
     args = parser.parse_args()
 
     files, name = Files(args.account.parent), args.account.name
@@ -2019,14 +2025,22 @@ def main() -> None:
         apply_request(files, account, args.action, args.position, now, note)
     if not args.scheduled:
         account["page_run"] = now_ms
+    others = []
+    if args.part != "all":  # this part's positions only; the other part's stay as they are
+        index = args.part == "index"
+        others = [p for p in account["positions"] if (p.get("system") in INDEX_PART) != index]
+        account["positions"] = [p for p in account["positions"] if (p.get("system") in INDEX_PART) == index]
     settle(files, account, now, note)
     if args.action == "run" and market_open(now):
-        dashboard, error = fs.load_dashboard()
         day_file = f"signals/{now.date().isoformat()}.json"
         seen = files.get(day_file, {})
         trading = not args.scheduled or account.get("unattended", True)
-        enter_index_signals(files, account, seen, now, trading, note)
-        enter_option_signals(files, account, now, trading, note)
+        if args.part != "stocks":
+            enter_index_signals(files, account, seen, now, trading, note)
+            enter_option_signals(files, account, now, trading, note)
+            files.changed.add(day_file)
+    if args.part != "index" and args.action == "run" and market_open(now):
+        dashboard, error = fs.load_dashboard()
         enter_stock_options(files, account, now, trading, note)
         try:
             enter_vp_stock_options(files, account, now, trading, note)
@@ -2051,10 +2065,11 @@ def main() -> None:
         else:
             note(f"No signals: {error}")
         enter_rsi_cross(files, account, now, trading, note)  # its own Chartink candles, not the dashboard
+    account["positions"] += others
 
     # After the close, once a day: the day's trades on Telegram (nothing on a holiday).
     today = now.date().isoformat()
-    if now.time() >= SESSION_CLOSE and now.weekday() < 5 and account.get("summary_day") != today:
+    if args.part != "index" and now.time() >= SESSION_CLOSE and now.weekday() < 5 and account.get("summary_day") != today:
         account["summary_day"] = today
         closed = [t for t in trades_of(files, now.strftime("%Y-%m"))
                   if datetime.fromtimestamp(t["exit_time"] / 1000, fs.IST).date() == now.date()
