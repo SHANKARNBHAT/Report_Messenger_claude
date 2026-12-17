@@ -72147,5 +72147,47 @@
   "strike": 5150.0,
   "frame": "15m",
   "why": "VP Bearish 15m: D at M VAH, crossed below the D VAL 5168"
+ },
+ {
+  "id": "1797497100000-6246",
+  "symbol": "TITAN 29DEC 4700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 83.2,
+  "exit": 80.25,
+  "entry_time": 1797497100000,
+  "exit_time": 1797498180000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 75.0,
+  "tp": null,
+  "high": 87.45,
+  "low": 80.25,
+  "nifty": -1.03,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m HA doji"
+  ],
+  "first_seen": {
+   "time": 1797492436942,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -516.25,
+  "charges": 80.56,
+  "net": -596.81,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4700.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m HA doji"
  }
 ]
