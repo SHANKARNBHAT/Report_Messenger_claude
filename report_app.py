@@ -53,7 +53,11 @@ def _reload_changed() -> None:
 _reload_changed()
 
 import app_switch  # noqa: E402
+import lazy_tabs  # noqa: E402
 from page_settings import restore  # noqa: E402
+
+# Every keyed widget keeps its value while its tab is closed (pages whose tabs run only when open: lazy_tabs.py).
+lazy_tabs.persist_widgets()
 
 # Choices made on one page, kept while another page is open (see page_settings.py).
 restore(["segment", "refresh", "charts", "snapshot", "atr-min-ratio", "atr-search"])

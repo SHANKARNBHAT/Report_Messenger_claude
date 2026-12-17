@@ -395,8 +395,13 @@ def show_gift() -> None:
         st.warning("NSE IX's GIFT Nifty price couldn't be read just now.")
     else:
         m = st.columns(4)
-        m[0].metric(f"GIFT Nifty ({g['expiry']})", f"{g['price']:,.1f}", f"{g['change']:+,.1f} ({g['pct']:+.2f}%)",
-                    help=f"vs its previous close {g['prev']:,.1f}; last trade {g['at']} IST. Open {g['open']:,.1f}, "
+        try:  # the near-month future's expiry (e.g. 29-Dec-2026): named by its month, not shown as a date
+            contract = f"{datetime.strptime(g['expiry'], '%d-%b-%Y'):%b} future"
+        except (TypeError, ValueError):
+            contract = "near-month future"
+        m[0].metric(f"GIFT Nifty ({contract})", f"{g['price']:,.1f}", f"{g['change']:+,.1f} ({g['pct']:+.2f}%)",
+                    help=f"The NIFTY {contract} traded at GIFT City, expiring {g['expiry']}. "
+                         f"vs its previous close {g['prev']:,.1f}; last trade {g['at']} IST. Open {g['open']:,.1f}, "
                          f"high {g['high']:,.1f}, low {g['low']:,.1f}")
         if g["nifty"]:
             implied = g["nifty"] * (1 + g["pct"] / 100)

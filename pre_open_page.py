@@ -30,6 +30,7 @@ import candle_store as cs
 import chart_marks
 import cpr
 import pre_open as po
+import lazy_tabs
 import predictions
 from vp_rules import (BIAS_MARK, CPR_RULES, TARGET_PERIODS, VIEW_PERIODS, VP_NAMES, VP_RULES, half_hours,
                       nearest_level, rule_rows, rules_prompt, view, vp_rule)
@@ -185,7 +186,7 @@ CHART_VIEW = {"15m": 75, "2H": 60, "4H": 50, "D": 120, "W": 80}
 CHART_VIEW_RIGHT = 2  # the chart's timeframe names (TABS, the page's tabs, has no Weekly)
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
-DAILY_ONLY_SMAS = {200: ("#111827", 3)}  # the Daily chart's SMA 200 (colour, width): on no other timeframe
+DAILY_ONLY_SMAS = {200: ("#ef4444", 8)}  # the Daily chart's SMA 200 (colour, width): on no other timeframe
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed",
                  "2Y": "#92400e"}
 # Short names on the chart's level labels, so labels of nearby levels overlap less.
@@ -2350,115 +2351,129 @@ def show(rows: list[dict], heading: str, key: str = "saved", stamp: str = "", da
     extra = [RULES_TAB, RSI_ZONE_TAB, CPR_TAB, SETUP_TAB, HA_TAB, VOLUME_PROFILE_TAB, TARGETS_TAB, *(POC_TABS if SHOW_POC_TABS else [])]
     sma_tabs = ([f"{name} ({int(keep(df, tf).sum())})" for tf, name in TABS.items()] + [f"Common ({len(common)})"]
                 if SHOW_SMA_TABS else [])
-    tabs = st.tabs(sma_tabs + extra)
+    tabs = lazy_tabs.tabs(sma_tabs + extra, key=f"pre-open-sub-tabs-{key}")  # only the open one runs
     named = dict(zip(extra, tabs[len(sma_tabs):]))
     with named[RSI_ZONE_TAB]:
-        if stamp:
-            st.caption(stamp)
-        show_rsi_zone(df, key)
+        if named[RSI_ZONE_TAB].open:
+            if stamp:
+                st.caption(stamp)
+            show_rsi_zone(df, key)
     with named[RULES_TAB]:  # VP RULES, with VP CROSSES and PREDICTIONS inside it
-        rules_tab, at_tab, crosses_tab, pred_tab = st.tabs(["Rules", "Close at VPs", "Crosses", "Predictions"])
-        with rules_tab:
-            if stamp:
-                st.caption(stamp)
-            if profile:
-                show_vp_rules(df, profile, key, day or po.today())
-            else:
-                st.info("Could not load the volume profile levels.")
-        with at_tab:
-            if stamp:
-                st.caption(stamp)
-            if profile:
-                show_close_at_vps(df, profile, key, day or po.today())
-            else:
-                st.info("Could not load the volume profile levels.")
-        with crosses_tab:
-            if stamp:
-                st.caption(stamp)
-            if profile:
-                show_crosses(df, profile, key)
-            else:
-                st.info("Could not load the volume profile levels.")
-        with pred_tab:
-            show_predictions(key)
+        if named[RULES_TAB].open:
+            rules_tab, at_tab, crosses_tab, pred_tab = lazy_tabs.tabs(["Rules", "Close at VPs", "Crosses", "Predictions"], key=f"pre-open-rules-tabs-{key}")
+            with rules_tab:
+                if rules_tab.open:
+                    if stamp:
+                        st.caption(stamp)
+                    if profile:
+                        show_vp_rules(df, profile, key, day or po.today())
+                    else:
+                        st.info("Could not load the volume profile levels.")
+            with at_tab:
+                if at_tab.open:
+                    if stamp:
+                        st.caption(stamp)
+                    if profile:
+                        show_close_at_vps(df, profile, key, day or po.today())
+                    else:
+                        st.info("Could not load the volume profile levels.")
+            with crosses_tab:
+                if crosses_tab.open:
+                    if stamp:
+                        st.caption(stamp)
+                    if profile:
+                        show_crosses(df, profile, key)
+                    else:
+                        st.info("Could not load the volume profile levels.")
+            with pred_tab:
+                if pred_tab.open:
+                    show_predictions(key)
     with named[CPR_TAB]:
-        if stamp:
-            st.caption(stamp)
-        show_cpr(df, key, day or po.today())
+        if named[CPR_TAB].open:
+            if stamp:
+                st.caption(stamp)
+            show_cpr(df, key, day or po.today())
     with named[SETUP_TAB]:
-        if stamp:
-            st.caption(stamp)
-        if profile:
-            show_poc_setups(df, profile, key)
-        else:
-            st.info("Could not load the volume profile levels.")
+        if named[SETUP_TAB].open:
+            if stamp:
+                st.caption(stamp)
+            if profile:
+                show_poc_setups(df, profile, key)
+            else:
+                st.info("Could not load the volume profile levels.")
     with named[HA_TAB]:
-        if stamp:
-            st.caption(stamp)
-        show_ha_levels(df, profile, key)
+        if named[HA_TAB].open:
+            if stamp:
+                st.caption(stamp)
+            show_ha_levels(df, profile, key)
     for tab, (tf, name) in zip(tabs[:len(sma_tabs)], TABS.items()):
         with tab:
-            if stamp:
-                st.caption(stamp)
-            hits = df[keep(df, tf)].copy()
-            if hits.empty:
-                st.info(f"No stock's open crossed a {name} SMA or the {name} RSI 60/40.")
-                continue
-            # Most confirmation first: an RSI cross, then the most SMA crosses, then the gap.
-            hits["r"] = hits[f"On {tf}"].str.contains("RSI").astype(int)
-            hits["n"] = hits[f"SMA cross {tf}"].str.count(r"[▲▼]")
-            hits = with_vp(with_checks(hits, tf, [tf]), tf, profile)
-            hits["_dir"] = hits[f"On {tf}"].map(direction)
-            hits = hits.sort_values(["r", "n", "Gap %"], ascending=False).rename(
-                columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
-                        {f"{tf} SMA{n}": f"SMA{n}" for n in po.smas(tf)})
-            sma_cols = [f"SMA{n}" for n in po.smas(tf)]
-            split_by_trend(hits, tf, name, lambda part, s: table(
-                part, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
-                ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}-{s}"), only_checked,
-                f"the first {name} candle (9:15 to {FRAMES[tf][0]})")
-            with st.expander("📖 How to read it"):
-                st.caption(f"{name} candles: ▲20 = the open crossed above the {name} SMA 20 (the last {name} close was "
-                           f"below it), ▼ = below. RSI: the last {name} candle's RSI (14) → the RSI at the open; ▲60 = "
-                           f"crossed above 60, ▼40 = below 40. Open = Low / High and Held {FRAMES[tf][0]}: the day's first {name} "
-                           f"candle (9:15 to {FRAMES[tf][0]}) opened at its low / high, and closed past every level the "
-                           "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
-                           "Holding now: the last price still is (refresh to update). "
-                           f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
-                           "below the open, and how far in %." + (" Daily SMAs use the daily closes, 2H / 4H "
-                           "their own candles." if tf == "D" else ""))
+            if tab.open:
+                if stamp:
+                    st.caption(stamp)
+                hits = df[keep(df, tf)].copy()
+                if hits.empty:
+                    st.info(f"No stock's open crossed a {name} SMA or the {name} RSI 60/40.")
+                    continue
+                # Most confirmation first: an RSI cross, then the most SMA crosses, then the gap.
+                hits["r"] = hits[f"On {tf}"].str.contains("RSI").astype(int)
+                hits["n"] = hits[f"SMA cross {tf}"].str.count(r"[▲▼]")
+                hits = with_vp(with_checks(hits, tf, [tf]), tf, profile)
+                hits["_dir"] = hits[f"On {tf}"].map(direction)
+                hits = hits.sort_values(["r", "n", "Gap %"], ascending=False).rename(
+                    columns={f"SMA cross {tf}": "SMA cross", f"RSI {tf}": "RSI"} |
+                            {f"{tf} SMA{n}": f"SMA{n}" for n in po.smas(tf)})
+                sma_cols = [f"SMA{n}" for n in po.smas(tf)]
+                split_by_trend(hits, tf, name, lambda part, s: table(
+                    part, ["Stock", "SMA cross", "RSI", "Prev close", "Open", "Gap %"] + sma_cols,
+                    ["SMA cross", "RSI"] + sma_cols, f"pre-open-{key}-{tf}-{s}"), only_checked,
+                    f"the first {name} candle (9:15 to {FRAMES[tf][0]})")
+                with st.expander("📖 How to read it"):
+                    st.caption(f"{name} candles: ▲20 = the open crossed above the {name} SMA 20 (the last {name} close was "
+                               f"below it), ▼ = below. RSI: the last {name} candle's RSI (14) → the RSI at the open; ▲60 = "
+                               f"crossed above 60, ▼40 = below 40. Open = Low / High and Held {FRAMES[tf][0]}: the day's first {name} "
+                               f"candle (9:15 to {FRAMES[tf][0]}) opened at its low / high, and closed past every level the "
+                               "open crossed (above a ▲ SMA / the RSI-60 price, below a ▼ one) and on that side of the open; "
+                               "Holding now: the last price still is (refresh to update). "
+                               f"▲ / ▼ {' and '.join(VP_PERIODS[tf])}: the nearest {' / '.join(VP_PERIODS[tf])} volume profile POC, VAH or VAL above / "
+                               "below the open, and how far in %." + (" Daily SMAs use the daily closes, 2H / 4H "
+                               "their own candles." if tf == "D" else ""))
     for tab, above in zip([named[t] for t in POC_TABS if t in named], POC_TABS.values()):
         with tab:
+            if tab.open:
+                if profile:
+                    show_poc_side(df, profile, above, key)
+                else:
+                    st.info("Could not load the volume profile levels.")
+    with named[TARGETS_TAB]:
+        if named[TARGETS_TAB].open:
             if profile:
-                show_poc_side(df, profile, above, key)
+                show_targets(df, profile, key)
             else:
                 st.info("Could not load the volume profile levels.")
-    with named[TARGETS_TAB]:
-        if profile:
-            show_targets(df, profile, key)
-        else:
-            st.info("Could not load the volume profile levels.")
     with named[VOLUME_PROFILE_TAB]:
-        # The Technical Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
-        show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
-                            link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
+        if named[VOLUME_PROFILE_TAB].open:
+            # The Technical Triggers page's VOLUME PROFILE table, for the Options stocks (the Option chain's: daily ATR > 100).
+            show_volume_profile([], symbols=list(po.stock_ids()), key=f"pre-open-vp-{key}",
+                                link=lambda s: f"{OPTIONS_SNAPSHOT}&symbol={quote(s, safe='')}", nearest=True)
     if SHOW_SMA_TABS:
         with tabs[len(TABS)]:  # Common
-            if stamp:
-                st.caption(stamp)
-            if common.empty:
-                st.info("No stock's open crossed on two or more timeframes.")
-            else:
-                common = with_checks(common, "15m", list(TABS))
-                common["_dir"] = [direction(*row) for row in common[[f"On {tf}" for tf in TABS]].itertuples(index=False)]
-                common = common.assign(On=common["On"].map(lambda n: f"{n} of {len(TABS)}")).rename(
-                    columns={f"On {tf}": name for tf, name in TABS.items()})
-                split_by_trend(common, "D", "Daily", lambda part, s: table(
-                    part, ["Stock", "On", *TABS.values(), "Open", "Gap %"], list(TABS.values()),
-                    f"pre-open-{key}-common-{s}"), only_checked, "the first 15m candle (9:15 to 9:30)")
-                st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, the most first; "
-                           "Bullish / Bearish by the Daily SMA 20 vs SMA 50. "
-                           "Big gaps crossing many levels at once can be news-driven: check before trading.")
+            if tabs[len(TABS)].open:
+                if stamp:
+                    st.caption(stamp)
+                if common.empty:
+                    st.info("No stock's open crossed on two or more timeframes.")
+                else:
+                    common = with_checks(common, "15m", list(TABS))
+                    common["_dir"] = [direction(*row) for row in common[[f"On {tf}" for tf in TABS]].itertuples(index=False)]
+                    common = common.assign(On=common["On"].map(lambda n: f"{n} of {len(TABS)}")).rename(
+                        columns={f"On {tf}": name for tf, name in TABS.items()})
+                    split_by_trend(common, "D", "Daily", lambda part, s: table(
+                        part, ["Stock", "On", *TABS.values(), "Open", "Gap %"], list(TABS.values()),
+                        f"pre-open-{key}-common-{s}"), only_checked, "the first 15m candle (9:15 to 9:30)")
+                    st.caption("Stocks whose open crossed an SMA or the RSI 60/40 on two or more timeframes, the most first; "
+                               "Bullish / Bearish by the Daily SMA 20 vs SMA 50. "
+                               "Big gaps crossing many levels at once can be news-driven: check before trading.")
     with st.expander(f"All {len(df)} stocks"):
         st.dataframe(chart_links(df.drop(columns=[c for c in df.columns if c.startswith(("On", "Levels", "_"))])
                                  .sort_values("Gap %", ascending=False))
@@ -2749,50 +2764,62 @@ if __name__ == "__main__":
     import observation
     import sector_watch
 
-    global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab = st.tabs(
+    # Only the open tab runs (lazy_tabs): the page does the work of the tab shown, not of all eight.
+    lazy_tabs.persist_widgets()  # report_app.py does it too; here for this page run on its own
+    global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab = lazy_tabs.tabs(
         ["🌍 Global news", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Futures / Options / Predictions", "🎯 NIFTY predictor",
-         "🏭 Sector news", "👀 Observation", "🔥 Delivery"])
-    with global_tab:  # the first tabs drawn first: they show while the rest of the page still loads
-        global_cues.show_global()
+         "🏭 Sector news", "👀 Observation", "🔥 Delivery"], key="pre-open-tabs")
+    with global_tab:
+        if global_tab.open:
+            global_cues.show_global()
     with gift_tab:
-        global_cues.show_gift()
+        if gift_tab.open:
+            global_cues.show_gift()
     with fii_tab:
-        fii_oi.show(datetime.now(dhan_data.IST).date().isoformat())
+        if fii_tab.open:
+            fii_oi.show(datetime.now(dhan_data.IST).date().isoformat())
     with price_tab:
-        result = latest()
-        today = po.today()
-        if result:
-            when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
-            note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
-            show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
-                                 f"{result['stocks']} stocks{note}.", stamp=f"🕒 Fetched {when} at {result['at']} IST",
-                 day=result["date"])
-        else:
-            st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on "
-                    "trading days.")
+        if price_tab.open:
+            result = latest()
+            today = po.today()
+            if result:
+                when = datetime.fromisoformat(result["date"]).strftime("%a %d %b")
+                note = "" if result["date"] == today else " · today's isn't saved yet (from about 9:10 on trading days)"
+                show(result["rows"], f"**{when}**, open prices at {result['at']}: {len(result['rows'])} of "
+                                     f"{result['stocks']} stocks{note}.", stamp=f"🕒 Fetched {when} at {result['at']} IST",
+                     day=result["date"])
+            else:
+                st.info(f"No saved result in the last {DAYS_BACK} days. The workflow saves one from about 9:10 on "
+                        "trading days.")
 
-        with st.expander("Run it here instead (if the morning run was missed)"):
-            run_here()
+            with st.expander("Run it here instead (if the morning run was missed)"):
+                run_here()
     with predictor_tab:
-        global_cues.show_vix()
-        global_cues.show_breadth()
-        show_index_predictor()
+        if predictor_tab.open:
+            global_cues.show_vix()
+            global_cues.show_breadth()
+            show_index_predictor()
     with sector_tab:
-        world, india = st.tabs(["🌍 Global", "🇮🇳 Local"])
-        with world:
-            sector_watch.show_global()
-        with india:
-            sector_watch.show_local()
+        if sector_tab.open:
+            world, india = lazy_tabs.tabs(["🌍 Global", "🇮🇳 Local"], key="pre-open-sector-tabs")
+            with world:
+                if world.open:
+                    sector_watch.show_global()
+            with india:
+                if india.open:
+                    sector_watch.show_local()
     with watch_tab:
-        observation.show()
+        if watch_tab.open:
+            observation.show()
     with fire_tab:  # the Technical Triggers page's 🔥 DELIVERY table, for the F&O stocks only (every one has options)
-        try:
-            with open(po.IDS_FILE, encoding="utf-8") as f:
-                fno = set(json.load(f)["ids"])
-        except (OSError, ValueError, KeyError):
-            fno = set()
-        if fno:
-            shown = chartink_dashboard.show_on_fire(fno, key="pre-open-fire", what="F&O ", oi=True)
-            chartink_dashboard.show_oi_spurts(shown)
-        else:
-            st.info("The F&O stock list (strike_steps.json) couldn't be read.")
+        if fire_tab.open:
+            try:
+                with open(po.IDS_FILE, encoding="utf-8") as f:
+                    fno = set(json.load(f)["ids"])
+            except (OSError, ValueError, KeyError):
+                fno = set()
+            if fno:
+                shown = chartink_dashboard.show_on_fire(fno, key="pre-open-fire", what="F&O ", oi=True)
+                chartink_dashboard.show_oi_spurts(shown)
+            else:
+                st.info("The F&O stock list (strike_steps.json) couldn't be read.")

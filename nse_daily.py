@@ -46,12 +46,39 @@ def _get(url: str) -> str | None:
     return reply.text if reply.status_code == 200 else None
 
 
-@st.cache_data(ttl=3 * 3600, show_spinner=False)
 def bhav_full(day: date) -> dict[str, tuple[float, ...]] | None:
     """{symbol: (delivery %, close, turnover ₹ lakh, high, low, number of trades, shares delivered,
     shares traded)} of the day's EQ series, or None (no file: a holiday or not published yet). On a weekday holiday NSE serves the trading day before's file under
-    the holiday's name: each row's own date (DATE1) is checked, so that day isn't counted twice."""
-    text = _get(BHAV.format(day))
+    the holiday's name: each row's own date (DATE1) is checked, so that day isn't counted twice.
+    A day before today is kept a week (its file doesn't change; the market breadth alone reads about 115 of them),
+    today's 3 hours (it comes out in the evening)."""
+    if day < datetime.now(IST).date():
+        try:
+            return _bhav_past(day)
+        except LookupError:  # couldn't be read just now: not kept, tried again next time
+            return None
+    return _bhav_recent(day)
+
+
+@st.cache_data(ttl=7 * 24 * 3600, max_entries=400, show_spinner=False)
+def _bhav_past(day: date) -> dict[str, tuple[float, ...]] | None:
+    try:
+        reply = requests.get(BHAV.format(day), headers=HEADERS, timeout=20)
+    except requests.RequestException as e:
+        raise LookupError(str(e)) from e
+    if reply.status_code == 404:  # no file: a holiday (kept as None)
+        return None
+    if reply.status_code != 200:
+        raise LookupError(f"HTTP {reply.status_code}")
+    return _bhav_rows(reply.text, day)
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def _bhav_recent(day: date) -> dict[str, tuple[float, ...]] | None:
+    return _bhav_rows(_get(BHAV.format(day)), day)
+
+
+def _bhav_rows(text: str | None, day: date) -> dict[str, tuple[float, ...]] | None:
     if not text or "DELIV_PER" not in text:
         return None
     out = {}
@@ -329,8 +356,22 @@ def index_closes(day: date) -> dict[str, float] | None:
         return None
 
 
-@st.cache_data(ttl=12 * 3600, show_spinner=False)
 def _index_closes(day: date) -> dict[str, float]:
+    """A day before today kept a week (its file doesn't change), today's 12 hours."""
+    return _index_past(day) if day < datetime.now(IST).date() else _index_recent(day)
+
+
+@st.cache_data(ttl=7 * 24 * 3600, max_entries=400, show_spinner=False)
+def _index_past(day: date) -> dict[str, float]:
+    return _index_rows(day)
+
+
+@st.cache_data(ttl=12 * 3600, show_spinner=False)
+def _index_recent(day: date) -> dict[str, float]:
+    return _index_rows(day)
+
+
+def _index_rows(day: date) -> dict[str, float]:
     text = _get(IDX_CLOSE.format(day))
     if not text:
         raise LookupError("no index file")
