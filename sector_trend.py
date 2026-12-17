@@ -284,31 +284,25 @@ def show() -> None:
     styled = (t.style.map(colour).map(lambda v: "" if pd.isna(v) else "color: #15803d" if v > 0 else "color: #b91c1c"
                                       if v < 0 else "", subset=[c for c in pct if c in t])
               .format({c: "{:+.2f}" for c in pct if c in t} | {c: "{:,.2f}" for c in levels if c in t}, na_rep=""))
-    st.caption("👆 Click a sector's row to see its top stocks below, with their Chartink charts.")
-    picked = st.dataframe(
-        styled, hide_index=True, width="stretch", height=min(1250, 40 + 35 * len(t)), key="sector-pick",
-        on_select="rerun", selection_mode="single-row",
-        column_config={"Sector": st.column_config.TextColumn("Sector", pinned=True),
-                                "Top stocks": st.column_config.TextColumn(
-                                    "Top stocks", help=f"The {TOP_IN_TABLE} largest by market cap, with their price"),
-                                "State": st.column_config.TextColumn("State", help="By the SMA rules (📖 below)"),
-                                "Daily CPR": st.column_config.TextColumn(
-                                    "Daily CPR", help="Where the price is against today's CPR; its width against the "
-                                                      f"last {DAILY_WIDTHS} days'"),
-                                "TC": st.column_config.NumberColumn("CPR top", format="%.2f"),
-                                "BC": st.column_config.NumberColumn("CPR bottom", format="%.2f"),
-                                "vs yesterday's": st.column_config.TextColumn(
-                                    "vs yesterday's CPR", help="Higher value / overlapping higher: bullish; lower: "
-                                                               "bearish; inside: a breakout is coming; outside: "
-                                                               "sideways")})
-    rows = picked.selection.rows if picked else []
-    if rows:
-        name = t.iloc[rows[0]]["Sector"]
-        top = tops.get(name)
-        if top is None:
-            st.info(f"{name}: its member list couldn't be read from niftyindices.com just now.")
-        else:
-            st.markdown(f"**{name}: top {min(TOP_LIST, len(top))} of its {len(top)} stocks by market cap**")
+    st.caption("👆 Click a sector to open its top stocks (Chartink chart links); click it again to close it.")
+    for _, r in t.iterrows():
+        name = r["Sector"]
+        day = r["Day %"]
+        move = "" if pd.isna(day) else f" · :{'green' if day > 0 else 'red' if day < 0 else 'gray'}[{day:+.2f}%]"
+        # No price in the label: a changed label is a new section, which would close it at each price update.
+        box = st.expander(f"{r['State']} · **{name}** · {r['Why']}", key=f"sector-{name}", on_change="rerun")
+        if not box.open:
+            continue  # its list is only drawn while it's open
+        with box:
+            st.markdown(f"**{r['Price']:,.2f}**{move}")
+            st.caption(" · ".join(f"{c}: {r[c]}" for c in ("Long term", "Daily CPR", "Weekly CPR", "Monthly CPR")
+                                  if c in r and isinstance(r[c], str) and r[c])
+                       + ("" if pd.isna(r.get("1M %")) else f" · 1M: {r['1M %']:+.2f}%"))
+            top = tops.get(name)
+            if top is None:
+                st.info("Its member list couldn't be read from niftyindices.com just now.")
+                continue
+            st.markdown(f"**Top {min(TOP_LIST, len(top))} of its {len(top)} stocks by market cap**")
             st.dataframe(
                 top.head(TOP_LIST).style.map(
                     lambda v: "" if pd.isna(v) else "color: #15803d" if v > 0 else "color: #b91c1c" if v < 0 else "",
@@ -317,6 +311,22 @@ def show() -> None:
                 hide_index=True, width="stretch",
                 column_config={"Stock": st.column_config.LinkColumn("Stock", display_text=r"#(.+)$",
                                                                      help="Opens its Chartink chart")})
+    table_box = st.expander("📋 All sectors as a table (SMAs, CPR levels)", key="sector-table", on_change="rerun")
+    if table_box.open:
+        table_box.dataframe(
+            styled, hide_index=True, width="stretch", height=min(1250, 40 + 35 * len(t)),
+            column_config={"Sector": st.column_config.TextColumn("Sector", pinned=True),
+                           "Top stocks": st.column_config.TextColumn(
+                               "Top stocks", help=f"The {TOP_IN_TABLE} largest by market cap, with their price"),
+                           "State": st.column_config.TextColumn("State", help="By the SMA rules (📖 below)"),
+                           "Daily CPR": st.column_config.TextColumn(
+                               "Daily CPR", help="Where the price is against today's CPR; its width against the "
+                                                 f"last {DAILY_WIDTHS} days'"),
+                           "TC": st.column_config.NumberColumn("CPR top", format="%.2f"),
+                           "BC": st.column_config.NumberColumn("CPR bottom", format="%.2f"),
+                           "vs yesterday's": st.column_config.TextColumn(
+                               "vs yesterday's CPR", help="Higher value / overlapping higher: bullish; lower: "
+                                                          "bearish; inside: a breakout is coming; outside: sideways")})
     with st.expander("📖 The rules"):
         st.caption("State, from the daily closes (today's price as today's): 🟢 Bullish: the price above its SMA 20 "
                    "and the SMA 20 above the SMA 50 (an uptrend); 🔴 Bearish: the price below its SMA 20 and the SMA "
