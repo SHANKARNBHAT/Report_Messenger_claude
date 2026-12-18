@@ -2,50 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1797582600000-6381-S",
-   "symbol": "BANKNIFTY 29DEC 63800 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 536.4,
-   "sl": 638.95,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL ATM HA",
-   "stop": 542.95,
-   "time": 1797582600000,
-   "status": "open",
-   "passed": false,
-   "high": 562.0,
-   "low": 485.9,
-   "ltp": 489.5,
-   "nifty": 0.35,
-   "source": "Auto SELL ATM HA",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59952,
-   "expiry": "2026-12-29",
-   "strike": 63800.0,
-   "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
-   "mirror_of": "1797582600000-6381",
-   "margin": 211839.55
-  },
-  {
    "id": "1796811300000-5448",
    "symbol": "LICHSGFIN 29DEC 585 PE",
    "side": "BUY",
@@ -792,6 +748,7 @@
  ],
  "seq": 6391,
  "log": [
+  "18 Dec 15:15  BANKNIFTY 29DEC 63800 PE: 3:15 PM square-off at 488.95 (SELL ATM HA)",
   "18 Dec 15:10  OPT RSI X: 0 new triggers, 0 entered",
   "18 Dec 15:10  OPT STK HA Pre open: 0 entered, 6 triggers watched",
   "18 Dec 15:10  HDFCAMC 29DEC 2700 PE: Trailing SL at 44.55 (OPT STK HA)",
@@ -1090,11 +1047,10 @@
   "18 Dec 11:35  CANBK 29DEC 132 PE: Trailing SL at 4.45 (OPT STK HA D)",
   "18 Dec 11:28  OPT RSI X: 0 new triggers, 0 entered",
   "18 Dec 11:28  OPT RSI: 0 entered, 3 triggers still watched",
-  "18 Dec 11:28  OPT STK HA Pre open: 0 entered, 21 triggers watched",
-  "18 Dec 11:28  OPT STK HA Pre open: 29 triggers today, 0 new"
+  "18 Dec 11:28  OPT STK HA Pre open: 0 entered, 21 triggers watched"
  ],
- "page_run": 1797586851119,
- "updated": 1797586851119,
+ "page_run": 1797587149204,
+ "updated": 1797587149204,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1115,10 +1071,10 @@
  },
  "summary_day": "2026-12-17",
  "opt_checked": {
-  "NIFTY CE": 1797586847,
-  "NIFTY PE": 1797586847,
-  "BANKNIFTY CE": 1797586847,
-  "BANKNIFTY PE": 1797586847
+  "NIFTY CE": 1797587149,
+  "NIFTY PE": 1797587149,
+  "BANKNIFTY CE": 1797587149,
+  "BANKNIFTY PE": 1797587149
  },
  "alerted": {
   "dhan": "2026-12-16"

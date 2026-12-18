@@ -79968,5 +79968,46 @@
   "underlying": "HDFCAMC",
   "expiry": "2026-12-29",
   "strike": 2700.0
+ },
+ {
+  "id": "1797582600000-6381-S",
+  "symbol": "BANKNIFTY 29DEC 63800 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 30,
+  "entry": 536.4,
+  "exit": 488.95,
+  "entry_time": 1797582600000,
+  "exit_time": 1797587149204,
+  "reason": "3:15 PM square-off",
+  "source": "Auto SELL ATM HA",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "SELL ATM HA",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 638.95,
+  "tp": null,
+  "high": 562.0,
+  "low": 472.8,
+  "nifty": 0.35,
+  "strategies": [
+   "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1423.5,
+  "charges": 84.53,
+  "net": 1338.97,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63800.0,
+  "otm": 1,
+  "why": "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
+  "margin": 211839.55,
+  "mirror_of": "1797582600000-6381"
  }
 ]
