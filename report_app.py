@@ -270,4 +270,7 @@ with st.container(key="menu"):
         with column.container(key=f"menu-p-{'on' if item.title == page.title else 'off'}-{item.url_path or 'home'}"):
             st.page_link(item, width="stretch")
 fire_alerts.show(section)  # the latest day's and week's 🔥 delivery stocks, a pop-up bottom right (OPTIONS, CASH)
+# The browser tab's title: the page's own name (a page without st.set_page_config, like Pre open, otherwise keeps
+# the title of the last page that set one, e.g. "Futures Simulator").
+st.set_page_config(page_title=page.title, page_icon=page.icon or None)
 page.run()

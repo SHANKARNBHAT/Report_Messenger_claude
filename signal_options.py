@@ -23,6 +23,7 @@ CHART_TF = {"2H": "2H", "4H": "4H", "Daily": "D"}  # the app's chart opens on th
 CHART_COLUMN = st.column_config.LinkColumn("Chart", display_text="📈", width="small",
                                            help="Opens this app's chart of the stock (volume profile, CPR, SMAs) "
                                                 "in a new tab, on the signal's timeframe")
+RETIRED = "Strategy retired"  # the Auto trader's status for a signal of a strategy it no longer trades: not shown
 DAYS_BACK = 10  # calendar days searched for logged signals
 
 
@@ -134,7 +135,7 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
         return None
     day = st.selectbox("Signals of", list(days), key="oc-signal-day",
                        format_func=lambda d: datetime.fromisoformat(d).strftime("%a %d %b"))
-    shown = [s for s in days[day] if s["symbol"] in listed]
+    shown = [s for s in days[day] if s["symbol"] in listed and s.get("status") != RETIRED]
     st.markdown(f"**RSI signals ({len(shown)} on the high-ATR stocks)**, highest price first")
     picked_key = "oc-signal-picked"
     common = common_signals(shown)
