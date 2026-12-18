@@ -626,6 +626,53 @@ def delivered_marks(fig, frame: pd.DataFrame, x: list[str], stock: str) -> None:
                     hoverinfo="text")
 
 
+def deal_marks(fig, frame: pd.DataFrame, x: list[str], stock: str) -> None:
+    """A dot over each day with a named buyer or seller in NSE's bulk / block deals (bulk_deals.marks: trading
+    desks left out), green when the day's deals were net buying, red net selling: on its daily candle, its first
+    one on 2H / 4H / 15m, or its week's. Above any 🔥 already over its candle; who and how much on hover."""
+    import bisect
+
+    import bulk_deals
+
+    try:
+        days = bulk_deals.marks().get(stock) or {}
+    except Exception:  # the marks are extra: the chart shows without them
+        return
+    if not days:
+        return
+    starts = [datetime.fromtimestamp(t, dhan_data.IST).date().isoformat() for t in frame["t"]]
+    weekly = len(starts) > 1 and (date.fromisoformat(starts[-1]) - date.fromisoformat(starts[0])).days / len(starts) > 5
+    at: dict[int, list[str]] = {}
+    for d in sorted(days):
+        i = bisect.bisect_right(starts, d) - 1 if weekly else bisect.bisect_left(starts, d)
+        if 0 <= i < len(starts) and (weekly or starts[i] == d):
+            at.setdefault(i, []).append(d)
+    if not at:
+        return
+    height, highs, idx = frame["h"].max() - frame["l"].min(), list(frame["h"]), sorted(at)
+    place = {label: i for i, label in enumerate(x)}
+    over = {i: highs[i] + height * 0.035 for i in idx}
+    for d in fig.data:
+        if d.type == "scatter" and "markers" in (d.mode or "") or d.type == "scatter" and "text" in (d.mode or ""):
+            for label, y in zip(d.x, d.y):
+                i = place.get(label)
+                if i in over and y is not None and y > highs[i]:
+                    over[i] = max(over[i], y + height * 0.05)
+    net = {i: sum(v for d in at[i] for _, v, _ in days[d]) for i in idx}
+
+    def lines(d: str) -> str:
+        who = sorted(days[d], key=lambda r: -abs(r[1]))
+        shown = [f"{'🏦 ' if fund else ''}{client.title()} {'bought' if v > 0 else 'sold'} ₹{abs(v):,.1f} cr"
+                 for client, v, fund in who[:6]]
+        more = f"<br>  +{len(who) - 6} more" if len(who) > 6 else ""
+        return f"● {date.fromisoformat(d):%a %d %b %Y}:<br>  " + "<br>  ".join(shown) + more
+
+    fig.add_scatter(x=[x[i] for i in idx], y=[over[i] for i in idx], mode="markers", name="● Bulk / block deals",
+                    marker=dict(symbol="circle", size=9, color=["#16a34a" if net[i] > 0 else "#dc2626" for i in idx],
+                                line=dict(width=1, color="#111")),
+                    hovertext=["<br>".join(lines(d) for d in at[i]) for i in idx], hoverinfo="text")
+
+
 SPURT_COLOURS = {"Long build-up": "#16a34a", "Short covering": "#86efac", "Short build-up": "#dc2626",
                  "Long unwinding": "#fdba74"}  # the ⚡ marks: fresh positions dark, exits light
 
@@ -787,6 +834,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             spurt_marks(fig, frame, x, stock, weekly=tf == "W")
         if shown.get("delivered"):
             delivered_marks(fig, frame, x, stock)
+        if shown.get("deals"):
+            deal_marks(fig, frame, x, stock)
         if shown["volume"] and has_volume and (feed or sid):
             try:
                 volume_marks(fig, frame, x, feed["volume"]() if feed else stock_daily(sid, cs.bucket(15)),
@@ -2848,9 +2897,9 @@ if __name__ == "__main__":
 
     # Only the open tab runs (lazy_tabs): the page does the work of the tab shown, not of all eight.
     lazy_tabs.persist_widgets()  # report_app.py does it too; here for this page run on its own
-    global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab = lazy_tabs.tabs(
+    global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab, deals_tab = lazy_tabs.tabs(
         ["🏭 Industry Sector news", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Futures / Options / Predictions", "🎯 NIFTY predictor",
-         "📰 Sector news", "👀 Observation", "🔥 Delivery"], key="tab")
+         "📰 Sector news", "👀 Observation", "🔥 Delivery", "💼 Bulk / block deals"], key="tab")
     # Global news (global_cues.show_global) is off the page from 17 Dec 2026 (code kept): the sector trends instead.
     with global_tab:
         if global_tab.open:
@@ -2906,3 +2955,13 @@ if __name__ == "__main__":
                 chartink_dashboard.show_oi_spurts(shown)
             else:
                 st.info("The F&O stock list (strike_steps.json) couldn't be read.")
+    with deals_tab:  # NSE's bulk and block deals on the F&O stocks (bulk_deals.py), saved every morning
+        if deals_tab.open:
+            import bulk_deals
+
+            try:
+                with open(po.IDS_FILE, encoding="utf-8") as f:
+                    fno = set(json.load(f)["ids"])
+            except (OSError, ValueError, KeyError):
+                fno = None
+            bulk_deals.show(fno, key="pre-open-deals", what="F&O " if fno else "")

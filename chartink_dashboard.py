@@ -193,6 +193,7 @@ VOLUME_PROFILE_TAB = "VOLUME PROFILE"
 # to count how long each colour run has lasted.
 HA_TREND_TAB = "HA TREND"
 FIRE_TAB = "🔥 DELIVERY"
+DEALS_TAB = "💼 BULK / BLOCK DEALS"  # NSE's bulk and block deals (bulk_deals.py)
 HA_TREND_COLUMNS = {"2 HOUR": "[0] 2 hour", "4 HOUR": "[0] 4 hour", "DAILY": "daily", "WEEKLY": "weekly"}
 HA_TREND_NAMES = {"2 HOUR": "2H", "4 HOUR": "4H", "DAILY": "Daily", "WEEKLY": "Weekly"}
 HA_TREND_RUNNING = ("2 HOUR", "4 HOUR")
@@ -914,7 +915,8 @@ def live_dashboard(link: str, refresh: str) -> None:
     if others:
         names.append("OTHER")
     names.insert(1, FIRE_TAB)
-    names.insert(2, HA_TREND_TAB)
+    names.insert(2, DEALS_TAB)
+    names.insert(3, HA_TREND_TAB)
     names.append(VOLUME_PROFILE_TAB)
     # Only the open tab runs (lazy_tabs), and it's in the address bar: a browser refresh comes back to it.
     for tab, timeframe in zip(lazy_tabs.tabs(names, key="view"), names):
@@ -923,6 +925,11 @@ def live_dashboard(link: str, refresh: str) -> None:
                 continue
             if timeframe == FIRE_TAB:
                 show_on_fire()
+                continue
+            if timeframe == DEALS_TAB:
+                import bulk_deals
+
+                bulk_deals.show(key="triggers-deals")
                 continue
             if timeframe == "COMMON":
                 show_common(data["widgets"])

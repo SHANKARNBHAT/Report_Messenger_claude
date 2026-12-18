@@ -81,6 +81,13 @@ jobs:
         run: |
           python nifty_predictor.py data
 
+      - name: Bulk and block deals
+        # NSE's bulk and block deals up to the day before (bulk_deals.py: its public deals report), into deals/; after
+        # the Pre open so it never holds up the 9:08 prices, and a failure here doesn't stop the run.
+        continue-on-error: true
+        run: |
+          python bulk_deals.py data
+
       - name: Save the result
         working-directory: data
         run: |
@@ -88,6 +95,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pre-open
           git add gift 2>/dev/null || true
+          git add deals 2>/dev/null || true
           git commit -q -m "Pre open $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
           # The Auto trader may have pushed meanwhile: put this on top and retry.
           for i in 1 2 3 4 5; do
