@@ -79357,5 +79357,42 @@
   "strike": 23250.0,
   "frame": "15m",
   "why": "VP Bullish 15m: new strong HA green between the M Low 22925 \u2013 VAL 24548.4 (nearest 22925)"
+ },
+ {
+  "id": "1797581700000-6379",
+  "symbol": "GRASIM 29DEC 3160 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 250,
+  "entry": 43.15,
+  "exit": 40.85,
+  "entry_time": 1797581700000,
+  "exit_time": 1797583560000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 34.8,
+  "tp": null,
+  "high": 43.9,
+  "low": 40.5,
+  "nifty": 0.36,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -575.0,
+  "charges": 71.55,
+  "net": -646.55,
+  "underlying": "GRASIM",
+  "expiry": "2026-12-29",
+  "strike": 3160.0
  }
 ]
