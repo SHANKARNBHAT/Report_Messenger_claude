@@ -1,180 +1,186 @@
-Generated on: 2026-12-17 17:14:20
+Generated on: 2026-12-18 16:47:31
 • Market Baseline: Nifty 50 is currently Bullish (Close vs 200 SMA & SMA 20 vs SMA 50).
 
 ## bullish_overlaps
     symbol  lot_size last_close active
 ANANDRATHI       250    2505.00 ACTIVE
       BHEL      2625     433.75      -
-   DRREDDY       625    1405.00      -
+       BSE       200    4317.10 ACTIVE
    HCLTECH       400    1438.80      -
   HDFCLIFE      1100     591.85      -
  ICICIBANK       700    1659.50      -
+INDUSINDBK       700     937.50 ACTIVE
        IOC      4875     147.70      -
-       ITC      1725     302.15      -
+       ITC      1725     302.15 ACTIVE
+ LICHSGFIN      1000     604.00      -
         LT       175    4160.00      -
-       LTM       150    4260.80 ACTIVE
+       LTM       150    4260.80      -
        M&M       200    3480.00      -
 OBEROIRLTY       350    1934.00      -
-PHOENIXLTD       350    2273.00      -
-TATACONSUM       550    1125.80      -
+PERSISTENT       125    6406.50      -
+PHOENIXLTD       350    2273.00 ACTIVE
      TECHM       600     913.90      -
- ZYDUSLIFE       900    1205.80 ACTIVE
 
 ## bearish_overlaps
 
 ## signal_log
-    symbol signal_date strategy_type    bias  lot_size
-ADANIPORTS  2026-12-03 SMA_Crossover BULLISH       475
-ADANIPOWER  2026-12-03 SMA_Crossover BULLISH      3550
-AUROPHARMA  2026-12-03  RSI_Strategy BULLISH       550
-BLUESTARCO  2026-12-03  RSI_Strategy BULLISH       325
-     CIPLA  2026-12-03  RSI_Strategy BULLISH       425
-  CROMPTON  2026-12-03  RSI_Strategy BEARISH      2150
-   DRREDDY  2026-12-03 SMA_Crossover BULLISH       625
-   DRREDDY  2026-12-03  RSI_Strategy BULLISH       625
-    FORTIS  2026-12-03  RSI_Strategy BULLISH       775
-      GAIL  2026-12-03  RSI_Strategy BULLISH      3550
-    SWIGGY  2026-12-03 SMA_Crossover BEARISH      1825
-TATACONSUM  2026-12-03 SMA_Crossover BULLISH       550
-    VOLTAS  2026-12-03  RSI_Strategy BULLISH       375
-   YESBANK  2026-12-03 SMA_Crossover BEARISH     31100
- ZYDUSLIFE  2026-12-03 SMA_Crossover BULLISH       900
-    360ONE  2026-12-04  RSI_Strategy BULLISH       500
-BHARATFORG  2026-12-04 SMA_Crossover BEARISH       500
-      CAMS  2026-12-04 SMA_Crossover BULLISH       825
-   HCLTECH  2026-12-04 SMA_Crossover BULLISH       400
-     IREDA  2026-12-04 SMA_Crossover BULLISH      4525
-       ITC  2026-12-04  RSI_Strategy BULLISH      1725
- LICHSGFIN  2026-12-04  RSI_Strategy BULLISH      1000
-      LICI  2026-12-04 SMA_Crossover BULLISH      1400
-       LTM  2026-12-04 SMA_Crossover BULLISH       150
-OBEROIRLTY  2026-12-04  RSI_Strategy BULLISH       350
-       OIL  2026-12-04 SMA_Crossover BEARISH      1400
-PNBHOUSING  2026-12-04 SMA_Crossover BULLISH       650
-   RBLBANK  2026-12-04  RSI_Strategy BULLISH      3175
-  SAGILITY  2026-12-04 SMA_Crossover BULLISH     12000
-      SBIN  2026-12-04  RSI_Strategy BULLISH       750
-     TECHM  2026-12-04 SMA_Crossover BULLISH       600
-   TIINDIA  2026-12-04 SMA_Crossover BEARISH       200
-     WIPRO  2026-12-04 SMA_Crossover BULLISH      3000
-ADANIPOWER  2026-12-08  RSI_Strategy BEARISH      3550
-ASIANPAINT  2026-12-08 SMA_Crossover BULLISH       250
-ATHERENERG  2026-12-08  RSI_Strategy BULLISH       375
-BHARATFORG  2026-12-08  RSI_Strategy BULLISH       500
-    BIOCON  2026-12-08  RSI_Strategy BULLISH      2500
-    FORTIS  2026-12-08  RSI_Strategy BULLISH       775
-    GRASIM  2026-12-08 SMA_Crossover BULLISH       250
-HEROMOTOCO  2026-12-08 SMA_Crossover BULLISH       150
- HINDPETRO  2026-12-08 SMA_Crossover BULLISH      2025
-   ICICIGI  2026-12-08 SMA_Crossover BULLISH       325
-    INDIGO  2026-12-08  RSI_Strategy BULLISH       150
-INDUSINDBK  2026-12-08 SMA_Crossover BULLISH       700
-       IOC  2026-12-08 SMA_Crossover BULLISH      4875
-JINDALSTEL  2026-12-08 SMA_Crossover BULLISH       625
-        LT  2026-12-08 SMA_Crossover BULLISH       175
-       LTM  2026-12-08  RSI_Strategy BULLISH       150
-OBEROIRLTY  2026-12-08  RSI_Strategy BULLISH       350
-      PGEL  2026-12-08 SMA_Crossover BULLISH       950
-PHOENIXLTD  2026-12-08 SMA_Crossover BULLISH       350
-TATACONSUM  2026-12-08  RSI_Strategy BULLISH       550
-     TITAN  2026-12-08 SMA_Crossover BULLISH       175
-    VOLTAS  2026-12-08  RSI_Strategy BULLISH       375
-ADANIENSOL  2026-12-09  RSI_Strategy BEARISH       675
-ADANIPORTS  2026-12-09 SMA_Crossover BULLISH       475
-      CAMS  2026-12-09 SMA_Crossover BULLISH       825
-      CDSL  2026-12-09 SMA_Crossover BULLISH       475
-     ENRIN  2026-12-09  RSI_Strategy BULLISH       175
-     GVT&D  2026-12-09 SMA_Crossover BULLISH       125
-   HDFCAMC  2026-12-09 SMA_Crossover BULLISH       300
-       IOC  2026-12-09  RSI_Strategy BULLISH      4875
-  KPITTECH  2026-12-09  RSI_Strategy BULLISH       775
- MOTHERSON  2026-12-09 SMA_Crossover BULLISH      6150
-NATIONALUM  2026-12-09 SMA_Crossover BEARISH      1875
-    NAUKRI  2026-12-09  RSI_Strategy BULLISH       550
-     NYKAA  2026-12-09  RSI_Strategy BULLISH      3125
-     PIIND  2026-12-09 SMA_Crossover BEARISH       175
-   POLYCAB  2026-12-09 SMA_Crossover BEARISH       125
-PREMIERENE  2026-12-09 SMA_Crossover BEARISH       650
-      SBIN  2026-12-09  RSI_Strategy BULLISH       750
- TATAELXSI  2026-12-09  RSI_Strategy BULLISH       125
-       BEL  2026-12-10  RSI_Strategy BULLISH      1425
-   CGPOWER  2026-12-10 SMA_Crossover BEARISH       850
-COCHINSHIP  2026-12-10 SMA_Crossover BEARISH       400
-       KEI  2026-12-10 SMA_Crossover BEARISH       175
-    MARICO  2026-12-10  RSI_Strategy BULLISH      1200
-    MARUTI  2026-12-10  RSI_Strategy BULLISH        50
-   MAZDOCK  2026-12-10 SMA_Crossover BEARISH       225
-MUTHOOTFIN  2026-12-10 SMA_Crossover BEARISH       275
-      OFSS  2026-12-10 SMA_Crossover BEARISH       100
-       OIL  2026-12-10 SMA_Crossover BEARISH      1400
-PIDILITIND  2026-12-10 SMA_Crossover BULLISH       500
-    RADICO  2026-12-10 SMA_Crossover BULLISH       150
-ASIANPAINT  2026-12-11 SMA_Crossover BULLISH       250
-AUROPHARMA  2026-12-11  RSI_Strategy BULLISH       550
-BAJAJ-AUTO  2026-12-11 SMA_Crossover BULLISH        75
-BAJAJFINSV  2026-12-11 SMA_Crossover BULLISH       300
-BAJFINANCE  2026-12-11 SMA_Crossover BULLISH       750
-      BHEL  2026-12-11 SMA_Crossover BULLISH      2625
-  HDFCLIFE  2026-12-11 SMA_Crossover BULLISH      1100
-HEROMOTOCO  2026-12-11 SMA_Crossover BULLISH       150
- HINDPETRO  2026-12-11 SMA_Crossover BULLISH      2025
-       ITC  2026-12-11  RSI_Strategy BULLISH      1725
-      LICI  2026-12-11 SMA_Crossover BULLISH      1400
-        LT  2026-12-11 SMA_Crossover BULLISH       175
-       M&M  2026-12-11 SMA_Crossover BULLISH       200
-       M&M  2026-12-11  RSI_Strategy BULLISH       200
- MAXHEALTH  2026-12-11  RSI_Strategy BULLISH       525
- MOTHERSON  2026-12-11 SMA_Crossover BULLISH      6150
-OBEROIRLTY  2026-12-11 SMA_Crossover BULLISH       350
- PATANJALI  2026-12-11  RSI_Strategy BEARISH      1075
-PHOENIXLTD  2026-12-11  RSI_Strategy BULLISH       350
-PREMIERENE  2026-12-11 SMA_Crossover BEARISH       650
-   RBLBANK  2026-12-11  RSI_Strategy BULLISH      3175
-  TVSMOTOR  2026-12-11 SMA_Crossover BULLISH       175
-    VOLTAS  2026-12-11  RSI_Strategy BULLISH       375
- ZYDUSLIFE  2026-12-11  RSI_Strategy BULLISH       900
-BHARATFORG  2026-12-15  RSI_Strategy BULLISH       500
-      BHEL  2026-12-15 SMA_Crossover BULLISH      2625
-   HCLTECH  2026-12-15  RSI_Strategy BULLISH       400
-  HDFCLIFE  2026-12-15  RSI_Strategy BULLISH      1100
-HEROMOTOCO  2026-12-15 SMA_Crossover BULLISH       150
-        LT  2026-12-15  RSI_Strategy BULLISH       175
-    MARICO  2026-12-15  RSI_Strategy BULLISH      1200
-    MARUTI  2026-12-15  RSI_Strategy BULLISH        50
-   MAZDOCK  2026-12-15 SMA_Crossover BEARISH       225
-  SAGILITY  2026-12-15 SMA_Crossover BULLISH     12000
-       SRF  2026-12-15  RSI_Strategy BULLISH       200
-     TECHM  2026-12-15  RSI_Strategy BULLISH       600
-     DIXON  2026-12-15 SMA_Crossover BULLISH        50
-KALYANKJIL  2026-12-15  RSI_Strategy BULLISH      1350
-    NAUKRI  2026-12-15  RSI_Strategy BULLISH       550
-   PAGEIND  2026-12-15 SMA_Crossover BEARISH        20
-PERSISTENT  2026-12-15  RSI_Strategy BULLISH       125
-      PGEL  2026-12-15 SMA_Crossover BULLISH       950
-  TVSMOTOR  2026-12-15 SMA_Crossover BULLISH       175
-       UPL  2026-12-15  RSI_Strategy BEARISH      1355
-    FORTIS  2026-12-16  RSI_Strategy BULLISH       775
-  JUBLFOOD  2026-12-16 SMA_Crossover BEARISH      1250
-   MAZDOCK  2026-12-16 SMA_Crossover BEARISH       225
-  RELIANCE  2026-12-16  RSI_Strategy BEARISH       500
-      TMPV  2026-12-16 SMA_Crossover BEARISH      1600
-    360ONE  2026-12-17  RSI_Strategy BULLISH       500
-       ABB  2026-12-17  RSI_Strategy BULLISH       125
-ANANDRATHI  2026-12-17 SMA_Crossover BULLISH       250
-ANANDRATHI  2026-12-17  RSI_Strategy BULLISH       250
-AUROPHARMA  2026-12-17  RSI_Strategy BULLISH       550
-BANKBARODA  2026-12-17  RSI_Strategy BULLISH      2925
-      BHEL  2026-12-17  RSI_Strategy BULLISH      2625
-     DIXON  2026-12-17 SMA_Crossover BULLISH        50
-   DRREDDY  2026-12-17 SMA_Crossover BULLISH       625
- ICICIBANK  2026-12-17 SMA_Crossover BULLISH       700
- ICICIBANK  2026-12-17  RSI_Strategy BULLISH       700
-IDFCFIRSTB  2026-12-17 SMA_Crossover BULLISH      9275
-       ITC  2026-12-17 SMA_Crossover BULLISH      1725
-     LUPIN  2026-12-17  RSI_Strategy BULLISH       425
-       MCX  2026-12-17  RSI_Strategy BULLISH       225
- NAM-INDIA  2026-12-17 SMA_Crossover BEARISH       625
-  PETRONET  2026-12-17 SMA_Crossover BULLISH      1900
-PHOENIXLTD  2026-12-17  RSI_Strategy BULLISH       350
-POWERINDIA  2026-12-17 SMA_Crossover BULLISH        25
- ZYDUSLIFE  2026-12-17  RSI_Strategy BULLISH       900
+           symbol signal_date strategy_type    bias  lot_size
+           360ONE  2026-12-04  RSI_Strategy BULLISH       500
+       BHARATFORG  2026-12-04 SMA_Crossover BEARISH       500
+             CAMS  2026-12-04 SMA_Crossover BULLISH       825
+          HCLTECH  2026-12-04 SMA_Crossover BULLISH       400
+            IREDA  2026-12-04 SMA_Crossover BULLISH      4525
+              ITC  2026-12-04  RSI_Strategy BULLISH      1725
+        LICHSGFIN  2026-12-04  RSI_Strategy BULLISH      1000
+             LICI  2026-12-04 SMA_Crossover BULLISH      1400
+              LTM  2026-12-04 SMA_Crossover BULLISH       150
+       OBEROIRLTY  2026-12-04  RSI_Strategy BULLISH       350
+              OIL  2026-12-04 SMA_Crossover BEARISH      1400
+       PNBHOUSING  2026-12-04 SMA_Crossover BULLISH       650
+          RBLBANK  2026-12-04  RSI_Strategy BULLISH      3175
+         SAGILITY  2026-12-04 SMA_Crossover BULLISH     12000
+             SBIN  2026-12-04  RSI_Strategy BULLISH       750
+            TECHM  2026-12-04 SMA_Crossover BULLISH       600
+          TIINDIA  2026-12-04 SMA_Crossover BEARISH       200
+            WIPRO  2026-12-04 SMA_Crossover BULLISH      3000
+       ADANIPOWER  2026-12-08  RSI_Strategy BEARISH      3550
+       ASIANPAINT  2026-12-08 SMA_Crossover BULLISH       250
+       ATHERENERG  2026-12-08  RSI_Strategy BULLISH       375
+       BHARATFORG  2026-12-08  RSI_Strategy BULLISH       500
+           BIOCON  2026-12-08  RSI_Strategy BULLISH      2500
+           FORTIS  2026-12-08  RSI_Strategy BULLISH       775
+           GRASIM  2026-12-08 SMA_Crossover BULLISH       250
+       HEROMOTOCO  2026-12-08 SMA_Crossover BULLISH       150
+        HINDPETRO  2026-12-08 SMA_Crossover BULLISH      2025
+          ICICIGI  2026-12-08 SMA_Crossover BULLISH       325
+           INDIGO  2026-12-08  RSI_Strategy BULLISH       150
+       INDUSINDBK  2026-12-08 SMA_Crossover BULLISH       700
+              IOC  2026-12-08 SMA_Crossover BULLISH      4875
+       JINDALSTEL  2026-12-08 SMA_Crossover BULLISH       625
+               LT  2026-12-08 SMA_Crossover BULLISH       175
+              LTM  2026-12-08  RSI_Strategy BULLISH       150
+       OBEROIRLTY  2026-12-08  RSI_Strategy BULLISH       350
+             PGEL  2026-12-08 SMA_Crossover BULLISH       950
+       PHOENIXLTD  2026-12-08 SMA_Crossover BULLISH       350
+       TATACONSUM  2026-12-08  RSI_Strategy BULLISH       550
+            TITAN  2026-12-08 SMA_Crossover BULLISH       175
+           VOLTAS  2026-12-08  RSI_Strategy BULLISH       375
+       ADANIENSOL  2026-12-09  RSI_Strategy BEARISH       675
+       ADANIPORTS  2026-12-09 SMA_Crossover BULLISH       475
+             CAMS  2026-12-09 SMA_Crossover BULLISH       825
+             CDSL  2026-12-09 SMA_Crossover BULLISH       475
+            ENRIN  2026-12-09  RSI_Strategy BULLISH       175
+            GVT&D  2026-12-09 SMA_Crossover BULLISH       125
+          HDFCAMC  2026-12-09 SMA_Crossover BULLISH       300
+              IOC  2026-12-09  RSI_Strategy BULLISH      4875
+         KPITTECH  2026-12-09  RSI_Strategy BULLISH       775
+        MOTHERSON  2026-12-09 SMA_Crossover BULLISH      6150
+       NATIONALUM  2026-12-09 SMA_Crossover BEARISH      1875
+           NAUKRI  2026-12-09  RSI_Strategy BULLISH       550
+            NYKAA  2026-12-09  RSI_Strategy BULLISH      3125
+            PIIND  2026-12-09 SMA_Crossover BEARISH       175
+          POLYCAB  2026-12-09 SMA_Crossover BEARISH       125
+       PREMIERENE  2026-12-09 SMA_Crossover BEARISH       650
+             SBIN  2026-12-09  RSI_Strategy BULLISH       750
+        TATAELXSI  2026-12-09  RSI_Strategy BULLISH       125
+              BEL  2026-12-10  RSI_Strategy BULLISH      1425
+          CGPOWER  2026-12-10 SMA_Crossover BEARISH       850
+       COCHINSHIP  2026-12-10 SMA_Crossover BEARISH       400
+              KEI  2026-12-10 SMA_Crossover BEARISH       175
+           MARICO  2026-12-10  RSI_Strategy BULLISH      1200
+           MARUTI  2026-12-10  RSI_Strategy BULLISH        50
+          MAZDOCK  2026-12-10 SMA_Crossover BEARISH       225
+       MUTHOOTFIN  2026-12-10 SMA_Crossover BEARISH       275
+             OFSS  2026-12-10 SMA_Crossover BEARISH       100
+              OIL  2026-12-10 SMA_Crossover BEARISH      1400
+       PIDILITIND  2026-12-10 SMA_Crossover BULLISH       500
+           RADICO  2026-12-10 SMA_Crossover BULLISH       150
+       ASIANPAINT  2026-12-11 SMA_Crossover BULLISH       250
+       AUROPHARMA  2026-12-11  RSI_Strategy BULLISH       550
+       BAJAJ-AUTO  2026-12-11 SMA_Crossover BULLISH        75
+       BAJAJFINSV  2026-12-11 SMA_Crossover BULLISH       300
+       BAJFINANCE  2026-12-11 SMA_Crossover BULLISH       750
+             BHEL  2026-12-11 SMA_Crossover BULLISH      2625
+         HDFCLIFE  2026-12-11 SMA_Crossover BULLISH      1100
+       HEROMOTOCO  2026-12-11 SMA_Crossover BULLISH       150
+        HINDPETRO  2026-12-11 SMA_Crossover BULLISH      2025
+              ITC  2026-12-11  RSI_Strategy BULLISH      1725
+             LICI  2026-12-11 SMA_Crossover BULLISH      1400
+               LT  2026-12-11 SMA_Crossover BULLISH       175
+              M&M  2026-12-11 SMA_Crossover BULLISH       200
+              M&M  2026-12-11  RSI_Strategy BULLISH       200
+        MAXHEALTH  2026-12-11  RSI_Strategy BULLISH       525
+        MOTHERSON  2026-12-11 SMA_Crossover BULLISH      6150
+       OBEROIRLTY  2026-12-11 SMA_Crossover BULLISH       350
+        PATANJALI  2026-12-11  RSI_Strategy BEARISH      1075
+       PHOENIXLTD  2026-12-11  RSI_Strategy BULLISH       350
+       PREMIERENE  2026-12-11 SMA_Crossover BEARISH       650
+          RBLBANK  2026-12-11  RSI_Strategy BULLISH      3175
+         TVSMOTOR  2026-12-11 SMA_Crossover BULLISH       175
+           VOLTAS  2026-12-11  RSI_Strategy BULLISH       375
+        ZYDUSLIFE  2026-12-11  RSI_Strategy BULLISH       900
+       BHARATFORG  2026-12-15  RSI_Strategy BULLISH       500
+             BHEL  2026-12-15 SMA_Crossover BULLISH      2625
+          HCLTECH  2026-12-15  RSI_Strategy BULLISH       400
+         HDFCLIFE  2026-12-15  RSI_Strategy BULLISH      1100
+       HEROMOTOCO  2026-12-15 SMA_Crossover BULLISH       150
+               LT  2026-12-15  RSI_Strategy BULLISH       175
+           MARICO  2026-12-15  RSI_Strategy BULLISH      1200
+           MARUTI  2026-12-15  RSI_Strategy BULLISH        50
+          MAZDOCK  2026-12-15 SMA_Crossover BEARISH       225
+         SAGILITY  2026-12-15 SMA_Crossover BULLISH     12000
+              SRF  2026-12-15  RSI_Strategy BULLISH       200
+            TECHM  2026-12-15  RSI_Strategy BULLISH       600
+            DIXON  2026-12-15 SMA_Crossover BULLISH        50
+       KALYANKJIL  2026-12-15  RSI_Strategy BULLISH      1350
+           NAUKRI  2026-12-15  RSI_Strategy BULLISH       550
+          PAGEIND  2026-12-15 SMA_Crossover BEARISH        20
+       PERSISTENT  2026-12-15  RSI_Strategy BULLISH       125
+             PGEL  2026-12-15 SMA_Crossover BULLISH       950
+         TVSMOTOR  2026-12-15 SMA_Crossover BULLISH       175
+              UPL  2026-12-15  RSI_Strategy BEARISH      1355
+           FORTIS  2026-12-16  RSI_Strategy BULLISH       775
+         JUBLFOOD  2026-12-16 SMA_Crossover BEARISH      1250
+          MAZDOCK  2026-12-16 SMA_Crossover BEARISH       225
+         RELIANCE  2026-12-16  RSI_Strategy BEARISH       500
+             TMPV  2026-12-16 SMA_Crossover BEARISH      1600
+           360ONE  2026-12-17  RSI_Strategy BULLISH       500
+              ABB  2026-12-17  RSI_Strategy BULLISH       125
+       ANANDRATHI  2026-12-17 SMA_Crossover BULLISH       250
+       ANANDRATHI  2026-12-17  RSI_Strategy BULLISH       250
+       AUROPHARMA  2026-12-17  RSI_Strategy BULLISH       550
+       BANKBARODA  2026-12-17  RSI_Strategy BULLISH      2925
+             BHEL  2026-12-17  RSI_Strategy BULLISH      2625
+            DIXON  2026-12-17 SMA_Crossover BULLISH        50
+          DRREDDY  2026-12-17 SMA_Crossover BULLISH       625
+        ICICIBANK  2026-12-17 SMA_Crossover BULLISH       700
+        ICICIBANK  2026-12-17  RSI_Strategy BULLISH       700
+       IDFCFIRSTB  2026-12-17 SMA_Crossover BULLISH      9275
+              ITC  2026-12-17 SMA_Crossover BULLISH      1725
+            LUPIN  2026-12-17  RSI_Strategy BULLISH       425
+              MCX  2026-12-17  RSI_Strategy BULLISH       225
+        NAM-INDIA  2026-12-17 SMA_Crossover BEARISH       625
+         PETRONET  2026-12-17 SMA_Crossover BULLISH      1900
+       PHOENIXLTD  2026-12-17  RSI_Strategy BULLISH       350
+       POWERINDIA  2026-12-17 SMA_Crossover BULLISH        25
+        ZYDUSLIFE  2026-12-17  RSI_Strategy BULLISH       900
+       BAJAJFINSV  2026-12-18 SMA_Crossover BULLISH       300
+        BANKINDIA  2026-12-18 SMA_Crossover BULLISH      5200
+       BLUESTARCO  2026-12-18 SMA_Crossover BULLISH       325
+              BSE  2026-12-18 SMA_Crossover BULLISH       200
+              BSE  2026-12-18  RSI_Strategy BULLISH       200
+            CANBK  2026-12-18 SMA_Crossover BULLISH      6750
+           GRASIM  2026-12-18 SMA_Crossover BULLISH       250
+       HEROMOTOCO  2026-12-18 SMA_Crossover BULLISH       150
+       HINDUNILVR  2026-12-18  RSI_Strategy BULLISH       300
+          INDIANB  2026-12-18 SMA_Crossover BULLISH      1000
+       INDUSINDBK  2026-12-18  RSI_Strategy BULLISH       700
+              ITC  2026-12-18  RSI_Strategy BULLISH      1725
+         JSWSTEEL  2026-12-18 SMA_Crossover BULLISH       675
+         KFINTECH  2026-12-18  RSI_Strategy BULLISH       575
+        LICHSGFIN  2026-12-18 SMA_Crossover BULLISH      1000
+NIFTY_FIN_SERVICE  2026-12-18  RSI_Strategy BULLISH         1
+            NYKAA  2026-12-18  RSI_Strategy BULLISH      3125
+       PERSISTENT  2026-12-18 SMA_Crossover BULLISH       125
+          RBLBANK  2026-12-18  RSI_Strategy BULLISH      3175
+       TATACONSUM  2026-12-18  RSI_Strategy BULLISH       550
