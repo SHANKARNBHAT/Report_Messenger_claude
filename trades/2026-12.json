@@ -74763,5 +74763,81 @@
   "why": "sold beside CUMMINSIND 29DEC 4300 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 52.3, SMA RSI 51.0) \u2192 CE",
   "margin": 174609.3,
   "mirror_of": "1797565500000-6273"
+ },
+ {
+  "id": "1797566400000-6292",
+  "symbol": "TVSMOTOR 29DEC 4350 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 90.9,
+  "exit": 83.75,
+  "entry_time": 1797566400000,
+  "exit_time": 1797566640000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 83.75,
+  "tp": null,
+  "high": 90.9,
+  "low": 83.75,
+  "nifty": -0.37,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1251.25,
+  "charges": 82.33,
+  "net": -1333.58,
+  "underlying": "TVSMOTOR",
+  "expiry": "2026-12-29",
+  "strike": 4350.0
+ },
+ {
+  "id": "1797566400000-6297",
+  "symbol": "PHOENIXLTD 29DEC 2280 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 350,
+  "entry": 34.85,
+  "exit": 30.4,
+  "entry_time": 1797566400000,
+  "exit_time": 1797566760000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA Pre open 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 30.4,
+  "tp": null,
+  "high": 34.85,
+  "low": 30.4,
+  "nifty": -0.26,
+  "strategies": [
+   "VP Bearish 15m: D at M VAH, crossed below the D VAL 2296.34"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1557.5,
+  "charges": 72.99,
+  "net": -1630.49,
+  "underlying": "PHOENIXLTD",
+  "expiry": "2026-12-29",
+  "strike": 2280.0,
+  "frame": "15m",
+  "why": "VP Bearish 15m: D at M VAH, crossed below the D VAL 2296.34"
  }
 ]
