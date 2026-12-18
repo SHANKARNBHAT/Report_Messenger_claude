@@ -75386,5 +75386,45 @@
   "why": "sold beside TATAELXSI 29DEC 3700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 41.5, SMA RSI 38.9) \u2192 PE",
   "margin": 115171.72,
   "mirror_of": "1797565500000-6267"
+ },
+ {
+  "id": "1797479100000-6146",
+  "symbol": "SHREECEM 29DEC 23250 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 408.9,
+  "exit": 417.05,
+  "entry_time": 1797479100000,
+  "exit_time": 1797569220000,
+  "reason": "TSL after target",
+  "source": "Auto OPT RSI X Daily",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": true,
+  "sl": 290.6,
+  "tp": 421.15,
+  "high": 425.2,
+  "low": 375.85,
+  "nifty": -0.43,
+  "strategies": [
+   "Daily RSI 40 cross bearish at the candle's close (RSI 37.6, SMA RSI 48.7) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 48.67,
+  "gross": 203.75,
+  "charges": 71.71,
+  "net": 132.04,
+  "underlying": "SHREECEM",
+  "expiry": "2026-12-29",
+  "strike": 23250.0,
+  "otm": 0,
+  "frame": "Daily",
+  "why": "Daily RSI 40 cross bearish at the candle's close (RSI 37.6, SMA RSI 48.7) \u2192 PE"
  }
 ]
