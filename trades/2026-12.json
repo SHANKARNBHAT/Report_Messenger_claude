@@ -74839,5 +74839,79 @@
   "strike": 2280.0,
   "frame": "15m",
   "why": "VP Bearish 15m: D at M VAH, crossed below the D VAL 2296.34"
+ },
+ {
+  "id": "1797566400000-6293",
+  "symbol": "HAL 29DEC 5400 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 80.0,
+  "exit": 76.35,
+  "entry_time": 1797566400000,
+  "exit_time": 1797567420000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 73.0,
+  "tp": null,
+  "high": 88.8,
+  "low": 76.35,
+  "nifty": -0.37,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -547.5,
+  "charges": 74.46,
+  "net": -621.96,
+  "underlying": "HAL",
+  "expiry": "2026-12-29",
+  "strike": 5400.0
+ },
+ {
+  "id": "1797566400000-6296",
+  "symbol": "LICHSGFIN 29DEC 565 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1000,
+  "entry": 9.9,
+  "exit": 9.25,
+  "entry_time": 1797566400000,
+  "exit_time": 1797567360000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 7.75,
+  "tp": null,
+  "high": 10.0,
+  "low": 9.25,
+  "nifty": -0.42,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -650.0,
+  "charges": 69.31,
+  "net": -719.31,
+  "underlying": "LICHSGFIN",
+  "expiry": "2026-12-29",
+  "strike": 565.0
  }
 ]
