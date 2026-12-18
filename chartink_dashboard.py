@@ -930,11 +930,16 @@ def live_dashboard(link: str, refresh: str) -> None:
                 import bulk_deals
                 import filings
 
-                deals, stakes, meets = lazy_tabs.tabs(["Bulk / block deals", "5% stakes", "Analyst meetings"],
-                                                      key="investors")
+                deals, inst, stakes, meets = lazy_tabs.tabs(
+                    ["Bulk / block deals", "Institutional buying", "5% stakes", "Analyst meetings"], key="investors")
                 with deals:
                     if deals.open:
                         bulk_deals.show(key="triggers-deals")
+                with inst:
+                    if inst.open:
+                        import inst_study
+
+                        inst_study.show(key="triggers-inst")
                 with stakes:
                     if stakes.open:
                         filings.show_stakes(key="triggers-stakes")

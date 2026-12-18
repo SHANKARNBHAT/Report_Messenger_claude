@@ -31,7 +31,7 @@ import streamlit as st
 
 FOLDER = "deals"
 MARKS = f"{FOLDER}/marks.json"
-FIRST = date(2025, 12, 1)  # how far back the first run fetches
+FIRST = date(2024, 12, 1)  # how far back the first run fetches (and the date range goes)
 REFETCH_DAYS = 5  # the days before the last saved one fetched again
 URL = "https://www.nseindia.com/api/historicalOR/bulk-block-short-deals"
 KINDS = {"bulk_deals": "Bulk", "block_deals": "Block"}

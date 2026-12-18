@@ -32,7 +32,7 @@ import streamlit as st
 
 STAKES, MEETS = "stakes", "meets"
 STAKE_MARKS = f"{STAKES}/marks.json"  # {symbol: {trade day: [[who, promoter 0/1, change %, % after, type, how, filed]]}}
-FIRST = {STAKES: date(2025, 12, 1), MEETS: date(2026, 11, 18)}  # how far back the first run goes
+FIRST = {STAKES: date(2024, 12, 1), MEETS: date(2026, 11, 18)}  # how far back the first run goes
 REFETCH_DAYS = 3  # the days before the last saved one fetched again (late filings)
 MAX_LETTERS = 200  # meeting letters read in one run, at most
 API = "https://www.nseindia.com/api/"

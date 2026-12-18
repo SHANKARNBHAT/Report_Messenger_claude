@@ -3018,11 +3018,16 @@ if __name__ == "__main__":
             except (OSError, ValueError, KeyError):
                 fno = None
             what = "F&O " if fno else ""
-            deals, stakes, meets = lazy_tabs.tabs(["Bulk / block deals", "5% stakes", "Analyst meetings"],
-                                                  key="investors")
+            deals, inst, stakes, meets = lazy_tabs.tabs(
+                ["Bulk / block deals", "Institutional buying", "5% stakes", "Analyst meetings"], key="investors")
             with deals:
                 if deals.open:
                     bulk_deals.show(fno, key="pre-open-deals", what=what)
+            with inst:
+                if inst.open:
+                    import inst_study
+
+                    inst_study.show(fno, key="pre-open-inst", what=what)
             with stakes:
                 if stakes.open:
                     filings.show_stakes(fno, key="pre-open-stakes", what=what)

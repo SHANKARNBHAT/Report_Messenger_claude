@@ -1,0 +1,60 @@
+name: Institutional buying study
+
+# Reruns the Institutional buying tab's study (inst_study.py): the last two years of saved bulk / block deals and 5%
+# stake filings against NSE's daily prices, into study/institutional.json on the auto-trader-data branch. Monthly, on
+# the 3rd after market hours (it reads about 540 of NSE's daily files, ~5 minutes), plus by hand.
+on:
+  schedule:
+    - cron: '17 13 3 * *'  # 6:47 PM IST on the 3rd of every month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inst-study
+  cancel-in-progress: false
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check out the data branch
+        run: |
+          git fetch --depth 1 origin auto-trader-data
+          git worktree add data FETCH_HEAD
+          git -C data switch -c auto-trader-data
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas requests streamlit
+
+      - name: Study
+        run: |
+          python inst_study.py data
+
+      - name: Save the result
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add study
+          git commit -q -m "Institutional buying study $(TZ=Asia/Kolkata date '+%d %b %Y')" || exit 0
+          # The Auto trader may have pushed meanwhile: put this on top and retry.
+          for i in 1 2 3 4 5; do
+            git push origin auto-trader-data && exit 0
+            git fetch origin auto-trader-data
+            git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Institutional buying study: save"; }
+            sleep 3
+          done
+          echo "Could not save the result"
+          exit 1
