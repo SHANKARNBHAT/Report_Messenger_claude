@@ -79166,5 +79166,42 @@
   "why": "sold beside CANBK 29DEC 127 PE (OPT RSI X): 2H RSI 40 cross bearish at the candle's close (RSI 39.3, SMA RSI 33.9) \u2192 PE",
   "margin": 289450.12,
   "mirror_of": "1797579900000-6371"
+ },
+ {
+  "id": "1797579900000-6364",
+  "symbol": "BRITANNIA 29DEC 4850 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 72.3,
+  "exit": 69.95,
+  "entry_time": 1797579900000,
+  "exit_time": 1797582000000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 60.0,
+  "tp": null,
+  "high": 79.9,
+  "low": 69.95,
+  "nifty": 0.29,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -293.75,
+  "charges": 67.96,
+  "net": -361.71,
+  "underlying": "BRITANNIA",
+  "expiry": "2026-12-29",
+  "strike": 4850.0
  }
 ]
