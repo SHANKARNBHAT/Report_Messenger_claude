@@ -198,6 +198,22 @@ for tab, widget in zip(tabs[bool(breakout):-1], widgets):
             show_widget(None, widget)
         if widget["table"] is not None and "Deliv %" in widget["table"]:
             st.caption(nse_daily.delivery_note())
+def deals_by_stock(deals: pd.DataFrame) -> pd.DataFrame:
+    """The day's deals (nse_daily.deals), one row per stock: the deal kinds, how many, who bought or sold (each
+    client netted, trading desks left out: chartink_dashboard.deal_names), and the ₹ crore bought, sold and in all."""
+    value = deals["Value (₹ cr)"]
+    day = pd.to_datetime(deals["Date"].iloc[0], format="%d-%b-%Y", errors="coerce")
+    names = chartink_dashboard.deal_names(deals, day.strftime("%Y-%m-%d")) if pd.notna(day) else None
+    names = names or {}
+    out = (deals.assign(bought=value.where(deals["Side"].eq("Buy"), 0.0), sold=value.where(deals["Side"].eq("Sell"), 0.0))
+           .groupby("Symbol", as_index=False, sort=False)
+           .agg(Date=("Date", "first"), Kind=("Kind", lambda k: " / ".join(sorted(set(k)))), Deals=("Client", "size"),
+                **{"Bought (₹ cr)": ("bought", "sum"), "Sold (₹ cr)": ("sold", "sum"),
+                   "Value (₹ cr)": ("Value (₹ cr)", "sum")}))
+    out["Who"] = out["Symbol"].map(lambda s: names.get(s) or "Trading desks only (bought and sold about the same)")
+    return out[["Date", "Kind", "Symbol", "Deals", "Who", "Bought (₹ cr)", "Sold (₹ cr)", "Value (₹ cr)"]]
+
+
 with tabs[-1]:
     deals = nse_daily.deals()
     listed = set().union(*(set(w["table"]["Symbol"]) for w in widgets if w["table"] is not None))
@@ -206,13 +222,21 @@ with tabs[-1]:
     else:
         mine = st.toggle("Only stocks on these lists", value=True, key="deals-mine",
                          help="Off: every bulk / block deal NSE reported, all stocks")
-        shown = deals[deals["Symbol"].isin(listed)] if mine else deals
-        st.caption(f"{deals['Date'].iloc[0].title()} · {len(shown)} of {len(deals)} deals · biggest value first")
+        stocks = deals_by_stock(deals)
+        shown = stocks[stocks["Symbol"].isin(listed)] if mine else stocks
+        st.caption(f"{deals['Date'].iloc[0].title()} · {len(shown)} of {len(stocks)} stocks ({len(deals)} deals), one "
+                   "row per stock · biggest value first")
         if shown.empty:
             st.info("No bulk or block deal in the stocks on these lists that day.")
         else:
             show_table(shown.sort_values("Value (₹ cr)", ascending=False).reset_index(drop=True),
-                       {"Side": st.column_config.TextColumn("Side", width="small")})
+                       {"Deals": st.column_config.NumberColumn("Deals", width="small",
+                                                               help="How many deals NSE listed in the stock that day"),
+                        "Who": st.column_config.TextColumn(
+                            "Who", width="large",
+                            help="Who bought or sold, biggest first: each client's trades that day netted, a trade "
+                                 "listed as both bulk and block counted once, trading desks (bought and sold about the "
+                                 "same) left out")})
         st.caption("Bulk deal: one client trading over 0.5% of a company's shares in a day. Block deal: a single big "
                    "trade (₹10 crore+) in the block window. NSE's list for the last trading day, published about "
                    "6 PM. A known fund or FII buying is the signal to look for; promoters, brokers and "

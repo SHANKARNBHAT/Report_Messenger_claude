@@ -35,7 +35,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install pandas requests streamlit beautifulsoup4 anthropic
+          pip install pandas requests streamlit beautifulsoup4 anthropic pypdf
 
       - name: GIFT Nifty at 9 AM
         # GIFT Nifty's price now and any new daily candles (gift_nifty.py: NSE IX, public), into gift/. First,
@@ -88,6 +88,14 @@ jobs:
         run: |
           python bulk_deals.py data
 
+      - name: 5% stake filings and analyst meetings
+        # NSE's takeover-rule stake filings and the companies' meeting schedules (filings.py: its public filings
+        # pages; the meeting letters' PDFs read for the funds' names), into stakes/ and meets/; a failure here
+        # doesn't stop the run.
+        continue-on-error: true
+        run: |
+          python filings.py data
+
       - name: Save the result
         working-directory: data
         run: |
@@ -95,7 +103,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pre-open
           git add gift 2>/dev/null || true
-          git add deals 2>/dev/null || true
+          for d in deals stakes meets; do git add "$d" 2>/dev/null || true; done
           git commit -q -m "Pre open $(TZ=Asia/Kolkata date '+%d %b %H:%M') IST" || exit 0
           # The Auto trader may have pushed meanwhile: put this on top and retry.
           for i in 1 2 3 4 5; do

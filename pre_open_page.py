@@ -2899,7 +2899,7 @@ if __name__ == "__main__":
     lazy_tabs.persist_widgets()  # report_app.py does it too; here for this page run on its own
     global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab, deals_tab = lazy_tabs.tabs(
         ["🏭 Industry Sector news", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Futures / Options / Predictions", "🎯 NIFTY predictor",
-         "📰 Sector news", "👀 Observation", "🔥 Delivery", "💼 Bulk / block deals"], key="tab")
+         "📰 Sector news", "👀 Observation", "🔥 Delivery", "💼 Big investors"], key="tab")
     # Global news (global_cues.show_global) is off the page from 17 Dec 2026 (code kept): the sector trends instead.
     with global_tab:
         if global_tab.open:
@@ -2955,13 +2955,25 @@ if __name__ == "__main__":
                 chartink_dashboard.show_oi_spurts(shown)
             else:
                 st.info("The F&O stock list (strike_steps.json) couldn't be read.")
-    with deals_tab:  # NSE's bulk and block deals on the F&O stocks (bulk_deals.py), saved every morning
+    with deals_tab:  # big investors on the F&O stocks: NSE's deals (bulk_deals.py) and filings (filings.py)
         if deals_tab.open:
             import bulk_deals
+            import filings
 
             try:
                 with open(po.IDS_FILE, encoding="utf-8") as f:
                     fno = set(json.load(f)["ids"])
             except (OSError, ValueError, KeyError):
                 fno = None
-            bulk_deals.show(fno, key="pre-open-deals", what="F&O " if fno else "")
+            what = "F&O " if fno else ""
+            deals, stakes, meets = lazy_tabs.tabs(["Bulk / block deals", "5% stakes", "Analyst meetings"],
+                                                  key="investors")
+            with deals:
+                if deals.open:
+                    bulk_deals.show(fno, key="pre-open-deals", what=what)
+            with stakes:
+                if stakes.open:
+                    filings.show_stakes(fno, key="pre-open-stakes", what=what)
+            with meets:
+                if meets.open:
+                    filings.show_meets(fno, key="pre-open-meets", what=what)

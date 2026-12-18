@@ -193,7 +193,7 @@ VOLUME_PROFILE_TAB = "VOLUME PROFILE"
 # to count how long each colour run has lasted.
 HA_TREND_TAB = "HA TREND"
 FIRE_TAB = "🔥 DELIVERY"
-DEALS_TAB = "💼 BULK / BLOCK DEALS"  # NSE's bulk and block deals (bulk_deals.py)
+DEALS_TAB = "💼 BIG INVESTORS"  # NSE's bulk / block deals (bulk_deals.py), 5% stakes and analyst meetings (filings.py)
 HA_TREND_COLUMNS = {"2 HOUR": "[0] 2 hour", "4 HOUR": "[0] 4 hour", "DAILY": "daily", "WEEKLY": "weekly"}
 HA_TREND_NAMES = {"2 HOUR": "2H", "4 HOUR": "4H", "DAILY": "Daily", "WEEKLY": "Weekly"}
 HA_TREND_RUNNING = ("2 HOUR", "4 HOUR")
@@ -928,8 +928,19 @@ def live_dashboard(link: str, refresh: str) -> None:
                 continue
             if timeframe == DEALS_TAB:
                 import bulk_deals
+                import filings
 
-                bulk_deals.show(key="triggers-deals")
+                deals, stakes, meets = lazy_tabs.tabs(["Bulk / block deals", "5% stakes", "Analyst meetings"],
+                                                      key="investors")
+                with deals:
+                    if deals.open:
+                        bulk_deals.show(key="triggers-deals")
+                with stakes:
+                    if stakes.open:
+                        filings.show_stakes(key="triggers-stakes")
+                with meets:
+                    if meets.open:
+                        filings.show_meets(key="triggers-meets")
                 continue
             if timeframe == "COMMON":
                 show_common(data["widgets"])
