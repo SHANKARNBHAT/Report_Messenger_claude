@@ -1,5 +1,5 @@
 """
-The charts' 🔥 delivery, ★ OI spurt, ■ big delivered, ● bulk / block deal and ◆ big volume marks, shown or hidden: one choice for every chart. A chart opened in a new
+The charts' 🔥 delivery, ★ OI spurt, ■ big delivered, ● bulk / block deal, ⬢ 5% stake and ◆ big volume marks, shown or hidden: one choice for every chart. A chart opened in a new
 browser tab is a new visit, so the choice is kept in settings/chart-marks.json on the auto-trader-data branch as
 soon as a switch is flipped (until then all but the OI spurts are shown).
 """
@@ -23,6 +23,9 @@ MARKS = {"delivery": ("🔥 Delivery", "🔥 over the days (Weekly: weeks) of hi
          "deals": ("● Deals", "The dots over the days a named client bought or sold the stock in NSE's bulk / block "
                               "deals (trading desks left out): green net bought, red net sold, who on hover. Not a "
                               "direction call. Off hides them on every chart, on later visits too"),
+         "stakes": ("⬢ 5% stakes", "The hexagons over the days someone traded in a 5% stake filing (SEBI's takeover "
+                                   "rules; promoters too, 👤 on hover): green net bought, red net sold, grey neither. "
+                                   "Not a direction call. Off hides them on every chart, on later visits too"),
          "volume": ("◆ Volume 2×", "The diamonds under the days of more than twice the volume of the 5 days before. Off "
                                    "hides them on every chart, on later visits too")}
 OFF = {"spurts"}  # hidden until turned on

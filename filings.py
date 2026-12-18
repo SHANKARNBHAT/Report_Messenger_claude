@@ -31,6 +31,7 @@ import requests
 import streamlit as st
 
 STAKES, MEETS = "stakes", "meets"
+STAKE_MARKS = f"{STAKES}/marks.json"  # {symbol: {trade day: [[who, promoter 0/1, change %, % after, type, how, filed]]}}
 FIRST = {STAKES: date(2025, 12, 1), MEETS: date(2026, 11, 18)}  # how far back the first run goes
 REFETCH_DAYS = 3  # the days before the last saved one fetched again (late filings)
 MAX_LETTERS = 200  # meeting letters read in one run, at most
@@ -216,6 +217,26 @@ def fetch_meets(start: date, end: date, known: set[str], budget: list[int]) -> d
     return out
 
 
+def traded_day(row: list) -> str:
+    """A stake filing's last trade day ("23-NOV-2026 to 25-NOV-2026" -> 2026-11-25), else the day it was filed."""
+    for part in reversed(re.split(r"\s+to\s+", row[12] or "")):
+        try:
+            return datetime.strptime(part.strip().title(), "%d-%b-%Y").date().isoformat()
+        except ValueError:
+            continue
+    return row[0][:10]
+
+
+def stake_marks_of(saved: dict[str, dict[str, list]]) -> dict[str, dict[str, list]]:
+    """The charts' ⬢ marks from every saved stake filing."""
+    out: dict[str, dict[str, list]] = {}
+    for month in saved.values():
+        for row in month.values():
+            out.setdefault(row[1], {}).setdefault(traded_day(row), []).append(
+                [row[3], int(row[4]), round(row[9] - row[10], 2), row[11], row[5], row[6], row[0][:10]])
+    return out
+
+
 def collect(folder: str, only: tuple[str, ...] = (STAKES, MEETS)) -> None:
     """Fetch the filings not saved yet (and the last REFETCH_DAYS again) into folder/stakes and folder/meets."""
     end = datetime.now(timezone.utc).date() + timedelta(days=1)
@@ -246,6 +267,10 @@ def collect(folder: str, only: tuple[str, ...] = (STAKES, MEETS)) -> None:
             print(f"{kind} {a:%Y-%m}: {len(got)} filings" + (f" ({MAX_LETTERS - budget[0]} letters read so far)"
                                                               if kind == MEETS else ""))
             time.sleep(1)
+        if kind == STAKES:
+            marks = stake_marks_of(saved)
+            (root / "marks.json").write_text(json.dumps(marks, separators=(",", ":")), encoding="utf-8")
+            print(f"stake marks: {len(marks)} stocks")
 
 
 # --- The app -----------------------------------------------------------------------------------------------------
@@ -256,6 +281,18 @@ def month_file(kind: str, month: str) -> dict[str, list]:
     import nse_daily
 
     return nse_daily._hot_read(f"{kind}/{month}.json")[0]
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def stake_marks() -> dict[str, dict[str, list]]:
+    """{symbol: {trade day: [[who, promoter, change %, % after, type, how, filed], ...]}} for the charts ({} if it
+    can't be read)."""
+    import nse_daily
+
+    try:
+        return nse_daily._hot_read(STAKE_MARKS)[0]
+    except (requests.RequestException, ValueError):
+        return {}
 
 
 def rows(kind: str, start: date, end: date, only: set[str] | None) -> list[list]:

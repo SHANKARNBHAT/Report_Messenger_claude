@@ -673,6 +673,56 @@ def deal_marks(fig, frame: pd.DataFrame, x: list[str], stock: str) -> None:
                     hovertext=["<br>".join(lines(d) for d in at[i]) for i in idx], hoverinfo="text")
 
 
+def stake_marks(fig, frame: pd.DataFrame, x: list[str], stock: str) -> None:
+    """A hexagon over each day someone traded in a 5% stake filing (filings.stake_marks: SEBI's takeover rules),
+    on the last trade day the filing gives: green when the day's filings were net buying, red net selling, grey
+    neither (a transfer, a pledge...). On its daily candle, its first one on 2H / 4H / 15m, or its week's. Above
+    the ● deal dots and 🔥 already over its candle; who, how much and how on hover."""
+    import bisect
+
+    import filings
+
+    try:
+        days = filings.stake_marks().get(stock) or {}
+    except Exception:  # the marks are extra: the chart shows without them
+        return
+    if not days:
+        return
+    starts = [datetime.fromtimestamp(t, dhan_data.IST).date().isoformat() for t in frame["t"]]
+    weekly = len(starts) > 1 and (date.fromisoformat(starts[-1]) - date.fromisoformat(starts[0])).days / len(starts) > 5
+    at: dict[int, list[str]] = {}
+    for d in sorted(days):
+        i = bisect.bisect_right(starts, d) - 1 if weekly else bisect.bisect_left(starts, d)
+        if 0 <= i < len(starts) and (weekly or starts[i] == d):
+            at.setdefault(i, []).append(d)
+    if not at:
+        return
+    height, highs, idx = frame["h"].max() - frame["l"].min(), list(frame["h"]), sorted(at)
+    place = {label: i for i, label in enumerate(x)}
+    over = {i: highs[i] + height * 0.035 for i in idx}
+    for d in fig.data:
+        if d.type == "scatter" and ("markers" in (d.mode or "") or "text" in (d.mode or "")):
+            for label, y in zip(d.x, d.y):
+                i = place.get(label)
+                if i in over and y is not None and y > highs[i]:
+                    over[i] = max(over[i], y + height * 0.05)
+    net = {i: sum(r[2] for d in at[i] for r in days[d]) for i in idx}
+
+    def lines(d: str) -> str:
+        shown = []
+        for who, promoter, change, after, kind, how, filed in days[d][:6]:
+            verb = "bought" if change > 0 else "sold" if change < 0 else kind.lower() or "filed"
+            shown.append(f"{'👤 ' if promoter else ''}{who} {verb} {abs(change):.2f}% → holds {after:.2f}% "
+                         f"({how or 'n/a'}; filed {date.fromisoformat(filed):%d %b})")
+        more = f"<br>  +{len(days[d]) - 6} more" if len(days[d]) > 6 else ""
+        return f"⬢ {date.fromisoformat(d):%a %d %b %Y}:<br>  " + "<br>  ".join(shown) + more
+
+    fig.add_scatter(x=[x[i] for i in idx], y=[over[i] for i in idx], mode="markers", name="⬢ 5% stake filings",
+                    marker=dict(symbol="hexagon", size=10, line=dict(width=1, color="#111"),
+                                color=["#16a34a" if net[i] > 0 else "#dc2626" if net[i] < 0 else "#9ca3af" for i in idx]),
+                    hovertext=["<br>".join(lines(d) for d in at[i]) for i in idx], hoverinfo="text")
+
+
 SPURT_COLOURS = {"Long build-up": "#16a34a", "Short covering": "#86efac", "Short build-up": "#dc2626",
                  "Long unwinding": "#fdba74"}  # the ⚡ marks: fresh positions dark, exits light
 
@@ -836,6 +886,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             delivered_marks(fig, frame, x, stock)
         if shown.get("deals"):
             deal_marks(fig, frame, x, stock)
+        if shown.get("stakes"):
+            stake_marks(fig, frame, x, stock)
         if shown["volume"] and has_volume and (feed or sid):
             try:
                 volume_marks(fig, frame, x, feed["volume"]() if feed else stock_daily(sid, cs.bucket(15)),
