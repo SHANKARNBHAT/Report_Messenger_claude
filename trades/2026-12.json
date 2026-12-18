@@ -77934,5 +77934,46 @@
   "why": "sold beside HEROMOTOCO 29DEC 5300 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 46.3, SMA RSI 41.9) \u2192 CE",
   "margin": 144137.33,
   "mirror_of": "1797572700000-6336"
+ },
+ {
+  "id": "1797575400000-6351-S",
+  "symbol": "BRITANNIA 29DEC 4850 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 66.2,
+  "exit": 62.7,
+  "entry_time": 1797575400000,
+  "exit_time": 1797579060000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 70.9,
+  "tp": null,
+  "high": 66.6,
+  "low": 59.25,
+  "nifty": 0.24,
+  "strategies": [
+   "sold beside BRITANNIA 29DEC 4850 PE (OPT RSI): RSI 2H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 437.5,
+  "charges": 66.53,
+  "net": 370.97,
+  "underlying": "BRITANNIA",
+  "expiry": "2026-12-29",
+  "strike": 4850.0,
+  "otm": 0,
+  "why": "sold beside BRITANNIA 29DEC 4850 PE (OPT RSI): RSI 2H bearish \u2192 PE 15m Higher high",
+  "margin": 109858.38,
+  "mirror_of": "1797575400000-6351"
  }
 ]
