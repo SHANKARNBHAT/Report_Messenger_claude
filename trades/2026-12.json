@@ -79891,5 +79891,45 @@
   "strike": 5500.0,
   "otm": 0,
   "why": "RSI 2H bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1797579900000-6371",
+  "symbol": "CANBK 29DEC 127 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6750,
+  "entry": 2.3,
+  "exit": 1.65,
+  "entry_time": 1797579900000,
+  "exit_time": 1797586740000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1.65,
+  "tp": null,
+  "high": 2.56,
+  "low": 1.65,
+  "nifty": 0.2,
+  "strategies": [
+   "2H RSI 40 cross bearish at the candle's close (RSI 39.3, SMA RSI 33.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 33.89,
+  "gross": -4387.5,
+  "charges": 75.42,
+  "net": -4462.92,
+  "underlying": "CANBK",
+  "expiry": "2026-12-29",
+  "strike": 127.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H RSI 40 cross bearish at the candle's close (RSI 39.3, SMA RSI 33.9) \u2192 PE"
  }
 ]
