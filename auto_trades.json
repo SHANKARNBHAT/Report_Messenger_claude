@@ -2,6 +2,50 @@
  "capital": 1000000,
  "positions": [
   {
+   "id": "1797582600000-6381-S",
+   "symbol": "BANKNIFTY 29DEC 63800 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 30,
+   "entry": 536.4,
+   "sl": 638.95,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL ATM HA",
+   "stop": 542.95,
+   "time": 1797582600000,
+   "status": "open",
+   "passed": false,
+   "high": 562.0,
+   "low": 485.9,
+   "ltp": 489.5,
+   "nifty": 0.35,
+   "source": "Auto SELL ATM HA",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY CE|SELL",
+   "underlying": "BANKNIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 59952,
+   "expiry": "2026-12-29",
+   "strike": 63800.0,
+   "otm": 1,
+   "why": "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
+   "mirror_of": "1797582600000-6381",
+   "margin": 211839.55
+  },
+  {
    "id": "1796811300000-5448",
    "symbol": "LICHSGFIN 29DEC 585 PE",
    "side": "BUY",
@@ -785,50 +829,6 @@
    "expiry": "2026-12-29",
    "strike": 2700.0,
    "spot": 2692.5
-  },
-  {
-   "id": "1797582600000-6381-S",
-   "symbol": "BANKNIFTY 29DEC 63800 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 536.4,
-   "sl": 638.95,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL ATM HA",
-   "stop": 542.95,
-   "time": 1797582600000,
-   "status": "open",
-   "passed": false,
-   "high": 562.0,
-   "low": 486.25,
-   "ltp": 495.2,
-   "nifty": 0.35,
-   "source": "Auto SELL ATM HA",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59952,
-   "expiry": "2026-12-29",
-   "strike": 63800.0,
-   "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 64000 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
-   "mirror_of": "1797582600000-6381",
-   "margin": 211839.55
   }
  ],
  "seq": 6391,
@@ -1134,8 +1134,8 @@
   "18 Dec 11:28  POWERINDIA 29DEC 32000 PE: Trailing SL at 752.1 (SELL RSI)",
   "18 Dec 11:28  HAL 29DEC 5450 CE: Trailing SL at 88.1 (OPT STK HA)"
  ],
- "page_run": 1797586786089,
- "updated": 1797586786089,
+ "page_run": 1797586847417,
+ "updated": 1797586847417,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1156,10 +1156,10 @@
  },
  "summary_day": "2026-12-17",
  "opt_checked": {
-  "NIFTY CE": 1797586545,
-  "NIFTY PE": 1797586545,
-  "BANKNIFTY CE": 1797586545,
-  "BANKNIFTY PE": 1797586545
+  "NIFTY CE": 1797586847,
+  "NIFTY PE": 1797586847,
+  "BANKNIFTY CE": 1797586847,
+  "BANKNIFTY PE": 1797586847
  },
  "alerted": {
   "dhan": "2026-12-16"
