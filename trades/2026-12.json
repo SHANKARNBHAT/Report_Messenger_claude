@@ -79203,5 +79203,46 @@
   "underlying": "BRITANNIA",
   "expiry": "2026-12-29",
   "strike": 4850.0
+ },
+ {
+  "id": "1797579900000-6368-S",
+  "symbol": "DIVISLAB 29DEC 12800 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 100,
+  "entry": 232.15,
+  "exit": 243.7,
+  "entry_time": 1797579900000,
+  "exit_time": 1797582540000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 254.9,
+  "tp": null,
+  "high": 243.7,
+  "low": 227.7,
+  "nifty": 0.2,
+  "strategies": [
+   "sold beside DIVISLAB 29DEC 12800 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1155.0,
+  "charges": 102.48,
+  "net": -1257.48,
+  "underlying": "DIVISLAB",
+  "expiry": "2026-12-29",
+  "strike": 12800.0,
+  "otm": 0,
+  "why": "sold beside DIVISLAB 29DEC 12800 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
+  "margin": 228958.53,
+  "mirror_of": "1797579900000-6368"
  }
 ]
