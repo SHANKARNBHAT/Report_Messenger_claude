@@ -75426,5 +75426,84 @@
   "otm": 0,
   "frame": "Daily",
   "why": "Daily RSI 40 cross bearish at the candle's close (RSI 37.6, SMA RSI 48.7) \u2192 PE"
+ },
+ {
+  "id": "1797566400000-6290",
+  "symbol": "BRITANNIA 29DEC 4800 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 65.65,
+  "exit": 55.2,
+  "entry_time": 1797566400000,
+  "exit_time": 1797569880000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 39.65,
+  "tp": null,
+  "high": 76.35,
+  "low": 53.05,
+  "nifty": -0.37,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1306.25,
+  "charges": 64.06,
+  "net": -1370.31,
+  "underlying": "BRITANNIA",
+  "expiry": "2026-12-29",
+  "strike": 4800.0
+ },
+ {
+  "id": "1797568200000-6303",
+  "symbol": "POWERINDIA 29DEC 32000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 807.75,
+  "exit": 778.8,
+  "entry_time": 1797568200000,
+  "exit_time": 1797569940000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 701.0,
+  "tp": null,
+  "high": 864.05,
+  "low": 778.8,
+  "nifty": -0.08,
+  "strategies": [
+   "RSI Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797565554218,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -723.75,
+  "charges": 93.45,
+  "net": -817.2,
+  "underlying": "POWERINDIA",
+  "expiry": "2026-12-29",
+  "strike": 32000.0,
+  "otm": 0,
+  "why": "RSI Daily bullish \u2192 CE 15m Higher high"
  }
 ]
