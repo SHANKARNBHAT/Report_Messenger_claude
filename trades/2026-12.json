@@ -79507,5 +79507,43 @@
   "strike": 94.0,
   "frame": "15m",
   "why": "VP Bullish 15m: closed above the 6M VAH 93.84"
+ },
+ {
+  "id": "1797582600000-6381",
+  "symbol": "BANKNIFTY 29DEC 64000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 665.0,
+  "exit": 660.85,
+  "entry_time": 1797582600000,
+  "exit_time": 1797585480000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 576.0,
+  "tp": null,
+  "high": 735.0,
+  "low": 635.0,
+  "nifty": 0.35,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -124.5,
+  "charges": 94.03,
+  "net": -218.53,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 64000.0,
+  "otm": 1
  }
 ]
