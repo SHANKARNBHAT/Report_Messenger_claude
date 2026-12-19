@@ -6,9 +6,9 @@ The study (`python inst_study.py data`, monthly by .github/workflows/inst_study.
 on the auto-trader-data branch): the last YEARS years of saved bulk / block deals (deals/) and 5% stake filings
 (stakes/). Entry: the close of the next trading day after the news was public (a deal: the day after; a filing:
 the day after it was filed). Returns over 5 / 10 / 20 trading days minus the equal-weight average of every EQ stock
-over the same days (NSE's daily files, close / previous close chained: NSE adjusts the previous close for splits
-and bonuses). Baseline: any stock on any day in the same group. First run 18 Dec 2026: institutions' deal buying
-did worse than the baseline, their selling better (large stocks, both years); 5% filings: buys and sells alike.
+over the same days (NSE's daily files, close / previous close chained). The files aren't adjusted for splits and
+bonuses: NSE's corporate actions list is (cash_vp.actions; left out until 19 Dec 2026, when each split counted as a
+fall). On a demerger day only the move from the open counts. Baseline: any stock on any day in the same group.
 
 The live list: large stocks (₹100 crore+ traded a day) institutions net sold in a bulk / block deal in the last
 20 trading days, and how each has done since. A study result to watch, not a buy signal.
@@ -35,6 +35,7 @@ FILE = "study/institutional.json"
 YEARS = 2  # of entries
 H = (5, 10, 20)  # trading days held
 GROUPS = {"Large (₹100 cr+ a day)": 10000.0, "Tradeable (₹5 cr+ a day)": 500.0}  # 20-day average turnover, ₹ lakh
+GAP = 0.25  # an open this far from the previous close: a demerger
 WINDOW = 20  # the live list: deals in the last this many trading days
 BHAV = "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{:%d%m%Y}.csv"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -46,8 +47,8 @@ CATS = ["Institutions net bought (deal)", "Institutions net sold (deal)", "Anyon
 
 # --- The study (the monthly workflow) ------------------------------------------------------------------------------
 
-def _bhav(day: date) -> tuple[str, dict[str, tuple[float, float]]] | None:
-    """(the file's own date, {symbol: (the day's return, turnover ₹ lakh)}) of an EQ / BE day, or None."""
+def _bhav(day: date) -> tuple[str, dict[str, tuple[float, float, float, float]]] | None:
+    """(the file's own date, {symbol: (previous close, open, close, turnover ₹ lakh)}) of an EQ / BE day, or None."""
     for attempt in range(3):
         try:
             reply = requests.get(BHAV.format(day), headers=HEADERS, timeout=30)
@@ -66,26 +67,39 @@ def _bhav(day: date) -> tuple[str, dict[str, tuple[float, float]]] | None:
         if r.get("SERIES") not in ("EQ", "BE"):
             continue
         try:
-            prev, close, turn = float(r["PREV_CLOSE"]), float(r["CLOSE_PRICE"]), float(r["TURNOVER_LACS"])
+            prev, start, close, turn = (float(r[c]) for c in ("PREV_CLOSE", "OPEN_PRICE", "CLOSE_PRICE", "TURNOVER_LACS"))
         except (KeyError, ValueError):
             continue
-        if prev > 0 and close > 0:
-            out[r["SYMBOL"]] = (max(-0.5, min(0.5, close / prev - 1)), turn)
+        if prev > 0 and start > 0 and close > 0:
+            out[r["SYMBOL"]] = (prev, start, close, turn)
     return datetime.strptime(rows[0]["DATE1"], "%d-%b-%Y").date().isoformat(), out
+
+
+def day_return(prev: float, start: float, close: float, factor: float = 1.0) -> float:
+    """The day's return; `factor`: what a split or bonus that day multiplied the price by (cash_vp.actions)."""
+    prev *= factor
+    if abs(start / prev - 1) > GAP:  # a demerger, or a split NSE's list doesn't have
+        prev = start
+    return max(-0.5, min(0.5, close / prev - 1))
 
 
 def study(folder: str) -> dict:
     import bulk_deals as bd
+    import cash_vp
 
     root = Path(folder)
     end = datetime.now(timezone.utc).date()
     cut = (end - timedelta(days=365 * YEARS)).isoformat()
     # prices: from a month before the first entry (for the turnover average) to today
-    daily: dict[str, dict[str, tuple[float, float]]] = {}
+    daily: dict[str, dict[str, tuple[float, float]]] = {}  # {day: {symbol: (return, turnover)}}
     d = date.fromisoformat(cut) - timedelta(days=45)
+    new = cash_vp.renamed(d)  # a renamed stock's days under the symbol it has now
+    splits = {new.get(s, s): v for s, v in cash_vp.actions(d, end).items()}
     while d <= end:
         if d.weekday() < 5 and (got := _bhav(d)) and got[0] not in daily:  # a holiday serves the day before's
-            daily[got[0]] = got[1]
+            x = got[0]
+            daily[x] = {(n := new.get(s, s)): (day_return(*v[:3], splits.get(n, {}).get(x, 1.0)), v[3])
+                        for s, v in got[1].items()}
             time.sleep(0.15)
         d += timedelta(days=1)
     days = sorted(daily)
@@ -123,6 +137,7 @@ def study(folder: str) -> dict:
             fund, anyone = defaultdict(float), defaultdict(float)
             for (s, client), n in bd.netted(rows).items():
                 if not n["desk"]:
+                    s = new.get(s, s)
                     anyone[s] += n["net"]
                     if bd.is_fund(client):
                         fund[s] += n["net"]
@@ -133,7 +148,7 @@ def study(folder: str) -> dict:
                     events[CATS[2]].add((s, i))
     for p in sorted((root / "stakes").glob("20??-??.json")):
         for row in json.loads(p.read_text(encoding="utf-8")).values():
-            filed, s, promoter, kind, how, reg = row[0][:10], row[1], row[4], row[5], row[6], row[13]
+            filed, s, promoter, kind, how, reg = row[0][:10], new.get(row[1], row[1]), row[4], row[5], row[6], row[13]
             if filed < cut or (i := after(filed)) is None:
                 continue
             market, buy, sale = "market" in how.lower(), kind == "Acquisition", kind in ("Sale", "Disposal")
@@ -210,6 +225,16 @@ def recent_days(count: int) -> list[tuple[str, dict]]:
     return out[::-1]
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def recent_splits() -> dict[str, dict[str, float]]:
+    """{symbol: {ex-date: factor}} of the latest splits and bonuses (cash_vp.py's nightly file)."""
+    import futures_simulator as fs
+
+    reply = fs.data_file("cash-vp/levels.json")
+    reply.raise_for_status()
+    return reply.json().get("splits", {})
+
+
 def selling_list(only: set[str] | None) -> pd.DataFrame:
     """Large stocks institutions net sold in a deal in the last WINDOW trading days, and how each has done since the
     next day's close, against the average stock."""
@@ -220,6 +245,11 @@ def selling_list(only: set[str] | None) -> pd.DataFrame:
         return pd.DataFrame()
     names = [d for d, _ in days]
     closes = [{s: v[1] for s, v in rows.items()} for _, rows in days]
+    for s, found in recent_splits().items():  # the closes before a split or bonus in today's terms
+        for ex, factor in found.items():
+            for day, c in zip(names, closes):
+                if day < ex <= names[-1] and s in c:
+                    c[s] *= factor
     turns = [{s: v[2] for s, v in rows.items()} for _, rows in days]
     window = names[-WINDOW:]
     deals: dict[str, list] = {}

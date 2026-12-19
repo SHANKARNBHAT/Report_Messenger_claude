@@ -45,6 +45,7 @@ COLUMNS = ["OPEN_PRICE", "HIGH_PRICE", "LOW_PRICE", "CLOSE_PRICE", "TTL_TRD_QNTY
 PERIODS = ("1Y", "2Y")
 SMAS = (20, 50)  # on the daily and the weekly candles
 TURNOVER_DAYS = 20
+SPLITS_KEPT = 100  # calendar days
 MIN_DAYS = 450  # trading days needed in two years, or the file isn't replaced
 
 
@@ -232,7 +233,10 @@ def build(days: dict[str, dict[str, list[float]]], names: set[str], ids: dict[st
         if row:
             stocks[symbol] = row | ({"id": ids[symbol]} if symbol in ids else {})
     log(f"{len(stocks)} of {len(names)} companies, to {latest}")
-    return {"made": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "to": latest, "stocks": stocks}
+    # the last weeks' splits, for the prices other pages compare over them (inst_study.py)
+    since = (date.fromisoformat(latest) - timedelta(days=SPLITS_KEPT)).isoformat()
+    recent = {s: kept for s, f in factors.items() if (kept := {d: x for d, x in f.items() if since <= d <= latest})}
+    return {"made": datetime.now(IST).strftime("%Y-%m-%d %H:%M"), "to": latest, "stocks": stocks, "splits": recent}
 
 
 def main(data_dir: str, cache_dir: str) -> None:
