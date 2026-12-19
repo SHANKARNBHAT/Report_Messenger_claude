@@ -210,9 +210,11 @@ st.html(
     [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p { font-weight: 700; }
     [data-testid="stMetricValue"] { font-size: calc(0.875rem + 2pt); line-height: 1.5; }
 
-    /* Phones: wrap tabs onto more lines on every page so none hide off the right edge. */
+    /* Tabs that don't fit go onto a second line, on every page, so none hide off the right edge. */
+    [data-testid="stTabs"] [role="tablist"] { flex-wrap: wrap; row-gap: .3rem; height: auto; overflow: visible !important; }
+    /* Phones: the tabs as small boxes. */
     @media (max-width: 700px) {
-      [data-testid="stTabs"] [role="tablist"] { flex-wrap: wrap; gap: .3rem; overflow: visible !important; }
+      [data-testid="stTabs"] [role="tablist"] { gap: .3rem; }
       [data-testid="stTabs"] [data-baseweb="tab-highlight"],
       [data-testid="stTabs"] [data-baseweb="tab-border"] { display: none; }
       [data-testid="stTabs"] [role="tab"] {
