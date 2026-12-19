@@ -1,0 +1,70 @@
+name: Cash volume profile
+
+# The 1Y and 2Y volume profile and the SMA 50 of every company on NSE's cash market (cash_vp.py), from NSE's daily
+# price files, into cash-vp/levels.json on the auto-trader-data branch: the VOLUME PROFILE tab of Technical Triggers.
+# Evenings after NSE publishes the day's file; the later runs are backups and stop at once when the day is done. The
+# price files are kept in the Actions cache, so only the first run reads all two years (~5 minutes).
+on:
+  schedule:
+    - cron: '37 13 * * 1-5'  # 7:07 PM IST
+    - cron: '7 16 * * 1-5'   # 9:37 PM IST (backup)
+    - cron: '33 0 * * 2-6'   # 6:03 AM IST the next morning (last backup)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cash-vp
+  cancel-in-progress: false
+
+jobs:
+  levels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check out the data branch
+        run: |
+          git fetch --depth 1 origin auto-trader-data
+          git worktree add data FETCH_HEAD
+          git -C data switch -c auto-trader-data
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas numpy requests streamlit yfinance
+
+      - name: NSE's daily price files read before
+        uses: actions/cache@v4
+        with:
+          path: price-cache
+          key: cash-vp-${{ github.run_id }}
+          restore-keys: cash-vp-
+
+      - name: Work out the levels
+        run: |
+          python cash_vp.py data price-cache
+
+      - name: Save the result
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cash-vp
+          git commit -q -m "Cash volume profile $(TZ=Asia/Kolkata date '+%d %b %Y')" || exit 0
+          # The Auto trader may have pushed meanwhile: put this on top and retry.
+          for i in 1 2 3 4 5; do
+            git push origin auto-trader-data && exit 0
+            git fetch origin auto-trader-data
+            git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Cash volume profile: save"; }
+            sleep 3
+          done
+          echo "Could not save the result"
+          exit 1

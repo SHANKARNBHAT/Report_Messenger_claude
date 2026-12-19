@@ -753,13 +753,18 @@ def fetch_volume_profile() -> dict:
 # ---------------------------------------------------------------------------
 # Page
 # ---------------------------------------------------------------------------
-def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab: str | None = None) -> None:
+def show_table(table: pd.DataFrame, columns: dict | None = None, link=None, tab: str | None = None,
+               delivery_last: bool = False) -> None:
     """A table with each Symbol linked to its chart; `columns`: column_config of some columns, which
     replaces the default one; `link`: symbol -> its chart link, instead of the "Open charts on" choice;
-    `tab`: the tab it is on (DM Charts opens the daily chart on every tab, CASH_DM_CHARTS_TF)."""
+    `tab`: the tab it is on (DM Charts opens the daily chart on every tab, CASH_DM_CHARTS_TF); `delivery_last`: the
+    delivery columns after the table's own, not before them."""
     import nse_daily
 
+    own = list(table.columns)
     table = nse_daily.add_delivery(table)  # NSE's delivery % after the Symbol (stock tables only)
+    if delivery_last:
+        table = table[own + [c for c in table.columns if c not in own]]
     site = st.session_state.get("charts") or DM_CHARTS
     site = site if site in CHART_SITES else MY_LAYOUT  # e.g. TradingView, before DM Charts replaced it
     snapshot = re.search(r"load-snapshot=([\w-]+)", st.session_state.get("snapshot") or DEFAULT_SNAPSHOT)
@@ -955,7 +960,10 @@ def live_dashboard(link: str, refresh: str) -> None:
                     show_widget("⚪", widget)
                 continue
             if timeframe == VOLUME_PROFILE_TAB:
-                show_volume_profile(data["widgets"])
+                # The levels table (show_volume_profile) is off this tab from 19 Dec 2026; the Pre open page has it.
+                import vp_signals
+
+                vp_signals.show_cash(show_table)
                 continue
             if timeframe == HA_TREND_TAB:
                 show_ha_trend()

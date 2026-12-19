@@ -1,7 +1,7 @@
 """
 The RSI 2H, 4H and Daily signal picker of the Option chain page: the Auto trader's signal log (the
 auto-trader-data branch, signals/YYYY-MM-DD.json: every signal it saw, whatever it did with it) for
-a recent day, in a table per timeframe (2H, 4H, Daily) sorted by price (highest first); ticking a row switches the page's index / stock to the signal's, so its option chain and
+a recent day, in a table per timeframe (2H, 4H, Daily; plus vp_signals.py's Volume profile tab) sorted by price (highest first); ticking a row switches the page's index / stock to the signal's, so its option chain and
 ATM CE / PE charts show. Only stocks the page lists (ATR above the F&O ATR page's ratio).
 """
 
@@ -139,10 +139,27 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
     st.markdown(f"**RSI signals ({len(shown)} on the high-ATR stocks)**, highest price first")
     picked_key = "oc-signal-picked"
     common = common_signals(shown)
-    tabs = st.tabs([f"{tf} ({sum(SYSTEMS[s['system']] == tf for s in shown)})" for tf in SYSTEMS.values()]
-                   + [f"Common ({len(common)})"])
-    with tabs[-1]:
+    names = ([f"{tf} ({sum(SYSTEMS[s['system']] == tf for s in shown)})" for tf in SYSTEMS.values()]
+             + [f"Common ({len(common)})", "Volume profile"])
+    # A count that changes (a new signal, another day) makes Streamlit start the tabs afresh: on the one open before.
+    start = st.session_state.get("oc-signal-start")  # (the labels, the tab they started on)
+    if not start or start[0] != names:
+        was = st.session_state.get("oc-signal-open")
+        start = (names, next((n for n in names if n.split(" (")[0] == was), names[0]))
+        st.session_state["oc-signal-start"] = start
+    tabs = st.tabs(names, key="oc-signal-tabs", on_change="rerun", default=start[1])
+    st.session_state["oc-signal-open"] = next((n.split(" (")[0] for n, t in zip(names, tabs) if t.open), None)
+    with tabs[-2]:
         show_common(common, day, target_key, picked_key)
+    with tabs[-1]:
+        if tabs[-1].open:  # read only while it is the one shown
+            import vp_signals
+
+            vp_signals.show_picker(listed, target_key, picked_key, chartink_link,
+                                   {"Symbol": st.column_config.LinkColumn(
+                                       "Symbol", display_text=r"#(.+)$",
+                                       help="Opens the stock's chart with your indicators"),
+                                    "Chart": CHART_COLUMN})
     for tab, (system, tf) in zip(tabs, SYSTEMS.items()):
         signals = sorted((s for s in shown if s["system"] == system), key=lambda s: s["price"], reverse=True)
         with tab:
@@ -172,7 +189,8 @@ def picker(listed: dict[str, dict], target_key: str) -> dict | None:
                                             "Symbol", display_text=r"#(.+)$",
                                             help="Opens the stock's chart with your indicators"),
                                         "Chart": CHART_COLUMN})
-    st.caption("The Auto trader's signal log. Tap a stock name for its Chartink chart, 📈 for this app's chart; tap a column heading to sort by it. Tick a row to show its stock "
-               "below: CE for a bullish signal, PE for a bearish one.")
+    if not tabs[-1].open:
+        st.caption("The Auto trader's signal log. Tap a stock name for its Chartink chart, 📈 for this app's chart; tap a column heading to sort by it. Tick a row to show its stock "
+                   "below: CE for a bullish signal, PE for a bearish one.")
     picked = st.session_state.get(picked_key)
     return picked[1] if picked and picked[0] == day else None
