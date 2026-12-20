@@ -187,6 +187,7 @@ VOLUME_PROFILE_URL = ("https://raw.githubusercontent.com/SHANKARNBHAT/Report_Mes
                       + VOLUME_PROFILE_FILE)
 VOLUME_PROFILE_PERIODS = ("Weekly", "Monthly", "3M", "6M", "1Y", "2Y")
 VOLUME_PROFILE_TAB = "VOLUME PROFILE"
+SMA200_TAB = "200 SMA"  # sma200.py
 # HA TREND tab: each F&O stock's Heikin Ashi trend on four timeframes. Bullish: a green HA candle with
 # no lower wick; bearish: a red one with no upper wick. The running candle on 2H and 4H, the last
 # finished one on Daily and Weekly (ha_trend_at). Daily and Weekly also read HA_TREND_HISTORY candles,
@@ -922,7 +923,7 @@ def live_dashboard(link: str, refresh: str) -> None:
     names.insert(1, FIRE_TAB)
     names.insert(2, DEALS_TAB)
     names.insert(3, HA_TREND_TAB)
-    names.append(VOLUME_PROFILE_TAB)
+    names += [VOLUME_PROFILE_TAB, SMA200_TAB]
     # Only the open tab runs (lazy_tabs), and it's in the address bar: a browser refresh comes back to it.
     for tab, timeframe in zip(lazy_tabs.tabs(names, key="view"), names):
         with tab:
@@ -964,6 +965,11 @@ def live_dashboard(link: str, refresh: str) -> None:
                 import vp_signals
 
                 vp_signals.show_cash(show_table)
+                continue
+            if timeframe == SMA200_TAB:
+                import sma200
+
+                sma200.show(show_table)
                 continue
             if timeframe == HA_TREND_TAB:
                 show_ha_trend()

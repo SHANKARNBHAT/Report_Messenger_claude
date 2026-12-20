@@ -1,6 +1,7 @@
 """
-The 1 year and 2 year volume profile and the last cross above the daily and weekly SMA 20 and 50 of every company on
-NSE's cash market, for the Volume profile tabs of Technical Triggers and the Option chain page (vp_signals.py).
+The 1 year and 2 year volume profile and the last cross above the daily and weekly SMA 20 and 50 and the daily SMA 200
+of every company on NSE's cash market, for the Volume profile tabs of Technical Triggers and the Option chain page
+(vp_signals.py) and the 200 SMA tab (sma200.py).
 
     python cash_vp.py <data branch folder> <price cache folder>
 
@@ -43,7 +44,7 @@ RENAMED = "https://nsearchives.nseindia.com/content/equities/symbolchange.csv"
 SERIES = ("EQ", "BE")  # normal, and trade-to-trade
 COLUMNS = ["OPEN_PRICE", "HIGH_PRICE", "LOW_PRICE", "CLOSE_PRICE", "TTL_TRD_QNTY", "TURNOVER_LACS"]
 PERIODS = ("1Y", "2Y")
-SMAS = (20, 50)  # on the daily and the weekly candles
+SMAS = (20, 50, 200)  # on the daily and the weekly candles (200 only daily: two years has no 200 weeks)
 TURNOVER_DAYS = 20
 SPLITS_KEPT = 100  # calendar days
 MIN_DAYS = 450  # trading days needed in two years, or the file isn't replaced
