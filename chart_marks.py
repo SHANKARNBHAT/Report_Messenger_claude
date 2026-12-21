@@ -1,9 +1,8 @@
 """
-The charts' indicators, in two templates: Price (CPR, SMAs, RSI 14 and its SMA 14) and Volume + Price (the volume
-profile levels, anchored VWAPs, the RSI, and the volume-based Triggers arrows and 🔥 delivery, ★ OI spurt, ■ big
-delivered, ● bulk / block deal, ⬢ 5% stake and ◆ big volume marks). Each template keeps its own favourites, picked in
-the chart's Indicators dropdown: one choice for every chart. A chart opened in a new browser tab is a new visit, so the
-choice (and the template last used) is kept in settings/chart-marks.json on the auto-trader-data branch.
+The charts' indicators in one Indicators dropdown: CPR, volume profile levels, SMAs, RSI 14 and its SMA 14, anchored
+VWAPs, the Triggers arrows and the 🔥 delivery, ★ OI spurt, ■ big delivered, ● bulk / block deal, ⬢ 5% stake and ◆ big
+volume marks. The ones picked are the favourites: one choice for every chart. A chart opened in a new browser tab is a
+new visit, so the choice is kept in settings/chart-marks.json on the auto-trader-data branch.
 """
 
 from __future__ import annotations
@@ -48,10 +47,9 @@ LINES = {"cpr": ("CPR", "The central pivot range bands of the periods picked in 
                                     "(green, dashed)")}
 MARKS = LINES | MARKS
 OFF = {"spurts"}  # hidden until turned on
-# Price: CPR, SMAs, RSI. Volume + Price: the volume profile, AVWAPs, RSI, and the volume-based arrows and marks.
-TEMPLATES = {"Price": ("cpr", "sma8", "sma20", "sma50", "sma200", "rsi14", "rsisma14"),
-             "Volume + Price": ("vp", "avwap200", "avwap400", "rsi14", "rsisma14", "triggers", "delivery", "spurts",
-                                "delivered", "deals", "stakes", "volume")}
+# One list of every indicator (the Price and Volume + Price templates, merged on 21 Dec 2026). With more than one
+# template, a Template switch shows beside the dropdown and each keeps its own picks.
+TEMPLATES = {"All": tuple(MARKS)}
 STATE = "_chart_marks"  # this visit's choice: {"template": name, "picks": {template: {item: shown}}}
 
 
@@ -73,13 +71,19 @@ def _read() -> tuple[dict, str | None]:
 
 
 def _choice(kept: dict) -> dict:
-    """The saved file as {"template", "picks"}, every item of each template filled in (a file from before the
-    templates, {mark: shown}, is the Volume + Price picks)."""
-    picks = kept.get("picks") if "picks" in kept else {"Volume + Price": kept}
-    template = kept.get("template") if kept.get("template") in TEMPLATES else "Volume + Price"
-    return {"template": template,
-            "picks": {t: {m: bool((picks.get(t) or {}).get(m, m not in OFF)) for m in items}
-                      for t, items in TEMPLATES.items()}}
+    """The saved file as {"template", "picks"}, every item of each template filled in. Picks saved under templates
+    no longer kept: an item on in any of them is on (a file from before the templates, {mark: shown}, as one)."""
+    picks = kept.get("picks") if "picks" in kept else {"old": kept}
+    old = [p for t, p in picks.items() if t not in TEMPLATES and p]
+
+    def on(t, m):
+        if m in (picks.get(t) or {}):
+            return bool(picks[t][m])
+        known = [p[m] for p in old if m in p]
+        return any(known) if known else m not in OFF
+
+    template = kept.get("template") if kept.get("template") in TEMPLATES else next(iter(TEMPLATES))
+    return {"template": template, "picks": {t: {m: on(t, m) for m in items} for t, items in TEMPLATES.items()}}
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -124,24 +128,25 @@ def picker(key: str, without: tuple[str, ...] = (), where=st) -> dict[str, bool]
     shown on every chart and kept for later visits. {item: shown} of every item (False when not in the template)."""
     if "template" not in st.session_state.get(STATE, {}):  # a new visit, or one from before the templates
         st.session_state[STATE] = saved()
-    elif any(set(p) != set(TEMPLATES[t]) for t, p in st.session_state[STATE]["picks"].items()):  # an item added
+    elif (st.session_state[STATE]["template"] not in TEMPLATES  # a template merged or an item added
+          or any(set(p) != set(TEMPLATES.get(t, ())) for t, p in st.session_state[STATE]["picks"].items())):
         st.session_state[STATE] = _choice(st.session_state[STATE])
     state = st.session_state[STATE]
-    left, right = where.columns([1.3, 4])
-    tkey = f"chart-template-{key}"
-    st.session_state[tkey] = state["template"]  # every chart on the same choice
-    left.segmented_control("**Template**", list(TEMPLATES), key=tkey, on_change=_template, args=(tkey,),
-                           help="Price: CPR, SMAs, RSI. Volume + Price: the volume profile levels, AVWAPs, RSI "
-                                "(and the Triggers arrows and delivery / OI / deal / volume marks). Each keeps its "
-                                "own picks.")
+    right = where
+    if len(TEMPLATES) > 1:
+        left, right = where.columns([1.3, 4])
+        tkey = f"chart-template-{key}"
+        st.session_state[tkey] = state["template"]  # every chart on the same choice
+        left.segmented_control("**Template**", list(TEMPLATES), key=tkey, on_change=_template, args=(tkey,),
+                               help="Each template keeps its own picks.")
     template = state["template"]
     options = [m for m in TEMPLATES[template] if m not in without]
     widget = f"chart-indicators-{key}"
     st.session_state[widget] = [m for m in options if state["picks"][template][m]]
-    right.multiselect(f"**Indicators ★** ({template})", options, key=widget, format_func=lambda m: MARKS[m][0],
+    right.multiselect("**Indicators ★**" + (f" ({template})" if len(TEMPLATES) > 1 else ""), options, key=widget, format_func=lambda m: MARKS[m][0],
                       placeholder="None shown: pick the ones you want", on_change=_picked,
                       args=(template, options, widget),
-                      help="Your favourites for this template: the ones picked show on every chart, on later visits "
+                      help="Your favourites: the ones picked show on every chart, on later visits "
                            "too. " + " · ".join(f"{MARKS[m][0]}: {MARKS[m][1]}" for m in options))
     return {m: m in TEMPLATES[template] and state["picks"][template][m] for m in MARKS}
 
