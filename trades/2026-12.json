@@ -87183,5 +87183,42 @@
   "otm": 0,
   "frame": "2H",
   "why": "2H RSI 40 cross bearish at the candle's open (RSI 35.4, SMA RSI 49.9) \u2192 PE"
+ },
+ {
+  "id": "1797841800000-6520",
+  "symbol": "HDFCAMC 29DEC 2720 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 300,
+  "entry": 45.7,
+  "exit": 43.5,
+  "entry_time": 1797841800000,
+  "exit_time": 1797845940000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 36.75,
+  "tp": null,
+  "high": 45.7,
+  "low": 41.0,
+  "nifty": -0.55,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -660.0,
+  "charges": 78.28,
+  "net": -738.28,
+  "underlying": "HDFCAMC",
+  "expiry": "2026-12-29",
+  "strike": 2720.0
  }
 ]
