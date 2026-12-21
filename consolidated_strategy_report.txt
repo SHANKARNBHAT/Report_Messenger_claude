@@ -1,48 +1,26 @@
-Generated on: 2026-12-18 16:47:31
+Generated on: 2026-12-21 17:04:15
 • Market Baseline: Nifty 50 is currently Bullish (Close vs 200 SMA & SMA 20 vs SMA 50).
 
 ## bullish_overlaps
     symbol  lot_size last_close active
-ANANDRATHI       250    2505.00 ACTIVE
+ANANDRATHI       250    2505.00      -
       BHEL      2625     433.75      -
-       BSE       200    4317.10 ACTIVE
-   HCLTECH       400    1438.80      -
+       BSE       200    4317.10      -
   HDFCLIFE      1100     591.85      -
  ICICIBANK       700    1659.50      -
-INDUSINDBK       700     937.50 ACTIVE
+INDUSINDBK       700     937.50      -
        IOC      4875     147.70      -
-       ITC      1725     302.15 ACTIVE
- LICHSGFIN      1000     604.00      -
+       ITC      1725     305.50      -
         LT       175    4160.00      -
-       LTM       150    4260.80      -
        M&M       200    3480.00      -
-OBEROIRLTY       350    1934.00      -
+OBEROIRLTY       350    1924.70      -
 PERSISTENT       125    6406.50      -
-PHOENIXLTD       350    2273.00 ACTIVE
-     TECHM       600     913.90      -
+PHOENIXLTD       350    2273.00      -
 
 ## bearish_overlaps
 
 ## signal_log
            symbol signal_date strategy_type    bias  lot_size
-           360ONE  2026-12-04  RSI_Strategy BULLISH       500
-       BHARATFORG  2026-12-04 SMA_Crossover BEARISH       500
-             CAMS  2026-12-04 SMA_Crossover BULLISH       825
-          HCLTECH  2026-12-04 SMA_Crossover BULLISH       400
-            IREDA  2026-12-04 SMA_Crossover BULLISH      4525
-              ITC  2026-12-04  RSI_Strategy BULLISH      1725
-        LICHSGFIN  2026-12-04  RSI_Strategy BULLISH      1000
-             LICI  2026-12-04 SMA_Crossover BULLISH      1400
-              LTM  2026-12-04 SMA_Crossover BULLISH       150
-       OBEROIRLTY  2026-12-04  RSI_Strategy BULLISH       350
-              OIL  2026-12-04 SMA_Crossover BEARISH      1400
-       PNBHOUSING  2026-12-04 SMA_Crossover BULLISH       650
-          RBLBANK  2026-12-04  RSI_Strategy BULLISH      3175
-         SAGILITY  2026-12-04 SMA_Crossover BULLISH     12000
-             SBIN  2026-12-04  RSI_Strategy BULLISH       750
-            TECHM  2026-12-04 SMA_Crossover BULLISH       600
-          TIINDIA  2026-12-04 SMA_Crossover BEARISH       200
-            WIPRO  2026-12-04 SMA_Crossover BULLISH      3000
        ADANIPOWER  2026-12-08  RSI_Strategy BEARISH      3550
        ASIANPAINT  2026-12-08 SMA_Crossover BULLISH       250
        ATHERENERG  2026-12-08  RSI_Strategy BULLISH       375
@@ -184,3 +162,13 @@ NIFTY_FIN_SERVICE  2026-12-18  RSI_Strategy BULLISH         1
        PERSISTENT  2026-12-18 SMA_Crossover BULLISH       125
           RBLBANK  2026-12-18  RSI_Strategy BULLISH      3175
        TATACONSUM  2026-12-18  RSI_Strategy BULLISH       550
+              ABB  2026-12-21  RSI_Strategy BULLISH       125
+              BEL  2026-12-21  RSI_Strategy BULLISH      1425
+       BHARTIARTL  2026-12-21 SMA_Crossover BULLISH       475
+        JSWENERGY  2026-12-21 SMA_Crossover BEARISH      1075
+            LODHA  2026-12-21 SMA_Crossover BULLISH       625
+              OIL  2026-12-21 SMA_Crossover BEARISH      1400
+           RADICO  2026-12-21  RSI_Strategy BEARISH       150
+         SHREECEM  2026-12-21  RSI_Strategy BEARISH        25
+            TITAN  2026-12-21 SMA_Crossover BULLISH       175
+            WIPRO  2026-12-21 SMA_Crossover BULLISH      3000
