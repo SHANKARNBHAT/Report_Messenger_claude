@@ -82546,5 +82546,43 @@
   "underlying": "CANBK",
   "expiry": "2026-12-29",
   "strike": 126.0
+ },
+ {
+  "id": "1797825600000-6420",
+  "symbol": "BANKNIFTY 29DEC 63300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 560.35,
+  "exit": 547.5,
+  "entry_time": 1797825600000,
+  "exit_time": 1797829320000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT ATM HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 307.4,
+  "tp": null,
+  "high": 627.45,
+  "low": 512.8,
+  "nifty": -0.37,
+  "strategies": [
+   "ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -385.5,
+  "charges": 86.12,
+  "net": -471.62,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63300.0,
+  "otm": 1
  }
 ]
