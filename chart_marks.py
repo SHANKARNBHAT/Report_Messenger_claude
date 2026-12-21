@@ -1,6 +1,6 @@
 """
-The charts' indicators, in two templates: Price (the price-only lines: SMAs, RSI 14 and its SMA 14) and Volume + Price
-(those and the ones worked out with volume: Triggers arrows, anchored VWAPs, 🔥 delivery, ★ OI spurt, ■ big
+The charts' indicators, in two templates: Price (CPR, SMAs, RSI 14 and its SMA 14) and Volume + Price (the volume
+profile levels, anchored VWAPs, the RSI, and the volume-based Triggers arrows and 🔥 delivery, ★ OI spurt, ■ big
 delivered, ● bulk / block deal, ⬢ 5% stake and ◆ big volume marks). Each template keeps its own favourites, picked in
 the chart's Indicators dropdown: one choice for every chart. A chart opened in a new browser tab is a new visit, so the
 choice (and the template last used) is kept in settings/chart-marks.json on the auto-trader-data branch.
@@ -31,7 +31,10 @@ MARKS = {"delivery": ("🔥 Delivery", "🔥 over the days (Weekly: weeks) of hi
          "volume": ("◆ Volume 2×", "The diamonds under the days of more than twice the volume of the 5 days before. Off "
                                    "hides them on every chart, on later visits too")}
 # The chart's lines and arrows, picked in the same Indicators dropdown and saved with the marks.
-LINES = {"triggers": ("Triggers ▲▼", "Where the Technical Triggers RSI strategies (2H, 4H, Daily, Weekly) would have "
+LINES = {"cpr": ("CPR", "The central pivot range bands of the periods picked in the CPR box (shown with this on)"),
+         "vp": ("Volume profile levels", "The POC / VAH / VAL lines and POC zones of the periods picked in the Levels "
+                                         "box (shown with this on)"),
+         "triggers": ("Triggers ▲▼", "Where the Technical Triggers RSI strategies (2H, 4H, Daily, Weekly) would have "
                                      "triggered"),
          "sma8": ("SMA 8", "The 8-candle average of the close (amber)"),
          "sma20": ("SMA 20", "The 20-candle average of the close (blue)"),
@@ -45,8 +48,10 @@ LINES = {"triggers": ("Triggers ▲▼", "Where the Technical Triggers RSI strat
                                     "(green, dashed)")}
 MARKS = LINES | MARKS
 OFF = {"spurts"}  # hidden until turned on
-PRICE_ONLY = ("sma8", "sma20", "sma50", "sma200", "rsi14", "rsisma14")
-TEMPLATES = {"Price": PRICE_ONLY, "Volume + Price": tuple(MARKS)}
+# Price: CPR, SMAs, RSI. Volume + Price: the volume profile, AVWAPs, RSI, and the volume-based arrows and marks.
+TEMPLATES = {"Price": ("cpr", "sma8", "sma20", "sma50", "sma200", "rsi14", "rsisma14"),
+             "Volume + Price": ("vp", "avwap200", "avwap400", "rsi14", "rsisma14", "triggers", "delivery", "spurts",
+                                "delivered", "deals", "stakes", "volume")}
 STATE = "_chart_marks"  # this visit's choice: {"template": name, "picks": {template: {item: shown}}}
 
 
@@ -126,9 +131,9 @@ def picker(key: str, without: tuple[str, ...] = (), where=st) -> dict[str, bool]
     tkey = f"chart-template-{key}"
     st.session_state[tkey] = state["template"]  # every chart on the same choice
     left.segmented_control("Template", list(TEMPLATES), key=tkey, on_change=_template, args=(tkey,),
-                           help="Price: the price-only lines (SMAs, RSI). Volume + Price: those and the ones worked "
-                                "out with volume (Triggers, AVWAPs, the delivery / OI / deal / volume marks). Each "
-                                "keeps its own picks.")
+                           help="Price: CPR, SMAs, RSI. Volume + Price: the volume profile levels, AVWAPs, RSI "
+                                "(and the Triggers arrows and delivery / OI / deal / volume marks). Each keeps its "
+                                "own picks.")
     template = state["template"]
     options = [m for m in TEMPLATES[template] if m not in without]
     widget = f"chart-indicators-{key}"

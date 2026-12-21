@@ -904,10 +904,12 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     start_tf = start_tf if start_tf in tfs else tfs[-1]
     tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
                               format_func=lambda t: CHART_TF_NAMES[t]) or start_tf
+    # The volume profile's Levels box and the CPR box only with their item picked (Volume + Price / Price template).
     periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
-                             key=f"pre-open-chart-levels-{key}")
-    cpr_periods = c5.multiselect("CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
-                                 key=f"pre-open-chart-cpr-{key}")
+                             key=f"pre-open-chart-levels-{key}") if shown["vp"] else []
+    cpr_periods = (c5 if shown["vp"] else c3).multiselect(
+        "CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
+        key=f"pre-open-chart-cpr-{key}") if shown["cpr"] else []
     sid = None if feed else po.stock_ids().get(stock)
     try:
         cprs = feed["cprs"] if feed else cpr_of(stock, sid, po.today()) if sid and cpr_periods else {}
@@ -1157,7 +1159,8 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                    "(green), dashed: the volume-weighted average price since the start of the 200th / 400th trading "
                    "day back, from daily volume (on 15m / 2H / 4H it moves once a day, at the day before's close). "
                    "RSI 14 (violet) and its SMA 14 (dark grey) in the pane under the candles, 40 / 60 dotted. "
-                   "Template: Price (SMAs, RSI only) or Volume + Price (those and the volume-based ones); pick what "
+                   "Template: Price (CPR, SMAs, RSI) or Volume + Price (volume profile levels, AVWAPs, RSI, and the "
+                   "volume-based arrows and marks); pick what "
                    "shows in the Indicators dropdown, each template's picks kept for every chart. 2H / 4H "
                    "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
                    "levels may be off the chart." + (f" {feed['note']}" if feed else "")
