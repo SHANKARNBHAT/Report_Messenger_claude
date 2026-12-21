@@ -82509,5 +82509,42 @@
   "underlying": "SIEMENS",
   "expiry": "2026-12-29",
   "strike": 3750.0
+ },
+ {
+  "id": "1797825600000-6430",
+  "symbol": "CANBK 29DEC 126 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6750,
+  "entry": 2.25,
+  "exit": 2.25,
+  "entry_time": 1797825600000,
+  "exit_time": 1797828960000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1.3,
+  "tp": null,
+  "high": 2.64,
+  "low": 2.13,
+  "nifty": -0.5,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 0.0,
+  "charges": 83.03,
+  "net": -83.03,
+  "underlying": "CANBK",
+  "expiry": "2026-12-29",
+  "strike": 126.0
  }
 ]
