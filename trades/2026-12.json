@@ -86711,5 +86711,79 @@
   "why": "sold beside DIXON 29DEC 12750 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 46.6, SMA RSI 48.0) \u2192 PE",
   "margin": 156417.5,
   "mirror_of": "1797839100000-6503"
+ },
+ {
+  "id": "1797840900000-6515",
+  "symbol": "TORNTPHARM 29DEC 5150 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 63.2,
+  "exit": 66.0,
+  "entry_time": 1797840900000,
+  "exit_time": 1797843720000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 59.65,
+  "tp": null,
+  "high": 71.7,
+  "low": 63.2,
+  "nifty": -0.59,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 350.0,
+  "charges": 66.51,
+  "net": 283.49,
+  "underlying": "TORNTPHARM",
+  "expiry": "2026-12-29",
+  "strike": 5150.0
+ },
+ {
+  "id": "1797842700000-6524",
+  "symbol": "PHOENIXLTD 29DEC 2220 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 350,
+  "entry": 36.0,
+  "exit": 35.7,
+  "entry_time": 1797842700000,
+  "exit_time": 1797843720000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 31.8,
+  "tp": null,
+  "high": 36.0,
+  "low": 35.68,
+  "nifty": -0.69,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -105.0,
+  "charges": 76.72,
+  "net": -181.72,
+  "underlying": "PHOENIXLTD",
+  "expiry": "2026-12-29",
+  "strike": 2220.0
  }
 ]
