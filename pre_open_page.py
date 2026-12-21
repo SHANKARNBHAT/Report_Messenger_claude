@@ -875,12 +875,12 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     # Timeframe and Candles on a row of their own (every button showing, Weekly too), Levels and CPR below.
     if stock is None:
         c1, c2, c4 = st.columns([2, 3.2, 2])
-        stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
+        stock = c1.selectbox("**Chart**", stocks, key=f"pre-open-chart-stock-{key}")
     else:
         c2, c4 = st.columns([3.2, 2])
     marks_row = st.container()  # the Indicators dropdown, across the page
     c3, c5 = st.columns(2)
-    style = c4.segmented_control("Candles", ["Normal", "Heikin Ashi"], default=start_candles,
+    style = c4.segmented_control("**Candles**", ["Normal", "Heikin Ashi"], default=start_candles,
                                  key=f"pre-open-chart-candles-{key}") or start_candles
     # The Technical Triggers strategies' arrows: on an Options stock's chart, or a feed that has them (CASH).
     can_mark = ("marks" in feed) if feed else True
@@ -902,13 +902,13 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
 
     tfs = feed["tfs"] if feed else list(CHART_TFS)
     start_tf = start_tf if start_tf in tfs else tfs[-1]
-    tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
+    tf = c2.segmented_control("**Timeframe**", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
                               format_func=lambda t: CHART_TF_NAMES[t]) or start_tf
     # The volume profile's Levels box and the CPR box only with their item picked (Volume + Price / Price template).
-    periods = c3.multiselect("Levels", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
+    periods = c3.multiselect("**Levels**", list(LEVEL_COLOURS), default=list(levels or CHART_LEVELS),
                              key=f"pre-open-chart-levels-{key}") if shown["vp"] else []
     cpr_periods = (c5 if shown["vp"] else c3).multiselect(
-        "CPR", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
+        "**CPR**", list(TARGET_PERIODS), default=CPR_LINES, format_func=TARGET_PERIODS.get,
         key=f"pre-open-chart-cpr-{key}") if shown["cpr"] else []
     sid = None if feed else po.stock_ids().get(stock)
     try:

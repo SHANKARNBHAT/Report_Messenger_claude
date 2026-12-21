@@ -130,7 +130,7 @@ def picker(key: str, without: tuple[str, ...] = (), where=st) -> dict[str, bool]
     left, right = where.columns([1.3, 4])
     tkey = f"chart-template-{key}"
     st.session_state[tkey] = state["template"]  # every chart on the same choice
-    left.segmented_control("Template", list(TEMPLATES), key=tkey, on_change=_template, args=(tkey,),
+    left.segmented_control("**Template**", list(TEMPLATES), key=tkey, on_change=_template, args=(tkey,),
                            help="Price: CPR, SMAs, RSI. Volume + Price: the volume profile levels, AVWAPs, RSI "
                                 "(and the Triggers arrows and delivery / OI / deal / volume marks). Each keeps its "
                                 "own picks.")
@@ -138,7 +138,7 @@ def picker(key: str, without: tuple[str, ...] = (), where=st) -> dict[str, bool]
     options = [m for m in TEMPLATES[template] if m not in without]
     widget = f"chart-indicators-{key}"
     st.session_state[widget] = [m for m in options if state["picks"][template][m]]
-    right.multiselect(f"Indicators ★ ({template})", options, key=widget, format_func=lambda m: MARKS[m][0],
+    right.multiselect(f"**Indicators ★** ({template})", options, key=widget, format_func=lambda m: MARKS[m][0],
                       placeholder="None shown: pick the ones you want", on_change=_picked,
                       args=(template, options, widget),
                       help="Your favourites for this template: the ones picked show on every chart, on later visits "
