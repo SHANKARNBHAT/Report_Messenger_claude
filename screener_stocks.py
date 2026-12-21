@@ -76,11 +76,19 @@ def show(fno: bool) -> None:
     table, made_to = with_levels(table)
     table["Profit chg %"] = 100 * (table["PAT 12M cr"] / table["PAT prev 12M cr"].where(table["PAT prev 12M cr"] > 0) - 1)
 
+    import nse_daily
+
+    try:  # NSE's delivery of the last trading day: 🔥, Deliv %, its 5-day average, delivered vs usual
+        table = nse_daily.add_delivery(table)
+    except Exception as exc:  # the delivery columns are extra: the table shows without them
+        st.caption(f"Delivery not available just now: {exc}")
     key = f"screener-{'fno' if fno else 'cash'}"
     left, right = st.columns([3, 2])
     where = left.segmented_control("**Price now**", POSITIONS, default=POSITIONS[0], key=f"{key}-where") or POSITIONS[0]
     big = right.toggle("Profit not falling", key=f"{key}-growing",
                        help="Leaves out the companies whose last 12 months' profit is below the 12 months before")
+    hot = "Deliv" in table and right.toggle("🔥 delivery only", key=f"{key}-hot",
+                                            help="Only the stocks with 🔥 delivery on the last trading day")
     if where == POSITIONS[1]:
         table = table[(table["vs 1Y POC %"] < 0) & (table["vs 2Y POC %"] < 0)]
     elif where == POSITIONS[2]:
@@ -91,13 +99,16 @@ def show(fno: bool) -> None:
         table = table[table["vs 200 SMA %"] > 0]
     if big:
         table = table[~(table["Profit chg %"] < 0)]
+    if hot:
+        table = table[table["Deliv"] == "🔥"]
     st.markdown(f"**{len(table)}** stocks" + (f" · prices: closes of {pd.Timestamp(made_to):%d %b}" if made_to else ""))
     if table.empty:
         st.info("No stock matches.")
         return
     kind = "" if fno else "&kind=cash"
     table.insert(0, "Chart", table["Symbol"].map(lambda s: f"/chart?stock={quote(s, safe='')}&tf=D{kind}"))
-    columns = ["Chart", "Company", "Price", "vs 1Y POC %", "vs 2Y POC %", "vs 200 SMA %", "vs 50 SMA %", "Mar cap cr",
+    delivery = [c for c in ("Deliv", "Deliv %", "Deliv 5D avg", nse_daily.DELIVERED_TIMES) if c in table]
+    columns = ["Chart", "Company", *delivery, "Price", "vs 1Y POC %", "vs 2Y POC %", "vs 200 SMA %", "vs 50 SMA %", "Mar cap cr",
                "P/E", "ROCE %", "Debt/Eq", "Int cover", "PAT 12M cr", "Profit chg %", "Promoter %", "Promoter chg %",
                "FII %", "DII %", "₹ cr a day", "1Y POC", "2Y POC"]
     percent = {c: st.column_config.NumberColumn(c, format="%+.1f%%") for c in
@@ -117,8 +128,9 @@ def show(fno: bool) -> None:
                        "₹ cr a day": st.column_config.NumberColumn("₹ cr a day", format="%.1f",
                                                                    help="Traded a day, 20-day average"),
                        "1Y POC": st.column_config.NumberColumn("1Y POC", format="%.2f"),
-                       "2Y POC": st.column_config.NumberColumn("2Y POC", format="%.2f")} | percent)
+                       "2Y POC": st.column_config.NumberColumn("2Y POC", format="%.2f")} | percent
+                      | {c: v for c, v in nse_daily.COLUMNS.items() if c in delivery})
     st.caption("Screener's figures as pasted on " + SCREENED + " (most results to Mar 2026); they don't update by "
                "themselves: paste a new screen to refresh the list. Price, POCs and SMAs: the app's nightly data (the "
-               "last close). Highest ROCE first; click a column's title to sort. Low debt and high ROCE pick quality "
+               "last close). " + nse_daily.delivery_note() + " Highest ROCE first; click a column's title to sort. Low debt and high ROCE pick quality "
                "businesses, not the time to buy: the backtests found no edge in being above or below the POC.")
