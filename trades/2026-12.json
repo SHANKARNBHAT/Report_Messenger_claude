@@ -84222,5 +84222,42 @@
   "why": "sold beside MARUTI 29DEC 13500 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 47.0, SMA RSI 46.0) \u2192 PE",
   "margin": 121089.11,
   "mirror_of": "1797831900000-6465"
+ },
+ {
+  "id": "1797831900000-6456",
+  "symbol": "AMBER 29DEC 6400 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 100,
+  "entry": 148.0,
+  "exit": 143.5,
+  "entry_time": 1797831900000,
+  "exit_time": 1797833580000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 134.55,
+  "tp": null,
+  "high": 162.0,
+  "low": 143.5,
+  "nifty": -0.46,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -450.0,
+  "charges": 81.25,
+  "net": -531.25,
+  "underlying": "AMBER",
+  "expiry": "2026-12-29",
+  "strike": 6400.0
  }
 ]
