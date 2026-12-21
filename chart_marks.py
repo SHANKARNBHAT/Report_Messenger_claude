@@ -1,7 +1,9 @@
 """
-The charts' 🔥 delivery, ★ OI spurt, ■ big delivered, ● bulk / block deal, ⬢ 5% stake and ◆ big volume marks, shown or hidden: one choice for every chart. A chart opened in a new
-browser tab is a new visit, so the choice is kept in settings/chart-marks.json on the auto-trader-data branch as
-soon as a switch is flipped (until then all but the OI spurts are shown).
+The charts' indicators, in two templates: Price (the price-only lines: SMAs, RSI 14 and its SMA 14) and Volume + Price
+(those and the ones worked out with volume: Triggers arrows, anchored VWAPs, 🔥 delivery, ★ OI spurt, ■ big
+delivered, ● bulk / block deal, ⬢ 5% stake and ◆ big volume marks). Each template keeps its own favourites, picked in
+the chart's Indicators dropdown: one choice for every chart. A chart opened in a new browser tab is a new visit, so the
+choice (and the template last used) is kept in settings/chart-marks.json on the auto-trader-data branch.
 """
 
 from __future__ import annotations
@@ -28,8 +30,24 @@ MARKS = {"delivery": ("🔥 Delivery", "🔥 over the days (Weekly: weeks) of hi
                                    "Not a direction call. Off hides them on every chart, on later visits too"),
          "volume": ("◆ Volume 2×", "The diamonds under the days of more than twice the volume of the 5 days before. Off "
                                    "hides them on every chart, on later visits too")}
+# The chart's lines and arrows, picked in the same Indicators dropdown and saved with the marks.
+LINES = {"triggers": ("Triggers ▲▼", "Where the Technical Triggers RSI strategies (2H, 4H, Daily, Weekly) would have "
+                                     "triggered"),
+         "sma8": ("SMA 8", "The 8-candle average of the close (amber)"),
+         "sma20": ("SMA 20", "The 20-candle average of the close (blue)"),
+         "sma50": ("SMA 50", "The 50-candle average of the close (purple)"),
+         "sma200": ("SMA 200 (Daily)", "The 200-day average of the close (red), on the Daily chart only"),
+         "rsi14": ("RSI 14", "Wilder's 14-candle RSI, in a pane under the candles (40 / 60 dotted)"),
+         "rsisma14": ("RSI SMA 14", "The 14-candle average of the RSI 14, in the RSI pane"),
+         "avwap200": ("AVWAP 200d", "The volume-weighted average price from the start of the 200th trading day back "
+                                    "(cyan, dashed)"),
+         "avwap400": ("AVWAP 400d", "The volume-weighted average price from the start of the 400th trading day back "
+                                    "(green, dashed)")}
+MARKS = LINES | MARKS
 OFF = {"spurts"}  # hidden until turned on
-STATE = "_chart_marks"  # this visit's choice: {mark: shown}
+PRICE_ONLY = ("sma8", "sma20", "sma50", "sma200", "rsi14", "rsisma14")
+TEMPLATES = {"Price": PRICE_ONLY, "Volume + Price": tuple(MARKS)}
+STATE = "_chart_marks"  # this visit's choice: {"template": name, "picks": {template: {item: shown}}}
 
 
 def _url() -> str:
@@ -49,17 +67,27 @@ def _read() -> tuple[dict, str | None]:
     return json.loads(base64.b64decode(meta.get("content") or "") or b"{}"), meta.get("sha")
 
 
+def _choice(kept: dict) -> dict:
+    """The saved file as {"template", "picks"}, every item of each template filled in (a file from before the
+    templates, {mark: shown}, is the Volume + Price picks)."""
+    picks = kept.get("picks") if "picks" in kept else {"Volume + Price": kept}
+    template = kept.get("template") if kept.get("template") in TEMPLATES else "Volume + Price"
+    return {"template": template,
+            "picks": {t: {m: bool((picks.get(t) or {}).get(m, m not in OFF)) for m in items}
+                      for t, items in TEMPLATES.items()}}
+
+
 @st.cache_data(ttl=600, show_spinner=False)
-def saved() -> dict[str, bool]:
-    """{mark: shown} as last saved (all but OFF shown if never saved, or GitHub can't be read)."""
+def saved() -> dict:
+    """The choice as last saved (_choice; the defaults if never saved, or GitHub can't be read)."""
     try:
         kept = _read()[0]
     except (requests.RequestException, ValueError):
         kept = {}
-    return {m: bool(kept.get(m, m not in OFF)) for m in MARKS}
+    return _choice(kept)
 
 
-def save(shown: dict[str, bool]) -> str | None:
+def save(shown: dict) -> str | None:
     """Keep the choice for later visits; an error message, or None."""
     import dhan_data as dd
 
@@ -69,7 +97,8 @@ def save(shown: dict[str, bool]) -> str | None:
     for _ in range(2):  # once more if another save got in between
         try:
             _, sha = _read()
-            body = {"message": "Chart marks: " + ", ".join(f"{m} {'on' if v else 'off'}" for m, v in shown.items()),
+            on = [m for m, v in shown["picks"][shown["template"]].items() if v]
+            body = {"message": f"Chart indicators: {shown['template']} template, " + (", ".join(on) or "none"),
                     "branch": dd.SHARED_BRANCH, "content": base64.b64encode(json.dumps(shown).encode()).decode()}
             if sha:
                 body["sha"] = sha
@@ -84,25 +113,48 @@ def save(shown: dict[str, bool]) -> str | None:
     return f"HTTP {code}"
 
 
-def _flipped(mark: str, widget: str) -> None:
-    shown = {**st.session_state[STATE], mark: st.session_state[widget]}
-    st.session_state[STATE] = shown
-    error = save(shown)
+def picker(key: str, without: tuple[str, ...] = (), where=st) -> dict[str, bool]:
+    """The chart's Template switch and Indicators dropdown (`key`: the chart's) in `where`: the template's lines,
+    arrows and marks the chart can have (not those in `without`); the ones picked are that template's favourites,
+    shown on every chart and kept for later visits. {item: shown} of every item (False when not in the template)."""
+    if "template" not in st.session_state.get(STATE, {}):  # a new visit, or one from before the templates
+        st.session_state[STATE] = saved()
+    elif any(set(p) != set(TEMPLATES[t]) for t, p in st.session_state[STATE]["picks"].items()):  # an item added
+        st.session_state[STATE] = _choice(st.session_state[STATE])
+    state = st.session_state[STATE]
+    left, right = where.columns([1.3, 4])
+    tkey = f"chart-template-{key}"
+    st.session_state[tkey] = state["template"]  # every chart on the same choice
+    left.segmented_control("Template", list(TEMPLATES), key=tkey, on_change=_template, args=(tkey,),
+                           help="Price: the price-only lines (SMAs, RSI). Volume + Price: those and the ones worked "
+                                "out with volume (Triggers, AVWAPs, the delivery / OI / deal / volume marks). Each "
+                                "keeps its own picks.")
+    template = state["template"]
+    options = [m for m in TEMPLATES[template] if m not in without]
+    widget = f"chart-indicators-{key}"
+    st.session_state[widget] = [m for m in options if state["picks"][template][m]]
+    right.multiselect(f"Indicators ★ ({template})", options, key=widget, format_func=lambda m: MARKS[m][0],
+                      placeholder="None shown: pick the ones you want", on_change=_picked,
+                      args=(template, options, widget),
+                      help="Your favourites for this template: the ones picked show on every chart, on later visits "
+                           "too. " + " · ".join(f"{MARKS[m][0]}: {MARKS[m][1]}" for m in options))
+    return {m: m in TEMPLATES[template] and state["picks"][template][m] for m in MARKS}
+
+
+def _keep(state: dict) -> None:
+    st.session_state[STATE] = state
+    error = save(state)
     if error:
         st.toast(f"Changed for this visit only, it couldn't be saved: {error}")
 
 
-def switches(key: str, without: tuple[str, ...] = ()) -> dict[str, bool]:
-    """The switches of a chart (`key`: the chart's), but those of the marks it can't have (`without`);
-    {mark: shown}."""
-    if STATE not in st.session_state:
-        st.session_state[STATE] = saved()
-    elif set(st.session_state[STATE]) != set(MARKS):  # a visit from before a mark was added
-        st.session_state[STATE] = {m: st.session_state[STATE].get(m, m not in OFF) for m in MARKS}
-    for mark, (label, tip) in MARKS.items():
-        if mark in without:
-            continue
-        widget = f"chart-marks-{mark}-{key}"
-        st.session_state[widget] = st.session_state[STATE][mark]  # every chart of the page on the same choice
-        st.toggle(label, key=widget, help=tip, on_change=_flipped, args=(mark, widget))
-    return st.session_state[STATE]
+def _template(widget: str) -> None:
+    chosen = st.session_state[widget] or st.session_state[STATE]["template"]  # a second tap keeps it
+    _keep({**st.session_state[STATE], "template": chosen})
+
+
+def _picked(template: str, options: list[str], widget: str) -> None:
+    state = st.session_state[STATE]
+    chosen = set(st.session_state[widget])
+    picks = {**state["picks"], template: {**state["picks"][template], **{m: m in chosen for m in options}}}
+    _keep({**state, "picks": picks})

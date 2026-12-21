@@ -187,6 +187,10 @@ CHART_VIEW_RIGHT = 2  # the chart's timeframe names (TABS, the page's tabs, has 
 CHART_SMAS = {8: "#f59e0b", 20: "#2563eb", 50: "#9333ea"}
 SMA_WIDTHS = {8: 2, 20: 4, 50: 6}  # thicker for the longer SMAs, to tell them apart
 DAILY_ONLY_SMAS = {200: ("#ef4444", 8)}  # the Daily chart's SMA 200 (colour, width): on no other timeframe
+# Anchored VWAPs: from the start of the 200th / 400th trading day back, on every timeframe (anchored_vwaps).
+AVWAP_COLOURS = {200: "#0891b2", 400: "#65a30d"}
+# RSI 14 and its SMA 14 in a pane under the candles (RSI_PANE of the chart's height), 40 / 60 dotted.
+RSI_LENGTH, RSI_COLOUR, RSI_SMA_COLOUR, RSI_LINES, RSI_PANE = 14, "#7c3aed", "#f59e0b", (40, 60), 0.22
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed",
                  "2Y": "#92400e"}
 # Short names on the chart's level labels, so labels of nearby levels overlap less.
@@ -460,6 +464,58 @@ def stock_daily(sid: int, stamp: str) -> list[tuple]:
     import trigger_marks as tm
     day = po.today()
     return tm.with_today(trigger_history(sid, day)[1], todays_hourly(sid, day, stamp))
+
+
+def anchored_vwaps(daily: list[tuple]) -> dict[int, dict[str, float]]:
+    """{days: {date: VWAP at that day's close}} for each of AVWAP_COLOURS' anchors: the volume-weighted average of
+    the typical price (high + low + close) / 3 from the start of the `days`-th trading day back (the latest day
+    counted as the first). `daily`: (start, open, high, low, close, volume), oldest first; days without volume
+    are left out. An anchor with fewer days of history than that: no line."""
+    by_day = {}
+    for b in daily:
+        if len(b) > 5 and b[5]:
+            by_day[datetime.fromtimestamp(b[0], dhan_data.IST).date().isoformat()] = ((b[2] + b[3] + b[4]) / 3, b[5])
+    days = sorted(by_day)
+    out = {}
+    for n in AVWAP_COLOURS:
+        if len(days) < n:
+            continue
+        pv = vol = 0.0
+        out[n] = {}
+        for d in days[-n:]:
+            price, volume = by_day[d]
+            pv, vol = pv + price * volume, vol + volume
+            out[n][d] = pv / vol
+    return out
+
+
+def avwap_traces(fig, frame: pd.DataFrame, x: list[str], vwaps: dict[int, dict[str, float]], tf: str) -> list[float]:
+    """The anchored VWAP lines on the chart's candles: a Daily candle at its day's close, a Weekly one at its
+    week's last day, a 15m / 2H / 4H one at the day before's close (the volume is daily, so the line steps
+    once a day there). Returns the values drawn."""
+    import bisect
+
+    drawn = []
+    for n, values in vwaps.items():
+        dates = sorted(values)
+        y = []
+        for t in frame["t"]:
+            d = datetime.fromtimestamp(t, dhan_data.IST).date()
+            if tf == "D":
+                v = values.get(d.isoformat())
+            elif tf == "W":
+                i = bisect.bisect_right(dates, (d + timedelta(days=6)).isoformat()) - 1
+                v = values[dates[i]] if i >= 0 and dates[i] >= d.isoformat() else None
+            else:
+                i = bisect.bisect_left(dates, d.isoformat()) - 1
+                v = values[dates[i]] if i >= 0 else None
+            y.append(v)
+        if any(v is not None for v in y):
+            fig.add_scatter(x=x, y=y, mode="lines", name=f"AVWAP {n}d", connectgaps=False,
+                            line=dict(color=AVWAP_COLOURS[n], width=2.5, dash="dash"),
+                            hovertemplate=f"AVWAP {n}d %{{y:,.2f}}<extra></extra>")
+            drawn += [v for v in y if v is not None]
+    return drawn
 
 
 TRIGGER_TFS = ("2H", "4H", "D")  # the timeframes with strategies (15m has none)
@@ -821,19 +877,28 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         stock = c1.selectbox("Chart", stocks, key=f"pre-open-chart-stock-{key}")
     else:
         c2, c4 = st.columns([3.2, 2])
-    marks_row = st.container(horizontal=True)  # the marks' switches, across the page
+    marks_row = st.container()  # the Indicators dropdown, across the page
     c3, c5 = st.columns(2)
     style = c4.segmented_control("Candles", ["Normal", "Heikin Ashi"], default=start_candles,
                                  key=f"pre-open-chart-candles-{key}") or start_candles
     # The Technical Triggers strategies' arrows: on an Options stock's chart, or a feed that has them (CASH).
     can_mark = ("marks" in feed) if feed else True
-    with marks_row:
-        show_marks = can_mark and st.toggle("Triggers ▲▼", value=True, key=f"pre-open-chart-marks-{key}",
-                                            help="Where the Technical Triggers RSI strategies (2H, 4H, Daily, "
-                                                 "Weekly) would have triggered")
-        # The 🔥 delivery, ★ OI spurt and ◆ big volume marks, on or off on every chart (when their volume is known).
-        has_volume = feed is None or "volume" in feed
-        shown = chart_marks.switches(key, without=() if has_volume else ("volume", "delivered"))
+    # The lines, arrows and marks in one dropdown, the picks kept for every chart (chart_marks.picker); those that
+    # need the volume (AVWAPs, ◆, ■) only when it is known.
+    has_volume = feed is None or "volume" in feed
+    without = (() if can_mark else ("triggers",)) + (() if has_volume else ("volume", "delivered", "avwap200",
+                                                                            "avwap400"))
+    shown = chart_marks.picker(key, without=without, where=marks_row)
+    rsi_pane = shown["rsi14"] or shown["rsisma14"]
+    show_marks = can_mark and shown["triggers"]
+    daily_volume = {}
+
+    def volume_days():
+        """The daily candles with volume (the ◆ marks' and the AVWAPs'), fetched once for every timeframe."""
+        if "bars" not in daily_volume:
+            daily_volume["bars"] = feed["volume"]() if feed else stock_daily(sid, cs.bucket(15))
+        return daily_volume["bars"]
+
     tfs = feed["tfs"] if feed else list(CHART_TFS)
     start_tf = start_tf if start_tf in tfs else tfs[-1]
     tf = c2.segmented_control("Timeframe", tfs, default=start_tf, key=f"pre-open-chart-tf-{key}",
@@ -856,9 +921,14 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         if not bars:
             return None
         frame = pd.DataFrame(bars, columns=["t", "o", "h", "l", "c"])
-        smas = {n: (colour, SMA_WIDTHS[n]) for n, colour in CHART_SMAS.items()} | (DAILY_ONLY_SMAS if tf == "D" else {})
+        smas = {n: (colour, SMA_WIDTHS[n]) for n, colour in CHART_SMAS.items() if shown[f"sma{n}"]} | (
+            {n: v for n, v in DAILY_ONLY_SMAS.items() if shown[f"sma{n}"]} if tf == "D" else {})
         for n in smas:  # on the normal closes, whichever candles are drawn
             frame[f"sma{n}"] = frame["c"].rolling(n).mean()
+        if rsi_pane:  # Wilder's RSI 14 (as Chartink's) and its SMA 14, on the normal closes too
+            import trigger_marks as tm
+            frame["rsi"] = tm.rsi(frame["c"], RSI_LENGTH)
+            frame["rsisma"] = frame["rsi"].rolling(RSI_LENGTH).mean()
         if style == "Heikin Ashi":
             frame[["o", "h", "l", "c"]] = [list(b[1:]) for b in heikin_ashi(bars)]
         frame = frame.tail(CHART_TFS[tf][3])
@@ -868,6 +938,11 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                                        name=f"{stock} HA" if style == "Heikin Ashi" else stock, increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
         for n, (colour, width) in smas.items():
             fig.add_scatter(x=x, y=frame[f"sma{n}"], mode="lines", name=f"SMA {n}", line=dict(color=colour, width=width))
+        for item, column, name, colour in (("rsi14", "rsi", f"RSI {RSI_LENGTH}", RSI_COLOUR),
+                                           ("rsisma14", "rsisma", f"RSI SMA {RSI_LENGTH}", RSI_SMA_COLOUR)):
+            if shown[item]:
+                fig.add_scatter(x=x, y=frame[column], mode="lines", name=name, yaxis="y2",
+                                line=dict(color=colour, width=1.5), hovertemplate=f"{name} %{{y:.1f}}<extra></extra>")
         marks_note = ""
         if show_marks and tf in TRIGGER_TFS:
             try:
@@ -890,14 +965,28 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             stake_marks(fig, frame, x, stock)
         if shown["volume"] and has_volume and (feed or sid):
             try:
-                volume_marks(fig, frame, x, feed["volume"]() if feed else stock_daily(sid, cs.bucket(15)),
-                             (feed or {}).get("volume_unit", "shares"))
+                volume_marks(fig, frame, x, volume_days(), (feed or {}).get("volume_unit", "shares"))
             except Exception:  # the marks are extra: the chart shows without them
                 pass
         marks = [y for d in fig.data if d.type == "scatter" and d.mode in ("markers", "text") for y in d.y]
         low, high = min([frame["l"].min(), *marks]), max([frame["h"].max(), *marks])  # the marks in full
+        picked = {n: v for n, v in AVWAP_COLOURS.items() if shown[f"avwap{n}"]}
+        if picked and has_volume and (feed or sid):
+            try:
+                vwaps = {n: v for n, v in anchored_vwaps(volume_days()).items() if n in picked}
+                drawn = avwap_traces(fig, frame, x, vwaps, tf)
+            except Exception:  # the lines are extra: the chart shows without them
+                drawn = []
+            # The chart reaches to an AVWAP near the candles; a far one would squash them (it is then off the chart).
+            span_ = high - low
+            near = [v for v in drawn if low - span_ <= v <= high + span_]
+            if near:
+                low, high = min(low, *near), max(high, *near)
         # The level lines and labels, added in one go (Plotly's add_hline one by one takes about 1.5 s).
         shapes, labels = [], []
+        for level in RSI_LINES if rsi_pane else ():  # the RSI pane's 40 / 60, the RSI strategies' thresholds
+            shapes.append(dict(type="line", xref="paper", x0=0, x1=1, yref="y2", y0=level, y1=level,
+                               line=dict(color="#9ca3af", width=1, dash="dot")))
         starts = period_starts(frame["t"])
 
         def span(period=None):
@@ -968,6 +1057,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
     # Every timeframe in one figure, each on its own x axis, the chosen one shown: the buttons on the chart switch
     # between them (they work in full screen too, where the Timeframe choice above isn't).
     height, margin = (510, dict(l=44, r=92, t=56, b=50)) if phone else (560, dict(l=60, r=160, t=70, b=10))
+    height += 130 if rsi_pane else 0  # the RSI pane's room, the candles as tall as without it
     gap = 11 if phone else 13
     built = {}
     try:
@@ -1020,6 +1110,12 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             buttons=[dict(label=CHART_TF_NAMES[t], method="update",
                           args=[{"visible": [o == t for o in owner]}, view(t)]) for t in order])])
     fig.update_layout(hovermode="closest", hoverdistance=8, spikedistance=-1)
+    if rsi_pane:  # the RSI in a pane under the candles, the dates under it
+        fig.update_layout(yaxis_domain=[RSI_PANE + 0.05, 1],
+                          yaxis2=dict(domain=[0, RSI_PANE], range=[0, 100], fixedrange=True, side="left",
+                                      tickvals=[*RSI_LINES], title=dict(text="RSI", font=dict(size=10)),
+                                      gridcolor="rgba(128,128,128,0.15)"),
+                          **{f"xaxis{'' if axis[t] == 'x' else axis[t][1:]}.anchor": "y2" for t in order})
     marks_note = built[tf][2]
     if not phone:
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
@@ -1046,7 +1142,12 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                    "week's / month's / quarter's / year's. Weekly, Monthly and Quarterly levels and CPRs start at "
                    "their week's / month's / quarter's first candle; 6M, Yearly and 2Y run across the chart. "
                    "Labels: W Weekly, M Monthly, Q Quarterly (3M), 6M, Y Yearly (1Y), 2Y the last 2 years. Lines: POC solid (thicker), VAH / VAL dashed, the period's High / Low dotted; grey dash-dot: the "
-                   "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. 2H / 4H "
+                   "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. AVWAP 200d (cyan) / 400d "
+                   "(green), dashed: the volume-weighted average price since the start of the 200th / 400th trading "
+                   "day back, from daily volume (on 15m / 2H / 4H it moves once a day, at the day before's close). "
+                   "RSI 14 (violet) and its SMA 14 (amber) in the pane under the candles, 40 / 60 dotted. "
+                   "Template: Price (SMAs, RSI only) or Volume + Price (those and the volume-based ones); pick what "
+                   "shows in the Indicators dropdown, each template's picks kept for every chart. 2H / 4H "
                    "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
                    "levels may be off the chart." + (f" {feed['note']}" if feed else "")
                    + (" ▲ / ▼: where a Technical Triggers RSI strategy would have triggered (bullish under the candle, "
