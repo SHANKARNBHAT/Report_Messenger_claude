@@ -82472,5 +82472,42 @@
   "gross": -35020.0,
   "charges": 1342.99,
   "net": -36362.99
+ },
+ {
+  "id": "1797827400000-6436",
+  "symbol": "SIEMENS 29DEC 3750 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 51.3,
+  "exit": 48.65,
+  "entry_time": 1797827400000,
+  "exit_time": 1797828360000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 40.55,
+  "tp": null,
+  "high": 53.0,
+  "low": 48.65,
+  "nifty": -0.53,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -463.75,
+  "charges": 67.49,
+  "net": -531.24,
+  "underlying": "SIEMENS",
+  "expiry": "2026-12-29",
+  "strike": 3750.0
  }
 ]
