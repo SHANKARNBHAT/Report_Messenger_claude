@@ -82584,5 +82584,121 @@
   "expiry": "2026-12-29",
   "strike": 63300.0,
   "otm": 1
+ },
+ {
+  "id": "1797826500000-6435",
+  "symbol": "DIXON 29DEC 12750 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 330.3,
+  "exit": 340.45,
+  "entry_time": 1797826500000,
+  "exit_time": 1797829260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 30m",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 298.0,
+  "tp": null,
+  "high": 382.7,
+  "low": 305.65,
+  "nifty": -0.43,
+  "strategies": [
+   "RSI 2H bearish \u2192 PE 30m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797826404113,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 507.5,
+  "charges": 87.13,
+  "net": 420.37,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 12750.0,
+  "otm": 0,
+  "why": "RSI 2H bearish \u2192 PE 30m Higher high"
+ },
+ {
+  "id": "1797828300000-6438",
+  "symbol": "DIXON 29DEC 12750 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 365.35,
+  "exit": 340.45,
+  "entry_time": 1797828300000,
+  "exit_time": 1797829260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 305.65,
+  "tp": null,
+  "high": 366.5,
+  "low": 340.45,
+  "nifty": -0.63,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1245.0,
+  "charges": 87.91,
+  "net": -1332.91,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 12750.0
+ },
+ {
+  "id": "1797828300000-6441",
+  "symbol": "LTM 29DEC 4200 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 79.35,
+  "exit": 71.6,
+  "entry_time": 1797828300000,
+  "exit_time": 1797829260000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 59.5,
+  "tp": null,
+  "high": 81.7,
+  "low": 71.6,
+  "nifty": -0.62,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1162.5,
+  "charges": 73.05,
+  "net": -1235.55,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4200.0
  }
 ]
