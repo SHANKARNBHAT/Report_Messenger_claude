@@ -81786,5 +81786,47 @@
   "why": "sold beside OFSS 29DEC 9500 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 49.5, SMA RSI 42.3) \u2192 CE",
   "margin": 199842.34,
   "mirror_of": "1797824700000-6410"
+ },
+ {
+  "id": "1797824700000-6396-S",
+  "symbol": "FORCEMOT 29DEC 25500 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 25,
+  "entry": 644.0,
+  "exit": 645.1,
+  "entry_time": 1797824700000,
+  "exit_time": 1797825840000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 655.3,
+  "tp": null,
+  "high": 645.1,
+  "low": 450.05,
+  "nifty": -0.35,
+  "strategies": [
+   "sold beside FORCEMOT 29DEC 25500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 60.1, SMA RSI 63.4) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -27.5,
+  "charges": 85.19,
+  "net": -112.69,
+  "underlying": "FORCEMOT",
+  "expiry": "2026-12-29",
+  "strike": 25500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside FORCEMOT 29DEC 25500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's open (RSI 60.1, SMA RSI 63.4) \u2192 CE",
+  "margin": 173428.75,
+  "mirror_of": "1797824700000-6396"
  }
 ]
