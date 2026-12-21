@@ -86359,5 +86359,84 @@
   "strike": 5300.0,
   "frame": "15m",
   "why": "VP Bullish 15m: closed above the 3M VAH 5291.7"
+ },
+ {
+  "id": "1797840900000-6514",
+  "symbol": "GVT&D 29DEC 4200 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 55.4,
+  "exit": 54.1,
+  "entry_time": 1797840900000,
+  "exit_time": 1797842160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 50.95,
+  "tp": null,
+  "high": 56.7,
+  "low": 54.08,
+  "nifty": -0.59,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -162.5,
+  "charges": 63.23,
+  "net": -225.73,
+  "underlying": "GVT&D",
+  "expiry": "2026-12-29",
+  "strike": 4200.0
+ },
+ {
+  "id": "1797840900000-6517",
+  "symbol": "MAHABANK 29DEC 89 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6500,
+  "entry": 2.15,
+  "exit": 2.15,
+  "entry_time": 1797840900000,
+  "exit_time": 1797842160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 2.1,
+  "tp": null,
+  "high": 2.27,
+  "low": 2.15,
+  "nifty": -0.65,
+  "strategies": [
+   "RSI 2H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797838450494,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 0.0,
+  "charges": 80.17,
+  "net": -80.17,
+  "underlying": "MAHABANK",
+  "expiry": "2026-12-29",
+  "strike": 89.0,
+  "otm": 0,
+  "why": "RSI 2H bearish \u2192 PE 15m Higher high"
  }
 ]
