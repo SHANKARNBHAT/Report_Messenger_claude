@@ -238,11 +238,13 @@ pages = {
                 url_path="auto-index-selling"),
         # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
         st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
+        st.Page("screener_options_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-fno"),
     ],
     "CASH": [
         st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers"),
         # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
         st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
+        st.Page("screener_cash_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-cash"),
     ],
     "FUTURES": [
         st.Page("futures_simulator.py", title="Futures simulator", icon="🧪", url_path="simulator"),
@@ -259,7 +261,7 @@ app_switch.gate()
 # tables: not in the menu; the menu shows OPTIONS while it is open.
 chart_page = st.Page("stock_chart_page.py", title="Chart", icon="📈", url_path="chart")
 page = st.navigation(pages | {"CHART": [chart_page]}, position="hidden")
-section = next((name for name, items in pages.items() if any(p.title == page.title for p in items)), "OPTIONS")
+section = next((name for name, items in pages.items() if any(p.url_path == page.url_path for p in items)), "OPTIONS")
 with st.container(key="menu"):
     # A section opens on its first page.
     columns = st.columns([3] * len(pages) + [2], vertical_alignment="center")
@@ -269,7 +271,7 @@ with st.container(key="menu"):
     with columns[-1]:
         app_switch.control()  # the app's on / off switch
     for column, item in zip(st.columns(len(pages[section])), pages[section]):
-        with column.container(key=f"menu-p-{'on' if item.title == page.title else 'off'}-{item.url_path or 'home'}"):
+        with column.container(key=f"menu-p-{'on' if item.url_path == page.url_path else 'off'}-{item.url_path or 'home'}"):
             st.page_link(item, width="stretch")
 fire_alerts.show(section)  # the latest day's and week's 🔥 delivery stocks, a pop-up bottom right (OPTIONS, CASH)
 # The browser tab's title: the page's own name (a page without st.set_page_config, like Pre open, otherwise keeps
