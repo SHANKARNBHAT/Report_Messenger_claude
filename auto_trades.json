@@ -2,50 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1797825600000-6420-S",
-   "symbol": "BANKNIFTY 29DEC 63500 CE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 573.6,
-   "sl": 1017.8,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL ATM HA",
-   "stop": 558.4,
-   "time": 1797825600000,
-   "status": "open",
-   "passed": false,
-   "high": 604.3,
-   "low": 522.25,
-   "ltp": 557.9,
-   "nifty": -0.37,
-   "source": "Auto SELL ATM HA",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 29DEC 63300 PE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY PE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59945,
-   "expiry": "2026-12-29",
-   "strike": 63500.0,
-   "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 63300 PE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
-   "mirror_of": "1797825600000-6420",
-   "margin": 228192.36
-  },
-  {
    "id": "1797329700000-6000",
    "symbol": "RADICO 29DEC 4400 PE",
    "side": "BUY",
@@ -1125,6 +1081,7 @@
  ],
  "seq": 6449,
  "log": [
+  "21 Dec 11:05  BANKNIFTY 29DEC 63500 CE: Trailing SL at 558.4 (SELL ATM HA)",
   "21 Dec 10:59  OPT RSI X: 0 new triggers, 0 entered",
   "21 Dec 10:59  OPT RSI: 0 entered, 1 triggers still watched",
   "21 Dec 10:59  OPT STK HA Pre open: 0 entered, 15 triggers watched",
@@ -1423,11 +1380,10 @@
   "18 Dec 14:21  GRASIM 29DEC 3160 PE: Trailing SL at 40.85 (OPT STK HA)",
   "18 Dec 14:14  OPT RSI X: 0 new triggers, 0 entered",
   "18 Dec 14:14  OPT RSI: 0 entered, 2 triggers still watched",
-  "18 Dec 14:14  OPT STK HA Pre open: 1 entered, 30 triggers watched",
-  "18 Dec 14:14  SHREECEM 29DEC 23250 CE: Trailing SL at 302.05 (OPT STK HA)"
+  "18 Dec 14:14  OPT STK HA Pre open: 1 entered, 30 triggers watched"
  ],
- "page_run": 1797831052544,
- "updated": 1797831052544,
+ "page_run": 1797831339060,
+ "updated": 1797831339060,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1448,10 +1404,10 @@
  },
  "summary_day": "2026-12-18",
  "opt_checked": {
-  "NIFTY CE": 1797831052,
-  "NIFTY PE": 1797831052,
-  "BANKNIFTY CE": 1797831052,
-  "BANKNIFTY PE": 1797831052
+  "NIFTY CE": 1797831339,
+  "NIFTY PE": 1797831339,
+  "BANKNIFTY CE": 1797831339,
+  "BANKNIFTY PE": 1797831339
  },
  "alerted": {
   "dhan": "2026-12-16"

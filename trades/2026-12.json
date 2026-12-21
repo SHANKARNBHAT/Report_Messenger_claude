@@ -83130,5 +83130,46 @@
   "why": "sold beside DIXON 29DEC 12750 PE (OPT RSI): RSI 2H bearish \u2192 PE 30m Higher high",
   "margin": 156450.48,
   "mirror_of": "1797826500000-6435"
+ },
+ {
+  "id": "1797825600000-6420-S",
+  "symbol": "BANKNIFTY 29DEC 63500 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 30,
+  "entry": 573.6,
+  "exit": 558.4,
+  "entry_time": 1797825600000,
+  "exit_time": 1797831060000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL ATM HA",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "SELL ATM HA",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 1017.8,
+  "tp": null,
+  "high": 604.3,
+  "low": 522.25,
+  "nifty": -0.37,
+  "strategies": [
+   "sold beside BANKNIFTY 29DEC 63300 PE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 456.0,
+  "charges": 87.59,
+  "net": 368.41,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63500.0,
+  "otm": 1,
+  "why": "sold beside BANKNIFTY 29DEC 63300 PE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
+  "margin": 228192.36,
+  "mirror_of": "1797825600000-6420"
  }
 ]
