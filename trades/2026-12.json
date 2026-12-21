@@ -87103,5 +87103,45 @@
   "why": "sold beside FORCEMOT 29DEC 25750 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
   "margin": 180406.78,
   "mirror_of": "1797841800000-6522"
+ },
+ {
+  "id": "1797839100000-6503",
+  "symbol": "DIXON 29DEC 12750 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 332.2,
+  "exit": 284.2,
+  "entry_time": 1797839100000,
+  "exit_time": 1797845520000,
+  "reason": "SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 289.25,
+  "tp": null,
+  "high": 359.0,
+  "low": 284.2,
+  "nifty": -0.56,
+  "strategies": [
+   "2H SMA 14 cross bearish at the candle's close (RSI 46.6, SMA RSI 48.0) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 48.03,
+  "gross": -2400.0,
+  "charges": 81.79,
+  "net": -2481.79,
+  "underlying": "DIXON",
+  "expiry": "2026-12-29",
+  "strike": 12750.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H SMA 14 cross bearish at the candle's close (RSI 46.6, SMA RSI 48.0) \u2192 PE"
  }
 ]
