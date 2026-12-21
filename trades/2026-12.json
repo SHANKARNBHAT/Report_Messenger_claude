@@ -82811,5 +82811,88 @@
   "underlying": "ENRIN",
   "expiry": "2026-12-29",
   "strike": 3450.0
+ },
+ {
+  "id": "1797828300000-6443",
+  "symbol": "SOLARINDS 29DEC 20500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 50,
+  "entry": 362.1,
+  "exit": 327.2,
+  "entry_time": 1797828300000,
+  "exit_time": 1797830160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 178.65,
+  "tp": null,
+  "high": 447.95,
+  "low": 315.0,
+  "nifty": -0.66,
+  "strategies": [
+   "RSI 4H/Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797826819313,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1745.0,
+  "charges": 86.57,
+  "net": -1831.57,
+  "underlying": "SOLARINDS",
+  "expiry": "2026-12-29",
+  "strike": 20500.0,
+  "otm": 0,
+  "why": "RSI 4H/Daily bullish \u2192 CE 15m Higher high"
+ },
+ {
+  "id": "1797828300000-6443-S",
+  "symbol": "SOLARINDS 29DEC 20500 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 50,
+  "entry": 360.4,
+  "exit": 428.3,
+  "entry_time": 1797828300000,
+  "exit_time": 1797830220000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 666.6,
+  "tp": null,
+  "high": 428.3,
+  "low": 306.15,
+  "nifty": -0.66,
+  "strategies": [
+   "sold beside SOLARINDS 29DEC 20500 CE (OPT RSI): RSI 4H/Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -3395.0,
+  "charges": 91.22,
+  "net": -3486.22,
+  "underlying": "SOLARINDS",
+  "expiry": "2026-12-29",
+  "strike": 20500.0,
+  "otm": 0,
+  "why": "sold beside SOLARINDS 29DEC 20500 CE (OPT RSI): RSI 4H/Daily bullish \u2192 CE 15m Higher high",
+  "margin": 250064.7,
+  "mirror_of": "1797828300000-6443"
  }
 ]
