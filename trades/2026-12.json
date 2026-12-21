@@ -87143,5 +87143,45 @@
   "otm": 0,
   "frame": "2H",
   "why": "2H SMA 14 cross bearish at the candle's close (RSI 46.6, SMA RSI 48.0) \u2192 PE"
+ },
+ {
+  "id": "1797824700000-6399",
+  "symbol": "INDIGO 29DEC 5500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 59.0,
+  "exit": 62.6,
+  "entry_time": 1797824700000,
+  "exit_time": 1797845640000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI X 2H",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "OPT RSI X",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 49.15,
+  "tp": null,
+  "high": 92.35,
+  "low": 59.0,
+  "nifty": -0.35,
+  "strategies": [
+   "2H RSI 40 cross bearish at the candle's open (RSI 35.4, SMA RSI 49.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": 49.85,
+  "gross": 540.0,
+  "charges": 69.11,
+  "net": 470.89,
+  "underlying": "INDIGO",
+  "expiry": "2026-12-29",
+  "strike": 5500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "2H RSI 40 cross bearish at the candle's open (RSI 35.4, SMA RSI 49.9) \u2192 PE"
  }
 ]
