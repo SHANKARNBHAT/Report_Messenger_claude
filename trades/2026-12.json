@@ -86089,5 +86089,81 @@
   "strike": 3450.0,
   "frame": "15m",
   "why": "VP Bullish 15m: closed above the 1Y VAH + 3M VAH 3446.25"
+ },
+ {
+  "id": "1797840000000-6510",
+  "symbol": "KEI 29DEC 3700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 62.0,
+  "exit": 61.9,
+  "entry_time": 1797840000000,
+  "exit_time": 1797841560000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 57.55,
+  "tp": null,
+  "high": 65.0,
+  "low": 61.9,
+  "nifty": -0.56,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -17.5,
+  "charges": 72.76,
+  "net": -90.26,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0
+ },
+ {
+  "id": "1797840000000-6518",
+  "symbol": "KEI 29DEC 3700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 62.0,
+  "exit": 61.9,
+  "entry_time": 1797840000000,
+  "exit_time": 1797841560000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 57.55,
+  "tp": null,
+  "high": 65.0,
+  "low": 61.9,
+  "nifty": -0.63,
+  "strategies": [
+   "VP Bullish 15m: D at M VAL, crossed above the D VAH 3698.53"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -17.5,
+  "charges": 72.76,
+  "net": -90.26,
+  "underlying": "KEI",
+  "expiry": "2026-12-29",
+  "strike": 3700.0,
+  "frame": "15m",
+  "why": "VP Bullish 15m: D at M VAL, crossed above the D VAH 3698.53"
  }
 ]
