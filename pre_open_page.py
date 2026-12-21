@@ -190,7 +190,8 @@ DAILY_ONLY_SMAS = {200: ("#ef4444", 8)}  # the Daily chart's SMA 200 (colour, wi
 # Anchored VWAPs: from the start of the 200th / 400th trading day back, on every timeframe (anchored_vwaps).
 AVWAP_COLOURS = {200: "#0891b2", 400: "#65a30d"}
 # RSI 14 and its SMA 14 in a pane under the candles (RSI_PANE of the chart's height), 40 / 60 dotted.
-RSI_LENGTH, RSI_COLOUR, RSI_SMA_COLOUR, RSI_LINES, RSI_PANE = 14, "#7c3aed", "#f59e0b", (40, 60), 0.22
+LEGEND_ROW = 24  # px a row of the chart's legend takes (under the chart: show_chart)
+RSI_LENGTH, RSI_COLOUR, RSI_SMA_COLOUR, RSI_LINES, RSI_PANE = 14, "#7c3aed", "#374151", (40, 60), 0.22
 LEVEL_COLOURS = {"Weekly": "#e91e63", "Monthly": "#0d9488", "3M": "#f97316", "6M": "#64748b", "1Y": "#7c3aed",
                  "2Y": "#92400e"}
 # Short names on the chart's level labels, so labels of nearby levels overlap less.
@@ -1043,7 +1044,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
             hline(value, dict(color=colour, width=2, dash="dash"), f"{label} {value:.0f}", colour)
             low, high = min(low, value), max(high, value)
         pad = (high - low) * 0.05 or high * 0.01
-        plot = height - margin["t"] - margin["b"]
+        plot = (height - margin["t"] - margin["b"]) * (1 - RSI_PANE - 0.05 if rsi_pane else 1)  # the price pane's px
         fig.update_layout(shapes=shapes, annotations=[a for side in (0, 1) for a in spread_labels(
             [a for a in labels if a["x"] == side], low - pad, high + pad, plot, gap)])
         # The price under the cursor anywhere on the chart: an invisible grid of HOVER_ROWS prices behind the
@@ -1117,10 +1118,20 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                                       gridcolor="rgba(128,128,128,0.15)"),
                           **{f"xaxis{'' if axis[t] == 'x' else axis[t][1:]}.anchor": "y2" for t in order})
     marks_note = built[tf][2]
+    # The legend under the whole chart (the dates, and the phone's timeframe buttons, above it), in room of its own:
+    # over the candles it hid them once the indicators grew to several rows. Its rows: the most any timeframe has.
+    entries = max(len({d.legendgroup or d.name for d in built[t][0].data if d.showlegend is not False and d.name})
+                  for t in order)
+    legend_height = LEGEND_ROW * -(-entries // (2 if phone else 4))
+    height += legend_height
+    margin = {**margin, "b": margin["b"] + legend_height}
+    legend = dict(orientation="h", yref="container", y=0, yanchor="bottom", x=0, xanchor="left",
+                  font=dict(size=10 if phone else 12))
+    marks_note = built[tf][2]
     if not phone:
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
                           yaxis=dict(range=first["yaxis.range"], side="left", fixedrange=True) | spikes,
-                          legend=dict(orientation="h", y=1.06),
+                          legend=legend,
                           title=dict(text=first["title.text"], font=dict(size=14)), dragmode="pan")
         # The mouse wheel zooms the dates; the price axis fits the candles in view (report_app.py's script).
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}", config={"scrollZoom": True})
@@ -1130,7 +1141,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
         fig.update_layout(height=height, margin=margin, xaxis_rangeslider_visible=False,
                           yaxis=dict(range=first["yaxis.range"], side="left", tickfont=dict(size=10),
                                      tickformat=",.0f") | spikes,
-                          legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0, font=dict(size=10)),
+                          legend=legend,
                           title=dict(text=first["title.text"], font=dict(size=13), y=0.99, yanchor="top"),
                           dragmode=False)
         st.plotly_chart(fig, width="stretch", key=f"pre-open-chart-{key}",
@@ -1145,7 +1156,7 @@ def show_chart(stocks: list[str], profile: dict, opens: dict, key: str, stock: s
                    "open. SMA 8 (amber), 20 (blue), 50 (purple) on the chart's own candles. AVWAP 200d (cyan) / 400d "
                    "(green), dashed: the volume-weighted average price since the start of the 200th / 400th trading "
                    "day back, from daily volume (on 15m / 2H / 4H it moves once a day, at the day before's close). "
-                   "RSI 14 (violet) and its SMA 14 (amber) in the pane under the candles, 40 / 60 dotted. "
+                   "RSI 14 (violet) and its SMA 14 (dark grey) in the pane under the candles, 40 / 60 dotted. "
                    "Template: Price (SMAs, RSI only) or Volume + Price (those and the volume-based ones); pick what "
                    "shows in the Indicators dropdown, each template's picks kept for every chart. 2H / 4H "
                    "built from hourly bars from 9:15. The chart's height reaches to each period's targets; farther "
