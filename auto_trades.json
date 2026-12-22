@@ -238,8 +238,8 @@
    "time": 1797913255071,
    "status": "open",
    "passed": false,
-   "high": 2784.2,
-   "low": 2784.2,
+   "high": 2793.3,
+   "low": 2783.4,
    "nifty": -0.51,
    "source": "Auto Daily",
    "timeframes": [
@@ -263,6 +263,24 @@
  ],
  "seq": 6532,
  "log": [
+  "22 Dec 10:01  OPT RSI X: 0 new triggers, 0 entered",
+  "22 Dec 10:01  OPT RSI: 0 entered, 3 triggers still watched",
+  "22 Dec 10:01  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 10:01  HA CE/PE alert (15m candles ending 10:00 + the 09:45 ones left, 0 of 51 checked): none",
+  "22 Dec 10:01  HA CE/PE alert: NIFTY: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 10:01  OPT STK HA Pre open: 0 entered, 0 triggers watched",
+  "22 Dec 10:01  OPT STK HA Pre open: 0 triggers today, 0 new",
+  "22 Dec 10:01  OPT STK HA Pre open D: no candles",
+  "22 Dec 10:01  OPT STK HA Pre open 4H: no candles",
+  "22 Dec 10:01  OPT STK HA Pre open 2H: no candles",
+  "22 Dec 10:01  OPT STK HA Pre open 15m: no candles",
+  "22 Dec 10:01  OPT STK HA: 53 stocks checked, 0 entered",
+  "22 Dec 10:01  OPT STK HA POWERINDIA: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
+  "22 Dec 10:01  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:01  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:01  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:01  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:01  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 10:01  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 10:01  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 09:55  OPT RSI X: 0 new triggers, 0 entered",
@@ -544,28 +562,10 @@
   "21 Dec 14:04  HEROMOTOCO 29DEC 5300 CE: Trailing SL at 74.6 (SELL RSI X)",
   "21 Dec 14:04  COFORGE 29DEC 2280 CE: Trailing SL at 33.7 (OPT STK HA)",
   "21 Dec 14:04  ALKEM 29DEC 5250 CE: Trailing SL at 71.4 (OPT STK HA)",
-  "21 Dec 14:04  TITAN 29DEC 4650 PE: Trailing SL at 35.55 (OPT STK HA 2H)",
-  "21 Dec 13:57  OPT RSI X: 0 new triggers, 0 entered",
-  "21 Dec 13:57  OPT RSI: 0 entered, 1 triggers still watched",
-  "21 Dec 13:57  OPT STK HA Pre open: 1 entered, 32 triggers watched",
-  "21 Dec 13:57  KEI 29DEC 3700 CE: Trailing SL at 61.9 (OPT STK HA)",
-  "21 Dec 13:57  KEI 29DEC 3700 CE: OPT STK HA BUY 175 at 62.0 (21 Dec 13:30, VP Bullish 15m: D at M VAL, crossed above the D VAH 3698.53), SL 57.55",
-  "21 Dec 13:57  OPT STK HA Pre open: 58 triggers today, 0 new",
-  "21 Dec 13:57  OPT STK HA: 53 stocks checked, 0 entered",
-  "21 Dec 13:57  KEI 29DEC 3700 CE: Trailing SL at 61.9 (OPT STK HA)",
-  "21 Dec 13:48  OPT RSI X: 0 new triggers, 0 entered",
-  "21 Dec 13:48  OPT RSI: 1 entered, 1 triggers still watched",
-  "21 Dec 13:48  MAHABANK 29DEC 89 CE: SELL RSI SELL 6500 at 2.15, SL 2.2, margin \u20b9176,737",
-  "21 Dec 13:48  MAHABANK 29DEC 89 PE: OPT RSI BUY 6500 at 2.15 (13:45, RSI 2H bearish \u2192 PE 15m Higher high), SL 2.1",
-  "21 Dec 13:48  HA CE/PE alert (15m/30m candles ending 13:45, 49 of 49 checked): PERSISTENT 29DEC 6300 CE 30m, GVT&D 29DEC 4200 PE 15m, ENRIN 29DEC 3450 PE 30m, PETRONET 29DEC 335 CE 30m, MAHABANK 29DEC 89 PE 30m",
-  "21 Dec 13:48  OPT STK HA Pre open: 1 entered, 33 triggers watched",
-  "21 Dec 13:48  ENRIN 29DEC 3450 CE: Trailing SL at 77.45 (OPT STK HA)",
-  "21 Dec 13:48  ENRIN 29DEC 3450 CE: OPT STK HA BUY 175 at 78.2 (21 Dec 13:00, VP Bullish 15m: closed above the 1Y VAH + 3M VAH 3446.25), SL 75.2",
-  "21 Dec 13:48  OPT STK HA: 53 stocks checked, 2 entered",
-  "21 Dec 13:48  TORNTPHARM 29DEC 5150 PE: OPT STK HA BUY 125 at 63.2 (13:45, solid green HA after red), SL 59.65"
+  "21 Dec 14:04  TITAN 29DEC 4650 PE: Trailing SL at 35.55 (OPT STK HA 2H)"
  ],
- "page_run": 1797913860103,
- "updated": 1797913860103,
+ "page_run": 1797913862839,
+ "updated": 1797913862839,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1090,10 +1090,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1797912900,
+  "end": 1797913800,
   "frames": [
-   "15m",
-   "30m"
+   "15m"
   ],
   "checked": [],
   "complete": false
@@ -1267,6 +1266,6 @@
  "stk_vp": {
   "day": "2026-12-22",
   "watch": {},
-  "scanned": "2026-12-22 2"
+  "scanned": "2026-12-22 3"
  }
 }
