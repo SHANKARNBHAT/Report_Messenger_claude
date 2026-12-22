@@ -247,7 +247,7 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
         "agrees": position.get("agrees"), "sma_rsi": position.get("sma_rsi"),
         "gross": round(gross, 2), "charges": round(cost, 2),
         "net": round(gross - cost, 2),
-        **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why", "margin", "mirror_of")
+        **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why", "margin", "mirror_of", "leg", "live")
            if position.get(k) is not None},
     })
     files.changed.add(f"trades/{month_of(when_ms)}.json")
@@ -537,6 +537,9 @@ HELD_MODULES = (ha_pure, ha_break)
 OPTION_SYSTEMS = (opt_atm.SYSTEM, rsi_opt.SYSTEM, rsi_cross.SYSTEM, opt_stk.SYSTEM)  # bought options: premium as margin, option charges, Dhan bars
 # Retired on 18 Nov 2026 for their losses: no new trades. Their open positions still close on their own
 # exits, and their trades are kept; the page hides them (auto_trader_page.RETIRED_SYSTEMS).
+# Underlyings the RSI option strategies (OPT RSI, OPT RSI X and their SELL mirrors) no longer trade: BANKNIFTY only
+# trades OPT ATM HA's live OTM rule from 22 Dec 2026 (the user's call; opt_atm.LIVE). NIFTY and the stocks go on.
+RSI_OPTION_OFF = {"BANKNIFTY"}
 RETIRED = {"HA PURE 2H", "HA PURE Daily", "HA BRK 2H", "HA BRK 4H", "HA BRK Daily", "HA VP", "HA VP TRAIL",
            "HA PURE 4H", "HA WK BRK",  # these two on 24 Nov 2026
            "HA IDX", "HA IDX PURE", "HA IDX BRK",  # the 15-minute index strategies, also on 24 Nov 2026
@@ -801,7 +804,11 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
             except opt_atm.dd.DhanError as exc:
                 note(f"{key}: no bars ({exc})")
                 continue
-            found = opt_atm.find_entry(bars, since, until)
+            live = name in opt_atm.LIVE
+            if live:  # not before the leg's last exit: a live entry can come in the minutes after one
+                since = max([since] + [t["exit_time"] // 1000 for t in month if t.get("system") == opt_atm.SYSTEM
+                                       and t.get("leg") == key and t.get("exit_time")])
+            found = (opt_atm.find_live_entry if live else opt_atm.find_entry)(bars, since, until)
             if not found:
                 continue
             if any(t.get("system") == opt_atm.SYSTEM and t["symbol"].startswith(f"{name} ")
@@ -821,12 +828,15 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
                 "agrees": "—", "sma_rsi": None, "first_seen": None, "leg": key, "underlying": name,
                 "security_id": int(legs[leg]), "expiry": legs["expiry"], "strike": legs["strikes"][leg],
                 "otm": opt_atm.dd.OTM_STEPS.get(name, 0),  # strikes out of the money (the page's ATM vs OTM)
+                **({"live": True, "strategies": [opt_atm.LIVE_NAME], "source": f"Auto {opt_atm.SYSTEM} 15m live"}
+                   if live else {}),
             }
             account["positions"].append(position)
             telegram_alerts.entry(position)
             when_entered = datetime.fromtimestamp(found["time"], fs.IST).strftime("%H:%M")
-            note(f"{symbol}: {opt_atm.SYSTEM} BUY {qty} at {entry} ({when_entered}, solid green HA after red), "
-                 f"SL {sl}")
+            note(f"{symbol}: {opt_atm.SYSTEM} BUY {qty} at {entry} ({when_entered}, "
+                 + (f"above the previous HA high {tick(found['trigger'])}" if live else "solid green HA after red")
+                 + f"), SL {sl}")
             settle_option(files, account, position, bars, now, note)  # it may have hit its SL since
             other = opt_sell.OPPOSITE[leg]
             open_sell(files, account, position, legs.get(other), legs["strikes"].get(other), now, note)
@@ -877,7 +887,11 @@ def enter_stock_options(files: Files, account: dict, now: datetime, trading: boo
             except opt_atm.dd.DhanError as exc:
                 note(f"{key}: no bars ({exc})")
                 continue
-            found = opt_atm.find_entry(bars, since, until)
+            live = name in opt_atm.LIVE
+            if live:  # not before the leg's last exit: a live entry can come in the minutes after one
+                since = max([since] + [t["exit_time"] // 1000 for t in month if t.get("system") == opt_atm.SYSTEM
+                                       and t.get("leg") == key and t.get("exit_time")])
+            found = (opt_atm.find_live_entry if live else opt_atm.find_entry)(bars, since, until)
             if not found:
                 continue
             if any(t.get("system") == opt_stk.SYSTEM and t["symbol"].startswith(f"{name} ")
@@ -1025,7 +1039,8 @@ def rsi_opt_signals(dashboard: dict, signals: list[dict], note) -> list[dict]:
     except Exception as exc:  # the stocks still go on without the indices
         note(f"{rsi_opt.SYSTEM}: no index RSI signals ({exc})")
         indices = []
-    return [s for s in signals if s["timeframe"] in rsi_opt.TRIGGER_TIMEFRAMES] + indices
+    return [s for s in signals + indices if s["timeframe"] in rsi_opt.TRIGGER_TIMEFRAMES
+            and s["symbol"] not in RSI_OPTION_OFF]
 
 
 def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, now: datetime, trading: bool,
@@ -1165,6 +1180,8 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
     found = []
     for frame, rows in candles.items():
         for symbol, series in rows.items():
+            if symbol in RSI_OPTION_OFF:
+                continue
             if symbol not in rsi_cross.dd.INDICES and not opt_ha_alert.tradable(atr.get(symbol), steps.get(symbol)):
                 continue
             for t in rsi_cross.triggers(frame, series, since, until):

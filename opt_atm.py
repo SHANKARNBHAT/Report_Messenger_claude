@@ -12,6 +12,13 @@ chain, dhan_data.py) on 15-minute candles, the CE and PE of each index apart, bo
   * One position at a time in each leg (NIFTY CE, NIFTY PE, BANKNIFTY CE, BANKNIFTY PE), and one
     entry per leg and candle.
 
+BANKNIFTY (LIVE, from 22 Dec 2026, the user's rule; its OTM strike, dd.OTM_STEPS): no wait for the candle to close.
+  * Entry: the first minute the option's price goes above the previous (completed) 15-minute HA candle's high,
+    bought at that high (or the minute's open, when it opened above it): find_live_entry.
+  * Exit: the first minute its price goes below the previous HA candle's low (the candle before the one the price
+    is in, so the level moves with each new candle), at that low or the minute's open below it; else 3:15 PM.
+  Slippage is accepted: the paper fill is the trigger price.
+
 A run (auto_trader.py) checks the 1-minute bars since the last one, so an entry or exit between runs
 is found at the minute it happened. The ATM strike is the one at the time of the run.
 """
@@ -25,6 +32,7 @@ import dhan_data as dd
 
 SYSTEM = "OPT ATM HA"
 NAME = "ATM CE/PE · first solid green HA after red"
+LIVE_NAME = "OTM CE/PE · live: above the previous HA high, out below the previous HA low"
 UNDERLYINGS = {"NIFTY": dd.NIFTY, "BANKNIFTY": dd.BANKNIFTY}
 LOT_SIZE = {"NIFTY": 65, "BANKNIFTY": 30}  # NSE lot sizes ('futures stocks.csv')
 LEGS = ("CE", "PE")
@@ -34,6 +42,7 @@ LAST_ENTRY = time(15, 0)
 SQUARE_OFF = time(15, 15)
 LOOKBACK = timedelta(minutes=30)  # candles completed at most this long ago (GitHub can run late; no stale entries)
 DAYS = 4  # days of 1-minute bars asked: the HA open needs the candles before today's
+LIVE = {"BANKNIFTY"}  # live trigger on the previous HA candle's high / low, not the candle's close
 
 
 def candle_start(ts: int) -> int:
@@ -92,6 +101,26 @@ def find_entry(bars: list[tuple], since: int, until: int) -> dict | None:
     return None
 
 
+def find_live_entry(bars: list[tuple], since: int, until: int) -> dict | None:
+    """LIVE: the first minute ending in (since, until] (seconds), before LAST_ENTRY, whose high went above the previous
+    completed 15-minute HA candle's high. The entry: that high (or the minute's open, above it), at the minute's end;
+    the SL: that HA candle's low. None if none did."""
+    candles = group([b for b in bars if b[0] + 60 <= until])
+    ha = heikin_ashi(candles)
+    for k in range(1, len(candles)):
+        ref = ha[k - 1]
+        for bar in candles[k]["bars"]:
+            end = bar[0] + 60
+            if not since < end <= until:
+                continue
+            if datetime.fromtimestamp(bar[0], dd.IST).time() >= LAST_ENTRY:
+                return None
+            if bar[2] > ref["high"]:
+                return {"entry": max(bar[1], ref["high"]), "time": end, "sl": ref["low"],
+                        "candle": candles[k]["start"], "trigger": ref["high"]}
+    return None
+
+
 def replay(position: dict, bars: list[tuple], now: datetime) -> dict:
     """A long option position from its entry on: SL trailed to each completed candle's HA low; closed at
     the SL or the 3:15 PM square-off. {"status": "open", "stop", "high", "low", "ltp"} or
@@ -102,9 +131,12 @@ def replay(position: dict, bars: list[tuple], now: datetime) -> dict:
     # Finished minutes only; the HA candles chained from the first bar, as at the entry.
     every = group([b for b in bars if b[0] + 60 <= now.timestamp()])
     ha = heikin_ashi(every)
-    for c, h in zip(every, ha):
+    live = position.get("live")
+    for i, (c, h) in enumerate(zip(every, ha)):
         if c["start"] + MINUTES * 60 <= entered:  # the entry candle and before
             continue
+        if live and i:  # LIVE: out below the previous HA candle's low, whichever candle the price is in
+            stop = ha[i - 1]["low"]
         for bar in c["bars"]:
             if bar[0] + 60 <= entered:  # the entry minute and before
                 continue
@@ -115,11 +147,12 @@ def replay(position: dict, bars: list[tuple], now: datetime) -> dict:
             if bar[3] <= stop:
                 price = min(bar[1], stop)
                 return {"status": "closed", "exit": price, "exit_time": (bar[0] + 60) * 1000,
-                        "reason": "SL" if stop <= position["sl"] else "Trailing SL",
+                        "reason": ("Below prev HA low" if live else
+                                   "SL" if stop <= position["sl"] else "Trailing SL"),
                         "high": max(high, bar[2]), "low": min(low, price)}
             high, low, ltp = max(high, bar[2]), min(low, bar[3]), bar[4]
-        if c["start"] + MINUTES * 60 <= now.timestamp():  # completed: trail to its HA low
-            stop = max(stop, h["low"])
+        if c["start"] + MINUTES * 60 <= now.timestamp():  # completed: trail to its HA low (LIVE: the next
+            stop = h["low"] if live else max(stop, h["low"])  # candle's level, shown as the open stop)
     if now.time() >= SQUARE_OFF and now.date() == day or now.date() > day:  # no bar after 3:15 (yet)
         return {"status": "closed", "exit": ltp or position["entry"], "exit_time": int(now.timestamp() * 1000),
                 "reason": "3:15 PM square-off", "high": high, "low": low}
