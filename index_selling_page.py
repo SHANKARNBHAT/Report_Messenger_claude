@@ -15,6 +15,12 @@ import opt_sell
 
 SELL_NAMES = {"SELL ATM HA": "OPT ATM HA", "SELL RSI": "OPT RSI", "SELL RSI X": "OPT RSI X"}
 GROUPS = ["All", "NIFTY", "BANKNIFTY", "Stocks"]
+LIVE_NAME = atp.LIVE_LABELS["OPT ATM HA"]  # the sells beside BANKNIFTY's live OTM buys (opt_atm.LIVE), from 22 Dec 2026
+
+
+def strategy(system: str, mirror_of, live_buys: set) -> str:
+    """The buying strategy a sell mirrors; "OPT OTM HA live" when its buy was a live one."""
+    return LIVE_NAME if mirror_of in live_buys else SELL_NAMES.get(system)
 
 
 def group_of(underlying: str) -> str:
@@ -55,6 +61,12 @@ def main() -> None:
     sells = history[history["System"].isin(SELL_NAMES)].copy()
     buys = history[history["System"].isin(SELL_NAMES.values())].copy()
     positions = [p for p in account["positions"] if p.get("system") in opt_sell.BUY_OF]
+    live_buys = {p["id"] for p in account["positions"] if p.get("live") == True}  # noqa: E712
+    if "live" in buys:
+        live_buys |= set(buys.loc[buys["live"] == True, "id"])  # noqa: E712 (NaN-safe)
+    if not sells.empty:
+        sells["Strategy"] = [strategy(s, m, live_buys) for s, m in
+                             zip(sells["System"], sells["mirror_of"] if "mirror_of" in sells else [None] * len(sells))]
     pick = st.segmented_control("Underlying", GROUPS, default="All", key="sell-group") or "All"
     if pick != "All":
         sells = sells[underlying_of(sells).map(group_of) == pick] if not sells.empty else sells
@@ -77,7 +89,7 @@ def main() -> None:
     if positions:
         st.markdown(f"**Open ({len(positions)})**")
         st.dataframe(pd.DataFrame([{
-            "Sold": atp.when(p["time"]), "Option": p["symbol"], "Strategy": SELL_NAMES.get(p["system"]),
+            "Sold": atp.when(p["time"]), "Option": p["symbol"], "Strategy": strategy(p["system"], p.get("mirror_of"), live_buys),
             "Qty": p["qty"], "Sold at": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
             "P&L ₹": round((p["entry"] - p["ltp"]) * p["qty"]) if p.get("ltp") else None,
             "Margin ₹": p.get("margin"), "Why": p.get("why")} for p in positions]),
@@ -89,9 +101,9 @@ def main() -> None:
         paired = sells.merge(buys[["id", "net", "symbol"]].rename(columns={"id": "mirror_of", "net": "buy_net",
                                                                          "symbol": "Bought"}), on="mirror_of", how="left")
         rows = []
-        for system, g in paired.groupby("System"):
+        for name, g in paired.groupby("Strategy"):
             both = g.dropna(subset=["buy_net"])
-            rows.append({"Strategy": SELL_NAMES[system], "Signals": len(g),
+            rows.append({"Strategy": name, "Signals": len(g),
                          "Buy: won %": round(100 * (both["buy_net"] > 0).mean()) if len(both) else None,
                          "Buy: net ₹": round(both["buy_net"].sum()) if len(both) else None,
                          "Sell: won %": round(100 * (g["net"] > 0).mean()),
@@ -103,8 +115,7 @@ def main() -> None:
 
     if not sells.empty:
         st.markdown(f"**Closed ({len(sells)})**")
-        shown = sells.assign(Sold=sells["entry_time"].map(atp.when), Bought_back=sells["exit_time"].map(atp.when),
-                             Strategy=sells["System"].map(SELL_NAMES))
+        shown = sells.assign(Sold=sells["entry_time"].map(atp.when), Bought_back=sells["exit_time"].map(atp.when))
         cols = ["Bought_back", "symbol", "Strategy", "qty", "entry", "exit", "reason", "net", "margin", "Sold"]
         st.dataframe(shown[[c for c in cols if c in shown]].rename(columns={
             "Bought_back": "Bought back", "symbol": "Option", "entry": "Sold at", "exit": "Bought back at",
