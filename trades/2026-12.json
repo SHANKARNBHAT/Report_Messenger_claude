@@ -90626,5 +90626,90 @@
   "margin": 155283.38,
   "mirror_of": "1797924600000-6548",
   "leg": "MAHABANK|PE|SELL"
+ },
+ {
+  "id": "1797925500000-6560",
+  "symbol": "BOSCHLTD 29DEC 56500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 912.2,
+  "exit": 1040.2,
+  "entry_time": 1797925500000,
+  "exit_time": 1797930900000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 838.05,
+  "tp": null,
+  "high": 1115.0,
+  "low": 912.2,
+  "nifty": -0.91,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797915342705,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 3200.0,
+  "charges": 107.13,
+  "net": 3092.87,
+  "underlying": "BOSCHLTD",
+  "expiry": "2026-12-29",
+  "strike": 56500.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high",
+  "leg": "BOSCHLTD|CE"
+ },
+ {
+  "id": "1797925500000-6560-S",
+  "symbol": "BOSCHLTD 29DEC 56500 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1209.0,
+  "exit": 978.55,
+  "entry_time": 1797925500000,
+  "exit_time": 1797930960000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 1307.05,
+  "tp": null,
+  "high": 1209.0,
+  "low": 940.0,
+  "nifty": -0.91,
+  "strategies": [
+   "sold beside BOSCHLTD 29DEC 56500 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 5761.25,
+  "charges": 115.94,
+  "net": 5645.31,
+  "underlying": "BOSCHLTD",
+  "expiry": "2026-12-29",
+  "strike": 56500.0,
+  "otm": 0,
+  "why": "sold beside BOSCHLTD 29DEC 56500 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
+  "margin": 271256.88,
+  "mirror_of": "1797925500000-6560",
+  "leg": "BOSCHLTD|CE|SELL"
  }
 ]
