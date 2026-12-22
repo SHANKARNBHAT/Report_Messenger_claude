@@ -219,6 +219,20 @@
  ],
  "seq": 6531,
  "log": [
+  "22 Dec 09:35  OPT RSI X: 21 new triggers, 0 entered",
+  "22 Dec 09:35  OPT RSI X PERSISTENT CE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 09:35  OPT RSI: 0 entered, 2 triggers still watched",
+  "22 Dec 09:35  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 09:35  HA CE/PE alert (15m candles ending 09:30, 0 of 51 checked): none",
+  "22 Dec 09:35  HA CE/PE alert: NIFTY: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 09:35  OPT STK HA Pre open: 0 entered, 0 triggers watched",
+  "22 Dec 09:35  OPT STK HA: 53 stocks checked, 0 entered",
+  "22 Dec 09:35  OPT STK HA POWERINDIA: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
+  "22 Dec 09:35  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:35  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:35  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:35  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:35  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 09:35  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 09:35  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 09:31  OPT RSI X: 21 new triggers, 0 entered",
@@ -504,24 +518,10 @@
   "21 Dec 13:04  OPT RSI: 0 entered, 2 triggers still watched",
   "21 Dec 13:04  HA CE/PE alert (15m candles ending 13:00, 49 of 49 checked): SHREECEM 29DEC 22750 CE 15m, TVSMOTOR 29DEC 4250 PE 15m, INDIGO 29DEC 5500 PE 15m",
   "21 Dec 13:04  OPT STK HA Pre open: 1 entered, 22 triggers watched",
-  "21 Dec 13:04  CROMPTON 29DEC 217.5 CE: OPT STK HA BUY 2150 at 11.05 (21 Dec 13:00, VP Bullish 15m: D at M VAL, crossed above the D High 217.9), SL 10.2",
-  "21 Dec 13:04  OPT STK HA: 53 stocks checked, 3 entered",
-  "21 Dec 13:04  AXISBANK 29DEC 1400 CE: OPT STK HA BUY 625 at 15.95 (13:00, solid green HA after red), SL 15.1",
-  "21 Dec 13:04  HDFCAMC 29DEC 2720 PE: OPT STK HA BUY 300 at 40.9 (13:00, solid green HA after red), SL 35.5",
-  "21 Dec 13:04  TVSMOTOR 29DEC 4250 PE: OPT STK HA BUY 175 at 52.6 (13:00, solid green HA after red), SL 47.6",
-  "21 Dec 13:04  NIFTY 22DEC 25600 CE: Trailing SL at 74.1 (SELL RSI X)",
-  "21 Dec 13:04  ABB 29DEC 7500 PE: Trailing SL at 96.0 (OPT STK HA)",
-  "21 Dec 13:04  APOLLOHOSP 29DEC 9600 PE: Trailing SL at 123.7 (OPT STK HA)",
-  "21 Dec 13:04  DIVISLAB 29DEC 12600 PE: Trailing SL at 192.55 (OPT STK HA)",
-  "21 Dec 13:04  TCS 29DEC 2520 PE: Trailing SL at 39.85 (OPT STK HA)",
-  "21 Dec 13:04  POWERINDIA 29DEC 32000 PE: Trailing SL at 768.25 (OPT STK HA)",
-  "21 Dec 12:58  OPT RSI X: 0 new triggers, 0 entered",
-  "21 Dec 12:58  OPT RSI: 0 entered, 1 triggers still watched",
-  "21 Dec 12:58  OPT STK HA Pre open: 0 entered, 23 triggers watched",
-  "21 Dec 12:58  OPT STK HA Pre open: 44 triggers today, 0 new"
+  "21 Dec 13:04  CROMPTON 29DEC 217.5 CE: OPT STK HA BUY 2150 at 11.05 (21 Dec 13:00, VP Bullish 15m: D at M VAL, crossed above the D High 217.9), SL 10.2"
  ],
- "page_run": 1797912337692,
- "updated": 1797912337692,
+ "page_run": 1797912340449,
+ "updated": 1797912340449,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -652,6 +652,17 @@
     "since": 1797911747.285,
     "checked": 0,
     "status": "watching"
+   },
+   "BANDHANBNK|PE": {
+    "symbol": "BANDHANBNK",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1797912340.449,
+    "checked": 0,
+    "status": "ATR 5: \u2264 100 and \u2264 3.5\u00d7 strike"
    }
   }
  },
