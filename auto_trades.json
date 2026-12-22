@@ -2,13 +2,13 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1797922920000-6533",
-   "symbol": "BANKNIFTY 29DEC 61900 PE",
+   "id": "1797924780000-6534",
+   "symbol": "BANKNIFTY 29DEC 62100 CE",
    "side": "BUY",
    "lots": 1,
    "qty": 30,
-   "entry": 457.95,
-   "sl": 362.8,
+   "entry": 604.65,
+   "sl": 482.0,
    "tp": null,
    "tsl": {
     "on": false
@@ -16,14 +16,14 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 414.1,
-   "time": 1797922920000,
+   "stop": 482.0,
+   "time": 1797924780000,
    "status": "open",
    "passed": false,
-   "high": 573.45,
-   "low": 414.1,
-   "ltp": 421.15,
-   "nifty": -1.09,
+   "high": 606.75,
+   "low": 591.3,
+   "ltp": 597.0,
+   "nifty": -1.11,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
     "15 MIN"
@@ -34,22 +34,22 @@
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "BANKNIFTY PE",
+   "leg": "BANKNIFTY CE",
    "underlying": "BANKNIFTY",
-   "security_id": 59916,
+   "security_id": 59919,
    "expiry": "2026-12-29",
-   "strike": 61900.0,
+   "strike": 62100.0,
    "otm": 1,
    "live": true
   },
   {
-   "id": "1797922920000-6533-S",
-   "symbol": "BANKNIFTY 29DEC 62100 CE",
+   "id": "1797924780000-6534-S",
+   "symbol": "BANKNIFTY 29DEC 61900 PE",
    "side": "SELL",
    "lots": 1,
    "qty": 30,
-   "entry": 558.9,
-   "sl": 706.25,
+   "entry": 406.9,
+   "sl": 573.45,
    "tp": null,
    "tsl": {
     "on": false
@@ -57,34 +57,34 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 604.65,
-   "time": 1797922920000,
+   "stop": 573.45,
+   "time": 1797924780000,
    "status": "open",
    "passed": false,
-   "high": 604.65,
-   "low": 482.0,
-   "ltp": 585.1,
-   "nifty": -1.09,
+   "high": 423.05,
+   "low": 406.9,
+   "ltp": 418.1,
+   "nifty": -1.11,
    "source": "Auto SELL ATM HA",
    "timeframes": [
     "15 MIN"
    ],
    "strategies": [
-    "sold beside BANKNIFTY 29DEC 61900 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+    "sold beside BANKNIFTY 29DEC 62100 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
    ],
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "BANKNIFTY PE|SELL",
+   "leg": "BANKNIFTY CE|SELL",
    "underlying": "BANKNIFTY",
    "instrument": "OPTIDX",
-   "security_id": 59919,
+   "security_id": 59916,
    "expiry": "2026-12-29",
-   "strike": 62100.0,
+   "strike": 61900.0,
    "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 61900 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
-   "mirror_of": "1797922920000-6533",
-   "margin": 236268.23
+   "why": "sold beside BANKNIFTY 29DEC 62100 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1797924780000-6534",
+   "margin": 176829.84
   },
   {
    "id": "1797329700000-6000",
@@ -346,8 +346,12 @@
    }
   }
  ],
- "seq": 6533,
+ "seq": 6534,
  "log": [
+  "22 Dec 13:05  BANKNIFTY 29DEC 61900 PE: SELL ATM HA SELL 30 at 406.9, SL 573.45, margin \u20b9176,830",
+  "22 Dec 13:05  BANKNIFTY 29DEC 62100 CE: OPT ATM HA BUY 30 at 604.65 (13:03, above the previous HA high 604.65), SL 482.0",
+  "22 Dec 13:05  BANKNIFTY 29DEC 62100 CE: Trailing SL at 604.65 (SELL ATM HA)",
+  "22 Dec 13:05  BANKNIFTY 29DEC 61900 PE: Below prev HA low at 414.1 (OPT ATM HA)",
   "22 Dec 13:01  BANKNIFTY 29DEC 62100 CE: SELL ATM HA SELL 30 at 558.9, SL 706.25, margin \u20b9236,268",
   "22 Dec 13:01  BANKNIFTY 29DEC 61900 PE: OPT ATM HA BUY 30 at 457.95 (12:32, above the previous HA high 457.95), SL 362.8",
   "22 Dec 12:55  OPT RSI X: 0 new triggers, 0 entered",
@@ -643,14 +647,10 @@
   "22 Dec 11:35  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 11:35  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 11:35  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 11:35  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 11:35  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 11:35  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
-  "22 Dec 11:35  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
-  "22 Dec 11:31  OPT RSI X: 13 new triggers, 0 entered"
+  "22 Dec 11:35  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)"
  ],
- "page_run": 1797924702920,
- "updated": 1797924702920,
+ "page_run": 1797924942395,
+ "updated": 1797924942395,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -671,10 +671,10 @@
  },
  "summary_day": "2026-12-21",
  "opt_checked": {
-  "NIFTY CE": 1797924702,
-  "NIFTY PE": 1797924702,
-  "BANKNIFTY CE": 1797924702,
-  "BANKNIFTY PE": 1797924702
+  "NIFTY CE": 1797924942,
+  "NIFTY PE": 1797924942,
+  "BANKNIFTY CE": 1797924942,
+  "BANKNIFTY PE": 1797924942
  },
  "alerted": {
   "dhan": "2026-12-22"
