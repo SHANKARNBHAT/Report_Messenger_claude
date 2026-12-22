@@ -2,6 +2,91 @@
  "capital": 1000000,
  "positions": [
   {
+   "id": "1797922920000-6533",
+   "symbol": "BANKNIFTY 29DEC 61900 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 30,
+   "entry": 457.95,
+   "sl": 362.8,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT ATM HA",
+   "stop": 414.1,
+   "time": 1797922920000,
+   "status": "open",
+   "passed": false,
+   "high": 573.45,
+   "low": 414.1,
+   "ltp": 421.15,
+   "nifty": -1.09,
+   "source": "Auto OPT ATM HA 15m live",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY PE",
+   "underlying": "BANKNIFTY",
+   "security_id": 59916,
+   "expiry": "2026-12-29",
+   "strike": 61900.0,
+   "otm": 1,
+   "live": true
+  },
+  {
+   "id": "1797922920000-6533-S",
+   "symbol": "BANKNIFTY 29DEC 62100 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 30,
+   "entry": 558.9,
+   "sl": 706.25,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL ATM HA",
+   "stop": 604.65,
+   "time": 1797922920000,
+   "status": "open",
+   "passed": false,
+   "high": 604.65,
+   "low": 482.0,
+   "ltp": 585.1,
+   "nifty": -1.09,
+   "source": "Auto SELL ATM HA",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "sold beside BANKNIFTY 29DEC 61900 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY PE|SELL",
+   "underlying": "BANKNIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 59919,
+   "expiry": "2026-12-29",
+   "strike": 62100.0,
+   "otm": 1,
+   "why": "sold beside BANKNIFTY 29DEC 61900 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1797922920000-6533",
+   "margin": 236268.23
+  },
+  {
    "id": "1797329700000-6000",
    "symbol": "RADICO 29DEC 4400 PE",
    "side": "BUY",
@@ -261,8 +346,10 @@
    }
   }
  ],
- "seq": 6532,
+ "seq": 6533,
  "log": [
+  "22 Dec 13:01  BANKNIFTY 29DEC 62100 CE: SELL ATM HA SELL 30 at 558.9, SL 706.25, margin \u20b9236,268",
+  "22 Dec 13:01  BANKNIFTY 29DEC 61900 PE: OPT ATM HA BUY 30 at 457.95 (12:32, above the previous HA high 457.95), SL 362.8",
   "22 Dec 12:55  OPT RSI X: 0 new triggers, 0 entered",
   "22 Dec 12:55  OPT RSI: 0 entered, 12 triggers still watched",
   "22 Dec 12:55  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
@@ -560,12 +647,10 @@
   "22 Dec 11:35  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 11:35  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 11:35  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
-  "22 Dec 11:31  OPT RSI X: 13 new triggers, 0 entered",
-  "22 Dec 11:31  OPT RSI X ENRIN PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
-  "22 Dec 11:31  OPT RSI: 0 entered, 11 triggers still watched"
+  "22 Dec 11:31  OPT RSI X: 13 new triggers, 0 entered"
  ],
- "page_run": 1797924346117,
- "updated": 1797924346117,
+ "page_run": 1797924661390,
+ "updated": 1797924661390,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -586,10 +671,10 @@
  },
  "summary_day": "2026-12-21",
  "opt_checked": {
-  "NIFTY CE": 1797846946,
-  "NIFTY PE": 1797846946,
-  "BANKNIFTY CE": 1797846946,
-  "BANKNIFTY PE": 1797846946
+  "NIFTY CE": 1797924661,
+  "NIFTY PE": 1797924661,
+  "BANKNIFTY CE": 1797924661,
+  "BANKNIFTY PE": 1797924661
  },
  "alerted": {
   "dhan": "2026-12-22"
