@@ -239,7 +239,7 @@
    "status": "open",
    "passed": false,
    "high": 2803.4,
-   "low": 2781.9,
+   "low": 2780.2,
    "nifty": -0.51,
    "source": "Auto Daily",
    "timeframes": [
@@ -263,6 +263,19 @@
  ],
  "seq": 6532,
  "log": [
+  "22 Dec 10:21  OPT RSI X: 0 new triggers, 0 entered",
+  "22 Dec 10:21  OPT RSI: 0 entered, 3 triggers still watched",
+  "22 Dec 10:21  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 10:21  HA CE/PE alert (15m/30m/1H candles ending 10:15, 0 of 51 checked): none",
+  "22 Dec 10:21  HA CE/PE alert: NIFTY: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 10:21  OPT STK HA Pre open: 0 entered, 0 triggers watched",
+  "22 Dec 10:21  OPT STK HA: 53 stocks checked, 0 entered",
+  "22 Dec 10:21  OPT STK HA POWERINDIA: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
+  "22 Dec 10:21  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:21  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:21  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:21  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 10:21  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 10:20  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 10:20  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
@@ -549,23 +562,10 @@
   "21 Dec 14:55  HEROMOTOCO 29DEC 5300 PE: Trailing SL at 78.35 (OPT STK HA)",
   "21 Dec 14:55  FORCEMOT 29DEC 25750 CE: Trailing SL at 522.2 (OPT RSI)",
   "21 Dec 14:55  ULTRACEMCO 29DEC 11700 CE: Trailing SL at 173.45 (OPT STK HA)",
-  "21 Dec 14:45  OPT RSI X: 0 new triggers, 0 entered",
-  "21 Dec 14:45  OPT RSI: 0 entered, 0 triggers still watched",
-  "21 Dec 14:45  HA CE/PE alert (15m/30m candles ending 14:45, 49 of 49 checked): BOSCHLTD 29DEC 56500 CE 30m, POWERINDIA 29DEC 31500 PE 30m, MARUTI 29DEC 13600 CE 15m, BAJAJ-AUTO 29DEC 10300 CE 15m, OFSS 29DEC 9500 CE 15m, OFSS 29DEC 9500 CE 30m, APOLLOHOSP 29DEC 9600 PE 30m, HEROMOTOCO 29DEC 5300 PE 30m, ATHERENERG 29DEC 2180 PE 30m, CROMPTON 29DEC 225 PE 30m",
-  "21 Dec 14:45  OPT STK HA Pre open: 0 entered, 30 triggers watched",
-  "21 Dec 14:45  OPT STK HA Pre open: 59 triggers today, 0 new",
-  "21 Dec 14:45  OPT STK HA: 53 stocks checked, 2 entered",
-  "21 Dec 14:45  OFSS 29DEC 9500 CE: OPT STK HA BUY 100 at 155.0 (14:45, solid green HA after red), SL 146.8",
-  "21 Dec 14:45  MARUTI 29DEC 13600 CE: OPT STK HA BUY 50 at 146.85 (14:45, solid green HA after red), SL 135.6",
-  "21 Dec 14:45  MAHABANK 29DEC 89 CE: Trailing SL at 2.1 (SELL RSI)",
-  "21 Dec 14:45  GRASIM 29DEC 3100 CE: Trailing SL at 43.5 (OPT STK HA)",
-  "21 Dec 14:45  GRASIM 29DEC 3100 PE: Trailing SL at 22.65 (OPT STK HA 2H)",
-  "21 Dec 14:45  GRASIM 29DEC 3120 PE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
-  "21 Dec 14:36  OPT RSI X: 0 new triggers, 0 entered",
-  "21 Dec 14:36  OPT RSI: 1 entered, 0 triggers still watched"
+  "21 Dec 14:45  OPT RSI X: 0 new triggers, 0 entered"
  ],
- "page_run": 1797915056431,
- "updated": 1797915056431,
+ "page_run": 1797915066194,
+ "updated": 1797915066194,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -759,7 +759,8 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1797913255.071,
     "checked": 0,
@@ -830,6 +831,39 @@
     "since": 1797914744.727,
     "checked": 0,
     "status": "ATR 41: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "KALYANKJIL|CE": {
+    "symbol": "KALYANKJIL",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1797915066.194,
+    "checked": 0,
+    "status": "ATR 28: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "UNIONBANK|PE": {
+    "symbol": "UNIONBANK",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1797915066.194,
+    "checked": 0,
+    "status": "ATR 7: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "GMRAIRPORT|PE": {
+    "symbol": "GMRAIRPORT",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1797915066.194,
+    "checked": 0,
+    "status": "ATR 2: \u2264 100 and \u2264 3.5\u00d7 strike"
    }
   }
  },
