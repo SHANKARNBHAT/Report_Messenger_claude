@@ -219,6 +219,18 @@
  ],
  "seq": 6531,
  "log": [
+  "22 Dec 09:25  OPT RSI X: 21 new triggers, 0 entered",
+  "22 Dec 09:25  OPT RSI X LAURUSLABS CE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 09:25  OPT RSI: 0 entered, 2 triggers still watched",
+  "22 Dec 09:25  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 09:25  OPT STK HA Pre open: 0 entered, 0 triggers watched",
+  "22 Dec 09:25  OPT STK HA: 53 stocks checked, 0 entered",
+  "22 Dec 09:25  OPT STK HA POWERINDIA: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
+  "22 Dec 09:25  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:25  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:25  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:25  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:25  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 09:26  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 09:26  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 09:20  OPT RSI X: 21 new triggers, 0 entered",
@@ -506,19 +518,7 @@
   "21 Dec 12:33  HA CE/PE alert (15m candles ending 12:30, 49 of 49 checked): DIVISLAB 29DEC 12600 PE 15m, APOLLOHOSP 29DEC 9600 PE 15m, BSE 29DEC 4300 PE 15m, LAURUSLABS 29DEC 2660 PE 15m",
   "21 Dec 12:33  OPT STK HA Pre open: 1 entered, 22 triggers watched",
   "21 Dec 12:33  PATANJALI 29DEC 305 PE: OPT STK HA BUY 1075 at 7.3 (21 Dec 12:30, VP Bearish 15m: closed below the 3M VAL 304.1), SL 6.55",
-  "21 Dec 12:33  OPT STK HA: 53 stocks checked, 3 entered",
-  "21 Dec 12:33  BSE 29DEC 4300 PE: OPT STK HA BUY 200 at 85.5 (12:30, solid green HA after red), SL 77.6",
-  "21 Dec 12:33  APOLLOHOSP 29DEC 9600 PE: OPT STK HA BUY 125 at 126.5 (12:30, solid green HA after red), SL 107.0",
-  "21 Dec 12:33  DIVISLAB 29DEC 12600 PE: OPT STK HA BUY 100 at 198.55 (12:30, solid green HA after red), SL 184.75",
-  "21 Dec 12:33  TVSMOTOR 29DEC 4250 CE: Trailing SL at 86.1 (SELL RSI X)",
-  "21 Dec 12:33  PAGEIND 29DEC 30000 PE: SL at 274.0 (OPT STK HA)",
-  "21 Dec 12:33  COFORGE 29DEC 2280 PE: Trailing SL at 40.4 (OPT STK HA)",
-  "21 Dec 12:33  GVT&D 29DEC 4300 PE: Trailing SL at 107.35 (OPT STK HA)",
-  "21 Dec 12:27  OPT RSI X: 0 new triggers, 0 entered",
-  "21 Dec 12:27  OPT RSI: 0 entered, 0 triggers still watched",
-  "21 Dec 12:27  OPT STK HA Pre open: 0 entered, 23 triggers watched",
-  "21 Dec 12:27  OPT STK HA Pre open: 42 triggers today, 0 new",
-  "21 Dec 12:27  OPT STK HA: 53 stocks checked, 0 entered"
+  "21 Dec 12:33  OPT STK HA: 53 stocks checked, 3 entered"
  ],
  "page_run": 1797911761486,
  "updated": 1797911761486,
@@ -640,6 +640,17 @@
     "since": 1797911167.344,
     "checked": 0,
     "status": "ATR 20: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "LAURUSLABS|CE": {
+    "symbol": "LAURUSLABS",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1797911747.285,
+    "checked": 0,
+    "status": "watching"
    }
   }
  },
