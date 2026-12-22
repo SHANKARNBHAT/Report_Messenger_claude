@@ -219,6 +219,24 @@
  ],
  "seq": 6531,
  "log": [
+  "22 Dec 09:45  OPT RSI X: 0 new triggers, 0 entered",
+  "22 Dec 09:45  OPT RSI: 0 entered, 3 triggers still watched",
+  "22 Dec 09:45  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 09:45  HA CE/PE alert (15m/30m candles ending 09:45 + the 09:30 ones left, 0 of 51 checked): none",
+  "22 Dec 09:45  HA CE/PE alert: NIFTY: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 09:45  OPT STK HA Pre open: 0 entered, 0 triggers watched",
+  "22 Dec 09:45  OPT STK HA Pre open: 0 triggers today, 0 new",
+  "22 Dec 09:45  OPT STK HA Pre open D: no candles",
+  "22 Dec 09:45  OPT STK HA Pre open 4H: no candles",
+  "22 Dec 09:45  OPT STK HA Pre open 2H: no candles",
+  "22 Dec 09:45  OPT STK HA Pre open 15m: no candles",
+  "22 Dec 09:45  OPT STK HA: 53 stocks checked, 0 entered",
+  "22 Dec 09:45  OPT STK HA POWERINDIA: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
+  "22 Dec 09:45  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:45  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:45  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:45  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 09:45  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 09:46  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 09:46  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 09:41  OPT RSI X: 21 new triggers, 0 entered",
@@ -500,25 +518,7 @@
   "21 Dec 13:20  OPT RSI X: 11 new triggers, 6 entered",
   "21 Dec 13:20  SELL RSI X PERSISTENT CE: no price or HA high above it at 13:15",
   "21 Dec 13:20  PERSISTENT 29DEC 6300 PE: OPT RSI X BUY 125 at 95.0 (13:15, 4H SMA 14 cross bearish at the candle's open (RSI 52.3, SMA RSI 52.9) \u2192 PE), SL 88.0",
-  "21 Dec 13:20  HEROMOTOCO 29DEC 5300 PE: SL at 81.85 (SELL RSI X)",
-  "21 Dec 13:20  HEROMOTOCO 29DEC 5300 PE: SELL RSI X SELL 150 at 80.8, SL 81.85, margin \u20b9136,942",
-  "21 Dec 13:20  HEROMOTOCO 29DEC 5300 CE: OPT RSI X BUY 150 at 70.55 (13:15, 2H SMA 14 cross bullish at the candle's open (RSI 44.4, SMA RSI 43.2) \u2192 CE), SL 69.9",
-  "21 Dec 13:20  HEROMOTOCO 29DEC 5300 CE: SELL RSI X SELL 150 at 70.55, SL 83.2, margin \u20b9148,303",
-  "21 Dec 13:20  HEROMOTOCO 29DEC 5300 PE: OPT RSI X BUY 150 at 80.8 (13:15, 2H SMA 14 cross bearish at the candle's close (RSI 43.9, SMA RSI 43.0) \u2192 PE), SL 66.2",
-  "21 Dec 13:20  FORCEMOT 29DEC 25500 PE: SELL RSI X SELL 25 at 460.0, SL 604.5, margin \u20b9173,268",
-  "21 Dec 13:20  FORCEMOT 29DEC 25500 CE: OPT RSI X BUY 25 at 606.1 (13:15, 2H SMA 14 cross bullish at the candle's close (RSI 61.9, SMA RSI 62.3) \u2192 CE), SL 463.9",
-  "21 Dec 13:20  TCS 29DEC 2520 CE: SELL RSI X SELL 225 at 35.15, SL 36.7, margin \u20b9108,635",
-  "21 Dec 13:20  TCS 29DEC 2520 PE: OPT RSI X BUY 225 at 38.0 (13:15, 2H RSI 40 cross bearish at the candle's close (RSI 36.3, SMA RSI 34.9) \u2192 PE), SL 29.9",
-  "21 Dec 13:20  DIXON 29DEC 12750 CE: SELL RSI X SELL 50 at 156.0, SL 170.4, margin \u20b9156,418",
-  "21 Dec 13:20  DIXON 29DEC 12750 PE: OPT RSI X BUY 50 at 332.2 (13:15, 2H SMA 14 cross bearish at the candle's close (RSI 46.6, SMA RSI 48.0) \u2192 PE), SL 289.25",
-  "21 Dec 13:20  OPT RSI: 1 entered, 2 triggers still watched",
-  "21 Dec 13:20  CROMPTON 29DEC 225 PE: SELL RSI SELL 2150 at 4.75, SL 5.1, margin \u20b9189,208",
-  "21 Dec 13:20  CROMPTON 29DEC 225 CE: OPT RSI BUY 2150 at 6.3 (13:15, RSI 4H bullish \u2192 CE 15m Higher high), SL 6.05",
-  "21 Dec 13:20  HA CE/PE alert (15m/30m/1H/2H/4H candles ending 13:15, 49 of 49 checked): POWERINDIA 29DEC 31500 PE 2H, SHREECEM 29DEC 22750 CE 15m, SHREECEM 29DEC 22750 PE 4H, BAJAJ-AUTO 29DEC 10300 PE 1H, ABB 29DEC 7500 CE 15m, PERSISTENT 29DEC 6300 CE 15m, EICHERMOT 29DEC 8400 PE 2H, INDIGO 29DEC 5500 CE 15m, INDIGO 29DEC 5500 PE 4H, KEI 29DEC 3700 PE 1H, GLENMARK 29DEC 3300 CE 2H, TORNTPHARM 29DEC 5150 CE 15m, TORNTPHARM 29DEC 5150 PE 4H, ALKEM 29DEC 5250 PE 4H, LAURUSLABS 29DEC 2700 CE 15m",
-  "21 Dec 13:20  OPT STK HA Pre open: 0 entered, 21 triggers watched",
-  "21 Dec 13:20  OPT STK HA: 53 stocks checked, 1 entered",
-  "21 Dec 13:20  ABB 29DEC 7600 CE: OPT STK HA BUY 125 at 100.35 (13:15, solid green HA after red), SL 91.5",
-  "21 Dec 13:20  ULTRACEMCO 29DEC 11800 CE: Trailing SL at 115.75 (SELL RSI X)"
+  "21 Dec 13:20  HEROMOTOCO 29DEC 5300 PE: SL at 81.85 (SELL RSI X)"
  ],
  "page_run": 1797912968464,
  "updated": 1797912968464,
@@ -967,9 +967,10 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1797912000,
+  "end": 1797912900,
   "frames": [
-   "15m"
+   "15m",
+   "30m"
   ],
   "checked": [],
   "complete": false
@@ -1143,6 +1144,6 @@
  "stk_vp": {
   "day": "2026-12-22",
   "watch": {},
-  "scanned": "2026-12-22 1"
+  "scanned": "2026-12-22 2"
  }
 }
