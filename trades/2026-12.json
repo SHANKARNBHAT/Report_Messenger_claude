@@ -89938,5 +89938,48 @@
   "frame": "15m",
   "why": "VP Bullish 15m: closed above the 6M VAH 5067.21",
   "leg": "TORNTPHARM|15m|CE"
+ },
+ {
+  "id": "1797924600000-6546",
+  "symbol": "TITAN 29DEC 4750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 55.8,
+  "exit": 62.3,
+  "entry_time": 1797924600000,
+  "exit_time": 1797928560000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 48.45,
+  "tp": null,
+  "high": 74.45,
+  "low": 54.05,
+  "nifty": -1.14,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797918647775,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1137.5,
+  "charges": 72.41,
+  "net": 1065.09,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4750.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high",
+  "leg": "TITAN|CE"
  }
 ]
