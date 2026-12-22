@@ -22,7 +22,7 @@
    "passed": false,
    "high": 1098.55,
    "low": 560.0,
-   "ltp": 1049.45,
+   "ltp": 1022.7,
    "nifty": -1.11,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -1345,6 +1345,7 @@
  ],
  "seq": 6589,
  "log": [
+  "22 Dec 15:05  BANKNIFTY 29DEC 61900 PE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "22 Dec 14:48  OPT RSI X: 0 new triggers, 0 entered",
   "22 Dec 14:48  OPT RSI: 1 entered, 2 triggers still watched",
   "22 Dec 14:48  TORNTPHARM 29DEC 5100 PE: SELL RSI SELL 125 at 50.0, SL 83.1, margin \u20b9108,110",
@@ -1643,11 +1644,10 @@
   "22 Dec 12:35  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 12:35  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
   "22 Dec 12:35  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 12:35  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 12:35  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)"
+  "22 Dec 12:35  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)"
  ],
- "page_run": 1797931898832,
- "updated": 1797931898832,
+ "page_run": 1797932144714,
+ "updated": 1797932144714,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1668,10 +1668,10 @@
  },
  "summary_day": "2026-12-21",
  "opt_checked": {
-  "NIFTY CE": 1797931898,
-  "NIFTY PE": 1797931898,
-  "BANKNIFTY CE": 1797931898,
-  "BANKNIFTY PE": 1797931898
+  "NIFTY CE": 1797932144,
+  "NIFTY PE": 1797932144,
+  "BANKNIFTY CE": 1797932144,
+  "BANKNIFTY PE": 1797932144
  },
  "alerted": {
   "dhan": "2026-12-22"
