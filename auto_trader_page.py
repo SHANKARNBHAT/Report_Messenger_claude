@@ -907,14 +907,17 @@ def show_index_chart(trades: pd.DataFrame, positions: list[dict], symbol: str = 
                "of the day. Dotted line: each trade's stop.")
 
 
+LIVE_LABELS = {"OPT ATM HA": "OPT OTM HA live"}  # the table name of a position / trade marked "live"
+
+
 def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: dict | None = None,
                symbol: str = "NIFTY", link=None, link_column=None) -> None:
     """The NIFTY and BANKNIFTY trades of the index strategies (INDEX_SYSTEMS, all retired on 24 Nov 2026):
     totals, open positions, the 15-minute chart and the closed trades, apart from the stock strategies.
     `link` / `link_column`: the Symbol links and their column (chart_link and SYMBOL_LINK by default)."""
     link, link_column = link or chart_link, link_column or SYMBOL_LINK
-    def strategy(system):
-        return INDEX_SYSTEMS.get(system, (system, ""))[0]
+    def strategy(system, live=False):  # live: BANKNIFTY's OPT ATM HA on the live OTM rule (opt_atm.LIVE), from 22 Dec 2026
+        return LIVE_LABELS[system] if live == True and system in LIVE_LABELS else INDEX_SYSTEMS.get(system, (system, ""))[0]  # noqa: E712 (NaN-safe)
 
     today = datetime.now(fs.IST).date()
     open_pnl = sum(v for v in map(unrealized, positions) if v is not None)
@@ -928,7 +931,7 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
     st.markdown(f"**Open ({len(positions)})**")
     if positions:
         table = pd.DataFrame([{
-            "Symbol": link(p["symbol"]), "Strategy": strategy(p.get("system")),
+            "Symbol": link(p["symbol"]), "Strategy": strategy(p.get("system"), p.get("live")),
             "Side": "LONG" if p["side"] == "BUY" else "SHORT", "Qty": p["qty"],
             "Entry": p["entry"], "LTP": ((quotes or {}).get(p["symbol"]) or {}).get("price"),
             "Prev close": ((quotes or {}).get(p["symbol"]) or {}).get("prev"),
@@ -958,7 +961,8 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
     tabs = st.tabs(["Trades", "By day", "By index"])
     with tabs[0]:
         shown = trades.assign(Exited=trades["exit_time"].map(when), Entered=trades["entry_time"].map(when),
-                              Symbol=trades["symbol"].map(link), Strategy=trades["system"].map(strategy),
+                              Symbol=trades["symbol"].map(link),
+                              Strategy=[strategy(s, l) for s, l in zip(trades["system"], trades.get("live", [None] * len(trades)))],
                               Side=trades["side"].map({"BUY": "LONG", "SELL": "SHORT"}))
         st.dataframe(shown[["Exited", "Symbol", "Strategy", "Side", "qty", "entry", "exit", "sl", "reason", "Held", "gross",
                             "charges", "net", "Entered"]], hide_index=True, width="stretch",
