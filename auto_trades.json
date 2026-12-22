@@ -263,6 +263,24 @@
  ],
  "seq": 6532,
  "log": [
+  "22 Dec 11:45  OPT RSI X: 0 new triggers, 0 entered",
+  "22 Dec 11:45  OPT RSI: 0 entered, 12 triggers still watched",
+  "22 Dec 11:45  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 11:45  HA CE/PE alert (15m/30m candles ending 11:45 + the 11:30 ones left, 0 of 51 checked): none",
+  "22 Dec 11:45  HA CE/PE alert: NIFTY: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
+  "22 Dec 11:45  OPT STK HA Pre open: 0 entered, 0 triggers watched",
+  "22 Dec 11:45  OPT STK HA Pre open: 0 triggers today, 0 new",
+  "22 Dec 11:45  OPT STK HA Pre open D: no candles",
+  "22 Dec 11:45  OPT STK HA Pre open 4H: no candles",
+  "22 Dec 11:45  OPT STK HA Pre open 2H: no candles",
+  "22 Dec 11:45  OPT STK HA Pre open 15m: no candles",
+  "22 Dec 11:45  OPT STK HA: 53 stocks checked, 0 entered",
+  "22 Dec 11:45  OPT STK HA POWERINDIA: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
+  "22 Dec 11:45  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 11:45  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 11:45  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 11:45  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
+  "22 Dec 11:45  RADICO 29DEC 4400 PE: no bars (The data feed did not make a token (check its PIN and TOTP secrets; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
   "22 Dec 11:45  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 11:45  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 11:40  OPT RSI X: 13 new triggers, 0 entered",
@@ -544,25 +562,7 @@
   "22 Dec 10:21  OPT STK HA Pre open: 0 entered, 0 triggers watched",
   "22 Dec 10:21  OPT STK HA: 53 stocks checked, 0 entered",
   "22 Dec 10:21  OPT STK HA POWERINDIA: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
-  "22 Dec 10:21  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 10:21  INDIGO 29DEC 5600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 10:21  AMBER 29DEC 6600 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 10:21  MAHABANK 29DEC 95 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 10:21  RADICO 29DEC 4400 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)",
-  "22 Dec 10:20  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
-  "22 Dec 10:20  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
-  "22 Dec 10:15  OPT RSI X: 0 new triggers, 0 entered",
-  "22 Dec 10:15  OPT RSI: 0 entered, 3 triggers still watched",
-  "22 Dec 10:15  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
-  "22 Dec 10:15  HA CE/PE alert (15m/30m/1H candles ending 10:15 + the 10:00 ones left, 0 of 51 checked): none",
-  "22 Dec 10:15  HA CE/PE alert: NIFTY: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
-  "22 Dec 10:15  OPT STK HA Pre open: 0 entered, 0 triggers watched",
-  "22 Dec 10:15  OPT STK HA Pre open: 0 triggers today, 0 new",
-  "22 Dec 10:15  OPT STK HA Pre open D: no candles",
-  "22 Dec 10:15  OPT STK HA Pre open 4H: no candles",
-  "22 Dec 10:15  OPT STK HA Pre open 2H: no candles",
-  "22 Dec 10:15  OPT STK HA Pre open 15m: no candles",
-  "22 Dec 10:15  OPT STK HA: 53 stocks checked, 0 entered"
+  "22 Dec 10:21  WAAREEENER 29DEC 2100 PE: no bars (The data feed refused the access token (expired? it lasts 24 hours): This API requires a Data APIs Plan. Current plan: Free Plan)"
  ],
  "page_run": 1797920152626,
  "updated": 1797920152626,
@@ -1144,6 +1144,17 @@
     "since": 1797919265.998,
     "checked": 0,
     "status": "ATR 13: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "MAHABANK|PE": {
+    "symbol": "MAHABANK",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1797920151.074,
+    "checked": 0,
+    "status": "watching"
    }
   }
  },
@@ -1437,9 +1448,10 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1797919200,
+  "end": 1797920100,
   "frames": [
-   "15m"
+   "15m",
+   "30m"
   ],
   "checked": [],
   "complete": false
@@ -1613,6 +1625,6 @@
  "stk_vp": {
   "day": "2026-12-22",
   "watch": {},
-  "scanned": "2026-12-22 9"
+  "scanned": "2026-12-22 10"
  }
 }
