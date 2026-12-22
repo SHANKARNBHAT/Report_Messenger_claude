@@ -286,7 +286,7 @@ def apply_request(files: Files, account: dict, action: str, position_id: str, no
             return
         position["run"] = None
         note(f"{position['symbol']}: exits at the target")
-    elif action == "exit" and position.get("system") in OPTION_SYSTEMS:
+    elif action == "exit" and position.get("system") in (*OPTION_SYSTEMS, *opt_sell.BUY_OF):
         try:
             bars = opt_atm.bars_of(position["security_id"], position.get("instrument", "OPTIDX"))
         except opt_atm.dd.DhanError as exc:
@@ -2047,7 +2047,8 @@ def main() -> None:
         index = args.part == "index"
         others = [p for p in account["positions"] if (p.get("system") in INDEX_PART) != index]
         account["positions"] = [p for p in account["positions"] if (p.get("system") in INDEX_PART) == index]
-    settle(files, account, now, note)
+    if args.action == "run":  # a request is only that, so it is saved at once: the runs do the checking
+        settle(files, account, now, note)
     if args.action == "run" and market_open(now):
         day_file = f"signals/{now.date().isoformat()}.json"
         seen = files.get(day_file, {})

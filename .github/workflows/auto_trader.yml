@@ -29,6 +29,8 @@ jobs:
   # Two parts at the same time, so the slow stock option checks (6-10 minutes) never hold up the index
   # options: "index" (OPT ATM HA on NIFTY / BANKNIFTY, about a minute) and "stocks" (all the rest). A request
   # on a position or a setting runs as "stocks". One run of each part at a time (its own queue).
+  # A request never waits in those queues: GitHub keeps only one waiting run in a queue, so the page's next run
+  # cancelled an exit that was waiting. auto_merge.py joins what runs at the same time save.
   trade:
     strategy:
       fail-fast: false
@@ -38,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25  # a run stuck past this is stopped, so it can't hold up the next ones
     concurrency:
-      group: auto-trader-${{ matrix.part }}
+      group: auto-trader-${{ matrix.part }}${{ (inputs.action || 'run') != 'run' && format('-request-{0}', github.run_id) || '' }}
       cancel-in-progress: false
     steps:
       - name: Checkout Repository
