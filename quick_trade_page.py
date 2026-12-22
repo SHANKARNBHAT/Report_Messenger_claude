@@ -16,6 +16,7 @@ import streamlit as st
 import dhan_data as dd
 import option_charts as oc
 import option_paper as op
+import option_vp as ovp
 
 SIDES = ("ce", "pe")
 TIMEFRAMES = (15, 30, 60)  # minutes of the premium charts
@@ -46,6 +47,7 @@ lots = int(top[2].number_input("Lots", min_value=1, max_value=50, value=1, step=
 minutes = top[3].segmented_control("Timeframe", TIMEFRAMES, default=15, format_func=oc.tf_label, key="qt-tf") or 15
 armed = top[4].toggle("⌨️ Hotkeys armed", key="qt-armed",
                       help="Off: the keys do nothing, so a stray key press can't trade")
+vp_periods = ovp.picker("qt")
 st.caption(
     f"Keys (while armed): **{KEYS['ce']}** buy CE / **{KEYS['pe']}** buy PE at market · **Shift+{KEYS['ce']}** / "
     f"**Shift+{KEYS['pe']}** limit buy at the price clicked on that chart · **{KEYS['sl']}** / **{KEYS['target']}** "
@@ -203,9 +205,11 @@ def board() -> None:
             levels = op.levels_on_chart(f"qt-none-{side}", sid)
             if picked:
                 levels.append((picked, f"Picked {picked:,.2f}", "#6b7280", "dot"))
-            oc.ha_chart(ha, key=chart_key, days_shown=days_shown, closes=[b[4] for b in raw], levels=levels,
+            volume = ovp.for_contract(sid, underlying["instrument"], vp_periods)
+            oc.ha_chart(ha, key=chart_key, volume=volume, days_shown=days_shown, closes=[b[4] for b in raw], levels=levels,
                         normal=[{"start": b[0], "open": b[1], "high": b[2], "low": b[3], "close": b[4]} for b in raw],
                         on_pick=lambda s=side, k=chart_key: pick(s, k))
+            ovp.caption(volume, vp_periods)
             b = st.columns(2)
             key = KEYS[side]
             if b[0].button(f"Buy {side.upper()} at market ({key})", key=f"qt-buy-{side}", type="primary",

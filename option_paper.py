@@ -216,9 +216,10 @@ def levels_on_chart(form_key: str, security_id) -> list[tuple[float, str, str, s
 
 
 def order_form(index: str, underlying: dict, strike: float, side: str, security_id, ltp, ha: list[dict],
-               lot: int | None, form_key: str) -> None:
+               lot: int | None, form_key: str, targets: dict[str, float] | None = None) -> None:
     """Buy this CE / PE on paper: lots, market (indices only) or limit at Entry, SL and target. The
-    fields start at the LTP, the previous HA low and 2R, and a tap on the chart fills the one chosen."""
+    fields start at the LTP, the previous HA low and 2R, and a tap on the chart fills the one chosen;
+    `targets` (option_vp.targets: the volume profile's VAH and High above the LTP) fill the target with one tap."""
     if ltp is None or pd.isna(ltp) or not lot:
         st.caption("Paper trade: no LTP or lot size for this option.")
         return
@@ -238,6 +239,17 @@ def order_form(index: str, underlying: dict, strike: float, side: str, security_
                                   step=0.05, format="%.2f", key=f"{form_key}-{ENTRY}", disabled=kind == "Market")
         sl = c[1].number_input("SL", min_value=0.0, step=0.05, format="%.2f", key=f"{form_key}-{SL}")
         target = c[2].number_input("Target", min_value=0.0, step=0.05, format="%.2f", key=f"{form_key}-{TARGET}")
+        if targets:
+            chosen = f"{form_key}-vp-target"
+
+            def use():
+                if st.session_state[chosen] in targets:
+                    st.session_state[f"{form_key}-{TARGET}"] = targets[st.session_state[chosen]]
+                st.session_state[chosen] = None  # a button, not a setting: the Target field shows what is set
+            st.pills("Target at", list(targets), key=chosen, on_change=use,
+                     format_func=lambda n: f"{n} {targets[n]:,.2f} ({(targets[n] / float(ltp) - 1) * 100:+.0f}%)",
+                     help="The volume profile's VAH and High above the LTP (W: this week, M: this month, LW / LM: "
+                          "last). The target stays at the price picked, also when the level moves later.")
         price = float(ltp) if kind == "Market" else float(entry)
         qty = int(lots) * lot
         risk = (price - sl) * qty if sl else None

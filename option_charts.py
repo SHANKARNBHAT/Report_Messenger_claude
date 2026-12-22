@@ -18,6 +18,7 @@ import streamlit as st
 
 import dhan_data as dd
 import option_paper as op
+import option_vp as ovp
 
 CANDLE_UP, CANDLE_DOWN, SIGNAL_COLOR = "#1a9e6f", "#d64545", "#eda100"  # as the Auto trader chart
 CHART_DAYS = 2  # trading days of 15-minute candles on the small charts
@@ -235,12 +236,14 @@ def sma(closes: list[float], length: int) -> list[float | None]:
 
 
 def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_shown: int = CHART_DAYS,
-             closes: list[float] | None = None, levels: list[tuple] | None = None, on_pick=None) -> None:
+             closes: list[float] | None = None, levels: list[tuple] | None = None, on_pick=None,
+             volume: dict | None = None) -> None:
     """A small candle chart (HA, or the `normal` candles) of the last `days_shown` trading days, the
     column's width, with an amber star under each HA entry candle and the SMAS of `closes` (the normal
     candles' closes, one per HA candle, worked out over all of them so the lines start at the left edge).
     Times are categories, so nights leave no gap. `levels`: (price, label, colour, dash) lines (the paper
-    trades'); `on_pick`: called when a candle is tapped (its high, low or close: the dots, invisible)."""
+    trades'); `on_pick`: called when a candle is tapped (its high, low or close: the dots, invisible);
+    `volume`: the contract's volume profiles (option_vp.for_contract)."""
     shown = normal or ha
     days = sorted({datetime.fromtimestamp(c["start"], dd.IST).date() for c in ha})[-days_shown:]
     keep = [k for k, c in enumerate(ha) if datetime.fromtimestamp(c["start"], dd.IST).date() in days]
@@ -276,6 +279,7 @@ def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_sh
     for value, text, color, dash in levels or []:
         figure.add_hline(y=value, line=dict(color=color, width=1.3, dash=dash),
                          annotation_text=text, annotation_position="top left", annotation_font_size=10)
+    ovp.draw(figure, volume or {}, min(shown[k]["low"] for k in keep), max(shown[k]["high"] for k in keep))
     day_starts = [n for n in range(len(keep)) if n == 0 or label[n][:6] != label[n - 1][:6]]
     every = max(1, len(keep) // 6)
     figure.update_layout(
@@ -297,9 +301,10 @@ def ha_chart(ha: list[dict], key: str, normal: list[dict] | None = None, days_sh
 
 
 def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: bool, minutes: int = 15,
-               paper: bool = False) -> None:
+               paper: bool = False, vp_periods=()) -> None:
     """The CE and PE of one strike side by side: the chart and the last 12 HA candles; with `paper`, the
-    paper trade form under each chart (option_paper.py), its levels and trades drawn on it."""
+    paper trade form under each chart (option_paper.py), its levels and trades drawn on it; `vp_periods`: the
+    volume profiles drawn on it (option_vp.PERIODS)."""
     cols = st.columns(2)
     for col, side in zip(cols, ("ce", "pe")):
         sid = row.get(f"{side}_id")
@@ -320,14 +325,17 @@ def leg_charts(index: str, underlying: dict, row: pd.Series, key: str, normal: b
                 continue
             chart_key = f"{key}-{index}-{side}-{minutes}"
             form_key = f"paper-{index}-{int(row['strike'])}-{side}"
-            ha_chart(ha, key=chart_key,
+            volume = ovp.for_contract(sid, underlying["instrument"], vp_periods)
+            ha_chart(ha, key=chart_key, volume=volume,
                      normal=[{"start": b[0], "open": b[1], "high": b[2], "low": b[3], "close": b[4]} for b in raw]
                      if normal else None, days_shown=days_shown, closes=[b[4] for b in raw],
                      levels=op.levels_on_chart(form_key, sid) if paper else None,
                      on_pick=(lambda c=chart_key, f=form_key: op.pick_into(c, f)) if paper else None)
+            ovp.caption(volume, vp_periods)
             if paper:
                 op.order_form(index, underlying, row["strike"], side, sid, row.get(f"{side}_ltp"), ha,
-                              lot_size(index, underlying), form_key)
+                              lot_size(index, underlying), form_key,
+                              targets=ovp.targets(volume, float(row.get(f"{side}_ltp") or 0)))
             last = ha[-12:]
             frame = pd.DataFrame({
                 "Time": [datetime.fromtimestamp(c["start"], dd.IST).strftime("%d %b %H:%M") for c in last],
@@ -372,6 +380,7 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
                "(the auto trader trades it on 15 minutes). SL: that candle's previous HA candle's low. Charts: the "
                f"last {LEG_TIMEFRAMES[minutes][1]} trading days; 30 minutes and up are made from the 15-minute "
                "candles from 9:15 AM. " + SMA_NOTE)
+    vp_periods = ovp.picker(prefix)
     # First the day's opening (BOD) ATM strike: where the ATM was at the first candle, e.g. 25350
     # when the day ended at 25800; shown only when it differs from the ATM now. Then the ATM now.
     try:
@@ -392,10 +401,10 @@ def atm_section(index: str, underlying: dict, df: pd.DataFrame, price: float, pr
             st.markdown(f"##### At the open ({open_day}, {index} {open_price:,.2f}): ATM {open_atm:,.0f}")
             leg_charts(index, underlying, df.loc[j], key=f"{prefix}-open", normal=candle_choice(prefix, "open"),
                        minutes=minutes,
-                       paper=paper)
+                       paper=paper, vp_periods=vp_periods)
 
     st.markdown(f'<div id="{prefix}-now"></div>', unsafe_allow_html=True)  # the jump link's target
     st.markdown(f"##### Now: ATM {atm:,.0f}")
     lot_costs(index, underlying, df.loc[i])
     leg_charts(index, underlying, df.loc[i], key=f"{prefix}-now", normal=candle_choice(prefix, "now"), minutes=minutes,
-               paper=paper)
+               paper=paper, vp_periods=vp_periods)
