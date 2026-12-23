@@ -11,6 +11,7 @@ another cell first).
 
 from __future__ import annotations
 
+import html
 import math
 from datetime import datetime
 
@@ -86,7 +87,16 @@ def _fields(record: dict, prefix: str = "") -> list[tuple[str, str]]:
     return out
 
 
+STYLE = """<style>
+.rd-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px}
+.rd-box {border: 1px solid rgba(128,128,128,.35); border-radius: 8px; padding: 6px 12px}
+.rd-label {font-size: .78rem; opacity: .75}
+.rd-value {font-size: 1.02rem; font-weight: 600; word-break: break-word}
+</style>"""
+
+
 def _form(row: dict, record: dict) -> None:
+    st.markdown(STYLE, unsafe_allow_html=True)
     shown = _fields(row)
     seen = {label for label, _ in shown}
     rest = [(label, text) for label, text in _fields(record) if label not in seen]
@@ -95,9 +105,10 @@ def _form(row: dict, record: dict) -> None:
             continue
         if group:
             st.markdown(f"**{group}**")
-        cols = st.columns(2)
-        for i, (label, text) in enumerate(fields):
-            cols[i % 2].text_input(label, text, disabled=True, key=f"rd-{group}-{i}-{label}")
+        boxes = "".join(
+            f'<div class="rd-box"><div class="rd-label">{html.escape(label)}</div>'
+            f'<div class="rd-value">{html.escape(text)}</div></div>' for label, text in fields)
+        st.markdown(f'<div class="rd-grid">{boxes}</div>', unsafe_allow_html=True)
 
 
 def table(frame: pd.DataFrame, key: str, details: list[dict] | None = None, title=None, **kwargs) -> None:
