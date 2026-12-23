@@ -5,7 +5,8 @@ columns first and then every other field of the full record (hedge legs, market 
     row_details.table(frame, key="sell-open", details=positions, title=lambda r: r["symbol"], ...st.dataframe args)
 
 `details`: the full records behind the rows (a list of dicts, same order); without it the row's own columns.
-The pop-up opens when a row is picked (clicking the same row again after closing it: pick another first).
+The pop-up opens when a row is ticked or any of its cells clicked (the same cell again after closing it: click
+another cell first).
 """
 
 from __future__ import annotations
@@ -18,6 +19,22 @@ import streamlit as st
 
 IST_OFFSET = "Asia/Kolkata"
 SKIP = {"log", "Chart"}  # fields not worth a form box
+
+
+MODES = ["single-row", "single-cell"]  # the tick box or a click on any cell picks the row
+
+
+def _picked(event) -> tuple | None:
+    """(row, what was clicked) of the selection, or None: a ticked row or a clicked cell."""
+    sel = getattr(event, "selection", None) if event else None
+    if not sel:
+        return None
+    if sel.get("rows"):
+        return sel["rows"][0], "row"
+    if sel.get("cells"):
+        row, col = sel["cells"][0]
+        return row, str(col)
+    return None
 
 
 def _label(key: str) -> str:
@@ -86,16 +103,16 @@ def _form(row: dict, record: dict) -> None:
 def table(frame: pd.DataFrame, key: str, details: list[dict] | None = None, title=None, **kwargs) -> None:
     """st.dataframe whose picked row opens a details pop-up. `title`: text or a function of the record."""
     kwargs.setdefault("hide_index", True)
-    event = st.dataframe(frame, key=key, on_select="rerun", selection_mode="single-row", **kwargs)
-    rows = event.selection.rows if event and event.selection else []
+    event = st.dataframe(frame, key=key, on_select="rerun", selection_mode=MODES, **kwargs)
+    pick = _picked(event)
     marker = f"rd-shown-{key}"
-    if not rows:
+    if pick is None:
         st.session_state.pop(marker, None)
         return
-    i = rows[0]
-    if st.session_state.get(marker) == i or i >= len(frame):
+    i = pick[0]
+    if st.session_state.get(marker) == pick or i >= len(frame) or _dialog_open():
         return  # already shown for this pick (a rerun from elsewhere shouldn't open it again)
-    st.session_state[marker] = i
+    st.session_state[marker] = pick
     row = {k: v for k, v in frame.iloc[i].to_dict().items()}
     record = details[i] if details is not None and i < len(details) else row
     heading = title(record) if callable(title) else (title or "Details")
@@ -104,11 +121,13 @@ def table(frame: pd.DataFrame, key: str, details: list[dict] | None = None, titl
 
 def popup(record: dict, title: str = "Details", row: dict | None = None) -> None:
     """Open the details pop-up for one record now (e.g. from a button)."""
+    if _dialog_open():
+        return
     st.dialog(str(title), width="large")(_form)(row or {}, record)
 
 
 def hint() -> None:
-    st.caption("Click a row for all its details.")
+    st.caption("Click a row (any cell) for all its details.")
 
 
 # ---- Every wide table, automatically -------------------------------------------------------------------------
@@ -179,18 +198,18 @@ def install() -> None:
             return orig(self, data, *args, **kwargs)
         key = kwargs.pop("key", None) or _auto_key()
         try:
-            event = orig(self, data, key=key, on_select="rerun", selection_mode="single-row", **kwargs)
+            event = orig(self, data, key=key, on_select="rerun", selection_mode=MODES, **kwargs)
         except Exception:  # e.g. inside a form: a plain table
             return orig(self, data, **kwargs)
-        rows = event.selection.rows if event and getattr(event, "selection", None) else []
+        pick = _picked(event)
         marker = f"rd-shown-{key}"
-        if not rows:
+        if pick is None:
             st.session_state.pop(marker, None)
             return event
-        i = rows[0]
-        if st.session_state.get(marker) == i or i >= len(frame) or _dialog_open():
+        i = pick[0]
+        if st.session_state.get(marker) == pick or i >= len(frame) or _dialog_open():
             return event
-        st.session_state[marker] = i
+        st.session_state[marker] = pick
         row = frame.iloc[i].to_dict()
         order = kwargs.get("column_order")
         shown = {k: row[k] for k in order if k in row} if order else row
