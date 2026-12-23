@@ -16,6 +16,8 @@ import streamlit as st
 import auto_trader_page as atp
 import fill_cost
 import futures_simulator as fs
+import strategies
+import telegram_alerts
 import warmup
 
 STALE = 40  # minutes without an Auto trader run in market hours: red
@@ -137,7 +139,9 @@ for t in closed_today.to_dict("records"):
     r["Closed today"] += 1
     r["Closed today ₹"] += t.get("net") or 0
 if rows:
-    st.dataframe(pd.DataFrame(rows.values()).sort_values("Open", ascending=False), hide_index=True, width="stretch",
+    shown = pd.DataFrame(rows.values()).sort_values("Open", ascending=False)
+    shown.insert(1, "What it is", shown["Strategy"].map(strategies.plain))
+    st.dataframe(shown, hide_index=True, width="stretch",
                  column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in ("Open P&L ₹", "Closed today ₹")})
 else:
     st.caption("Nothing open or closed today.")
@@ -179,6 +183,21 @@ else:
     st.caption("No sellers' list yet (made at 10:05 AM on trading days).")
 
 st.divider()
+with st.expander("🔔 Telegram alerts: mute or unmute"):
+    saved = fs.settings().get("muted_alerts") or []
+    picked = st.multiselect("Muted", list(telegram_alerts.MUTABLE), default=[k for k in saved if k in telegram_alerts.MUTABLE],
+                            format_func=lambda k: f"{k} · {telegram_alerts.MUTABLE[k]}", key="muted-alerts",
+                            placeholder="Nothing muted")
+    st.caption("Takes effect from the Auto trader's next run. Problem alerts (a failed or missed run, the watchdog) are "
+               "never muted. The trades are still made and recorded; only the message is skipped.")
+    if sorted(picked) != sorted(saved) and st.button("Save", key="save-muted", type="primary"):
+        error = fs.save_setting("muted_alerts", sorted(picked),
+                                "Muted alerts: " + (", ".join(sorted(picked)) or "none"))
+        if error:
+            st.error(error)
+        else:
+            st.success("Saved.")
+strategies.show_glossary()
 links = st.columns(4)
 links[0].page_link("pre_open_page.py", label="Pre open", icon="🌅")
 links[1].page_link("index_trader_page.py", label="Options buying", icon="📈")

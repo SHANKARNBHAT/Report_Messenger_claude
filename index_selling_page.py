@@ -36,6 +36,9 @@ def underlying_of(frame: pd.DataFrame) -> pd.Series:
 def main() -> None:
     st.set_page_config(page_title="Auto Options selling", page_icon="📉", layout="wide")
     st.title("📉 Auto Options selling")
+    import strategies
+
+    strategies.show_glossary([c for c in strategies.GLOSSARY if c.startswith(("SELL ", "HEDGED "))])
     account, error = atp.load_account()
     top = st.columns([1, 5])
     if top[0].button("↻ Reload", width="stretch", key="sell-reload"):

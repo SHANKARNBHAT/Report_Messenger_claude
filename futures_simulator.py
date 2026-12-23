@@ -218,6 +218,26 @@ def atr_strikes_above() -> float:
 def save_atr_strikes_above(ratio: float) -> str | None:
     """Save the ratio to SETTINGS on the Auto trader's branch (keeping its other settings).
     Returns an error message, or None when saved."""
+    error = save_setting("atr_strikes_above", float(ratio), f"F&O ATR: trade stocks with ATR above {ratio:g} strikes")
+    if error is None:
+        atr_strikes_above.clear()
+    return error
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def settings() -> dict:
+    """All of SETTINGS (the data branch checkout's copy in a GitHub job, else GitHub's); {} if never saved."""
+    try:
+        if LOCAL_SETTINGS.exists():
+            return json.loads(LOCAL_SETTINGS.read_text(encoding="utf-8"))
+        response = data_file(SETTINGS)
+        return response.json() if response.ok else {}
+    except (OSError, ValueError, requests.RequestException):
+        return {}
+
+
+def save_setting(key: str, value, message: str) -> str | None:
+    """Save one setting to SETTINGS on the Auto trader's branch, keeping the others. An error message, or None."""
     url = DATA_URL.format(SETTINGS).split("?")[0]
     for _ in range(3):  # the file can change between reading and writing it
         try:
@@ -229,8 +249,8 @@ def save_atr_strikes_above(ratio: float) -> str | None:
                 saved = data_file(SETTINGS).json()
             elif found.status_code != 404:
                 return f"GitHub answered {found.status_code}: {found.json().get('message', found.text)}"
-            saved["atr_strikes_above"] = float(ratio)
-            body = {"message": f"F&O ATR: trade stocks with ATR above {ratio:g} strikes",
+            saved[key] = value
+            body = {"message": message,
                     "branch": "auto-trader-data",
                     "content": base64.b64encode(json.dumps(saved, indent=1).encode()).decode()}
             if sha:
@@ -239,7 +259,7 @@ def save_atr_strikes_above(ratio: float) -> str | None:
         except (requests.RequestException, ValueError, KeyError) as exc:
             return f"Could not reach GitHub: {exc}"
         if put.ok:
-            atr_strikes_above.clear()
+            settings.clear()
             return None
         if put.status_code not in (409, 422):  # 409/422: changed meanwhile, try again
             message = put.json().get("message", put.text) if put.text else put.reason

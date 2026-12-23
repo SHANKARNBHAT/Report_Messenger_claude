@@ -109,6 +109,12 @@ def show(kind: str) -> None:
     vol = ["iv_rv", "iv", "rv"] if sell else ["iv_rv1y", "squeeze", "iv", "rv_year", "rv", "iv_rv"]
     cols = ["Chart", "symbol", "Pass", *vol, "ratio", "Zone", "poc_gap", "poc_near", "premium_atr",
             "spread", "oi", "price", "atm", "premium", "atr", "step", "lot", "Event before expiry", "Why not"]
+    # The deciding columns first; the rest behind a switch (phones).
+    main = (["Chart", "symbol", "Pass", "iv_rv", "ratio", "Zone", "spread", "Event before expiry", "Why not"] if sell else
+            ["Chart", "symbol", "Pass", "iv_rv1y", "squeeze", "Zone", "spread", "Event before expiry", "Why not"])
+    if not st.toggle("More columns", value=False, key=f"{kind}-more",
+                     help="IV and RV themselves, POC gap, premium ÷ ATR, OI, price, ATM, premium, ATR, strike gap, lot"):
+        cols = main
     st.dataframe(shown[cols], hide_index=True, width="stretch", column_config=COLUMNS)
 
 

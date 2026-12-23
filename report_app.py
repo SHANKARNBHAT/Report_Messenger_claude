@@ -228,49 +228,47 @@ st.html(
     """
 )
 
-# The pages by section, as the menu shows them.
+# The pages by section, as the menu shows them: by what you're doing (23 Dec 2026), no longer by market.
+# MORNING: the first look of the day; TRADE: the tools to act; REVIEW: how the paper strategies are doing;
+# RESEARCH: scans and lists to dig in. A section opens on its first page.
 pages = {
-    # The home page (23 Dec 2026): small files only, then the other pages' data warmed in the background (warmup.py).
-    "TODAY": [
+    "MORNING": [
+        # The home page (23 Dec 2026): small files only, then the other pages' data warmed in the background (warmup.py).
         st.Page("today_page.py", title="Today", icon="☀️", url_path="today", default=True),
-    ],
-    "OPTIONS": [
         st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
+    ],
+    "TRADE": [
         st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
-        st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
-        st.Page("index_selling_page.py", title="Auto Options selling", icon="📉",
-                url_path="auto-index-selling"),
-        # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
         st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
-        # One Screener.in page with F&O / cash tabs from 23 Dec 2026 (screener_page.py); the two old pages' code kept.
-        st.Page("screener_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-fno"),
         st.Page("sell_candidates_page.py", title="Option sellers' list", icon="🛡️", url_path="sellers-list"),
-    ],
-    "CASH": [
-        st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers"),
-        # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
-        st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
-        # st.Page("screener_cash_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-cash"),  # merged into screener_page.py
-    ],
-    "FUTURES": [
         st.Page("futures_simulator.py", title="Futures simulator", icon="🧪", url_path="simulator"),
-        st.Page("auto_trader_page.py", title="Auto trader", icon="🤖", url_path="auto"),
-        # st.Page("atr_strikes_page.py", title="F&O ATR", icon="📏", url_path="fno-atr"),  # retired 28 Nov 2026: ATR lags (code kept)
-    ],
-    "COMMODITIES": [
-        st.Page("commodities_page.py", title="Commodities", icon="🌍", url_path="commodities"),
     ],
     "REVIEW": [
         st.Page("scorecard_page.py", title="Strategy scorecard", icon="📒", url_path="scorecard"),
+        st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
+        st.Page("index_selling_page.py", title="Auto Options selling", icon="📉", url_path="auto-index-selling"),
+        st.Page("auto_trader_page.py", title="Auto trader (futures)", icon="🤖", url_path="auto"),
+        # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
+    ],
+    "RESEARCH": [
+        st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers"),
+        # One Screener.in page with F&O / cash tabs from 23 Dec 2026 (screener_page.py); the two old pages' code kept.
+        st.Page("screener_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-fno"),
+        st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
+        st.Page("commodities_page.py", title="Commodities", icon="🌍", url_path="commodities"),
+        # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
+        # st.Page("atr_strikes_page.py", title="F&O ATR", icon="📏", url_path="fno-atr"),  # retired 28 Nov 2026: ATR lags (code kept)
     ],
 }
+# The 🔥 delivery pop-ups (fire_alerts.py) by section: F&O stocks (its OPTIONS) or all tradeable ones (its CASH).
+FIRE_SECTIONS = {"MORNING": "OPTIONS", "TRADE": "OPTIONS", "RESEARCH": "CASH"}
 # Switched off (app_switch.py): only the "App is off" page, unless this browser is unlocked.
 app_switch.gate()
 # One stock's chart (stock_chart_page.py), opened in a new browser tab from the 📈 links of the Pre open
-# tables: not in the menu; the menu shows OPTIONS while it is open.
+# tables: not in the menu; the menu shows MORNING while it is open.
 chart_page = st.Page("stock_chart_page.py", title="Chart", icon="📈", url_path="chart")
 page = st.navigation(pages | {"CHART": [chart_page]}, position="hidden")
-section = next((name for name, items in pages.items() if any(p.url_path == page.url_path for p in items)), "OPTIONS")
+section = next((name for name, items in pages.items() if any(p.url_path == page.url_path for p in items)), "MORNING")
 with st.container(key="menu"):
     # A section opens on its first page.
     columns = st.columns([3] * len(pages) + [2], vertical_alignment="center")
@@ -282,7 +280,7 @@ with st.container(key="menu"):
     for column, item in zip(st.columns(len(pages[section])), pages[section]):
         with column.container(key=f"menu-p-{'on' if item.url_path == page.url_path else 'off'}-{item.url_path or 'home'}"):
             st.page_link(item, width="stretch")
-fire_alerts.show(section)  # the latest day's and week's 🔥 delivery stocks, a pop-up bottom right (OPTIONS, CASH)
+fire_alerts.show(FIRE_SECTIONS.get(section, ""))  # the latest day's and week's 🔥 delivery stocks, a pop-up bottom right (OPTIONS, CASH)
 # The browser tab's title: the page's own name (a page without st.set_page_config, like Pre open, otherwise keeps
 # the title of the last page that set one, e.g. "Futures Simulator").
 st.set_page_config(page_title=page.title, page_icon=page.icon or None)

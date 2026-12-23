@@ -12,6 +12,7 @@ import streamlit as st
 import auto_trader_page as atp
 import opt_sell
 import scorecard as sc
+import strategies
 
 st.title("📒 Strategy scorecard")
 st.caption(
@@ -64,8 +65,14 @@ if picked.empty:
 with st.spinner("Working out the ranges…"):
     table = sc.table(picked, by="Strategy")
 table.insert(1, "Area", table["Strategy"].map(picked.drop_duplicates("Strategy").set_index("Strategy")["Area"]))
+table.insert(1, "What it is", table["Strategy"].map(strategies.plain))
+# The columns that answer "is it working?" first; the rest behind a switch (phones).
+MAIN = ["Strategy", "What it is", "Verdict", "Trades", "Net ₹", "Avg per trade ₹", "Range low ₹", "Range high ₹",
+        "Max drawdown ₹"]
+more = st.toggle("More columns", value=False, key="score-more",
+                 help="Area, days, win %, worst trade, spread paid and the backtest note")
 money = {c: st.column_config.NumberColumn(c, format="₹%d") for c in table.columns if c.endswith("₹")}
-st.dataframe(table, hide_index=True, width="stretch", column_config={
+st.dataframe(table if more else table[MAIN], hide_index=True, width="stretch", column_config={
     **money,
     "Range low ₹": st.column_config.NumberColumn("Range low ₹", format="₹%d",
                                                  help="The average per trade is above this 97.5% of the time"),
@@ -78,6 +85,7 @@ st.dataframe(table, hide_index=True, width="stretch", column_config={
 st.caption("Max drawdown: the biggest fall of the running P&L from its high. Worst trade: the single biggest loss. "
            "A selling strategy can look proven for weeks and give it all back in one gap day: watch these two, not "
            "only the net.")
+strategies.show_glossary(list(table["Strategy"]))
 
 st.subheader("By market context")
 one = st.selectbox("Strategy", list(table["Strategy"]), key="context-strategy")
