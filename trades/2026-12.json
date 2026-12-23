@@ -93983,5 +93983,156 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1797998400000-6610",
+  "symbol": "KAYNES 29DEC 2750 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 49.0,
+  "exit": 50.1,
+  "entry_time": 1797998400000,
+  "exit_time": 1798001160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 12.0,
+  "tp": null,
+  "high": 82.0,
+  "low": 47.0,
+  "nifty": -0.22,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 165.0,
+  "charges": 64.86,
+  "net": -11.35,
+  "spread_cost": 111.49,
+  "underlying": "KAYNES",
+  "expiry": "2026-12-29",
+  "strike": 2750.0,
+  "leg": "KAYNES CE",
+  "context": {
+   "vix": 13.34,
+   "vix_rank": 38,
+   "nifty_day": -0.35,
+   "nifty_sma20": -1.56,
+   "range_pct": 1.9,
+   "dte": 6
+  }
+ },
+ {
+  "id": "1797999300000-6617",
+  "symbol": "TORNTPHARM 29DEC 5100 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 57.0,
+  "exit": 53.3,
+  "entry_time": 1797999300000,
+  "exit_time": 1798001160000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 45.15,
+  "tp": null,
+  "high": 68.8,
+  "low": 53.3,
+  "nifty": -0.2,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797997549863,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -462.5,
+  "charges": 63.12,
+  "net": -629.03,
+  "spread_cost": 103.41,
+  "underlying": "TORNTPHARM",
+  "expiry": "2026-12-29",
+  "strike": 5100.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high",
+  "leg": "TORNTPHARM|CE",
+  "context": {
+   "vix": 13.34,
+   "vix_rank": 38,
+   "nifty_day": -0.35,
+   "nifty_sma20": -1.56,
+   "range_pct": 1.9,
+   "dte": 6
+  }
+ },
+ {
+  "id": "1797999300000-6619",
+  "symbol": "SRF 29DEC 2500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 200,
+  "entry": 26.35,
+  "exit": 25.85,
+  "entry_time": 1797999300000,
+  "exit_time": 1798001280000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 30m",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 19.5,
+  "tp": null,
+  "high": 30.25,
+  "low": 22.35,
+  "nifty": -0.2,
+  "strategies": [
+   "RSI 2H bearish \u2192 PE 30m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797998483759,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -100.0,
+  "charges": 59.44,
+  "net": -237.74,
+  "spread_cost": 78.3,
+  "underlying": "SRF",
+  "expiry": "2026-12-29",
+  "strike": 2500.0,
+  "otm": 0,
+  "why": "RSI 2H bearish \u2192 PE 30m Higher high",
+  "leg": "SRF|PE",
+  "context": {
+   "vix": 13.34,
+   "vix_rank": 38,
+   "nifty_day": -0.35,
+   "nifty_sma20": -1.56,
+   "range_pct": 1.9,
+   "dte": 6
+  }
  }
 ]
