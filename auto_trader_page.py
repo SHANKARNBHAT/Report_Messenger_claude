@@ -724,44 +724,53 @@ def show_delay(history: pd.DataFrame) -> None:
                "worse entry than at first sight, and Delay cost is what it cost in ₹.")
 
 
+def by_signal(history: pd.DataFrame) -> None:
+    counts = history.assign(**{"On timeframes": history["Timeframes"].str.count(r"\+") + 1})
+    st.dataframe(summary(counts.sort_values("On timeframes"), "On timeframes"), width="stretch")
+    st.caption("How many timeframes (2H, 4H, Daily) the stock was on, the same way, when it was traded.")
+    st.dataframe(summary(history, "Timeframes"), width="stretch")
+
+
+def by_strategy(history: pd.DataFrame) -> None:
+    strategies = history.assign(Strategy=history.get("strategies", pd.Series(index=history.index, dtype=object))
+                                .map(lambda s: s if isinstance(s, list) and s else ["—"])).explode("Strategy")
+    st.dataframe(summary(strategies, "Strategy"), width="stretch")
+    st.caption("A trade on stocks found by several strategies counts under each.")
+
+
 def show_results(history: pd.DataFrame, signals: pd.DataFrame | None) -> None:
     if history.empty:
         st.caption("No closed trades here yet.")
         return
-    tabs = st.tabs(["Daily report", "Weekly report", "By stock", "Confirmation", "By signal", "By strategy", "By exit",
-                    "Price reached", "Holding time", "Market mood", "Carry forward", "Entry delay", "Trades"])
-    with tabs[0]:
+    # Three tabs (23 Dec 2026, were 13): the verdict first, the slices on one picker, then the trades.
+    summary_tab, breakdown_tab, trades_tab = st.tabs(["📒 Summary", "🔍 Breakdown", "📄 Trades"])
+    with summary_tab:
+        import scorecard
+
+        st.dataframe(scorecard.table(history.assign(Strategy=history["System"]), by="Strategy"), hide_index=True,
+                     width="stretch")
+        st.caption(f"Verdict after {scorecard.MIN_TRADES} trades: ✅ the whole 95% range of the average per trade above "
+                   "₹0, ❌ below, ➖ spanning ₹0; 🧪 before that. All strategies: the 📒 Strategy scorecard page.")
+        st.markdown("**By day**")
         st.dataframe(report(history, "Date", signals), width="stretch")
-    with tabs[1]:
-        st.dataframe(report(history, "Week", signals).rename_axis("Week of"), width="stretch")
-    with tabs[2]:
-        show_stocks(history)
-    with tabs[3]:
-        show_confirmation(history)
-    with tabs[4]:
-        counts = history.assign(**{"On timeframes": history["Timeframes"].str.count(r"\+") + 1})
-        st.dataframe(summary(counts.sort_values("On timeframes"), "On timeframes"), width="stretch")
-        st.caption("How many timeframes (2H, 4H, Daily) the stock was on, the same way, when it was traded.")
-        st.dataframe(summary(history, "Timeframes"), width="stretch")
-    with tabs[5]:
-        strategies = history.assign(Strategy=history.get("strategies", pd.Series(index=history.index, dtype=object))
-                                    .map(lambda s: s if isinstance(s, list) and s else ["—"])).explode("Strategy")
-        st.dataframe(summary(strategies, "Strategy"), width="stretch")
-        st.caption("A trade on stocks found by several strategies counts under each.")
-    with tabs[6]:
-        st.dataframe(summary(history, "reason"), width="stretch")
-    with tabs[7]:
-        show_reach(history)
-    with tabs[8]:
-        st.dataframe(summary(history, "Held", sort=True), width="stretch")
-        st.caption("From entry to exit.")
-    with tabs[9]:
-        show_mood(history)
-    with tabs[10]:
-        show_carry(history)
-    with tabs[11]:
-        show_delay(history)
-    with tabs[12]:
+    with breakdown_tab:
+        views = {
+            "Weekly report": lambda: st.dataframe(report(history, "Week", signals).rename_axis("Week of"), width="stretch"),
+            "By stock": lambda: show_stocks(history),
+            "Confirmation": lambda: show_confirmation(history),
+            "By signal (timeframes)": lambda: by_signal(history),
+            "By strategy": lambda: by_strategy(history),
+            "By exit": lambda: st.dataframe(summary(history, "reason"), width="stretch"),
+            "Price reached": lambda: show_reach(history),
+            "Holding time": lambda: (st.dataframe(summary(history, "Held", sort=True), width="stretch"),
+                                     st.caption("From entry to exit.")),
+            "Market mood": lambda: show_mood(history),
+            "Carry forward": lambda: show_carry(history),
+            "Entry delay": lambda: show_delay(history),
+        }
+        view = st.selectbox("Slice the results by", list(views), key="results-slice")
+        views[view]()
+    with trades_tab:
         trades = history.assign(Entered=history["entry_time"].map(when), Exited=history["exit_time"].map(when),
                                 Symbol=history["symbol"].map(chart_link))
         st.dataframe(trades[["Exited", "Symbol", "side", "Style", "Timeframes", "qty", "entry", "exit", "high", "low",

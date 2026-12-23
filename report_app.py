@@ -255,6 +255,9 @@ pages = {
     "COMMODITIES": [
         st.Page("commodities_page.py", title="Commodities", icon="🌍", url_path="commodities"),
     ],
+    "REVIEW": [
+        st.Page("scorecard_page.py", title="Strategy scorecard", icon="📒", url_path="scorecard"),
+    ],
 }
 # Switched off (app_switch.py): only the "App is off" page, unless this browser is unlocked.
 app_switch.gate()
