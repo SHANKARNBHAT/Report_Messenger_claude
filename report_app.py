@@ -284,4 +284,6 @@ fire_alerts.show(FIRE_SECTIONS.get(section, ""))  # the latest day's and week's 
 # The browser tab's title: the page's own name (a page without st.set_page_config, like Pre open, otherwise keeps
 # the title of the last page that set one, e.g. "Futures Simulator").
 st.set_page_config(page_title=page.title, page_icon=page.icon or None)
+import row_details  # noqa: E402
+row_details.install()  # wide tables: click a row for its details pop-up
 page.run()

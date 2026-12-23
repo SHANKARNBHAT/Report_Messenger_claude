@@ -109,3 +109,94 @@ def popup(record: dict, title: str = "Details", row: dict | None = None) -> None
 
 def hint() -> None:
     st.caption("Click a row for all its details.")
+
+
+# ---- Every wide table, automatically -------------------------------------------------------------------------
+# install() (report_app, before the page runs) wraps st.dataframe: a table too wide to fit without scrolling right,
+# shown without its own on_select, gets single-row selection and the pop-up above. Tables that already use clicks
+# (picking a position to exit, row_details.table) are left alone.
+WIDE_PX = 1000  # estimated table width above which rows open the pop-up
+_ORIG = "_rd_orig_dataframe"
+
+
+def _width(frame: pd.DataFrame, hide_index) -> int:
+    """A rough on-screen width: ~8 px a character of the header or the longer values, capped per column."""
+    sample = frame.head(50)
+    px = 0 if hide_index else 60
+    for name in frame.columns:
+        try:
+            lengths = sample[name].astype(str).str.len()
+            longest = int(lengths.quantile(0.9)) if len(lengths) else 0
+        except Exception:
+            longest = 10
+        px += min(max(len(str(name)), longest), 30) * 8 + 24
+    return px
+
+
+def _auto_key() -> str:
+    """A key stable across reruns: the calling line, numbered when one line draws several tables in a run."""
+    import inspect
+    from streamlit.runtime.scriptrunner_utils.script_run_context import get_script_run_ctx
+
+    site = "?"
+    for info in inspect.stack(context=0)[2:]:
+        path = info.filename.replace("\\", "/")
+        if "/streamlit/" not in path and not path.endswith("/row_details.py"):
+            site = f"{path.rsplit('/', 1)[-1]}:{info.lineno}"
+            break
+    ctx = get_script_run_ctx()
+    counts = {}
+    if ctx is not None:
+        run, counts = getattr(ctx, "_rd_counts", (None, {}))
+        if run is not ctx.cursors:  # a new run (ctx.reset makes a new cursors dict)
+            counts = {}
+            ctx._rd_counts = (ctx.cursors, counts)
+    n = counts.get(site, 0)
+    counts[site] = n + 1
+    return f"rd-auto-{site}-{n}"
+
+
+def _dialog_open() -> bool:
+    from streamlit.runtime.scriptrunner_utils.script_run_context import get_script_run_ctx
+
+    ctx = get_script_run_ctx()
+    return bool(ctx and getattr(ctx, "has_dialog_opened", False))
+
+
+def install() -> None:
+    from pandas.io.formats.style import Styler
+    from streamlit.delta_generator import DeltaGenerator
+
+    orig = getattr(DeltaGenerator, _ORIG, None) or DeltaGenerator.dataframe
+    setattr(DeltaGenerator, _ORIG, orig)
+
+    def dataframe(self, data=None, *args, **kwargs):
+        if args or kwargs.get("on_select", "ignore") != "ignore":
+            return orig(self, data, *args, **kwargs)
+        frame = data.data if isinstance(data, Styler) else data
+        if (not isinstance(frame, pd.DataFrame) or frame.empty
+                or _width(frame, kwargs.get("hide_index")) <= WIDE_PX):
+            return orig(self, data, *args, **kwargs)
+        key = kwargs.pop("key", None) or _auto_key()
+        try:
+            event = orig(self, data, key=key, on_select="rerun", selection_mode="single-row", **kwargs)
+        except Exception:  # e.g. inside a form: a plain table
+            return orig(self, data, **kwargs)
+        rows = event.selection.rows if event and getattr(event, "selection", None) else []
+        marker = f"rd-shown-{key}"
+        if not rows:
+            st.session_state.pop(marker, None)
+            return event
+        i = rows[0]
+        if st.session_state.get(marker) == i or i >= len(frame) or _dialog_open():
+            return event
+        st.session_state[marker] = i
+        row = frame.iloc[i].to_dict()
+        order = kwargs.get("column_order")
+        shown = {k: row[k] for k in order if k in row} if order else row
+        heading = next((str(row[c]) for c in ("symbol", "Symbol", "Stock", "stock", "name", "Name") if c in row), "Details")
+        st.dialog(heading, width="large")(_form)(shown, row)
+        return event
+
+    DeltaGenerator.dataframe = dataframe
+    st.dataframe = lambda *a, **k: dataframe(st._main, *a, **k)
