@@ -93542,5 +93542,49 @@
   "frame": "Daily",
   "mirror_of": "1797997500000-6608",
   "leg": "POWERINDIA|PE|SELL"
+ },
+ {
+  "id": "1797998400000-6612",
+  "symbol": "BANKBARODA 29DEC 290 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 2925,
+  "entry": 4.0,
+  "exit": 3.5,
+  "entry_time": 1797998400000,
+  "exit_time": 1797998760000,
+  "reason": "SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 3.5,
+  "tp": null,
+  "high": 4.1,
+  "low": 3.5,
+  "nifty": -0.16,
+  "strategies": [
+   "RSI 4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1797997549863,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1462.5,
+  "charges": 72.0,
+  "net": -1699.03,
+  "spread_cost": 164.53,
+  "underlying": "BANKBARODA",
+  "expiry": "2026-12-29",
+  "strike": 290.0,
+  "otm": 0,
+  "why": "RSI 4H bullish \u2192 CE 15m Higher high",
+  "leg": "BANKBARODA|CE"
  }
 ]
