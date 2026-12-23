@@ -97333,5 +97333,54 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1798006320000-6658",
+  "symbol": "BANKNIFTY 29DEC 62700 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 439.05,
+  "exit": 402.9,
+  "entry_time": 1798006320000,
+  "exit_time": 1798007760000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 359.9,
+  "tp": null,
+  "high": 470.0,
+  "low": 402.9,
+  "nifty": -0.39,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1084.5,
+  "charges": 76.2,
+  "net": -1185.96,
+  "spread_cost": 25.26,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 62700.0,
+  "otm": 1,
+  "leg": "BANKNIFTY CE",
+  "live": true,
+  "context": {
+   "vix": 13.27,
+   "vix_rank": 36,
+   "nifty_day": -0.39,
+   "nifty_sma20": -1.62,
+   "range_pct": 1.9,
+   "dte": 6
+  }
  }
 ]

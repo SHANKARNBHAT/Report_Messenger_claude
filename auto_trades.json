@@ -2,55 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1798006320000-6658",
-   "symbol": "BANKNIFTY 29DEC 62700 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 439.05,
-   "sl": 359.9,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 402.9,
-   "time": 1798006320000,
-   "status": "open",
-   "passed": false,
-   "high": 470.0,
-   "low": 404.0,
-   "ltp": 416.8,
-   "nifty": -0.39,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE",
-   "underlying": "BANKNIFTY",
-   "security_id": 59931,
-   "expiry": "2026-12-29",
-   "strike": 62700.0,
-   "otm": 1,
-   "live": true,
-   "context": {
-    "vix": 13.27,
-    "vix_rank": 36,
-    "nifty_day": -0.39,
-    "nifty_sma20": -1.62,
-    "range_pct": 1.9,
-    "dte": 6
-   }
-  },
-  {
    "id": "1798006320000-6658-S",
    "symbol": "BANKNIFTY 29DEC 62500 PE",
    "side": "SELL",
@@ -69,9 +20,9 @@
    "time": 1798006320000,
    "status": "open",
    "passed": false,
-   "high": 405.45,
+   "high": 411.95,
    "low": 360.25,
-   "ltp": 380.9,
+   "ltp": 392.0,
    "nifty": -0.39,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1611,6 +1562,7 @@
  ],
  "seq": 6663,
  "log": [
+  "23 Dec 12:08  BANKNIFTY 29DEC 62700 CE: Below prev HA low at 402.9 (OPT ATM HA)",
   "23 Dec 11:58  OPT RSI X: 0 new triggers, 0 entered",
   "23 Dec 11:58  OPT RSI: 0 entered, 1 triggers still watched",
   "23 Dec 11:58  OPT STK HA Pre open: 0 entered, 25 triggers watched",
@@ -1909,11 +1861,10 @@
   "23 Dec 09:15  PERSISTENT 29DEC 6300 PE: OPT RSI X BUY 125 at 83.15 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 54.2, SMA RSI 57.5) \u2192 PE), SL 81.9",
   "23 Dec 09:15  BAJAJ-AUTO 29DEC 10300 CE: SELL RSI X SELL 75 at 117.1, SL 117.95, margin \u20b9135,845, hedge 10800 CE bought at 12.7",
   "23 Dec 09:15  BAJAJ-AUTO 29DEC 10300 PE: OPT RSI X BUY 75 at 112.7 (09:15, Daily SMA 14 cross bearish at the candle's open (RSI 46.3, SMA RSI 46.3) \u2192 PE), SL 100.0",
-  "23 Dec 09:15  CUMMINSIND 29DEC 4250 CE: SELL RSI X SELL 200 at 57.4, SL 65.3, margin \u20b9173,036, hedge 4500 CE bought at 7.9",
-  "23 Dec 09:15  CUMMINSIND 29DEC 4250 PE: OPT RSI X BUY 200 at 68.45 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 47.8, SMA RSI 49.3) \u2192 PE), SL 51.85"
+  "23 Dec 09:15  CUMMINSIND 29DEC 4250 CE: SELL RSI X SELL 200 at 57.4, SL 65.3, margin \u20b9173,036, hedge 4500 CE bought at 7.9"
  ],
- "page_run": 1798007561280,
- "updated": 1798007561280,
+ "page_run": 1798007932982,
+ "updated": 1798007932982,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1934,10 +1885,10 @@
  },
  "summary_day": "2026-12-22",
  "opt_checked": {
-  "NIFTY CE": 1798007561,
-  "NIFTY PE": 1798007561,
-  "BANKNIFTY CE": 1798007561,
-  "BANKNIFTY PE": 1798007561
+  "NIFTY CE": 1798007932,
+  "NIFTY PE": 1798007932,
+  "BANKNIFTY CE": 1798007932,
+  "BANKNIFTY PE": 1798007932
  },
  "alerted": {
   "dhan": "2026-12-23"
