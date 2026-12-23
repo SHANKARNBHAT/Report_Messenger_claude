@@ -1322,7 +1322,7 @@
    "passed": false,
    "high": 600.0,
    "low": 411.1,
-   "ltp": 566.6,
+   "ltp": 560.0,
    "nifty": -0.21,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -1371,7 +1371,7 @@
    "passed": false,
    "high": 381.65,
    "low": 257.15,
-   "ltp": 275.4,
+   "ltp": 273.0,
    "nifty": -0.21,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1410,6 +1410,7 @@
  ],
  "seq": 6674,
  "log": [
+  "23 Dec 12:56  BANKNIFTY 29DEC 62500 PE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "23 Dec 12:50  OPT RSI X: 0 new triggers, 0 entered",
   "23 Dec 12:50  OPT RSI: 0 entered, 1 triggers still watched",
   "23 Dec 12:50  OPT RSI MAHABANK|CE: The data feed refused a new token: Invalid TOTP. Next try in about 3 min (the page waits, so as not to keep the feed's lock on).",
@@ -1708,11 +1709,10 @@
   "23 Dec 10:01  ENRIN 29DEC 3350 PE: OPT STK HA BUY 175 at 44.35 (10:00, solid green HA after red), SL 33.0",
   "23 Dec 10:01  BANKNIFTY 29DEC 62700 CE: SELL ATM HA SELL 30 at 461.1, SL 575.45, margin \u20b9210,392, hedge 63200 CE bought at 253.4",
   "23 Dec 10:01  BANKNIFTY 29DEC 62500 PE: OPT ATM HA BUY 30 at 389.1 (10:01, above the previous HA high 389.1), SL 315.0",
-  "23 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered",
-  "23 Dec 09:50  OPT RSI: 4 entered, 2 triggers still watched"
+  "23 Dec 09:50  OPT RSI X: 0 new triggers, 0 entered"
  ],
- "page_run": 1798010444046,
- "updated": 1798010444046,
+ "page_run": 1798010794625,
+ "updated": 1798010794625,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1733,10 +1733,10 @@
  },
  "summary_day": "2026-12-22",
  "opt_checked": {
-  "NIFTY CE": 1798010260,
-  "NIFTY PE": 1798010260,
-  "BANKNIFTY CE": 1798010260,
-  "BANKNIFTY PE": 1798010260
+  "NIFTY CE": 1798010794,
+  "NIFTY PE": 1798010794,
+  "BANKNIFTY CE": 1798010794,
+  "BANKNIFTY PE": 1798010794
  },
  "alerted": {
   "dhan": "2026-12-23"
