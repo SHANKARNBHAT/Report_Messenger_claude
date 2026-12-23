@@ -69,6 +69,7 @@ import ha_index
 import ha_pure
 import ha_vp
 import ha_weekly
+import fill_cost
 import opt_atm
 import opt_ha_alert
 import opt_stk
@@ -232,7 +233,10 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
     qty = position["qty"]
     buy, sell = (position["entry"], price) if position["side"] == "BUY" else (price, position["entry"])
     gross = (sell - buy) * qty
-    cost = (opt_atm.charges if position.get("system") in (*OPTION_SYSTEMS, *opt_sell.BUY_OF) else charges)(buy * qty, sell * qty)
+    is_option = position.get("system") in (*OPTION_SYSTEMS, *opt_sell.BUY_OF)
+    cost = (opt_atm.charges if is_option else charges)(buy * qty, sell * qty)
+    # The bid-ask spread a real order pays (fill_cost.py): the paper fills are at the last / trigger price.
+    spread = fill_cost.cost(position.get("underlying"), [position["entry"], price], qty) if is_option else None
     high = max(high or position.get("high") or position["entry"], price)
     low = min(low or position.get("low") or position["entry"], price)
     trades_of(files, month_of(when_ms)).append({
@@ -246,7 +250,8 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
         "strategies": position.get("strategies", []), "first_seen": position.get("first_seen"),
         "agrees": position.get("agrees"), "sma_rsi": position.get("sma_rsi"),
         "gross": round(gross, 2), "charges": round(cost, 2),
-        "net": round(gross - cost, 2),
+        "net": round(gross - cost - (spread or 0), 2),
+        **({"spread_cost": spread} if spread is not None else {}),
         **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why", "margin", "mirror_of", "leg", "live")
            if position.get(k) is not None},
     })

@@ -81,7 +81,7 @@ def main() -> None:
     margins = sells["margin"].dropna() if "margin" in sells else pd.Series(dtype=float)
     net = sells["net"].sum() if not sells.empty else 0.0
     m = st.columns(6)
-    m[0].metric("Net P&L (closed)", f"₹{net:,.0f}")
+    m[0].metric("Net P&L (closed)", f"₹{net:,.0f}", help=atp.spread_help(sells))
     m[1].metric("Open P&L", f"₹{open_pnl:,.0f}")
     m[2].metric("Trades closed", len(sells))
     m[3].metric("Win rate", f"{100 * (sells['net'] > 0).mean():.1f}%" if len(sells) else "—")

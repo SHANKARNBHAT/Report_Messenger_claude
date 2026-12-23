@@ -17,7 +17,7 @@ BANKNIFTY (LIVE, from 22 Dec 2026, the user's rule; its OTM strike, dd.OTM_STEPS
     bought at that high (or the minute's open, when it opened above it): find_live_entry.
   * Exit: the first minute its price goes below the previous HA candle's low (the candle before the one the price
     is in, so the level moves with each new candle), at that low or the minute's open below it; else 3:15 PM.
-  Slippage is accepted: the paper fill is the trigger price.
+  Slippage is accepted: the paper fill is the trigger price (the bid-ask spread is charged at the close, fill_cost.py).
 
 A run (auto_trader.py) checks the 1-minute bars since the last one, so an entry or exit between runs
 is found at the minute it happened. The ATM strike is the one at the time of the run.

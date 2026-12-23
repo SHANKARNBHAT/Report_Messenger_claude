@@ -138,6 +138,9 @@ def hedged_trade(sell: dict, exit_price: float, exit_ms: int, reason: str, wing_
     credit, debit = sell["entry"] - hedge["entry"], exit_price - wing_exit
     gross = (credit - debit) * qty
     cost = charges(exit_price * qty, sell["entry"] * qty) + charges(hedge["entry"] * qty, wing_exit * qty)
+    import fill_cost  # both legs pay the bid-ask spread on the way in and out
+
+    spread = fill_cost.cost(sell.get("underlying"), [sell["entry"], exit_price, hedge["entry"], wing_exit], qty)
     gap = abs(hedge["strike"] - sell["strike"])
     return {
         "id": f"{sell['id']}-H", "symbol": f"{sell['symbol']} / {hedge['strike']:g}", "side": "SELL",
@@ -145,8 +148,8 @@ def hedged_trade(sell: dict, exit_price: float, exit_ms: int, reason: str, wing_
         "entry_time": sell["time"], "exit_time": exit_ms, "reason": reason, "source": sell["source"],
         "timeframes": sell.get("timeframes", []), "system": HEDGED[sell["system"]], "style": "opt_sell",
         "passed": False, "carried": False, "sl": sell["sl"], "tp": None, "strategies": sell.get("strategies", []),
-        "gross": round(gross, 2), "charges": round(cost, 2), "net": round(gross - cost, 2),
-        "margin": round(max(gap * qty - credit * qty, 0), 2),
+        "gross": round(gross, 2), "charges": round(cost, 2), "net": round(gross - cost - spread, 2),
+        "spread_cost": spread, "margin": round(max(gap * qty - credit * qty, 0), 2),
         "wing_strike": hedge["strike"], "wing_entry": hedge["entry"], "wing_exit": round(wing_exit, 2),
         "sold_entry": sell["entry"], "sold_exit": round(exit_price, 2),
         **{k: sell[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "mirror_of", "leg") if sell.get(k) is not None},

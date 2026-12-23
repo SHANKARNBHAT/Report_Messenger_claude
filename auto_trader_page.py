@@ -27,6 +27,7 @@ import plotly.graph_objects as go
 import requests
 import streamlit as st
 
+import fill_cost
 import futures_simulator as fs
 import ha_index
 import ha_vp
@@ -123,12 +124,22 @@ def branch_file(path: str, sha: str):
     return response.json()
 
 
+def spread_help(trades: pd.DataFrame) -> str:
+    """The Net P&L metric's help: how much of it is the estimated bid-ask spread (fill_cost.py)."""
+    spread = trades["spread_cost"].sum() if "spread_cost" in trades else 0
+    return (f"After brokerage, taxes and ₹{spread:,.0f} of bid-ask spread (about {fill_cost.HALF_SPREAD_INDEX:.1%} of the "
+            f"premium a side for index options, {fill_cost.HALF_SPREAD_STOCK:.2%} for stock options): a real order pays "
+            "the ask to buy and gets the bid to sell, while the paper fills are at the last price.")
+
+
 def load_trades(folder: str) -> pd.DataFrame:
     try:
         rows = [trade for path, sha in listing(folder) for trade in branch_file(path, sha)]
     except (requests.RequestException, ValueError) as exc:
         st.warning(f"Could not load {folder}/: {exc}")
         rows = []
+    if folder == "trades":  # the bot's option trades: net after the bid-ask spread (fill_cost.py), older ones estimated
+        rows = fill_cost.with_spread(rows)
     return prepare(pd.DataFrame(rows))
 
 
@@ -922,7 +933,7 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
     today = datetime.now(fs.IST).date()
     open_pnl = sum(v for v in map(unrealized, positions) if v is not None)
     stats = st.columns(5)
-    stats[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}")
+    stats[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}", help=spread_help(trades))
     stats[1].metric("Today (closed)", f"₹{trades.loc[trades['Date'] == today, 'net'].sum():,.0f}")
     stats[2].metric("Open P&L", f"₹{open_pnl:,.0f}")
     stats[3].metric("Trades closed", len(trades))

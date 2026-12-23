@@ -134,7 +134,7 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
     positions = [p for p in account["positions"] if p.get("system") == rsi_opt.SYSTEM]
     open_pnl = sum((p["ltp"] - p["entry"]) * p["qty"] for p in positions if p.get("ltp"))
     m = st.columns(4)
-    m[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}")
+    m[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}", help=atp.spread_help(trades))
     m[1].metric("Open P&L", f"₹{open_pnl:,.0f}")
     m[2].metric("Trades closed", len(trades))
     m[3].metric("Win rate", f"{100 * (trades['net'] > 0).mean():.1f}%" if len(trades) else "—")
@@ -179,7 +179,7 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
     positions = [p for p in account["positions"] if p.get("system") == rsi_cross.SYSTEM]
     open_pnl = sum((p["ltp"] - p["entry"]) * p["qty"] for p in positions if p.get("ltp"))
     m = st.columns(4)
-    m[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}")
+    m[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}", help=atp.spread_help(trades))
     m[1].metric("Open P&L", f"₹{open_pnl:,.0f}")
     m[2].metric("Trades closed", len(trades))
     m[3].metric("Win rate", f"{100 * (trades['net'] > 0).mean():.1f}%" if len(trades) else "—")
@@ -422,7 +422,7 @@ def stocks_body(account: dict) -> None:
 
     today = datetime.now(dd.IST).date()
     stats = st.columns(5)
-    stats[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}")
+    stats[0].metric("Net P&L (closed)", f"₹{trades['net'].sum():,.0f}", help=atp.spread_help(trades))
     stats[1].metric("Today (closed)", f"₹{trades.loc[trades['Date'] == today, 'net'].sum():,.0f}")
     stats[2].metric("Open P&L", f"₹{sum(v for v in map(unrealized, positions) if v is not None):,.0f}")
     stats[3].metric("Trades closed", len(trades))
