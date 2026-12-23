@@ -15,7 +15,7 @@ import streamlit as st
 import futures_simulator as fs
 import sell_candidates as sc
 
-st.title("🛡️ Option sellers' list")
+st.title("🛡️ Option sellers' & buyers' list")
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -58,40 +58,65 @@ if table.empty:
     st.stop()
 
 table["Event before expiry"] = table["event"].map(lambda e: f"{e['purpose']} · {e['date']}" if e else "")
-table["Why not"] = table["why_not"].map(lambda w: ", ".join(w))
 table["Chart"] = table["symbol"].map(lambda s: f"/chart?stock={quote(s)}&tf=D")
+for col in ("poc_gap", "poc_near", "zone", "buy_pass", "buy_why_not"):  # lists made before 23 Dec 2026 lack them
+    if col not in table:
+        table[col] = None
+table["Zone"] = table["zone"].map({"calm": "🟢 calm", "moving": "🔥 moving"}).fillna("")
+COLUMNS = {
+    "Chart": st.column_config.LinkColumn("Chart", display_text="📈", width="small"),
+    "symbol": "Stock", "Pass": st.column_config.CheckboxColumn("Pass"),
+    "iv_rv": st.column_config.NumberColumn("IV ÷ RV", format="%.2f", help="Above 1: rich premium; below 1: cheap"),
+    "iv": st.column_config.NumberColumn("ATM IV %", format="%.1f"),
+    "rv": st.column_config.NumberColumn(f"RV {sc.RV_DAYS}d %", format="%.1f"),
+    "ratio": st.column_config.NumberColumn("ATR ÷ strike", format="%.2f"),
+    "premium_atr": st.column_config.NumberColumn("Premium ÷ ATR", format="%.2f"),
+    "spread": st.column_config.NumberColumn("Spread %", format="%.1f"),
+    "oi": st.column_config.NumberColumn("ATM OI", format="localized"),
+    "Zone": st.column_config.TextColumn("POC zone", help="🟢 calm: the 1Y and previous year POCs within 20% and the price "
+                                        "within 7% of one (moved 6-8% less the next month in the test); 🔥 moving: the "
+                                        "POCs 35%+ apart or the price 15%+ from both (moved more)"),
+    "poc_gap": st.column_config.NumberColumn("POC gap %", format="%.1f", help="1Y POC vs the previous year's POC"),
+    "poc_near": st.column_config.NumberColumn("From POC %", format="%.1f", help="Price from the nearer of the two"),
+    "price": st.column_config.NumberColumn("Price", format="%.2f"),
+    "atm": st.column_config.NumberColumn("ATM", format="%g"),
+    "premium": st.column_config.NumberColumn("ATM premium", format="%.2f"),
+    "atr": st.column_config.NumberColumn("ATR", format="%.2f"),
+    "step": st.column_config.NumberColumn("Strike gap", format="%g"),
+    "lot": st.column_config.NumberColumn("Lot", format="localized"),
+}
 
-top = st.columns([2, 2, 3], vertical_alignment="bottom")
-only = top[0].toggle("Passing stocks only", value=True)
-search = top[1].text_input("Find a stock", placeholder="e.g. RELIANCE").strip().upper()
-top[2].caption(f"**{int(table['pass'].sum())}** of {len(table)} F&O stocks pass today")
 
-shown = table[table["pass"]] if only else table
-if search:
-    shown = table[table["symbol"].str.contains(search, regex=False)]
-shown = shown.sort_values("iv_rv", ascending=False, na_position="last")
+def show(kind: str) -> None:
+    """The Sellers or Buyers tab: `kind` "sell" / "buy"."""
+    sell = kind == "sell"
+    t = table.assign(Pass=table["pass" if sell else "buy_pass"].fillna(False).astype(bool),
+                     **{"Why not": table["why_not" if sell else "buy_why_not"].map(lambda w: ", ".join(w or []))})
+    top = st.columns([2, 2, 3], vertical_alignment="bottom")
+    only = top[0].toggle("Passing stocks only", value=True, key=f"{kind}-only")
+    search = top[1].text_input("Find a stock", placeholder="e.g. RELIANCE", key=f"{kind}-find").strip().upper()
+    top[2].caption(f"**{int(t['Pass'].sum())}** of {len(t)} F&O stocks pass today")
+    shown = t[t["Pass"]] if only else t
+    if search:
+        shown = t[t["symbol"].str.contains(search, regex=False)]
+    # sellers: the richest premium first; buyers: the cheapest
+    shown = shown.sort_values("iv_rv", ascending=not sell, na_position="last")
+    cols = ["Chart", "symbol", "Pass", "iv_rv", "iv", "rv", "ratio", "Zone", "poc_gap", "poc_near", "premium_atr",
+            "spread", "oi", "price", "atm", "premium", "atr", "step", "lot", "Event before expiry", "Why not"]
+    st.dataframe(shown[cols], hide_index=True, width="stretch", column_config=COLUMNS)
 
-st.dataframe(
-    shown[["Chart", "symbol", "pass", "iv_rv", "iv", "rv", "ratio", "premium_atr", "spread", "oi", "price", "atm",
-           "premium", "atr", "step", "lot", "Event before expiry", "Why not"]],
-    hide_index=True, width="stretch",
-    column_config={
-        "Chart": st.column_config.LinkColumn("Chart", display_text="📈", width="small"),
-        "symbol": "Stock", "pass": st.column_config.CheckboxColumn("Pass"),
-        "iv_rv": st.column_config.NumberColumn("IV ÷ RV", format="%.2f", help="Above 1: rich premium"),
-        "iv": st.column_config.NumberColumn("ATM IV %", format="%.1f"),
-        "rv": st.column_config.NumberColumn(f"RV {sc.RV_DAYS}d %", format="%.1f"),
-        "ratio": st.column_config.NumberColumn("ATR ÷ strike", format="%.2f", help="Low suits a seller"),
-        "premium_atr": st.column_config.NumberColumn("Premium ÷ ATR", format="%.2f"),
-        "spread": st.column_config.NumberColumn("Spread %", format="%.1f"),
-        "oi": st.column_config.NumberColumn("ATM OI", format="localized"),
-        "price": st.column_config.NumberColumn("Price", format="%.2f"),
-        "atm": st.column_config.NumberColumn("ATM", format="%g"),
-        "premium": st.column_config.NumberColumn("ATM premium", format="%.2f"),
-        "atr": st.column_config.NumberColumn("ATR", format="%.2f"),
-        "step": st.column_config.NumberColumn("Strike gap", format="%g"),
-        "lot": st.column_config.NumberColumn("Lot", format="localized"),
-    })
+
+sell_tab, buy_tab = st.tabs(["🛡️ Sellers", "🎯 Buyers"])
+with sell_tab:
+    show("sell")
+with buy_tab:
+    st.caption(f"**Buying:** a stock passes when its ATM options are **cheap for how the stock really moves** (IV ÷ RV ≤ "
+               f"{rules.get('buy_iv_rv_max', sc.BUY_IV_RV_MAX):g}) and the spread is ≤ {rules.get('spread_max', sc.SPREAD_MAX):g}%. "
+               "A buyer needs the move to beat the premium's decay, so the cheaper the premium for the movement, the "
+               "better. 🔥 moving stocks (far from their POCs, or POCs far apart) moved more the next month in the "
+               "test; a results date before expiry means a likely big move but also a likely IV drop after it. ATR ÷ "
+               "strike is shown, but in the paper buys (30 Nov-22 Dec) every ATR ÷ strike group lost.")
+    show("buy")
 if data.get("missed"):
     with st.expander(f"Not read today ({len(data['missed'])})"):
         st.caption(" · ".join(data["missed"]))

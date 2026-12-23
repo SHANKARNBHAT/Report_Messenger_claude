@@ -209,6 +209,12 @@ def stock_row(bars: pd.DataFrame, factors: dict[str, float], end: pd.Timestamp) 
         found = vp.levels(bars[(bars.index >= first) & (bars.index <= last)])
         if found:
             row |= {f"{period} VAL": found["VAL"], f"{period} POC": found["POC"]}
+    # The previous year's POC (the year before the latest one): with the 1Y POC, the Option sellers' list's POC gap.
+    first, last = spans["2Y"][0], spans["1Y"][0] - pd.Timedelta(days=1)
+    if bars.index[0] <= first + pd.Timedelta(days=vp.LATE_START_DAYS):
+        found = vp.levels(bars[(bars.index >= first) & (bars.index <= last)])
+        if found:
+            row["PY POC"] = found["POC"]
     return row if "D20" in row and any(f"{p} POC" in row for p in PERIODS) else None
 
 

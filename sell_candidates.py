@@ -13,8 +13,13 @@ MIN_DAYS away:
   * Spread %: the ATM CE's and PE's bid-ask spread over their price (the cost of getting in and out).
   * OI: the ATM CE's and PE's open interest, contracts.
   * Event: the next board meeting for results or a dividend (NSE's event calendar) on or before the expiry.
-A stock passes (PASS) with IV / RV >= IV_RV_MIN, ATR / strike <= RATIO_MAX, spread <= SPREAD_MAX and no event before
-the expiry. These are the general rules of thumb for selling, not yet tested on this app's trades.
+  * POC gap: the 1 year POC against the previous year's (cash_vp.py's "1Y POC" and "PY POC"), % of the price, and how
+    near the price is to the nearer of them. Tested on 13,353 F&O stock-months (2021-2026, 23 Dec 2026): with the two
+    POCs within 20% and the price near them ("calm zone") a stock moved 6-8% less the next month than like stocks; far
+    from both, or the POCs 35%+ apart ("moving"), it moved more.
+SELLERS: a stock passes (pass) with IV / RV >= IV_RV_MIN, ATR / strike <= RATIO_MAX, spread <= SPREAD_MAX and no event
+before the expiry. BUYERS (buy_pass): IV / RV <= BUY_IV_RV_MAX (the premium cheap for the stock's real movement) and
+spread <= SPREAD_MAX; the zone is shown, not required. Rules of thumb, not yet proven on this app's trades.
 
   python sell_candidates.py OUT_DIR    (the data branch's folder; Dhan's secrets in the environment)
 """
@@ -32,6 +37,10 @@ FILE = "sell-candidates/latest.json"
 IV_RV_MIN = 1.2
 RATIO_MAX = 2.5
 SPREAD_MAX = 3.0  # %
+BUY_IV_RV_MAX = 1.0
+IV_SPREAD_MAX = 10.0  # % spread above which the option's IV is left out (no IV / RV)
+CALM_GAP, CALM_NEAR = 20.0, 7.0  # POC gap and nearness (%) of a "calm zone"
+MOVING_GAP, MOVING_FAR = 35.0, 15.0  # POCs this far apart, or the price this far from both: "moving"
 EVENTS = ("Financial Results", "Dividend")  # board meeting purposes that move a stock's options
 RV_DAYS = 20
 MIN_DAYS = 7  # an expiry closer than this is passed over for the next one (near expiry the IV is noisy)
@@ -106,11 +115,34 @@ def mean(*values) -> float | None:
     return round(sum(got) / len(got), 2) if got else None
 
 
+def poc_zone(price: float, levels: dict) -> dict:
+    """{"poc_gap", "poc_near" (% of the price), "zone": "calm" / "moving" / ""} from the 1Y and previous year POCs."""
+    one, prev = levels.get("1Y POC"), levels.get("PY POC")
+    if not one or not prev or not price:
+        return {"poc_gap": None, "poc_near": None, "zone": ""}
+    gap = 100 * abs(one - prev) / price
+    near = 100 * min(abs(price - one), abs(price - prev)) / price
+    zone = "calm" if gap < CALM_GAP and near < CALM_NEAR else "moving" if gap >= MOVING_GAP or near >= MOVING_FAR else ""
+    return {"poc_gap": round(gap, 1), "poc_near": round(near, 1), "zone": zone}
+
+
+def judge_buy(row: dict) -> list[str]:
+    """Why a stock's options are not cheap to buy (empty: they are)."""
+    why = []
+    if row["iv_rv"] is None:
+        why.append("no reliable IV")
+    elif row["iv_rv"] > BUY_IV_RV_MAX:
+        why.append(f"IV / RV over {BUY_IV_RV_MAX:g}")
+    if row["spread"] is None or row["spread"] > SPREAD_MAX:
+        why.append(f"spread over {SPREAD_MAX:g}%" if row["spread"] else "no bid / ask")
+    return why
+
+
 def judge(row: dict) -> list[str]:
     """Why a stock fails (empty: it passes)."""
     why = []
     if row["iv_rv"] is None:
-        why.append("no IV / RV")
+        why.append("no reliable IV")
     elif row["iv_rv"] < IV_RV_MIN:
         why.append(f"IV / RV under {IV_RV_MIN:g}")
     if row["ratio"] > RATIO_MAX:
@@ -122,7 +154,20 @@ def judge(row: dict) -> list[str]:
     return why
 
 
-def build(limit: int | None = None) -> dict:
+def cash_levels(data_dir: str | None) -> dict:
+    """cash_vp.py's stocks ({symbol: {"1Y POC", "PY POC", ...}}): the data branch's folder, else GitHub's copy."""
+    try:
+        if data_dir and (Path(data_dir) / "cash-vp" / "levels.json").exists():
+            return json.loads((Path(data_dir) / "cash-vp" / "levels.json").read_text(encoding="utf-8"))["stocks"]
+        import futures_simulator as fs
+
+        return fs.data_file("cash-vp/levels.json").json()["stocks"]
+    except Exception as exc:
+        print("No cash volume profile levels:", exc)
+        return {}
+
+
+def build(limit: int | None = None, data_dir: str | None = None) -> dict:
     import dhan_data as dd
     import strike_steps
 
@@ -132,6 +177,7 @@ def build(limit: int | None = None) -> dict:
         frame = frame.head(limit)
     closes = closes_by_stock(list(frame["symbol"]))
     meetings = board_meetings()
+    cash = cash_levels(data_dir)
     expiry = None
     rows, missed = [], []
     for r in frame.itertuples():
@@ -159,24 +205,30 @@ def build(limit: int | None = None) -> dict:
         row = {
             "symbol": r.symbol, "price": round(float(spot), 2), "atm": a["strike"], "lot": int(r.lot_size or 0),
             "atr": round(float(r.atr_14), 2), "step": float(r.step), "ratio": round(float(r.ratio), 2),
-            "iv": iv, "rv": rv, "iv_rv": round(iv / rv, 2) if iv and rv else None,
+            "iv": iv, "rv": rv,
+            # IV from a stale last price (a wide spread: the option hardly traded) is not trusted
+            "iv_rv": round(iv / rv, 2) if iv and rv and spreads and max(spreads) <= IV_SPREAD_MAX else None,
             "premium": premium, "premium_atr": round(premium / float(r.atr_14), 2) if premium and r.atr_14 else None,
             "spread": round(max(spreads), 2) if spreads else None,
             "oi": int((a.get("ce_oi") or 0) + (a.get("pe_oi") or 0)),
             "event": upcoming[0] if upcoming else None,
+            **poc_zone(float(spot), cash.get(r.symbol, {})),
         }
         row["why_not"] = judge(row)
         row["pass"] = not row["why_not"]
+        row["buy_why_not"] = judge_buy(row)
+        row["buy_pass"] = not row["buy_why_not"]
         rows.append(row)
         print(f"{r.symbol}: IV {iv} RV {rv} ratio {row['ratio']} {'PASS' if row['pass'] else row['why_not']}", flush=True)
     return {"updated": datetime.now(dd.IST).isoformat(timespec="minutes"), "expiry": expiry, "atr_date": atr_date,
-            "rules": {"iv_rv_min": IV_RV_MIN, "ratio_max": RATIO_MAX, "spread_max": SPREAD_MAX},
+            "rules": {"iv_rv_min": IV_RV_MIN, "ratio_max": RATIO_MAX, "spread_max": SPREAD_MAX,
+                      "buy_iv_rv_max": BUY_IV_RV_MAX},
             "events_read": bool(meetings), "stocks": rows, "missed": missed}
 
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ".") / FILE
-    data = build(int(sys.argv[2]) if len(sys.argv) > 2 else None)
+    data = build(int(sys.argv[2]) if len(sys.argv) > 2 else None, sys.argv[1] if len(sys.argv) > 1 else None)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=1), encoding="utf-8")
     print(f"{len(data['stocks'])} stocks, {sum(s['pass'] for s in data['stocks'])} pass; saved to {out}")
