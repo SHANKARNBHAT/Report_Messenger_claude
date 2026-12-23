@@ -97140,5 +97140,198 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1798005600000-6651",
+  "symbol": "FORCEMOT 29DEC 26500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 25,
+  "entry": 356.0,
+  "exit": 331.6,
+  "entry_time": 1798005600000,
+  "exit_time": 1798007100000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 221.9,
+  "tp": null,
+  "high": 441.45,
+  "low": 331.59,
+  "nifty": -0.39,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -610.0,
+  "charges": 67.03,
+  "net": -805.96,
+  "spread_cost": 128.93,
+  "underlying": "FORCEMOT",
+  "expiry": "2026-12-29",
+  "strike": 26500.0,
+  "leg": "FORCEMOT PE",
+  "context": {
+   "vix": 13.29,
+   "vix_rank": 37,
+   "nifty_day": -0.34,
+   "nifty_sma20": -1.57,
+   "range_pct": 1.9,
+   "dte": 6
+  }
+ },
+ {
+  "id": "1798005600000-6655",
+  "symbol": "SIEMENS 29DEC 3750 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 47.5,
+  "exit": 44.35,
+  "entry_time": 1798005600000,
+  "exit_time": 1798006740000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 41.9,
+  "tp": null,
+  "high": 48.15,
+  "low": 44.35,
+  "nifty": -0.34,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -551.25,
+  "charges": 65.75,
+  "net": -737.55,
+  "spread_cost": 120.55,
+  "underlying": "SIEMENS",
+  "expiry": "2026-12-29",
+  "strike": 3750.0,
+  "leg": "SIEMENS PE",
+  "context": {
+   "vix": 13.29,
+   "vix_rank": 37,
+   "nifty_day": -0.34,
+   "nifty_sma20": -1.57,
+   "range_pct": 1.9,
+   "dte": 6
+  }
+ },
+ {
+  "id": "1798006500000-6658",
+  "symbol": "ALKEM 29DEC 5300 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 59.3,
+  "exit": 55.0,
+  "entry_time": 1798006500000,
+  "exit_time": 1798006980000,
+  "reason": "SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 55.0,
+  "tp": null,
+  "high": 59.3,
+  "low": 55.0,
+  "nifty": -0.37,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -537.5,
+  "charges": 63.66,
+  "net": -708.32,
+  "spread_cost": 107.16,
+  "underlying": "ALKEM",
+  "expiry": "2026-12-29",
+  "strike": 5300.0,
+  "leg": "ALKEM PE",
+  "context": {
+   "vix": 13.24,
+   "vix_rank": 35,
+   "nifty_day": -0.32,
+   "nifty_sma20": -1.59,
+   "range_pct": 1.9,
+   "dte": 6
+  }
+ },
+ {
+  "id": "1798006500000-6663",
+  "symbol": "TITAN 29DEC 4800 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 45.4,
+  "exit": 42.6,
+  "entry_time": 1798006500000,
+  "exit_time": 1798007040000,
+  "reason": "SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 42.6,
+  "tp": null,
+  "high": 46.0,
+  "low": 42.6,
+  "nifty": -0.32,
+  "strategies": [
+   "RSI 2H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1798003979695,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -490.0,
+  "charges": 65.0,
+  "net": -670.5,
+  "spread_cost": 115.5,
+  "underlying": "TITAN",
+  "expiry": "2026-12-29",
+  "strike": 4800.0,
+  "otm": 0,
+  "why": "RSI 2H bullish \u2192 CE 15m Higher high",
+  "leg": "TITAN|CE",
+  "context": {
+   "vix": 13.24,
+   "vix_rank": 35,
+   "nifty_day": -0.32,
+   "nifty_sma20": -1.59,
+   "range_pct": 1.9,
+   "dte": 6
+  }
  }
 ]
