@@ -551,7 +551,11 @@ RSI_OPTION_OFF = {"BANKNIFTY"}
 RETIRED = {"HA PURE 2H", "HA PURE Daily", "HA BRK 2H", "HA BRK 4H", "HA BRK Daily", "HA VP", "HA VP TRAIL",
            "HA PURE 4H", "HA WK BRK",  # these two on 24 Nov 2026
            "HA IDX", "HA IDX PURE", "HA IDX BRK",  # the 15-minute index strategies, also on 24 Nov 2026
-           "RSI", "RSI 4H"}  # RSI 2H and 4H on 27 Nov 2026 (RSI Daily kept); the page still shows them
+           "RSI", "RSI 4H",  # RSI 2H and 4H on 27 Nov 2026 (RSI Daily kept); the page still shows them
+           "OPT STK HA", "RSI Weekly"}  # 23 Dec 2026, for their losses (OPT STK HA's Pre open VP rule too)
+# Option buys switched off on 23 Dec 2026 (losing) while their paper sells go on: the signal is still found and the
+# SELL / HEDGED mirror opened beside where the buy would have been, but the buy itself isn't taken.
+SELL_ONLY = {"OPT RSI", "OPT RSI X"}
 # --part index (its own quick GitHub job, every run): OPT ATM HA on NIFTY / BANKNIFTY, its paper sells and the
 # 15-minute index strategies. --part stocks: everything else (the slow stock option checks). Each part settles
 # and enters only its own positions; auto_merge.py puts the two parts' saves together.
@@ -1126,7 +1130,9 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
     for key, w in watch.items():
         if w["status"] != "watching":
             continue
-        if any(p.get("system") == rsi_opt.SYSTEM and p.get("leg") == key for p in account["positions"]):
+        if any(p.get("system") == rsi_opt.SYSTEM and p.get("leg") == key
+               or p.get("system") == opt_sell.SYSTEMS.get(rsi_opt.SYSTEM) and p.get("leg") == f"{key}|SELL"
+               for p in account["positions"]):
             w["status"] = "entered"
             continue
         u = rsi_opt.underlying(w["symbol"])
@@ -1181,16 +1187,19 @@ def enter_rsi_opt(files: Files, account: dict, signals: list[dict], seen: dict, 
             "leg": key, "underlying": w["symbol"], "instrument": u["instrument"], "security_id": int(leg["id"]),
             "expiry": expiry, "strike": strike, "spot": spot, "why": why, "otm": 0,
         }
-        account["positions"].append(position)
         w["status"] = "entered"
-        entered.append(position)
-        telegram_alerts.entry(position)
-        note(f"{symbol}: {rsi_opt.SYSTEM} BUY {position['qty']} at {entry} "
-             f"({datetime.fromtimestamp(found['time'], fs.IST):%H:%M}, {why}), SL {sl}")
-        try:
-            settle_option(files, account, position, opt_atm.bars_of(leg["id"], u["instrument"]), now, note)
-        except rsi_opt.dd.DhanError as exc:  # checked next run
-            note(f"{symbol}: no 1-minute bars yet ({exc})")
+        if rsi_opt.SYSTEM in SELL_ONLY:  # no buy: only its sell beside it
+            note(f"{symbol}: {rsi_opt.SYSTEM} signal ({why}): buy switched off, the sell only")
+        else:
+            account["positions"].append(position)
+            entered.append(position)
+            telegram_alerts.entry(position)
+            note(f"{symbol}: {rsi_opt.SYSTEM} BUY {position['qty']} at {entry} "
+                 f"({datetime.fromtimestamp(found['time'], fs.IST):%H:%M}, {why}), SL {sl}")
+            try:
+                settle_option(files, account, position, opt_atm.bars_of(leg["id"], u["instrument"]), now, note)
+            except rsi_opt.dd.DhanError as exc:  # checked next run
+                note(f"{symbol}: no 1-minute bars yet ({exc})")
         other = legs.get(opt_sell.OPPOSITE[w["leg"]]) or {}
         open_sell(files, account, position, other.get("id"), other.get("strike"), now, note)
     if entered:
@@ -1258,7 +1267,9 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
         if gap:
             finish("gap " + ("up" if t["bias"] == "Bullish" else "down") + ": skipped")
             continue
-        if any(p.get("system") == rsi_cross.SYSTEM and p.get("leg") == f"{symbol}|{leg}" for p in account["positions"]):
+        if any(p.get("system") == rsi_cross.SYSTEM and p.get("leg") == f"{symbol}|{leg}"
+               or p.get("system") == opt_sell.SYSTEMS.get(rsi_cross.SYSTEM) and p.get("leg") == f"{symbol}|{leg}|SELL"
+               for p in account["positions"]):
             finish("already holding this side")
             continue
         u = rsi_opt.underlying(symbol)
@@ -1315,14 +1326,18 @@ def enter_rsi_cross(files: Files, account: dict, now: datetime, trading: bool, n
             "otm": 0,  # RSI strategies: always the ATM
             "checked": at[1], **exits,
         }
-        account["positions"].append(position)
-        finish("entered")
-        entered.append(position)
-        telegram_alerts.entry(position)
-        note(f"{symbol_text}: {rsi_cross.SYSTEM} BUY {position['qty']} at {entry} "
-             f"({datetime.fromtimestamp(t['moment'], fs.IST):%H:%M}, {why}), "
-             + (f"SL {sl}" if sl else "out at 3:15 PM"))
-        settle_cross(files, account, position, bars, bars15, now, note)  # it may be out since
+        if rsi_cross.SYSTEM in SELL_ONLY:  # no buy: only its sell beside it
+            finish("sell only (buy switched off)")
+            note(f"{symbol_text}: {rsi_cross.SYSTEM} signal ({why}): buy switched off, the sell only")
+        else:
+            account["positions"].append(position)
+            finish("entered")
+            entered.append(position)
+            telegram_alerts.entry(position)
+            note(f"{symbol_text}: {rsi_cross.SYSTEM} BUY {position['qty']} at {entry} "
+                 f"({datetime.fromtimestamp(t['moment'], fs.IST):%H:%M}, {why}), "
+                 + (f"SL {sl}" if sl else "out at 3:15 PM"))
+            settle_cross(files, account, position, bars, bars15, now, note)  # it may be out since
         other = legs.get(opt_sell.OPPOSITE[leg]) or {}
         open_sell(files, account, position, other.get("id"), other.get("strike"), now, note)
     if entered:

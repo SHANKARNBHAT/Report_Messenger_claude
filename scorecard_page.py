@@ -27,7 +27,10 @@ if history.empty:
     st.info("No closed trades yet.")
     st.stop()
 
-RETIRED = {*atp.RETIRED_SYSTEMS, *atp.HIDDEN_SYSTEMS, *atp.INDEX_SYSTEMS}
+# Switched off on 23 Dec 2026 for their losses (auto_trader.RETIRED / SELL_ONLY): OPT RSI and OPT RSI X still
+# find signals for their sells, but buy nothing.
+SWITCHED_OFF = {"OPT STK HA", "RSI Weekly", "OPT RSI", "OPT RSI X"}
+RETIRED = {*atp.RETIRED_SYSTEMS, *atp.HIDDEN_SYSTEMS, *atp.INDEX_SYSTEMS, *SWITCHED_OFF}
 live_col = history["live"] if "live" in history else pd.Series(False, index=history.index)
 mirror = history["mirror_of"] if "mirror_of" in history else pd.Series(None, index=history.index)
 live_ids = set(history.loc[live_col == True, "id"])  # noqa: E712 (NaN-safe)

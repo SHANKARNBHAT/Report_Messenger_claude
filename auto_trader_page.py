@@ -72,7 +72,7 @@ RETIRED_SYSTEMS = {"HA": "Heikin Ashi (retired)", "HA MTF": "HA multi-timeframe 
                    "HA BRK Daily": "HA breakout Daily (retired)", "HA VP": "HA + volume profile (retired)",
                    "HA VP TRAIL": "HA VP · trail past target (retired)",
                    "HA PURE 4H": "HA pure 4H (retired)", "HA WK BRK": "HA weekly breakout (retired)"}
-# RSI 2H and 4H take no new trades since 27 Nov 2026 (auto_trader.RETIRED), and RSI Weekly: hidden from the page
+# RSI 2H and 4H take no new trades since 27 Nov 2026 (auto_trader.RETIRED), RSI Weekly since 23 Dec 2026: hidden from the page
 # (HIDDEN_SYSTEMS), as the others retired.
 HIDDEN_SYSTEMS = {"RSI", "RSI 4H", "RSI Weekly"}
 SYSTEM_NAMES = {"RSI Daily": "RSI Daily",
