@@ -94636,5 +94636,52 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1798001100000-6624",
+  "symbol": "MCX 29DEC 4000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 225,
+  "entry": 62.65,
+  "exit": 63.3,
+  "entry_time": 1798001100000,
+  "exit_time": 1798003080000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 45.75,
+  "tp": null,
+  "high": 70.85,
+  "low": 61.15,
+  "nifty": -0.44,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 146.25,
+  "charges": 80.73,
+  "net": -147.02,
+  "spread_cost": 212.54,
+  "underlying": "MCX",
+  "expiry": "2026-12-29",
+  "strike": 4000.0,
+  "leg": "MCX PE",
+  "context": {
+   "vix": 13.48,
+   "vix_rank": 42,
+   "nifty_day": -0.55,
+   "nifty_sma20": -1.77,
+   "range_pct": 1.9,
+   "dte": 6
+  }
  }
 ]
