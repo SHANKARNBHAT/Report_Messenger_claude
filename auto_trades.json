@@ -2,6 +2,96 @@
  "capital": 1000000,
  "positions": [
   {
+   "id": "1797997560000-6592",
+   "symbol": "BANKNIFTY 29DEC 62500 PE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 30,
+   "entry": 391.1,
+   "sl": 320.65,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT ATM HA",
+   "stop": 320.65,
+   "time": 1797997560000,
+   "status": "open",
+   "passed": false,
+   "high": 520.0,
+   "low": 364.1,
+   "ltp": 384.65,
+   "nifty": -0.22,
+   "source": "Auto OPT ATM HA 15m live",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY PE",
+   "underlying": "BANKNIFTY",
+   "security_id": 59928,
+   "expiry": "2026-12-29",
+   "strike": 62500.0,
+   "otm": 1,
+   "live": true
+  },
+  {
+   "id": "1797997560000-6592-S",
+   "symbol": "BANKNIFTY 29DEC 62700 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 30,
+   "entry": 402.35,
+   "sl": 650.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL ATM HA",
+   "stop": 650.0,
+   "time": 1797997560000,
+   "status": "open",
+   "passed": false,
+   "high": 529.55,
+   "low": 381.25,
+   "ltp": 492.8,
+   "nifty": -0.22,
+   "source": "Auto SELL ATM HA",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "sold beside BANKNIFTY 29DEC 62500 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY PE|SELL",
+   "underlying": "BANKNIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 59931,
+   "expiry": "2026-12-29",
+   "strike": 62700.0,
+   "otm": 1,
+   "why": "sold beside BANKNIFTY 29DEC 62500 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1797997560000-6592",
+   "margin": 210357.2,
+   "hedge": {
+    "strike": 63200.0,
+    "security_id": 59939,
+    "entry": 226.75
+   }
+  },
+  {
    "id": "1797329700000-6000",
    "symbol": "RADICO 29DEC 4400 PE",
    "side": "BUY",
@@ -357,8 +447,10 @@
    }
   }
  ],
- "seq": 6591,
+ "seq": 6592,
  "log": [
+  "23 Dec 09:20  BANKNIFTY 29DEC 62700 CE: SELL ATM HA SELL 30 at 402.35, SL 650.0, margin \u20b9210,357, hedge 63200 CE bought at 226.75",
+  "23 Dec 09:20  BANKNIFTY 29DEC 62500 PE: OPT ATM HA BUY 30 at 391.1 (09:16, above the previous HA high 355.5), SL 320.65",
   "22 Dec 15:31  INDIGO 29DEC 5450 PE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "22 Dec 15:25  OPT STK HA Pre open: 0 entered, 12 triggers watched",
   "22 Dec 15:21  OPT STK HA Pre open: 0 entered, 12 triggers watched",
@@ -656,12 +748,10 @@
   "22 Dec 12:50  BANKNIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 12:50  NIFTY: no ATM option (The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'})",
   "22 Dec 12:45  OPT RSI X: 0 new triggers, 0 entered",
-  "22 Dec 12:45  OPT RSI: 0 entered, 12 triggers still watched",
-  "22 Dec 12:45  OPT RSI CANBK|PE: The data feed says its data plan is not active on this account (Trading & Data APIs; then make a new access token): {'806': 'Data APIs not Subscribed'}",
-  "22 Dec 12:45  HA CE/PE alert (15m/30m candles ending 12:45 + the 12:30 ones left, 0 of 51 checked): none"
+  "22 Dec 12:45  OPT RSI: 0 entered, 12 triggers still watched"
  ],
- "page_run": 1797997553972,
- "updated": 1797997553972,
+ "page_run": 1797997853840,
+ "updated": 1797997853840,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -682,10 +772,10 @@
  },
  "summary_day": "2026-12-22",
  "opt_checked": {
-  "NIFTY CE": 1797997553,
-  "NIFTY PE": 1797997553,
-  "BANKNIFTY CE": 1797997553,
-  "BANKNIFTY PE": 1797997553
+  "NIFTY CE": 1797997853,
+  "NIFTY PE": 1797997853,
+  "BANKNIFTY CE": 1797997853,
+  "BANKNIFTY PE": 1797997853
  },
  "alerted": {
   "dhan": "2026-12-22"
