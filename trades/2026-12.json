@@ -96093,5 +96093,54 @@
   "frame": "15m",
   "why": "VP Bullish 15m: closed above the 3M VAH 5294.84",
   "leg": "ALKEM|15m|CE"
+ },
+ {
+  "id": "1798003740000-6637",
+  "symbol": "BANKNIFTY 29DEC 62500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 520.0,
+  "exit": 454.1,
+  "entry_time": 1798003740000,
+  "exit_time": 1798005600000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 409.3,
+  "tp": null,
+  "high": 540.05,
+  "low": 454.1,
+  "nifty": -0.45,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1977.0,
+  "charges": 80.22,
+  "net": -2086.44,
+  "spread_cost": 29.22,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 62500.0,
+  "otm": 1,
+  "leg": "BANKNIFTY CE",
+  "live": true,
+  "context": {
+   "vix": 13.34,
+   "vix_rank": 38,
+   "nifty_day": -0.45,
+   "nifty_sma20": -1.67,
+   "range_pct": 1.9,
+   "dte": 6
+  }
  }
 ]

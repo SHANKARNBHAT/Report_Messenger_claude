@@ -2,55 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1798003740000-6637",
-   "symbol": "BANKNIFTY 29DEC 62500 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 520.0,
-   "sl": 409.3,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 454.1,
-   "time": 1798003740000,
-   "status": "open",
-   "passed": false,
-   "high": 536.95,
-   "low": 454.1,
-   "ltp": 535.65,
-   "nifty": -0.45,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE",
-   "underlying": "BANKNIFTY",
-   "security_id": 59927,
-   "expiry": "2026-12-29",
-   "strike": 62500.0,
-   "otm": 1,
-   "live": true,
-   "context": {
-    "vix": 13.34,
-    "vix_rank": 38,
-    "nifty_day": -0.45,
-    "nifty_sma20": -1.67,
-    "range_pct": 1.9,
-    "dte": 6
-   }
-  },
-  {
    "id": "1798003740000-6637-S",
    "symbol": "BANKNIFTY 29DEC 62300 PE",
    "side": "SELL",
@@ -1722,6 +1673,8 @@
  ],
  "seq": 6650,
  "log": [
+  "23 Dec 11:32  BANKNIFTY 29DEC 62300 PE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
+  "23 Dec 11:32  BANKNIFTY 29DEC 62500 CE: Below prev HA low at 454.1 (OPT ATM HA)",
   "23 Dec 11:17  OPT RSI X: 8 new triggers, 8 entered",
   "23 Dec 11:17  LTM 29DEC 4100 CE: SELL RSI X SELL 150 at 83.1, SL 89.05, margin \u20b9140,901, hedge 4600 CE bought at 2.3",
   "23 Dec 11:17  LTM 29DEC 4100 PE: OPT RSI X BUY 150 at 41.5 (11:15, 2H SMA 14 cross bearish at the candle's close (RSI 32.5, SMA RSI 30.0) \u2192 PE), SL 16.1",
@@ -2019,12 +1972,10 @@
   "22 Dec 15:06  HA CE/PE alert (15m candles ending 15:00, 51 of 51 checked): CIPLA 29DEC 1520 CE 15m",
   "22 Dec 15:06  OPT STK HA Pre open: 0 entered, 12 triggers watched",
   "22 Dec 15:06  FORCEMOT 29DEC 26500 PE: Trailing SL at 570.0 (SELL RSI)",
-  "22 Dec 15:06  PAYTM 29DEC 1620 CE: Trailing SL at 26.9 (OPT STK HA)",
-  "22 Dec 15:06  HEROMOTOCO 29DEC 5250 CE: Trailing SL at 70.05 (OPT STK HA)",
-  "22 Dec 15:06  SIEMENS 29DEC 3700 CE: Trailing SL at 52.45 (OPT STK HA)"
+  "22 Dec 15:06  PAYTM 29DEC 1620 CE: Trailing SL at 26.9 (OPT STK HA)"
  ],
- "page_run": 1798004866240,
- "updated": 1798004866240,
+ "page_run": 1798005761793,
+ "updated": 1798005761793,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -2045,10 +1996,10 @@
  },
  "summary_day": "2026-12-22",
  "opt_checked": {
-  "NIFTY CE": 1798004866,
-  "NIFTY PE": 1798004866,
-  "BANKNIFTY CE": 1798004866,
-  "BANKNIFTY PE": 1798004866
+  "NIFTY CE": 1798005761,
+  "NIFTY PE": 1798005761,
+  "BANKNIFTY CE": 1798005761,
+  "BANKNIFTY PE": 1798005761
  },
  "alerted": {
   "dhan": "2026-12-23"
