@@ -170,6 +170,9 @@ def main() -> None:
             shown["hedge_buy"] = shown["id"].map((twin["wing_entry"] * twin["qty"]).round()) if "wing_entry" in twin else None
             shown["hedged_margin"] = shown["id"].map(twin["margin"])
             shown["hedged_net"] = shown["id"].map(twin["net"])
+            for col, src in (("hedge_strike", "wing_strike"), ("hedge_entry", "wing_entry"), ("hedge_exit", "wing_exit")):
+                if src in twin:
+                    shown[col] = shown["id"].map(twin[src])  # the pop-up's hedge lines
         cols = ["Bought_back", "symbol", "Strategy", "qty", "entry", "exit", "reason", "net", "margin", "hedge_buy",
                 "hedged_margin", "hedged_net", "Sold"]
         money = ("Net ₹", "Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Hedged net ₹")

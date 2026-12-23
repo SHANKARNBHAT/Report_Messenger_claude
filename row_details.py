@@ -115,8 +115,154 @@ STYLE = """<style>
 </style>"""
 
 
+def _num(value):
+    try:
+        v = float(value)
+        return None if math.isnan(v) else v
+    except (TypeError, ValueError):
+        return None
+
+
+def _rs(value, sign: bool = False) -> str:
+    v = _num(value)
+    if v is None:
+        return "–"
+    text = f"₹{abs(v):,.0f}"
+    return (("+" if v > 0 else "−" if v < 0 else "") + text) if sign else text
+
+
+def _when(value) -> str:
+    v = _num(value)
+    if v is None or v < 1e11:
+        return "–" if v is None else str(value)
+    return datetime.fromtimestamp(v / 1000, pd.Timestamp.now(tz=IST_OFFSET).tz).strftime("%a %d %b, %I:%M %p")
+
+
+def _price(value) -> str:
+    v = _num(value)
+    return "–" if v is None else f"₹{v:,.2f}"
+
+
+def _first(d: dict, *keys):
+    """The first of `keys` with a real number in `d` (a table's empty cells are NaN, not missing)."""
+    for k in keys:
+        v = _num(d.get(k))
+        if v is not None:
+            return v
+    return None
+
+
+def _summary(d: dict) -> list[tuple[str, list[tuple[str, str, str]]]]:
+    """A trade in a trader's words: (section, [(label, value, tone)]), tone "" / "good" / "bad" / "big"."""
+    side, qty = str(d.get("side", "")).upper(), _first(d, "qty", "Qty")
+    entry, exit_ = _first(d, "sold_entry", "entry"), _first(d, "sold_exit", "exit")
+    open_ = _num(d.get("exit_time")) is None
+    ltp = _first(d, "ltp", "LTP")
+    sell = side == "SELL"
+    hedged_record = str(d.get("id", "")).endswith("-H")
+    out = []
+
+    # Profit / loss
+    if open_:
+        pnl = ((entry - ltp) if sell else (ltp - entry)) * qty if None not in (ltp, entry, qty) else None
+        money = [("Profit / loss now (not booked)", _rs(pnl, True), "good" if (pnl or 0) > 0 else "bad" if (pnl or 0) < 0 else "big")]
+    else:
+        net = _num(d.get("net"))
+        money = [("Profit / loss (after all costs)", _rs(net, True), "good" if (net or 0) > 0 else "bad" if (net or 0) < 0 else "big")]
+        if _num(d.get("gross")) is not None:
+            money.append(("Price move × qty", _rs(d.get("gross"), True), ""))
+        costs = (_num(d.get("charges")) or 0) + (_num(d.get("spread_cost")) or 0)
+        if costs:
+            money.append(("Costs (brokerage, taxes, bid-ask)", _rs(costs), ""))
+    out.append(("Profit or loss", money))
+
+    # Entry and exit
+    what = "Sold" if sell else "Bought"
+    back = "Bought back" if sell else "Sold"
+    trade = [("Option / stock", str(d.get("symbol", "–")), ""),
+             ("Trade", f"{'SELL (collect premium)' if sell else 'BUY'} · qty {qty:,.0f}" if qty else side, ""),
+             (f"{what} at (time)", _when(d.get("entry_time")), ""),
+             (f"{what} at (price)", _price(entry), ""),
+             (f"{back} at (time)", "Still open" if open_ else _when(d.get("exit_time")), ""),
+             (f"{back} at (price)", f"{_price(ltp)} now" if open_ else _price(exit_), "")]
+    if not open_ and isinstance(d.get("reason"), str) and d["reason"]:
+        trade.append(("Why it closed", str(d["reason"]), ""))
+    elif open_ and _first(d, "stop", "sl") is not None:
+        trade.append(("Stop loss now", _price(_first(d, "stop", "sl")), ""))
+    out.append(("Entry and exit", trade))
+
+    # Money blocked
+    if sell:
+        hedge = d.get("hedge") if isinstance(d.get("hedge"), dict) else {}
+        naked = None if hedged_record else _first(d, "Sell margin ₹", "margin")
+        wing_entry = _first({**d, "h": hedge.get("entry")}, "wing_entry", "hedge_entry", "h")
+        wing_strike = _first({**d, "h": hedge.get("strike")}, "wing_strike", "hedge_strike", "h")
+        hedge_buy = _first(d, "hedge_buy", "Hedge buy ₹")
+        if hedge_buy is None and None not in (wing_entry, qty):
+            hedge_buy = wing_entry * qty
+        hedged = _first(d, "hedged_margin", "Hedged margin ₹")
+        if hedged is None and hedged_record:
+            hedged = _num(d.get("margin"))
+        if hedged is None and None not in (wing_strike, wing_entry, entry, qty) and _num(d.get("strike")) is not None:
+            hedged = max(abs(wing_strike - _num(d["strike"])) * qty - (entry - wing_entry) * qty, 0)
+        margin = [("Margin to sell alone (naked)", _rs(naked), "big")] if naked is not None else []
+        if hedge_buy is not None:
+            kind = str(d.get("symbol", "")).split(" / ")[0].split()[-1] if d.get("symbol") else ""
+            kind = kind if kind in ("CE", "PE") else ""
+            margin.append((f"Hedge bought{f' ({wing_strike:,.2f}'.rstrip('0').rstrip('.') + f' {kind})' if wing_strike else ''}: premium paid, no margin",
+                           _rs(hedge_buy), ""))
+            wing_exit = _first(d, "wing_exit", "hedge_exit")
+            if wing_entry is not None:
+                margin.append(("Hedge price: bought / sold", f"{_price(wing_entry)} / {'open' if open_ else _price(wing_exit)}", ""))
+        if hedged is not None:
+            margin.append(("Margin with the hedge (sell + buy)", _rs(hedged), "big"))
+            if naked:
+                margin.append(("Margin saved by hedging", f"{_rs(naked - hedged)} ({100 * (naked - hedged) / naked:.0f}% less)", "good"))
+        hedged_net = _first(d, "hedged_net", "Hedged net ₹")
+        if hedged_net is not None and not hedged_record:
+            margin.append(("Profit / loss if hedged", _rs(hedged_net, True), "good" if hedged_net > 0 else "bad" if hedged_net < 0 else ""))
+        net = _num(d.get("net"))
+        base = hedged if hedged_record else naked
+        if not open_ and net is not None and base:
+            margin.append(("Return on margin", f"{100 * net / base:+.1f}%", ""))
+        if margin:
+            out.append(("Margin", margin))
+    elif None not in (entry, qty) and d.get("style") != "trail":
+        out.append(("Money needed", [("Premium paid (buying needs no margin)", _rs(entry * qty), "big")]))
+    return out
+
+
+def _is_trade(d: dict) -> bool:
+    return all(k in d for k in ("entry", "qty", "side"))
+
+
+STYLE += """<style>
+.rd-good .rd-value {color: #1a7f37} .rd-bad .rd-value {color: #cf222e}
+.rd-big .rd-value, .rd-good .rd-value, .rd-bad .rd-value {font-size: 1.25rem}
+</style>"""
+
+
+def _boxes(fields, tone_of=lambda f: "") -> None:
+    boxes = "".join(
+        f'<div class="rd-box {"rd-" + f[2] if len(f) > 2 and f[2] else ""}"><div class="rd-label">{html.escape(f[0])}</div>'
+        f'<div class="rd-value">{html.escape(f[1])}</div></div>' for f in fields)
+    st.markdown(f'<div class="rd-grid">{boxes}</div>', unsafe_allow_html=True)
+
+
 def _form(row: dict, record: dict) -> None:
     st.markdown(STYLE, unsafe_allow_html=True)
+    full = {**row, **record}
+    if _is_trade(full):
+        for section, fields in _summary(full):
+            st.markdown(f"**{section}**")
+            _boxes(fields)
+        with st.expander("All other details"):
+            _all(row, record)
+        return
+    _all(row, record)
+
+
+def _all(row: dict, record: dict) -> None:
     shown = _fields(row)
     seen = {label for label, _ in shown}
     rest = [(label, text) for label, text in _fields(record) if label not in seen]
@@ -125,11 +271,7 @@ def _form(row: dict, record: dict) -> None:
             continue
         if group:
             st.markdown(f"**{group}**")
-        boxes = "".join(
-            f'<div class="rd-box"><div class="rd-label">{html.escape(label)}</div>'
-            f'<div class="rd-value">{html.escape(text)}</div></div>' for label, text in fields)
-        st.markdown(f'<div class="rd-grid">{boxes}</div>', unsafe_allow_html=True)
-
+        _boxes(fields)
 
 def table(frame: pd.DataFrame, key: str, details: list[dict] | None = None, title=None, **kwargs) -> None:
     """st.dataframe whose picked row opens a details pop-up. `title`: text or a function of the record."""
