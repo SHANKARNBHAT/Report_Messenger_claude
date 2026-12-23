@@ -101864,5 +101864,99 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1798012800000-6691",
+  "symbol": "POLYCAB 29DEC 7100 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 84.9,
+  "exit": 88.95,
+  "entry_time": 1798012800000,
+  "exit_time": 1798017600000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 75.55,
+  "tp": null,
+  "high": 94.95,
+  "low": 81.75,
+  "nifty": -0.22,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 506.25,
+  "charges": 73.2,
+  "net": 270.07,
+  "spread_cost": 162.98,
+  "underlying": "POLYCAB",
+  "expiry": "2026-12-29",
+  "strike": 7100.0,
+  "leg": "POLYCAB CE",
+  "context": {
+   "vix": 13.18,
+   "vix_rank": 35,
+   "nifty_day": -1.24,
+   "nifty_sma20": -1.44,
+   "range_pct": 1.9,
+   "dte": 6
+  }
+ },
+ {
+  "id": "1798016400000-6712",
+  "symbol": "LTM 29DEC 4200 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 150,
+  "entry": 38.8,
+  "exit": 36.6,
+  "entry_time": 1798016400000,
+  "exit_time": 1798017660000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 34.05,
+  "tp": null,
+  "high": 39.65,
+  "low": 36.6,
+  "nifty": -0.94,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -330.0,
+  "charges": 60.3,
+  "net": -475.13,
+  "spread_cost": 84.83,
+  "underlying": "LTM",
+  "expiry": "2026-12-29",
+  "strike": 4200.0,
+  "leg": "LTM CE",
+  "context": {
+   "vix": 13.14,
+   "vix_rank": 34,
+   "nifty_day": -1.0,
+   "nifty_sma20": -1.23,
+   "range_pct": 1.9,
+   "dte": 6
+  }
  }
 ]
