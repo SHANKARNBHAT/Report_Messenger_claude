@@ -5,7 +5,7 @@ Maintenance: the things the user has to do by hand to keep the app running, with
     trading morning until it's due (so a weekend never swallows the only reminder).
   * The Today page: a 🛠️ Maintenance box, orange when a task is due within its lead days.
 
-Add a task to TASKS: monthly ones by day of the month, one-off ones by date.
+Add a task to TASKS: monthly ones by day of the month, yearly ones by month-day, one-off ones by date.
 
     python maintenance.py          # sends the Telegram reminder for what's due (needs TELEGRAM_* in the environment)
 """
@@ -16,11 +16,14 @@ import calendar
 import sys
 from datetime import date
 
-# name, when ("monthly:<day>" or "date:YYYY-MM-DD"), lead days, what to do
+# name, when ("monthly:<day>", "yearly:MM-DD" or "date:YYYY-MM-DD"), lead days, what to do
 TASKS = [
     ("Renew the Dhan Data API subscription", "monthly:21", 3,
      "Renew the DhanHQ Data API plan on Dhan (web.dhan.co → DhanHQ APIs). Without it the option chain, the "
      "auto trader's option prices, the pre-open and the sellers' list stop working."),
+    ("Renew the Streamlit app", "yearly:11-30", 14,
+     "The user set it for the end of November (check the exact date on share.streamlit.io → your app → Settings, "
+     "and tell Claude if it's another day). Renew it there, so reportmessengerclaude.streamlit.app stays up."),
     ("Renew the cron-job.org token of the Pre open job", "date:2027-11-30", 14,
      "GitHub → Settings → Developer settings → Fine-grained tokens: regenerate it (Actions: read and write on "
      "Report_Messenger_Claude), then on cron-job.org open the Pre open job → Advanced → Authorization: "
@@ -41,6 +44,13 @@ def next_due(when: str, today: date) -> date | None:
     if kind == "date":
         d = date.fromisoformat(value)
         return d if d >= today else None
+    if kind == "yearly":
+        month, day = map(int, value.split("-"))
+        for year in (today.year, today.year + 1):
+            due = date(year, month, min(day, calendar.monthrange(year, month)[1]))
+            if due >= today:
+                return due
+        return None
     day = int(value)
     year, month = today.year, today.month
     for _ in range(2):
