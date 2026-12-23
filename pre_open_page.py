@@ -2999,6 +2999,8 @@ def show_index_predictor() -> None:
     st.caption("Worked out every trading morning between 9:08 and 9:15, after the pre-open prices: India VIX, the "
                "volume profile of the index and of its heavyweights (the stocks making up 80% of it), options OI, "
                "the daily SMA 5/20/200 and the 15m SMA 5/25/50/200, CPR and yesterday's session. Also sent on Telegram.")
+    st.caption("⚠️ Backtested (backtest_index_predictor.py): the **range** and the **open** are useful; the **bias** and "
+               "**day type** came out no better than a coin toss, so don't trade on them alone.")
     stamp = datetime.now(dhan_data.IST).strftime("%Y-%m-%d %H:") + str(datetime.now(dhan_data.IST).minute // 5)
     for tab, (index, folder) in zip(st.tabs(list(npd.FOLDERS)), npd.FOLDERS.items()):
         with tab:
@@ -3063,13 +3065,24 @@ if __name__ == "__main__":
 
     # Only the open tab runs (lazy_tabs): the page does the work of the tab shown, not of all eight.
     lazy_tabs.persist_widgets()  # report_app.py does it too; here for this page run on its own
-    global_tab, gift_tab, fii_tab, price_tab, predictor_tab, sector_tab, watch_tab, fire_tab, deals_tab = lazy_tabs.tabs(
-        ["🏭 Industry Sector news", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Futures / Options / Predictions", "🎯 NIFTY predictor",
-         "📰 Sector news", "👀 Observation", "🔥 Delivery", "💼 Big investors"], key="tab")
+    # 23 Dec 2026: the two sector tabs made one, the 🔥 Delivery and 💼 Big investors tabs the only ones (Technical
+    # Triggers had them too: all stocks there, F&O here; now a switch here), the stock and index tabs renamed.
+    global_tab, gift_tab, fii_tab, price_tab, predictor_tab, watch_tab, fire_tab, deals_tab = lazy_tabs.tabs(
+        ["🏭 Sectors", "📡 GIFT NIFTY", "🏦 FII / DII activity", "📊 Pre-open stocks", "🎯 NIFTY / BANKNIFTY day",
+         "👀 Observation", "🔥 Delivery", "💼 Big investors"], key="tab")
     # Global news (global_cues.show_global) is off the page from 17 Dec 2026 (code kept): the sector trends instead.
     with global_tab:
         if global_tab.open:
-            sector_trend.show()
+            trend, world, india = lazy_tabs.tabs(["Sector trends", "🌍 Global news", "🇮🇳 Local news"], key="sector")
+            with trend:
+                if trend.open:
+                    sector_trend.show()
+            with world:
+                if world.open:
+                    sector_watch.show_global()
+            with india:
+                if india.open:
+                    sector_watch.show_local()
     with gift_tab:
         if gift_tab.open:
             global_cues.show_gift()
@@ -3097,30 +3110,25 @@ if __name__ == "__main__":
             global_cues.show_vix()
             global_cues.show_breadth()
             show_index_predictor()
-    with sector_tab:
-        if sector_tab.open:
-            world, india = lazy_tabs.tabs(["🌍 Global", "🇮🇳 Local"], key="sector")
-            with world:
-                if world.open:
-                    sector_watch.show_global()
-            with india:
-                if india.open:
-                    sector_watch.show_local()
     with watch_tab:
         if watch_tab.open:
             observation.show()
-    with fire_tab:  # the Technical Triggers page's 🔥 DELIVERY table, for the F&O stocks only (every one has options)
+    with fire_tab:  # the 🔥 DELIVERY table (chartink_dashboard.show_on_fire): the F&O stocks, or all of them
         if fire_tab.open:
             try:
                 with open(po.IDS_FILE, encoding="utf-8") as f:
                     fno = set(json.load(f)["ids"])
             except (OSError, ValueError, KeyError):
                 fno = set()
-            if fno:
+            only = st.toggle("F&O stocks only", value=True, key="pre-open-fire-fno",
+                             help="Off: every stock, as the Technical Triggers page showed it")
+            if only and fno:
                 shown = chartink_dashboard.show_on_fire(fno, key="pre-open-fire", what="F&O ", oi=True)
                 chartink_dashboard.show_oi_spurts(shown)
-            else:
+            elif only:
                 st.info("The F&O stock list (strike_steps.json) couldn't be read.")
+            else:
+                chartink_dashboard.show_on_fire()
     with deals_tab:  # big investors on the F&O stocks: NSE's deals (bulk_deals.py) and filings (filings.py)
         if deals_tab.open:
             import bulk_deals
@@ -3130,6 +3138,9 @@ if __name__ == "__main__":
                 with open(po.IDS_FILE, encoding="utf-8") as f:
                     fno = set(json.load(f)["ids"])
             except (OSError, ValueError, KeyError):
+                fno = None
+            if not st.toggle("F&O stocks only", value=True, key="pre-open-deals-fno",
+                             help="Off: every stock, as the Technical Triggers page showed it"):
                 fno = None
             what = "F&O " if fno else ""
             deals, inst, stakes, meets = lazy_tabs.tabs(

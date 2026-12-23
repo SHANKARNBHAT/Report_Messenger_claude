@@ -920,9 +920,9 @@ def live_dashboard(link: str, refresh: str) -> None:
     others = [w for w in data["widgets"] if w["timeframe"] is None and not w["prices"]]
     if others:
         names.append("OTHER")
-    names.insert(1, FIRE_TAB)
-    names.insert(2, DEALS_TAB)
-    names.insert(3, HA_TREND_TAB)
+    # 🔥 DELIVERY and 💼 BIG INVESTORS are on the Pre open page from 23 Dec 2026 (all stocks or F&O only there), not
+    # twice; their code here is kept.
+    names.insert(1, HA_TREND_TAB)
     names += [VOLUME_PROFILE_TAB, SMA200_TAB]
     # Only the open tab runs (lazy_tabs), and it's in the address bar: a browser refresh comes back to it.
     for tab, timeframe in zip(lazy_tabs.tabs(names, key="view"), names):

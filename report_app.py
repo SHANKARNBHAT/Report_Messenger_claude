@@ -238,14 +238,15 @@ pages = {
                 url_path="auto-index-selling"),
         # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
         st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
-        st.Page("screener_options_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-fno"),
+        # One Screener.in page with F&O / cash tabs from 23 Dec 2026 (screener_page.py); the two old pages' code kept.
+        st.Page("screener_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-fno"),
         st.Page("sell_candidates_page.py", title="Option sellers' list", icon="🛡️", url_path="sellers-list"),
     ],
     "CASH": [
         st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers"),
         # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
         st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
-        st.Page("screener_cash_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-cash"),
+        # st.Page("screener_cash_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-cash"),  # merged into screener_page.py
     ],
     "FUTURES": [
         st.Page("futures_simulator.py", title="Futures simulator", icon="🧪", url_path="simulator"),
