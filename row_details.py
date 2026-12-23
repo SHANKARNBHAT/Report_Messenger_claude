@@ -157,10 +157,11 @@ def hint() -> None:
 
 
 # ---- Every wide table, automatically -------------------------------------------------------------------------
-# install() (report_app, before the page runs) wraps st.dataframe: a table too wide to fit without scrolling right,
+# install() (report_app, before the page runs) wraps st.dataframe: a table with MANY_COLUMNS+ columns or too wide to fit,
 # shown without its own on_select, gets single-row selection and the pop-up above. Tables that already use clicks
 # (picking a position to exit, row_details.table) are left alone.
 WIDE_PX = 1000  # estimated table width above which rows open the pop-up
+MANY_COLUMNS = 5  # ... or at least this many columns
 _ORIG = "_rd_orig_dataframe"
 
 
@@ -220,7 +221,7 @@ def install() -> None:
             return orig(self, data, *args, **kwargs)
         frame = data.data if isinstance(data, Styler) else data
         if (not isinstance(frame, pd.DataFrame) or frame.empty
-                or _width(frame, kwargs.get("hide_index")) <= WIDE_PX):
+                or (frame.shape[1] < MANY_COLUMNS and _width(frame, kwargs.get("hide_index")) <= WIDE_PX)):
             return orig(self, data, *args, **kwargs)
         key = kwargs.pop("key", None) or _auto_key()
         pick = _take(key)

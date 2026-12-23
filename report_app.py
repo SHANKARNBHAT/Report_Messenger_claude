@@ -195,6 +195,9 @@ st.html(
 st.html(
     """
     <style>
+    /* Tables: no floating "full cell text" box on double-click (it stays put on scroll); a click opens the
+       details pop-up instead (row_details). The app has no editable tables, which need that box. */
+    .gdg-clip-region { display: none !important; }
     .st-key-menu [data-testid="stPageLink"] a {
       justify-content: center; min-height: 2.6rem; border: 1px solid #dce6f3; border-radius: 10px;
     }
