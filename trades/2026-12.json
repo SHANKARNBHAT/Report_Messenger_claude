@@ -98285,5 +98285,49 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1798010036602-6674",
+  "symbol": "MAHABANK",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6500,
+  "entry": 89.25,
+  "exit": 89.25,
+  "entry_time": 1798010036602,
+  "exit_time": 1798010100000,
+  "reason": "30m RSI SMA 36.4 < 40",
+  "source": "Auto Daily",
+  "timeframes": [
+   "DAILY"
+  ],
+  "system": "RSI Daily",
+  "style": "trail",
+  "passed": false,
+  "carried": true,
+  "sl": 84.55,
+  "tp": 91.95,
+  "high": 89.25,
+  "low": 89.25,
+  "nifty": -0.09,
+  "strategies": [
+   "DAILY RSI  BULLISH STRATEGY"
+  ],
+  "first_seen": {
+   "time": 1798010036602,
+   "price": 89.24
+  },
+  "agrees": "No",
+  "sma_rsi": null,
+  "gross": 0.0,
+  "charges": 373.92,
+  "net": -373.92,
+  "context": {
+   "vix": 13.15,
+   "vix_rank": 35,
+   "nifty_day": -0.09,
+   "nifty_sma20": -1.34,
+   "range_pct": 1.9
+  }
  }
 ]
