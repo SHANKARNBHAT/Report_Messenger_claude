@@ -3,11 +3,14 @@ name: Watchdog
 # Every half hour in market hours: is the Auto trader still running? Reads auto_trades.json on the auto-trader-data
 # branch; if its last run is more than STALE minutes old between 9:45 AM and 3:30 PM IST on a weekday, a Telegram
 # alert (open positions' stops aren't being checked). Separate from the Auto trader so it still fires when that job
-# doesn't run. GitHub's own schedule can be late too: an outside timer (cron-job.org, as for the Pre open) calling
-# this workflow's dispatch makes it reliable.
+# doesn't run. Started by cron-job.org at :20 and :50 (set up 23 Dec 2026), with GitHub's own schedule as a backup.
+#
+# One alert per outage: an outage is named by the Auto trader's last run time, and once alerted a cache entry
+# watchdog-alerted-<that time> is saved (GitHub's Actions cache, no commits); later checks of the same outage find it
+# and stay quiet. When the Auto trader runs again and later stops again, that's a new outage and a new alert.
 on:
   schedule:
-    - cron: '20,50 4-9 * * 1-5'  # 9:50 AM to 3:20 PM IST
+    - cron: '20,50 4-9 * * 1-5'  # 9:50 AM to 3:20 PM IST (backup to cron-job.org's)
   workflow_dispatch:
 
 permissions:
@@ -19,22 +22,21 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check the Auto trader's last run
+        id: check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REPO: ${{ github.repository }}
-          RUNS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/auto_trader.yml
         run: |
           python3 - <<'EOF'
-          import json, os, urllib.parse, urllib.request
+          import json, os, urllib.request
           from datetime import datetime, time, timedelta, timezone
 
           STALE = 40  # minutes
           IST = timezone(timedelta(hours=5, minutes=30))
           now = datetime.now(IST)
+          out = open(os.environ["GITHUB_OUTPUT"], "a")
           if now.weekday() >= 5 or not time(9, 45) <= now.time() <= time(15, 30):
-              print("Outside market hours."); raise SystemExit
+              print("Outside market hours."); out.write("stale=false\n"); raise SystemExit
           req = urllib.request.Request(
               f"https://api.github.com/repos/{os.environ['REPO']}/contents/auto_trades.json?ref=auto-trader-data",
               headers={"Accept": "application/vnd.github.raw+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
@@ -44,12 +46,43 @@ jobs:
           gap = (now - before).total_seconds() / 60
           print(f"Last run {before:%d %b %H:%M} IST, {gap:.0f} min ago.")
           if gap <= STALE:
-              raise SystemExit
-          text = (f"⚠️ Auto trader: no run for {gap:.0f} minutes (last {before:%d %b %H:%M} IST). Open positions' stops "
-                  f"aren't being checked. Runs: {os.environ['RUNS_URL']}")
-          token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-          if token and chat:
-              data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
-              urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=20)
-          print(text)
+              out.write("stale=false\n"); raise SystemExit
+          out.write(f"stale=true\nlast={last}\n")
+          out.write(f"text=⚠️ Auto trader: no run for {gap:.0f} minutes (last {before:%d %b %H:%M} IST). Open positions' "
+                    f"stops aren't being checked. (One alert per outage: no repeat until it runs again.)\n")
           EOF
+
+      - name: Already alerted for this outage?
+        id: seen
+        if: steps.check.outputs.stale == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: alerted.txt
+          key: watchdog-alerted-${{ steps.check.outputs.last }}
+          lookup-only: true
+
+      - name: Alert on Telegram
+        if: steps.check.outputs.stale == 'true' && steps.seen.outputs.cache-hit != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEXT: ${{ steps.check.outputs.text }}
+          RUNS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/auto_trader.yml
+        run: |
+          echo "$TEXT"
+          echo "$TEXT" > alerted.txt
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${TEXT} Runs: ${RUNS_URL}"
+
+      - name: Remember the alert
+        if: steps.check.outputs.stale == 'true' && steps.seen.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: alerted.txt
+          key: watchdog-alerted-${{ steps.check.outputs.last }}
+
+      - name: Quiet (this outage was already alerted)
+        if: steps.check.outputs.stale == 'true' && steps.seen.outputs.cache-hit == 'true'
+        run: echo "Still no Auto trader run, but this outage was already alerted."
