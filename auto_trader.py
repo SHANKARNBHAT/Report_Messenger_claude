@@ -739,10 +739,53 @@ def open_sell(files: Files, account: dict, buy: dict, security_id, strike, now: 
         "why": why, "mirror_of": buy["id"], "margin": opt_sell.margin_of(int(security_id), buy["qty"], entry),
         **({"frame": buy["frame"]} if buy.get("frame") else {}),
     }
+    position["hedge"] = open_wing(buy, side, strike, entry, note)
     account["positions"].append(position)
     note(f"{symbol}: {system} SELL {position['qty']} at {entry}, SL {sl}"
-         + (f", margin ₹{position['margin']:,.0f}" if position["margin"] else ""))
+         + (f", margin ₹{position['margin']:,.0f}" if position["margin"] else "")
+         + (f", hedge {position['hedge']['strike']:g} {side} bought at {position['hedge']['entry']}" if position["hedge"] else ""))
     settle_sell(files, account, position, bars, now, note)  # it may be out since
+
+
+def open_wing(buy: dict, side: str, strike, entry: float, note) -> dict | None:
+    """The hedge bought beside a sell (opt_sell.HEDGED): {"strike", "security_id", "entry"}; None if Dhan can't say."""
+    underlying = rsi_opt.underlying(buy["underlying"])
+    if not underlying:
+        return None
+    try:
+        found = opt_sell.find_wing(underlying, buy["expiry"], float(strike), side)
+        if not found:
+            note(f"{buy['underlying']} {side}: no strike beyond {strike:g} to hedge with")
+            return None
+        wing, security_id = found
+        price = opt_sell.price_at(opt_atm.bars_of(security_id, buy.get("instrument", "OPTIDX")), buy["time"] // 1000)
+    except opt_atm.dd.DhanError as exc:
+        note(f"{buy['underlying']} {side} hedge: {exc}")
+        return None
+    if price is None or not price < entry:
+        return None
+    return {"strike": wing, "security_id": security_id, "entry": tick(price)}
+
+
+def close_hedged(files: Files, position: dict, result: dict, note) -> None:
+    """The hedged trade of a sell just bought back: its wing sold at the same minute (opt_sell.hedged_trade)."""
+    hedge = position.get("hedge")
+    if not hedge or position.get("system") not in opt_sell.HEDGED:
+        return
+    try:
+        bars = opt_atm.bars_of(hedge["security_id"], position.get("instrument", "OPTIDX"))
+    except opt_atm.dd.DhanError as exc:
+        note(f"{position['symbol']} hedge: no bars ({exc}), not recorded")
+        return
+    wing_exit = opt_sell.price_at(bars, result["exit_time"] // 1000)
+    if wing_exit is None:
+        return
+    trade = opt_sell.hedged_trade(position, tick(result["exit"]), result["exit_time"], result["reason"], wing_exit,
+                                  opt_atm.charges)
+    month = month_of(result["exit_time"])
+    trades_of(files, month).append(trade)
+    files.changed.add(f"trades/{month}.json")
+    note(f"{trade['symbol']}: {trade['system']} net ₹{trade['net']:,.0f}")
 
 
 def atp_time(ms: int) -> str:
@@ -754,6 +797,7 @@ def settle_sell(files: Files, account: dict, position: dict, bars: list, now: da
     if result["status"] == "closed":
         close(files, account, position, tick(result["exit"]), result["exit_time"], result["reason"],
               result["high"], result["low"])
+        close_hedged(files, position, result, note)
         note(f"{position['symbol']}: {result['reason']} at {tick(result['exit'])} ({position['system']})")
     else:
         position.update(stop=tick(result["stop"]), high=result["high"], low=result["low"], ltp=result["ltp"])
@@ -2090,7 +2134,7 @@ def main() -> None:
         account["summary_day"] = today
         closed = [t for t in trades_of(files, now.strftime("%Y-%m"))
                   if datetime.fromtimestamp(t["exit_time"] / 1000, fs.IST).date() == now.date()
-                  and t.get("system") not in opt_sell.BUY_OF]
+                  and t.get("system") not in (*opt_sell.BUY_OF, *opt_sell.SELL_OF)]
         telegram_alerts.summary(now.strftime("%d %b"), closed, len(account["positions"]) if closed else 0)
 
     margin = sum(p["entry"] * p["qty"] * (1 if p.get("system") in OPTION_SYSTEMS else fs.MARGIN_RATE)

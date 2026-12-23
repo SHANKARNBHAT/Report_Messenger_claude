@@ -13,6 +13,13 @@ same underlying, expiry and quantity. The strike: the opposite side's "strikes o
   * Out at the SL (or the minute's open, when it opened above it), else bought back at 3:15 PM the same day:
     every sell is intraday (no naked position carried overnight), OPT RSI X's 4H / Daily ones too.
   * Margin: Dhan's margin calculator for the sell, at the entry (dhan_data.margin), kept with the trade.
+
+HEDGED (from 23 Dec 2026, the user's call): beside each sell, the same side's option HEDGE_STEPS strikes further out of
+the money is BOUGHT (the wing: a credit spread, the loss capped at the strikes' gap less the premium taken in), at its
+price at the sell's entry, and sold at the minute the sell is bought back. The pair is kept as one more trade, its
+system HEDGED[sell system]: entry = the net premium taken in, exit = the net paid to close, both legs' charges; its
+"margin" is the most it can lose (gap x qty - credit), about what a broker blocks for the spread. The naked sell stays
+as it was, so the two can be compared.
 """
 
 from __future__ import annotations
@@ -26,6 +33,9 @@ import rsi_opt
 dd = opt_atm.dd
 SYSTEMS = {opt_atm.SYSTEM: "SELL ATM HA", rsi_opt.SYSTEM: "SELL RSI", rsi_cross.SYSTEM: "SELL RSI X"}
 BUY_OF = {sell: buy for buy, sell in SYSTEMS.items()}
+HEDGED = {"SELL ATM HA": "HEDGED ATM HA", "SELL RSI": "HEDGED RSI", "SELL RSI X": "HEDGED RSI X"}
+SELL_OF = {hedged: sell for sell, hedged in HEDGED.items()}
+HEDGE_STEPS = 5  # the wing: this many strikes further out of the money than the sold option
 OPPOSITE = {"CE": "PE", "PE": "CE"}
 MINUTES = opt_atm.MINUTES
 SQUARE_OFF = opt_atm.SQUARE_OFF
@@ -94,3 +104,50 @@ def margin_of(security_id: int, qty: int, price: float) -> float | None:
             return round(float(got[key]), 2)
     parts = [got.get(k) for k in ("spanMargin", "exposureMargin")]
     return round(sum(float(p) for p in parts if p), 2) if any(parts) else None
+
+
+def wing_strike(sold: float, side: str, step: float) -> float:
+    """The hedge's strike: HEDGE_STEPS strikes further out of the money than the sold one (CE above, PE below)."""
+    return sold + HEDGE_STEPS * step * (1 if side == "CE" else -1)
+
+
+def find_wing(underlying: dict, expiry: str, sold: float, side: str) -> tuple[float, int] | None:
+    """(strike, security id) of the wing in the option chain, the listed strike nearest wing_strike beyond the sold
+    one; None when the chain has none out there."""
+    import time
+
+    time.sleep(3)  # Dhan allows one option chain request every 3 seconds
+    _, rows = dd.option_chain(expiry, underlying)
+    want = wing_strike(sold, side, underlying["step"])
+    beyond = [r for r in rows if r.get(f"{side.lower()}_id") and (r["strike"] > sold if side == "CE" else r["strike"] < sold)]
+    if not beyond:
+        return None
+    row = min(beyond, key=lambda r: abs(r["strike"] - want))
+    return row["strike"], int(row[f"{side.lower()}_id"])
+
+
+def price_at(bars: list[tuple], at: int) -> float | None:
+    """The option's price at `at` (seconds): the close of the last minute that ended by then."""
+    done = [b for b in bars if b[0] + 60 <= at]
+    return done[-1][4] if done else None
+
+
+def hedged_trade(sell: dict, exit_price: float, exit_ms: int, reason: str, wing_exit: float, charges) -> dict:
+    """The sell and its wing as one trade (see HEDGED); `charges`: opt_atm.charges."""
+    hedge, qty = sell["hedge"], sell["qty"]
+    credit, debit = sell["entry"] - hedge["entry"], exit_price - wing_exit
+    gross = (credit - debit) * qty
+    cost = charges(exit_price * qty, sell["entry"] * qty) + charges(hedge["entry"] * qty, wing_exit * qty)
+    gap = abs(hedge["strike"] - sell["strike"])
+    return {
+        "id": f"{sell['id']}-H", "symbol": f"{sell['symbol']} / {hedge['strike']:g}", "side": "SELL",
+        "lots": sell["lots"], "qty": qty, "entry": round(credit, 2), "exit": round(debit, 2),
+        "entry_time": sell["time"], "exit_time": exit_ms, "reason": reason, "source": sell["source"],
+        "timeframes": sell.get("timeframes", []), "system": HEDGED[sell["system"]], "style": "opt_sell",
+        "passed": False, "carried": False, "sl": sell["sl"], "tp": None, "strategies": sell.get("strategies", []),
+        "gross": round(gross, 2), "charges": round(cost, 2), "net": round(gross - cost, 2),
+        "margin": round(max(gap * qty - credit * qty, 0), 2),
+        "wing_strike": hedge["strike"], "wing_entry": hedge["entry"], "wing_exit": round(wing_exit, 2),
+        "sold_entry": sell["entry"], "sold_exit": round(exit_price, 2),
+        **{k: sell[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "mirror_of", "leg") if sell.get(k) is not None},
+    }

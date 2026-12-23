@@ -56,6 +56,11 @@ def main() -> None:
                    "buyer's entry. SL: the sold option's 15-minute Heikin Ashi high, trailed down to each completed "
                    "candle's HA high; bought back at the SL or at 3:15 PM the same day (none carried overnight). "
                    "Margin: the broker's margin calculator at the entry.")
+        st.caption(f"**Hedged (from 23 Dec 2026):** beside each sell, the same side's option {opt_sell.HEDGE_STEPS} "
+                   "strikes further out of the money is bought (a credit spread), at its price at the sell's entry, and "
+                   "sold at the minute the sell is bought back. The pair's result is shown apart: net premium taken in, "
+                   "net paid to close, both legs' charges. Its margin is the most it can lose (the strikes' gap × qty less "
+                   "the premium taken in), about what a broker blocks for the spread. The naked sells above go on as before.")
 
     history = atp.load_trades("trades")
     sells = history[history["System"].isin(SELL_NAMES)].copy()
@@ -92,7 +97,9 @@ def main() -> None:
             "Sold": atp.when(p["time"]), "Option": p["symbol"], "Strategy": strategy(p["system"], p.get("mirror_of"), live_buys),
             "Qty": p["qty"], "Sold at": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
             "P&L ₹": round((p["entry"] - p["ltp"]) * p["qty"]) if p.get("ltp") else None,
-            "Margin ₹": p.get("margin"), "Why": p.get("why")} for p in positions]),
+            "Margin ₹": p.get("margin"),
+            "Hedge": f"{p['hedge']['strike']:g} bought at {p['hedge']['entry']}" if p.get("hedge") else "—",
+            "Why": p.get("why")} for p in positions]),
             hide_index=True, width="stretch")
 
     # Buying vs selling, on the same signals: each sell next to the buy it was made beside.
@@ -113,6 +120,11 @@ def main() -> None:
         st.caption("Each sell beside the buy it was made with (same signal, the opposite option). Buy net: those buys "
                    "only; the buy may still be open (then not counted).")
 
+    hedged = history[history["System"].isin(opt_sell.SELL_OF)].copy()
+    if pick != "All" and not hedged.empty:
+        hedged = hedged[underlying_of(hedged).map(group_of) == pick]
+    show_hedged(hedged, sells)
+
     if not sells.empty:
         st.markdown(f"**Closed ({len(sells)})**")
         shown = sells.assign(Sold=sells["entry_time"].map(atp.when), Bought_back=sells["exit_time"].map(atp.when))
@@ -122,6 +134,38 @@ def main() -> None:
             "net": "Net ₹", "margin": "Margin ₹"}), hide_index=True, width="stretch")
     elif not positions:
         st.info("No sells yet: they start with the next option buy of the Auto Options Buying page.")
+
+
+def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
+    """The hedged sells (opt_sell.HEDGED): each next to the same sell naked, then the trades."""
+    st.markdown("**Hedged vs naked, the same sells**")
+    if hedged.empty:
+        st.caption("No hedged sells closed yet: they start with the next sell (from 23 Dec 2026).")
+        return
+    naked = sells.set_index("id") if not sells.empty else pd.DataFrame()
+    rows = []
+    for name, g in hedged.assign(Strategy=hedged["System"].map(opt_sell.SELL_OF)).groupby("Strategy"):
+        same = naked.reindex(g["id"].str.removesuffix("-H")) if not naked.empty else pd.DataFrame()
+        same = same.dropna(subset=["net"]) if not same.empty else same
+        rows.append({"Strategy": name, "Sells": len(g),
+                     "Naked: net ₹": round(same["net"].sum()) if len(same) else None,
+                     "Naked: worst ₹": round(same["net"].min()) if len(same) else None,
+                     "Naked: avg margin ₹": round(same["margin"].mean()) if len(same) and same["margin"].notna().any() else None,
+                     "Hedged: net ₹": round(g["net"].sum()), "Hedged: worst ₹": round(g["net"].min()),
+                     "Hedged: won %": round(100 * (g["net"] > 0).mean()),
+                     "Hedged: avg max loss ₹": round(g["margin"].mean())})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption("Naked: the same sells without the hedge. Hedged costs the wing's premium on every trade and caps the "
+               "loss on a big move; max loss is about the margin a broker blocks for the spread.")
+    shown = hedged.assign(Sold=hedged["entry_time"].map(atp.when), Closed=hedged["exit_time"].map(atp.when),
+                          Strategy=hedged["System"].map(opt_sell.SELL_OF))
+    cols = ["Closed", "symbol", "Strategy", "qty", "sold_entry", "wing_entry", "entry", "sold_exit", "wing_exit", "exit",
+            "reason", "net", "margin", "Sold"]
+    with st.expander(f"Hedged trades ({len(hedged)})"):
+        st.dataframe(shown[[c for c in cols if c in shown]].iloc[::-1].rename(columns={
+            "symbol": "Sold / hedge strike", "sold_entry": "Sold at", "wing_entry": "Hedge bought at",
+            "entry": "Net credit", "sold_exit": "Bought back at", "wing_exit": "Hedge sold at", "exit": "Net to close",
+            "net": "Net ₹", "margin": "Max loss ₹"}), hide_index=True, width="stretch")
 
 
 if __name__ == "__main__":
