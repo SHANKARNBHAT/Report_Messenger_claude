@@ -113,10 +113,19 @@ def linked(frame: pd.DataFrame, *columns: str) -> dict:
     return config
 
 
-def table(frame: pd.DataFrame, *columns: str, **kwargs) -> None:
-    """st.dataframe with `columns` as Chartink links."""
+def table(frame: pd.DataFrame, *columns: str, key: str | None = None, details: list[dict] | None = None,
+          **kwargs) -> None:
+    """st.dataframe with `columns` as Chartink links; with a key, a picked row opens its details (row_details.py):
+    `details` the full records behind the rows."""
     frame = frame.copy()
-    st.dataframe(frame, column_config=linked(frame, *columns), hide_index=True, **kwargs)
+    config = linked(frame, *columns)
+    if key:
+        import row_details
+
+        row_details.table(frame, key, details=details, column_config=config,
+                          title=lambda r: r.get("symbol") or r.get("Option") or r.get("Underlying") or "Details", **kwargs)
+    else:
+        st.dataframe(frame, column_config=config, hide_index=True, **kwargs)
 
 
 
@@ -143,7 +152,7 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
         table(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "Why": p.get("why"),
                                     "Qty": p["qty"], "Entry": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
                                     "P&L ₹": round((p["ltp"] - p["entry"]) * p["qty"]) if p.get("ltp") else None}
-                                   for p in positions]), "Option", width="stretch")
+                                   for p in positions]), "Option", width="stretch", key="rsi-open", details=positions)
     watch = (account.get("rsi_opt") or {}).get("watch") or {}
     if watch:
         with st.expander(f"Triggers of {account['rsi_opt']['day']}: {len(watch)}"):
@@ -155,7 +164,7 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
         table(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
                                    Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
                      [["Exited", "symbol", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
-                     "symbol", width="stretch")
+                     "symbol", width="stretch", key="rsi-closed", details=trades.to_dict("records"))
         dte_split(trades)
 
 
@@ -190,7 +199,7 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
                                     "LTP": p.get("ltp"),
                                     "P&L ₹": round((p["ltp"] - p["entry"]) * p["qty"]) if p.get("ltp") else None,
                                     "Days to expiry": rsi_cross.days_left(p.get("expiry"), p["time"])}
-                                   for p in positions]), "Option", width="stretch")
+                                   for p in positions]), "Option", width="stretch", key="rsix-open", details=positions)
     state = account.get("rsi_cross") or {}
     seen = state.get("seen") or []
     if seen:
@@ -205,7 +214,7 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
         table(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
                                    TF=frames, Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
                      [["Exited", "symbol", "TF", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
-                     "symbol", width="stretch")
+                     "symbol", width="stretch", key="rsix-closed", details=trades.to_dict("records"))
         by = trades.assign(TF=frames).groupby("TF")["net"].agg(Trades="count", Won=lambda n: int((n > 0).sum()),
                                                               Net="sum").reset_index()
         by["Win %"] = (100 * by["Won"] / by["Trades"]).round(1)
@@ -441,11 +450,16 @@ def stocks_body(account: dict) -> None:
         if picked.selection.rows:
             position = positions[picked.selection.rows[0]]
             label = atp.REQUESTS["exit"]
-            if st.button(f"{label}: {position['symbol']}", key=f"stk-exit-{position['id']}"):
+            act = st.columns([1, 3])
+            if act[0].button("🔎 Details", key=f"stk-details-{position['id']}"):
+                import row_details
+
+                row_details.popup(position, position["symbol"], table.iloc[picked.selection.rows[0]].to_dict())
+            if act[1].button(f"{label}: {position['symbol']}", key=f"stk-exit-{position['id']}"):
                 if atp.dispatch("exit", position["id"]):
                     st.toast(f"Sent: {label} for {position['symbol']}. Applies in about a minute; Reload then.")
         else:
-            st.caption("Select a row to exit it now. LTP: as of the last run.")
+            st.caption("Select a row for its details or to exit it now. LTP: as of the last run.")
     else:
         st.caption("None open.")
     if not trades.empty:
@@ -454,11 +468,14 @@ def stocks_body(account: dict) -> None:
         with left:
             st.markdown("**Closed trades**")
             frame = trades["frame"] if "frame" in trades else pd.Series("", index=trades.index)
-            st.dataframe(trades.assign(Exited=trades["exit_time"].map(atp.when), Entered=trades["entry_time"].map(atp.when),
-                                       From=frame.map(lambda f: f"Pre open {f}" if isinstance(f, str) and f else "Picked"))
-                         [["Exited", "symbol", "From", "qty", "entry", "exit", "sl", "reason", "gross", "charges", "net", "Entered"]]
-                         .sort_values("Exited", ascending=False),
-                         hide_index=True, width="stretch")
+            import row_details
+
+            done = (trades.assign(Exited=trades["exit_time"].map(atp.when), Entered=trades["entry_time"].map(atp.when),
+                                  From=frame.map(lambda f: f"Pre open {f}" if isinstance(f, str) and f else "Picked"))
+                    .sort_values("exit_time", ascending=False))
+            row_details.table(done[["Exited", "symbol", "From", "qty", "entry", "exit", "sl", "reason", "gross", "charges",
+                                    "net", "Entered"]], "stk-closed", details=done.to_dict("records"),
+                              title=lambda r: r.get("symbol", "Trade"), width="stretch")
         with right:
             st.markdown("**By stock**")
             st.dataframe(by_stock.groupby("Stock").agg(Trades=("net", "size"), Won=("net", lambda x: int((x > 0).sum())),

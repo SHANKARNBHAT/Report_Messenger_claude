@@ -122,16 +122,20 @@ def main() -> None:
 
     if positions:
         st.markdown(f"**Open ({len(positions)})**")
-        st.dataframe(pd.DataFrame([{
+        import row_details
+
+        row_details.table(pd.DataFrame([{
             "Sold": atp.when(p["time"]), "Option": p["symbol"], "Strategy": strategy(p["system"], p.get("mirror_of"), live_buys),
             "Qty": p["qty"], "Sold at": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
             "P&L ₹": round((p["entry"] - p["ltp"]) * p["qty"]) if p.get("ltp") else None,
             **hedge_money(p),
             "Hedge": f"{p['hedge']['strike']:g} bought at {p['hedge']['entry']}" if p.get("hedge") else "—",
-            "Why": p.get("why")} for p in positions]),
-            hide_index=True, width="stretch",
+            "Why": p.get("why")} for p in positions]), "sell-open",
+            details=[{**p, **hedge_money(p)} for p in positions], title=lambda r: r.get("symbol", "Sell"),
+            width="stretch",
             column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in
                            ("Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Margin saved ₹")})
+        row_details.hint()
         st.caption("Sell margin: the broker's margin to sell the option on its own. Hedge buy: the premium paid for the "
                    f"wing ({opt_sell.HEDGE_STEPS} strikes further out). Hedged margin: what the pair can lose at most "
                    "(strikes' gap × qty less the net credit), about what a broker blocks for the spread. Margin saved: "
@@ -169,10 +173,13 @@ def main() -> None:
         cols = ["Bought_back", "symbol", "Strategy", "qty", "entry", "exit", "reason", "net", "margin", "hedge_buy",
                 "hedged_margin", "hedged_net", "Sold"]
         money = ("Net ₹", "Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Hedged net ₹")
-        st.dataframe(shown[[c for c in cols if c in shown]].rename(columns={
+        import row_details
+
+        row_details.table(shown[[c for c in cols if c in shown]].rename(columns={
             "Bought_back": "Bought back", "symbol": "Option", "entry": "Sold at", "exit": "Bought back at",
             "net": "Net ₹", "margin": "Sell margin ₹", "hedge_buy": "Hedge buy ₹", "hedged_margin": "Hedged margin ₹",
-            "hedged_net": "Hedged net ₹"}), hide_index=True, width="stretch",
+            "hedged_net": "Hedged net ₹"}), "sell-closed", details=shown.to_dict("records"),
+            title=lambda r: r.get("symbol", "Sell"), width="stretch",
             column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in money})
     elif not positions:
         st.info("No sells yet: they start with the next option buy of the Auto Options Buying page.")
@@ -204,10 +211,14 @@ def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
     cols = ["Closed", "symbol", "Strategy", "qty", "sold_entry", "wing_entry", "entry", "sold_exit", "wing_exit", "exit",
             "reason", "net", "margin", "Sold"]
     with st.expander(f"Hedged trades ({len(hedged)})"):
-        st.dataframe(shown[[c for c in cols if c in shown]].iloc[::-1].rename(columns={
+        import row_details
+
+        newest = shown.iloc[::-1]
+        row_details.table(newest[[c for c in cols if c in newest]].rename(columns={
             "symbol": "Sold / hedge strike", "sold_entry": "Sold at", "wing_entry": "Hedge bought at",
             "entry": "Net credit", "sold_exit": "Bought back at", "wing_exit": "Hedge sold at", "exit": "Net to close",
-            "net": "Net ₹", "margin": "Max loss ₹"}), hide_index=True, width="stretch")
+            "net": "Net ₹", "margin": "Max loss ₹"}), "sell-hedged", details=newest.to_dict("records"), title=lambda r: r.get("symbol", "Hedged trade"),
+            width="stretch")
 
 
 if __name__ == "__main__":

@@ -966,11 +966,16 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
         if picked.selection.rows:
             position = positions[picked.selection.rows[0]]
             label = REQUESTS["exit"]
-            if st.button(f"{label}: {position['symbol']}", key=f"index-exit-{position['id']}"):
+            act = st.columns([1, 3])
+            if act[0].button("🔎 Details", key=f"index-details-{position['id']}"):
+                import row_details
+
+                row_details.popup(position, position["symbol"], table.iloc[picked.selection.rows[0]].to_dict())
+            if act[1].button(f"{label}: {position['symbol']}", key=f"index-exit-{position['id']}"):
                 if dispatch("exit", position["id"]):
                     st.toast(f"Sent: {label} for {position['symbol']}. Applies in about a minute; Reload then.")
         else:
-            st.caption("Select a row to exit it now.")
+            st.caption("Select a row for its details or to exit it now.")
     else:
         st.caption("None open.")
 
@@ -985,9 +990,13 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
                               Symbol=trades["symbol"].map(link),
                               Strategy=[strategy(s, l) for s, l in zip(trades["system"], trades.get("live", [None] * len(trades)))],
                               Side=trades["side"].map({"BUY": "LONG", "SELL": "SHORT"}))
-        st.dataframe(shown[["Exited", "Symbol", "Strategy", "Side", "qty", "entry", "exit", "sl", "reason", "Held", "gross",
-                            "charges", "net", "Entered"]], hide_index=True, width="stretch",
-                     column_config={"Symbol": link_column})
+        import row_details
+
+        row_details.table(shown[["Exited", "Symbol", "Strategy", "Side", "qty", "entry", "exit", "sl", "reason", "Held",
+                                 "gross", "charges", "net", "Entered"]], f"index-closed-{symbol}",
+                          details=trades.to_dict("records"), title=lambda r: r.get("symbol", "Trade"), width="stretch",
+                          column_config={"Symbol": link_column})
+        row_details.hint()
         st.download_button("⬇ Index trades (CSV)", csv(trades), file_name="index_trades.csv", mime="text/csv",
                            on_click="ignore")
     with tabs[1]:
