@@ -2,47 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1797997560000-6592",
-   "symbol": "BANKNIFTY 29DEC 62500 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 391.1,
-   "sl": 320.65,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 320.65,
-   "time": 1797997560000,
-   "status": "open",
-   "passed": false,
-   "high": 520.0,
-   "low": 364.1,
-   "ltp": 384.65,
-   "nifty": -0.22,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY PE",
-   "underlying": "BANKNIFTY",
-   "security_id": 59928,
-   "expiry": "2026-12-29",
-   "strike": 62500.0,
-   "otm": 1,
-   "live": true
-  },
-  {
    "id": "1797997560000-6592-S",
    "symbol": "BANKNIFTY 29DEC 62700 CE",
    "side": "SELL",
@@ -61,9 +20,9 @@
    "time": 1797997560000,
    "status": "open",
    "passed": false,
-   "high": 529.55,
+   "high": 632.0,
    "low": 381.25,
-   "ltp": 492.8,
+   "ltp": 548.5,
    "nifty": -0.22,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -2126,6 +2085,7 @@
  ],
  "seq": 6608,
  "log": [
+  "23 Dec 09:25  BANKNIFTY 29DEC 62500 PE: Below prev HA low at 320.65 (OPT ATM HA)",
   "23 Dec 09:15  OPT RSI X: 22 new triggers, 17 entered",
   "23 Dec 09:15  POWERINDIA 29DEC 31000 CE: SELL RSI X SELL 25 at 536.95, SL 600.0, margin \u20b9203,507, hedge 33500 CE bought at 61.0",
   "23 Dec 09:15  POWERINDIA 29DEC 31000 PE: OPT RSI X BUY 25 at 764.1 (09:15, Daily SMA 14 cross bearish at the candle's close (RSI 49.8, SMA RSI 54.0) \u2192 PE), SL 530.4",
@@ -2424,11 +2384,10 @@
   "22 Dec 13:01  DRREDDY 29DEC 1320 CE: Trailing SL at 23.25 (OPT STK HA)",
   "22 Dec 13:01  DRREDDY 29DEC 1320 CE: OPT STK HA BUY 625 at 24.25 (22 Dec 09:30, VP Bullish 15m: closed above the 1Y VAH 1325), SL 20.0",
   "22 Dec 13:01  OPT STK HA Pre open: 47 triggers today, 47 new",
-  "22 Dec 13:01  OPT STK HA: 53 stocks checked, 1 entered",
-  "22 Dec 13:01  KEI 29DEC 3600 PE: OPT STK HA BUY 175 at 57.2 (12:45, solid green HA after red), SL 46.35"
+  "22 Dec 13:01  OPT STK HA: 53 stocks checked, 1 entered"
  ],
- "page_run": 1797997853840,
- "updated": 1797997853840,
+ "page_run": 1797998139041,
+ "updated": 1797998139041,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -2449,10 +2408,10 @@
  },
  "summary_day": "2026-12-22",
  "opt_checked": {
-  "NIFTY CE": 1797997853,
-  "NIFTY PE": 1797997853,
-  "BANKNIFTY CE": 1797997853,
-  "BANKNIFTY PE": 1797997853
+  "NIFTY CE": 1797998139,
+  "NIFTY PE": 1797998139,
+  "BANKNIFTY CE": 1797998139,
+  "BANKNIFTY PE": 1797998139
  },
  "alerted": {
   "dhan": "2026-12-22"
