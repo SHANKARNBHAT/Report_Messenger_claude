@@ -8,6 +8,10 @@ MIN_DAYS away:
   * RV 20: the stock's realized volatility, the standard deviation of its last 20 daily log returns x sqrt(252), in %.
   * IV / RV: above 1, the options price in a bigger move than the stock has been making: rich premium, the seller's
     edge; at or below 1 the premium is cheap.
+  * RV 1Y: the same over the last year's daily returns (RV_YEAR_DAYS; split-sized jumps left out). IV / RV 1Y: the
+    buyers' test. Squeeze: RV 20 / RV 1Y, below 1 the stock is quieter than usual. Tested on 15,578 F&O stock-months
+    (23 Dec 2026): the most squeezed fifth moved about 32% more the next month than its last 20 days, so options
+    priced off that quiet spell are cheaper than they look against RV 20. (A squeeze breakout gave no direction.)
   * ATR / strike: strikes moved on a normal day. Low suits a seller (a sold strike out of the money stays out of reach).
   * Premium / ATR: the ATM CE's and PE's average price over the ATR: how much premium a normal day's move is set against.
   * Spread %: the ATM CE's and PE's bid-ask spread over their price (the cost of getting in and out).
@@ -18,7 +22,7 @@ MIN_DAYS away:
     POCs within 20% and the price near them ("calm zone") a stock moved 6-8% less the next month than like stocks; far
     from both, or the POCs 35%+ apart ("moving"), it moved more.
 SELLERS: a stock passes (pass) with IV / RV >= IV_RV_MIN, ATR / strike <= RATIO_MAX, spread <= SPREAD_MAX and no event
-before the expiry. BUYERS (buy_pass): IV / RV <= BUY_IV_RV_MAX (the premium cheap for the stock's real movement) and
+before the expiry. BUYERS (buy_pass): IV / RV 1Y <= BUY_IV_RV_MAX (the premium cheap for the stock's usual movement) and
 spread <= SPREAD_MAX; the zone is shown, not required. Rules of thumb, not yet proven on this app's trades.
 
   python sell_candidates.py OUT_DIR    (the data branch's folder; Dhan's secrets in the environment)
@@ -43,6 +47,9 @@ CALM_GAP, CALM_NEAR = 20.0, 7.0  # POC gap and nearness (%) of a "calm zone"
 MOVING_GAP, MOVING_FAR = 35.0, 15.0  # POCs this far apart, or the price this far from both: "moving"
 EVENTS = ("Financial Results", "Dividend")  # board meeting purposes that move a stock's options
 RV_DAYS = 20
+RV_YEAR_DAYS = 250
+RV_YEAR_MIN = 200  # fewer returns than this: no RV 1Y
+JUMP = 0.25  # a daily log return this big is a split / bonus, not a move
 MIN_DAYS = 7  # an expiry closer than this is passed over for the next one (near expiry the IV is noisy)
 
 
@@ -59,13 +66,25 @@ def realized_vol(closes: list[float]) -> float | None:
     return round(math.sqrt(var) * math.sqrt(252) * 100, 2)
 
 
+def realized_vol_year(closes: list[float]) -> float | None:
+    """realized_vol over the last RV_YEAR_DAYS returns, split-sized jumps left out, in %."""
+    last = closes[-(RV_YEAR_DAYS + 1):]
+    returns = [math.log(b / a) for a, b in zip(last, last[1:]) if a > 0 and b > 0]
+    returns = [r for r in returns if abs(r) < JUMP]
+    if len(returns) < RV_YEAR_MIN:
+        return None
+    mean = sum(returns) / len(returns)
+    var = sum((r - mean) ** 2 for r in returns) / (len(returns) - 1)
+    return round(math.sqrt(var) * math.sqrt(252) * 100, 2)
+
+
 def closes_by_stock(symbols: list[str]) -> dict[str, list[float]]:
-    """The last ~40 daily closes of each stock, oldest first (stock_market_data.db)."""
+    """About a year of daily closes of each stock, oldest first (stock_market_data.db)."""
     import strike_steps
 
     rows = strike_steps.db_rows(
         "SELECT symbol, date, close FROM stock_ohlc_indicators WHERE date >= date((SELECT MAX(date) FROM "
-        "stock_ohlc_indicators), '-70 days') ORDER BY date")
+        "stock_ohlc_indicators), '-400 days') ORDER BY date")
     out: dict[str, list[float]] = {}
     wanted = set(symbols)
     for symbol, _, close in rows:
@@ -129,10 +148,10 @@ def poc_zone(price: float, levels: dict) -> dict:
 def judge_buy(row: dict) -> list[str]:
     """Why a stock's options are not cheap to buy (empty: they are)."""
     why = []
-    if row["iv_rv"] is None:
-        why.append("no reliable IV")
-    elif row["iv_rv"] > BUY_IV_RV_MAX:
-        why.append(f"IV / RV over {BUY_IV_RV_MAX:g}")
+    if row["iv_rv1y"] is None:
+        why.append("no RV 1Y" if not row.get("rv_year") else "no reliable IV")
+    elif row["iv_rv1y"] > BUY_IV_RV_MAX:
+        why.append(f"IV / RV 1Y over {BUY_IV_RV_MAX:g}")
     if row["spread"] is None or row["spread"] > SPREAD_MAX:
         why.append(f"spread over {SPREAD_MAX:g}%" if row["spread"] else "no bid / ask")
     return why
@@ -197,6 +216,7 @@ def build(limit: int | None = None, data_dir: str | None = None) -> dict:
             continue
         iv = mean(a.get("ce_iv"), a.get("pe_iv"))
         rv = realized_vol(closes.get(r.symbol, []))
+        rv_year = realized_vol_year(closes.get(r.symbol, []))
         premium = mean(a.get("ce_ltp"), a.get("pe_ltp"))
         spreads = [s for s in (spread_pct(a.get("ce_bid"), a.get("ce_ask")), spread_pct(a.get("pe_bid"), a.get("pe_ask")))
                    if s is not None]
@@ -208,6 +228,9 @@ def build(limit: int | None = None, data_dir: str | None = None) -> dict:
             "iv": iv, "rv": rv,
             # IV from a stale last price (a wide spread: the option hardly traded) is not trusted
             "iv_rv": round(iv / rv, 2) if iv and rv and spreads and max(spreads) <= IV_SPREAD_MAX else None,
+            "rv_year": rv_year,
+            "iv_rv1y": round(iv / rv_year, 2) if iv and rv_year and spreads and max(spreads) <= IV_SPREAD_MAX else None,
+            "squeeze": round(rv / rv_year, 2) if rv and rv_year else None,
             "premium": premium, "premium_atr": round(premium / float(r.atr_14), 2) if premium and r.atr_14 else None,
             "spread": round(max(spreads), 2) if spreads else None,
             "oi": int((a.get("ce_oi") or 0) + (a.get("pe_oi") or 0)),

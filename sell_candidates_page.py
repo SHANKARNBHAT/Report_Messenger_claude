@@ -59,7 +59,7 @@ if table.empty:
 
 table["Event before expiry"] = table["event"].map(lambda e: f"{e['purpose']} · {e['date']}" if e else "")
 table["Chart"] = table["symbol"].map(lambda s: f"/chart?stock={quote(s)}&tf=D")
-for col in ("poc_gap", "poc_near", "zone", "buy_pass", "buy_why_not"):  # lists made before 23 Dec 2026 lack them
+for col in ("poc_gap", "poc_near", "zone", "buy_pass", "buy_why_not", "rv_year", "iv_rv1y", "squeeze"):  # older lists lack them
     if col not in table:
         table[col] = None
 table["Zone"] = table["zone"].map({"calm": "🟢 calm", "moving": "🔥 moving"}).fillna("")
@@ -67,6 +67,11 @@ COLUMNS = {
     "Chart": st.column_config.LinkColumn("Chart", display_text="📈", width="small"),
     "symbol": "Stock", "Pass": st.column_config.CheckboxColumn("Pass"),
     "iv_rv": st.column_config.NumberColumn("IV ÷ RV", format="%.2f", help="Above 1: rich premium; below 1: cheap"),
+    "iv_rv1y": st.column_config.NumberColumn("IV ÷ RV 1Y", format="%.2f",
+                                             help="IV against the stock's usual (1 year) movement: at or below 1, cheap"),
+    "rv_year": st.column_config.NumberColumn("RV 1Y %", format="%.1f"),
+    "squeeze": st.column_config.NumberColumn("Squeeze", format="%.2f",
+                                             help="RV 20d ÷ RV 1Y: below 1 the stock is quieter than usual (lower = tighter)"),
     "iv": st.column_config.NumberColumn("ATM IV %", format="%.1f"),
     "rv": st.column_config.NumberColumn(f"RV {sc.RV_DAYS}d %", format="%.1f"),
     "ratio": st.column_config.NumberColumn("ATR ÷ strike", format="%.2f"),
@@ -100,8 +105,9 @@ def show(kind: str) -> None:
     if search:
         shown = t[t["symbol"].str.contains(search, regex=False)]
     # sellers: the richest premium first; buyers: the cheapest
-    shown = shown.sort_values("iv_rv", ascending=not sell, na_position="last")
-    cols = ["Chart", "symbol", "Pass", "iv_rv", "iv", "rv", "ratio", "Zone", "poc_gap", "poc_near", "premium_atr",
+    shown = shown.sort_values("iv_rv" if sell else "iv_rv1y", ascending=not sell, na_position="last")
+    vol = ["iv_rv", "iv", "rv"] if sell else ["iv_rv1y", "squeeze", "iv", "rv_year", "rv", "iv_rv"]
+    cols = ["Chart", "symbol", "Pass", *vol, "ratio", "Zone", "poc_gap", "poc_near", "premium_atr",
             "spread", "oi", "price", "atm", "premium", "atr", "step", "lot", "Event before expiry", "Why not"]
     st.dataframe(shown[cols], hide_index=True, width="stretch", column_config=COLUMNS)
 
@@ -110,10 +116,14 @@ sell_tab, buy_tab = st.tabs(["🛡️ Sellers", "🎯 Buyers"])
 with sell_tab:
     show("sell")
 with buy_tab:
-    st.caption(f"**Buying:** a stock passes when its ATM options are **cheap for how the stock really moves** (IV ÷ RV ≤ "
-               f"{rules.get('buy_iv_rv_max', sc.BUY_IV_RV_MAX):g}) and the spread is ≤ {rules.get('spread_max', sc.SPREAD_MAX):g}%. "
+    st.caption(f"**Buying:** a stock passes when its ATM options are **cheap for how the stock really moves** (IV ÷ RV 1Y ≤ "
+               f"{rules.get('buy_iv_rv_max', sc.BUY_IV_RV_MAX):g}: implied volatility at or under the stock's usual, 1 "
+               "year movement) and the spread is ≤ {rules.get('spread_max', sc.SPREAD_MAX):g}%. "
                "A buyer needs the move to beat the premium's decay, so the cheaper the premium for the movement, the "
-               "better. 🔥 moving stocks (far from their POCs, or POCs far apart) moved more the next month in the "
+               "better. **Squeeze** (RV 20d ÷ RV 1Y) below 1 = quieter than usual: in the test the quietest fifth moved "
+               "about 32% more the next month than its last 20 days, which is why IV is judged against the 1 year "
+               "movement, not the last 20 days. A squeeze breakout gave no direction in the tests: it says cheap, "
+               "not which way. 🔥 moving stocks (far from their POCs, or POCs far apart) moved more the next month in the "
                "test; a results date before expiry means a likely big move but also a likely IV drop after it. ATR ÷ "
                "strike is shown, but in the paper buys (30 Nov-22 Dec) every ATR ÷ strike group lost.")
     show("buy")
