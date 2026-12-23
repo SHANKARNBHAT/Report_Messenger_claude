@@ -98950,5 +98950,93 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1798005600000-6652",
+  "symbol": "POLYCAB 29DEC 7200 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 80.85,
+  "exit": 109.6,
+  "entry_time": 1798005600000,
+  "exit_time": 1798011540000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA 15m",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 63.45,
+  "tp": null,
+  "high": 126.65,
+  "low": 74.75,
+  "nifty": -0.39,
+  "strategies": [
+   "Stock ATM CE/PE \u00b7 first solid green HA after red"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 3593.75,
+  "charges": 77.92,
+  "net": 3337.28,
+  "spread_cost": 178.55,
+  "underlying": "POLYCAB",
+  "expiry": "2026-12-29",
+  "strike": 7200.0,
+  "leg": "POLYCAB PE",
+  "context": {
+   "vix": 13.29,
+   "vix_rank": 37,
+   "nifty_day": -0.34,
+   "nifty_sma20": -1.57,
+   "range_pct": 1.9,
+   "dte": 6
+  }
+ },
+ {
+  "id": "1798005600000-6683",
+  "symbol": "POLYCAB 29DEC 7200 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 125,
+  "entry": 80.85,
+  "exit": 109.6,
+  "entry_time": 1798005600000,
+  "exit_time": 1798011540000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 63.45,
+  "tp": null,
+  "high": 126.65,
+  "low": 74.75,
+  "nifty": -0.05,
+  "strategies": [
+   "VP Bearish 15m: closed below the 6M VAL 7175.78"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 3593.75,
+  "charges": 77.92,
+  "net": 3337.28,
+  "spread_cost": 178.55,
+  "underlying": "POLYCAB",
+  "expiry": "2026-12-29",
+  "strike": 7200.0,
+  "frame": "15m",
+  "why": "VP Bearish 15m: closed below the 6M VAL 7175.78",
+  "leg": "POLYCAB|15m|PE"
  }
 ]
