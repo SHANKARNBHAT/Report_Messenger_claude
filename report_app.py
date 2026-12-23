@@ -230,8 +230,12 @@ st.html(
 
 # The pages by section, as the menu shows them.
 pages = {
+    # The home page (23 Dec 2026): small files only, then the other pages' data warmed in the background (warmup.py).
+    "TODAY": [
+        st.Page("today_page.py", title="Today", icon="☀️", url_path="today", default=True),
+    ],
     "OPTIONS": [
-        st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open", default=True),
+        st.Page("pre_open_page.py", title="Pre open", icon=":material/wb_twilight:", url_path="pre-open"),
         st.Page("option_chain_page.py", title="Option chain", icon="🧮", url_path="option-chain"),
         st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
         st.Page("index_selling_page.py", title="Auto Options selling", icon="📉",
