@@ -102206,5 +102206,57 @@
    "range_pct": 1.9,
    "dte": 6
   }
+ },
+ {
+  "id": "1798013700000-6702",
+  "symbol": "PETRONET 29DEC 335 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 1900,
+  "entry": 4.15,
+  "exit": 5.2,
+  "entry_time": 1798013700000,
+  "exit_time": 1798018620000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT RSI 15m",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "OPT RSI",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 3.95,
+  "tp": null,
+  "high": 6.05,
+  "low": 4.15,
+  "nifty": -1.23,
+  "strategies": [
+   "RSI Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": {
+   "time": 1798012908408,
+   "price": null
+  },
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1995.0,
+  "charges": 69.62,
+  "net": 1792.14,
+  "spread_cost": 133.24,
+  "underlying": "PETRONET",
+  "expiry": "2026-12-29",
+  "strike": 335.0,
+  "otm": 0,
+  "why": "RSI Daily bullish \u2192 CE 15m Higher high",
+  "leg": "PETRONET|CE",
+  "context": {
+   "vix": 13.22,
+   "vix_rank": 35,
+   "nifty_day": -1.23,
+   "nifty_sma20": -1.45,
+   "range_pct": 1.9,
+   "dte": 6
+  }
  }
 ]
