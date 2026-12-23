@@ -33,6 +33,19 @@ def underlying_of(frame: pd.DataFrame) -> pd.Series:
     return named.fillna(frame["symbol"].astype(str).str.split().str[0])
 
 
+def hedge_money(p: dict) -> dict:
+    """An open sell's money, both legs: the naked sell's broker margin, the hedge (wing) bought and the hedged pair's
+    margin, which is the most the pair can lose (the strikes' gap × qty less the net credit), about what a broker
+    blocks for the spread (Dhan's calculator prices one leg only)."""
+    h, qty = p.get("hedge"), p["qty"]
+    if not h:
+        return {"Sell margin ₹": p.get("margin"), "Hedge buy ₹": None, "Hedged margin ₹": None, "Margin saved ₹": None}
+    hedged = max(abs(h["strike"] - p["strike"]) * qty - (p["entry"] - h["entry"]) * qty, 0)
+    naked = p.get("margin")
+    return {"Sell margin ₹": naked, "Hedge buy ₹": round(h["entry"] * qty), "Hedged margin ₹": round(hedged),
+            "Margin saved ₹": round(naked - hedged) if naked else None}
+
+
 def main() -> None:
     st.set_page_config(page_title="Auto Options selling", page_icon="📉", layout="wide")
     st.title("📉 Auto Options selling")
@@ -88,8 +101,11 @@ def main() -> None:
     m[1].metric("Open P&L", f"₹{open_pnl:,.0f}")
     m[2].metric("Trades closed", len(sells))
     m[3].metric("Win rate", f"{100 * (sells['net'] > 0).mean():.1f}%" if len(sells) else "—")
+    hedged_now = sum((hedge_money(p)["Hedged margin ₹"] or 0) for p in positions if p.get("hedge"))
     m[4].metric("Margin blocked now", f"₹{sum(p.get('margin') or 0 for p in positions):,.0f}",
-                help="The broker's margin for the open sells")
+                f"hedged ₹{hedged_now:,.0f}" if hedged_now else None, delta_color="off",
+                help="The broker's margin for the open sells, sold naked; below it, the same sells with their hedges "
+                     "(the most each pair can lose, about the broker's margin for the spread)")
     m[5].metric("Return on margin", f"{100 * sells.loc[margins.index, 'net'].sum() / margins.mean():.1f}%"
                 if len(margins) else "—",
                 help="Net of the closed sells over the average margin one sell blocks (one position at a time)")
@@ -100,10 +116,16 @@ def main() -> None:
             "Sold": atp.when(p["time"]), "Option": p["symbol"], "Strategy": strategy(p["system"], p.get("mirror_of"), live_buys),
             "Qty": p["qty"], "Sold at": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
             "P&L ₹": round((p["entry"] - p["ltp"]) * p["qty"]) if p.get("ltp") else None,
-            "Margin ₹": p.get("margin"),
+            **hedge_money(p),
             "Hedge": f"{p['hedge']['strike']:g} bought at {p['hedge']['entry']}" if p.get("hedge") else "—",
             "Why": p.get("why")} for p in positions]),
-            hide_index=True, width="stretch")
+            hide_index=True, width="stretch",
+            column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in
+                           ("Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Margin saved ₹")})
+        st.caption("Sell margin: the broker's margin to sell the option on its own. Hedge buy: the premium paid for the "
+                   f"wing ({opt_sell.HEDGE_STEPS} strikes further out). Hedged margin: what the pair can lose at most "
+                   "(strikes' gap × qty less the net credit), about what a broker blocks for the spread. Margin saved: "
+                   "naked less hedged.")
 
     # Buying vs selling, on the same signals: each sell next to the buy it was made beside.
     if not sells.empty and "mirror_of" in sells:
@@ -131,10 +153,20 @@ def main() -> None:
     if not sells.empty:
         st.markdown(f"**Closed ({len(sells)})**")
         shown = sells.assign(Sold=sells["entry_time"].map(atp.when), Bought_back=sells["exit_time"].map(atp.when))
-        cols = ["Bought_back", "symbol", "Strategy", "qty", "entry", "exit", "reason", "net", "margin", "Sold"]
+        # Each sell's hedged twin (id "<sell id>-H"): the wing's cost and the pair's margin beside the naked margin.
+        if not hedged.empty:
+            twin = hedged.assign(id=hedged["id"].str.removesuffix("-H")).set_index("id")
+            shown["hedge_buy"] = shown["id"].map((twin["wing_entry"] * twin["qty"]).round()) if "wing_entry" in twin else None
+            shown["hedged_margin"] = shown["id"].map(twin["margin"])
+            shown["hedged_net"] = shown["id"].map(twin["net"])
+        cols = ["Bought_back", "symbol", "Strategy", "qty", "entry", "exit", "reason", "net", "margin", "hedge_buy",
+                "hedged_margin", "hedged_net", "Sold"]
+        money = ("Net ₹", "Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Hedged net ₹")
         st.dataframe(shown[[c for c in cols if c in shown]].rename(columns={
             "Bought_back": "Bought back", "symbol": "Option", "entry": "Sold at", "exit": "Bought back at",
-            "net": "Net ₹", "margin": "Margin ₹"}), hide_index=True, width="stretch")
+            "net": "Net ₹", "margin": "Sell margin ₹", "hedge_buy": "Hedge buy ₹", "hedged_margin": "Hedged margin ₹",
+            "hedged_net": "Hedged net ₹"}), hide_index=True, width="stretch",
+            column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in money})
     elif not positions:
         st.info("No sells yet: they start with the next option buy of the Auto Options Buying page.")
 
