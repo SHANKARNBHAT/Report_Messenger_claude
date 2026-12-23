@@ -1,49 +1,30 @@
-Generated on: 2026-12-22 17:59:51
+Generated on: 2026-12-23 17:55:16
 • Market Baseline: Nifty 50 is currently Bullish (Close vs 200 SMA & SMA 20 vs SMA 50).
 
 ## bullish_overlaps
     symbol  lot_size last_close active
 ANANDRATHI       250    2505.00      -
       BHEL      2625     433.75      -
+  BOSCHLTD        25    3270.00 ACTIVE
        BSE       200    4317.10      -
   HDFCLIFE      1100     591.85      -
+HINDUNILVR       300    2177.60      -
  ICICIBANK       700    1659.50      -
-INDUSINDBK       700     937.50      -
-       IOC      4875     147.70      -
+       IOC      4875     148.76      -
        ITC      1725     305.50      -
 KALYANKJIL      1350     706.50      -
-        LT       175    4160.00      -
+  KFINTECH       575    1015.00      -
+        LT       175    4163.50      -
        M&M       200    3480.00      -
-OBEROIRLTY       350    1924.70      -
 PERSISTENT       125    6406.50      -
-PHOENIXLTD       350    2273.00      -
+PHOENIXLTD       350    2295.80 ACTIVE
+   RBLBANK      3175     416.00      -
+TATACONSUM       550    1166.20      -
 
 ## bearish_overlaps
 
 ## signal_log
            symbol signal_date strategy_type    bias  lot_size
-       ADANIPOWER  2026-12-08  RSI_Strategy BEARISH      3550
-       ASIANPAINT  2026-12-08 SMA_Crossover BULLISH       250
-       ATHERENERG  2026-12-08  RSI_Strategy BULLISH       375
-       BHARATFORG  2026-12-08  RSI_Strategy BULLISH       500
-           BIOCON  2026-12-08  RSI_Strategy BULLISH      2500
-           FORTIS  2026-12-08  RSI_Strategy BULLISH       775
-           GRASIM  2026-12-08 SMA_Crossover BULLISH       250
-       HEROMOTOCO  2026-12-08 SMA_Crossover BULLISH       150
-        HINDPETRO  2026-12-08 SMA_Crossover BULLISH      2025
-          ICICIGI  2026-12-08 SMA_Crossover BULLISH       325
-           INDIGO  2026-12-08  RSI_Strategy BULLISH       150
-       INDUSINDBK  2026-12-08 SMA_Crossover BULLISH       700
-              IOC  2026-12-08 SMA_Crossover BULLISH      4875
-       JINDALSTEL  2026-12-08 SMA_Crossover BULLISH       625
-               LT  2026-12-08 SMA_Crossover BULLISH       175
-              LTM  2026-12-08  RSI_Strategy BULLISH       150
-       OBEROIRLTY  2026-12-08  RSI_Strategy BULLISH       350
-             PGEL  2026-12-08 SMA_Crossover BULLISH       950
-       PHOENIXLTD  2026-12-08 SMA_Crossover BULLISH       350
-       TATACONSUM  2026-12-08  RSI_Strategy BULLISH       550
-            TITAN  2026-12-08 SMA_Crossover BULLISH       175
-           VOLTAS  2026-12-08  RSI_Strategy BULLISH       375
        ADANIENSOL  2026-12-09  RSI_Strategy BEARISH       675
        ADANIPORTS  2026-12-09 SMA_Crossover BULLISH       475
              CAMS  2026-12-09 SMA_Crossover BULLISH       825
@@ -186,3 +167,21 @@ NIFTY_FIN_SERVICE  2026-12-18  RSI_Strategy BULLISH         1
              NHPC  2026-12-22 SMA_Crossover BULLISH      6950
          PETRONET  2026-12-22 SMA_Crossover BULLISH      1900
        PNBHOUSING  2026-12-22  RSI_Strategy BEARISH       650
+              ABB  2026-12-23  RSI_Strategy BULLISH       125
+       BAJFINANCE  2026-12-23 SMA_Crossover BULLISH       750
+         BOSCHLTD  2026-12-23 SMA_Crossover BULLISH        25
+         BOSCHLTD  2026-12-23  RSI_Strategy BULLISH        25
+            CIPLA  2026-12-23  RSI_Strategy BULLISH       425
+           FORTIS  2026-12-23  RSI_Strategy BULLISH       775
+       HINDUNILVR  2026-12-23 SMA_Crossover BULLISH       300
+       HINDUNILVR  2026-12-23  RSI_Strategy BULLISH       300
+              ITC  2026-12-23 SMA_Crossover BULLISH      1725
+         KFINTECH  2026-12-23 SMA_Crossover BULLISH       575
+              M&M  2026-12-23  RSI_Strategy BULLISH       200
+           MARICO  2026-12-23  RSI_Strategy BULLISH      1200
+       OBEROIRLTY  2026-12-23 SMA_Crossover BULLISH       350
+       PHOENIXLTD  2026-12-23 SMA_Crossover BULLISH       350
+       PIDILITIND  2026-12-23 SMA_Crossover BULLISH       500
+          RBLBANK  2026-12-23 SMA_Crossover BULLISH      3175
+       TATACONSUM  2026-12-23 SMA_Crossover BULLISH       550
+       ULTRACEMCO  2026-12-23 SMA_Crossover BULLISH        50
