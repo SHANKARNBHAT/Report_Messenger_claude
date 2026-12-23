@@ -84,3 +84,42 @@ def equity(trades: pd.DataFrame, by: str = "Strategy") -> pd.DataFrame:
     """Running net by day, one column per `by` value (for a line chart)."""
     daily = trades.groupby(["Date", by])["net"].sum().unstack(by).fillna(0).sort_index()
     return daily.cumsum()
+
+
+# Market context buckets (market_context.py, on trades from 23 Dec 2026): field -> (label, edges, bucket names)
+CONTEXT = {
+    "vix": ("India VIX", [12, 15, 20], ["under 12", "12–15", "15–20", "20+"]),
+    "nifty_sma20": ("NIFTY vs its 20-day average %", [-2, 0, 2], ["below −2%", "−2% to 0", "0 to +2%", "above +2%"]),
+    "dte": ("Days to expiry", [2, 5, 11], ["0–1", "2–4", "5–10", "11+"]),
+    "range_pct": ("Expected NIFTY range %", [1, 1.5, 2], ["under 1%", "1–1.5%", "1.5–2%", "2%+"]),
+}
+
+
+def by_context(trades: pd.DataFrame, field: str) -> pd.DataFrame:
+    """Trades, net, avg per trade and win % in each bucket of a context field; empty without context."""
+    if "context" not in trades:
+        return pd.DataFrame()
+    label, edges, names = CONTEXT[field]
+    values = trades["context"].map(lambda c: c.get(field) if isinstance(c, dict) else None)
+    keep = values.notna()
+    if not keep.any():
+        return pd.DataFrame()
+    bucket = pd.cut(values[keep].astype(float), [-np.inf, *edges, np.inf], labels=names, right=False)
+    g = trades[keep].assign(**{label: bucket}).groupby(label, observed=True)["net"]
+    return pd.DataFrame({"Trades": g.size(), "Net ₹": g.sum().round(), "Avg per trade ₹": g.mean().round(),
+                         "Win %": g.apply(lambda n: round(100 * (n > 0).mean(), 1))})
+
+
+def show_context(trades: pd.DataFrame, key: str) -> None:
+    """A picker of the context fields and its table (Streamlit)."""
+    import streamlit as st
+
+    field = st.segmented_control("Market context", list(CONTEXT), format_func=lambda f: CONTEXT[f][0],
+                                 default="vix", key=key) or "vix"
+    table = by_context(trades, field)
+    if table.empty:
+        st.caption("No trades with market context yet: it's recorded on trades entered from 23 Dec 2026.")
+    else:
+        st.dataframe(table, width="stretch")
+        st.caption("Context at entry (within one 15-minute run of it). Small buckets mean little: wait for 30+ trades a "
+                   "bucket before reading anything into them.")

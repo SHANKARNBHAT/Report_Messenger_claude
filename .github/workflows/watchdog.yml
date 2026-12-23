@@ -1,0 +1,55 @@
+name: Watchdog
+
+# Every half hour in market hours: is the Auto trader still running? Reads auto_trades.json on the auto-trader-data
+# branch; if its last run is more than STALE minutes old between 9:45 AM and 3:30 PM IST on a weekday, a Telegram
+# alert (open positions' stops aren't being checked). Separate from the Auto trader so it still fires when that job
+# doesn't run. GitHub's own schedule can be late too: an outside timer (cron-job.org, as for the Pre open) calling
+# this workflow's dispatch makes it reliable.
+on:
+  schedule:
+    - cron: '20,50 4-9 * * 1-5'  # 9:50 AM to 3:20 PM IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the Auto trader's last run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPO: ${{ github.repository }}
+          RUNS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/auto_trader.yml
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.parse, urllib.request
+          from datetime import datetime, time, timedelta, timezone
+
+          STALE = 40  # minutes
+          IST = timezone(timedelta(hours=5, minutes=30))
+          now = datetime.now(IST)
+          if now.weekday() >= 5 or not time(9, 45) <= now.time() <= time(15, 30):
+              print("Outside market hours."); raise SystemExit
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['REPO']}/contents/auto_trades.json?ref=auto-trader-data",
+              headers={"Accept": "application/vnd.github.raw+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
+          account = json.load(urllib.request.urlopen(req, timeout=20))
+          last = max(account.get("updated") or 0, account.get("page_run") or 0)
+          before = datetime.fromtimestamp(last / 1000, IST)
+          gap = (now - before).total_seconds() / 60
+          print(f"Last run {before:%d %b %H:%M} IST, {gap:.0f} min ago.")
+          if gap <= STALE:
+              raise SystemExit
+          text = (f"⚠️ Auto trader: no run for {gap:.0f} minutes (last {before:%d %b %H:%M} IST). Open positions' stops "
+                  f"aren't being checked. Runs: {os.environ['RUNS_URL']}")
+          token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+          if token and chat:
+              data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+              urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=20)
+          print(text)
+          EOF

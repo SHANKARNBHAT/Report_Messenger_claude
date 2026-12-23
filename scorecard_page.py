@@ -79,6 +79,10 @@ st.caption("Max drawdown: the biggest fall of the running P&L from its high. Wor
            "A selling strategy can look proven for weeks and give it all back in one gap day: watch these two, not "
            "only the net.")
 
+st.subheader("By market context")
+one = st.selectbox("Strategy", list(table["Strategy"]), key="context-strategy")
+sc.show_context(picked[picked["Strategy"] == one], "context-field")
+
 st.subheader("Running P&L")
 choices = list(table["Strategy"])
 chosen = st.multiselect("Strategies", choices, default=choices[:min(5, len(choices))], key="curve")

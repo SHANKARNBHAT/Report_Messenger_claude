@@ -767,6 +767,7 @@ def show_results(history: pd.DataFrame, signals: pd.DataFrame | None) -> None:
             "Market mood": lambda: show_mood(history),
             "Carry forward": lambda: show_carry(history),
             "Entry delay": lambda: show_delay(history),
+            "Market context": lambda: scorecard.show_context(history, "results-context"),
         }
         view = st.selectbox("Slice the results by", list(views), key="results-slice")
         views[view]()

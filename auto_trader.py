@@ -96,6 +96,7 @@ RSI30_EXIT = {"BUY": 40, "SELL": 60}
 RSI30_SINCE = datetime(2026, 11, 16, 11, 30, tzinfo=fs.IST).timestamp()  # rule added: candles ending earlier do not count
 LAST_ENTRY = time(15, 0)  # no new trades after this, ahead of the 3:15 PM square-off
 SESSION_CLOSE = time(15, 30)
+MISSED_GAP = 35  # minutes between runs in market hours above which runs were missed (they're every 15)
 PAGE_QUIET = 12  # minutes: scheduled runs skip while the page started a run this recently
 ACTIONS = ["run", "trail", "untrail", "exit", "unattended-on", "unattended-off", "test-chartink", "test-telegram",
            "rsi-today", "ha-today", "otm", "stk-ha", "stk-vp"]
@@ -252,7 +253,8 @@ def close(files: Files, account: dict, position: dict, price: float, when_ms: in
         "gross": round(gross, 2), "charges": round(cost, 2),
         "net": round(gross - cost - (spread or 0), 2),
         **({"spread_cost": spread} if spread is not None else {}),
-        **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why", "margin", "mirror_of", "leg", "live")
+        **{k: position[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "why", "margin", "mirror_of", "leg", "live",
+                                    "context")
            if position.get(k) is not None},
     })
     files.changed.add(f"trades/{month_of(when_ms)}.json")
@@ -2052,6 +2054,18 @@ def main() -> None:
         lines.append(message)
         print(message)
 
+    # Heartbeat: in market hours, a run more than MISSED_GAP minutes after the last one means the runs in between were
+    # missed (GitHub's schedule skipped them): stops weren't checked then. Telegram, once a day (the watchdog job,
+    # .github/workflows/watchdog.yml, alerts while it's still happening).
+    last = account.get("updated")
+    if last and now.weekday() < 5 and time(9, 45) <= now.time() <= SESSION_CLOSE:
+        before = datetime.fromtimestamp(last / 1000, fs.IST)
+        if before.date() == now.date() and before.time() >= time(9, 15) and now_ms - last > MISSED_GAP * 60_000:
+            gap = (now_ms - last) // 60_000
+            note(f"⚠️ No run for {gap} minutes (last {before:%H:%M}): stops weren't checked in between")
+            alert_problem(account, "missed-runs", f"Auto trader: no run from {before:%H:%M} to {now:%H:%M} IST "
+                                                  f"({gap} min); stops weren't checked in between.", now)
+
     if args.action.startswith("unattended-"):
         account["unattended"] = args.action == "unattended-on"
         note("When the page is closed: " + ("auto-trade" if account["unattended"] else "only close positions"))
@@ -2132,6 +2146,17 @@ def main() -> None:
             note(f"No signals: {error}")
         enter_rsi_cross(files, account, now, trading, note)  # its own Chartink candles, not the dashboard
     account["positions"] += others
+    # Market context (VIX, NIFTY trend, the expected range, days to expiry) on the positions new since the last run,
+    # kept in their trades (market_context.py); a failure here never stops the run.
+    try:
+        import market_context
+
+        theirs = {id(p) for p in others}
+        mine = [p for p in account["positions"] if id(p) not in theirs]
+        if market_context.stamp(mine, files.folder, now.date().isoformat(), fs.IST):
+            files.changed.add(name)
+    except Exception as exc:  # noqa: BLE001
+        note(f"Market context not stamped: {exc}")
 
     # After the close, once a day: the day's trades on Telegram (nothing on a holiday).
     today = now.date().isoformat()

@@ -152,5 +152,6 @@ def hedged_trade(sell: dict, exit_price: float, exit_ms: int, reason: str, wing_
         "spread_cost": spread, "margin": round(max(gap * qty - credit * qty, 0), 2),
         "wing_strike": hedge["strike"], "wing_entry": hedge["entry"], "wing_exit": round(wing_exit, 2),
         "sold_entry": sell["entry"], "sold_exit": round(exit_price, 2),
-        **{k: sell[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "mirror_of", "leg") if sell.get(k) is not None},
+        **{k: sell[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "mirror_of", "leg", "context")
+           if sell.get(k) is not None},
     }
