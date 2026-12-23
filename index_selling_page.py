@@ -93,8 +93,14 @@ def main() -> None:
         sells = sells[underlying_of(sells).map(group_of) == pick] if not sells.empty else sells
         positions = [p for p in positions if group_of(p.get("underlying", "")) == pick]
 
+    hedged = history[history["System"].isin(opt_sell.SELL_OF)].copy()
+    if pick != "All" and not hedged.empty:
+        hedged = hedged[underlying_of(hedged).map(group_of) == pick]
+
     open_pnl = sum((p["entry"] - p["ltp"]) * p["qty"] for p in positions if p.get("ltp"))
     margins = sells["margin"].dropna() if "margin" in sells else pd.Series(dtype=float)
+    hedged_margins = (hedged["margin"].where(hedged["margin"] > 0).dropna() if "margin" in hedged
+                      else pd.Series(dtype=float))
     net = sells["net"].sum() if not sells.empty else 0.0
     m = st.columns(6)
     m[0].metric("Net P&L (closed)", f"₹{net:,.0f}", help=atp.spread_help(sells))
@@ -106,9 +112,13 @@ def main() -> None:
                 f"hedged ₹{hedged_now:,.0f}" if hedged_now else None, delta_color="off",
                 help="The broker's margin for the open sells, sold naked; below it, the same sells with their hedges "
                      "(the most each pair can lose, about the broker's margin for the spread)")
+    hedged_rom = (f"hedged {100 * hedged.loc[hedged_margins.index, 'net'].sum() / hedged_margins.mean():.1f}%"
+                  f" ({len(hedged_margins)} trades)" if len(hedged_margins) else None)
     m[5].metric("Return on margin", f"{100 * sells.loc[margins.index, 'net'].sum() / margins.mean():.1f}%"
-                if len(margins) else "—",
-                help="Net of the closed sells over the average margin one sell blocks (one position at a time)")
+                if len(margins) else "—", hedged_rom, delta_color="off",
+                help="Naked: net of the closed sells over the average broker margin one sell blocks (one position at a "
+                     "time). Hedged: the hedged trades' net over their average hedged margin (the most a pair can lose). "
+                     "The hedged trades started on 23 Dec 2026, so compare them once there are as many.")
 
     if positions:
         st.markdown(f"**Open ({len(positions)})**")
@@ -145,9 +155,6 @@ def main() -> None:
         st.caption("Each sell beside the buy it was made with (same signal, the opposite option). Buy net: those buys "
                    "only; the buy may still be open (then not counted).")
 
-    hedged = history[history["System"].isin(opt_sell.SELL_OF)].copy()
-    if pick != "All" and not hedged.empty:
-        hedged = hedged[underlying_of(hedged).map(group_of) == pick]
     show_hedged(hedged, sells)
 
     if not sells.empty:
