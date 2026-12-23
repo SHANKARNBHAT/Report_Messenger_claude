@@ -98,6 +98,7 @@ LAST_ENTRY = time(15, 0)  # no new trades after this, ahead of the 3:15 PM squar
 SESSION_CLOSE = time(15, 30)
 MISSED_GAP = 35  # minutes between runs in market hours above which runs were missed (they're every 15)
 PAGE_QUIET = 12  # minutes: scheduled runs skip while the page started a run this recently
+RECENT_RUN = 10  # minutes: a scheduled run skips when a run finished this recently (the timer's and GitHub's overlap)
 ACTIONS = ["run", "trail", "untrail", "exit", "unattended-on", "unattended-off", "test-chartink", "test-telegram",
            "rsi-today", "ha-today", "otm", "stk-ha", "stk-vp"]
 
@@ -2048,6 +2049,9 @@ def main() -> None:
     now_ms = int(now.timestamp() * 1000)
     if args.scheduled and now_ms - account.get("page_run", 0) < PAGE_QUIET * 60_000:
         print("The Auto trader page is open and starting the runs: nothing to do.")
+        return
+    if args.scheduled and args.action == "run" and now_ms - (account.get("updated") or 0) < RECENT_RUN * 60_000:
+        print(f"The Auto trader ran less than {RECENT_RUN} minutes ago (the other timer): nothing to do.")
         return
     lines = []
     def note(message):

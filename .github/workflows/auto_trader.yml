@@ -10,8 +10,15 @@ on:
     - cron: '13,43 10 * * 1-5'        # 3:43 and 4:13 PM IST
   # Also started by the Auto trader page: every few minutes while it is open (the
   # scheduled runs then skip), and for a request on a position or a setting.
+  # And by an outside timer (cron-job.org, from 23 Dec 2026) with scheduled: true, every 15 minutes: those runs
+  # count as scheduled ones (the page's "when the page is closed" switch applies), and a scheduled run skips when
+  # the Auto trader ran less than auto_trader.RECENT_RUN minutes ago, so GitHub's own schedule only fills gaps.
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: A timer's run (counts as scheduled, not as the page's)
+        type: boolean
+        default: false
       action:
         description: run, or a request on one position
         type: choice
@@ -66,7 +73,7 @@ jobs:
         env:
           ACTION: ${{ inputs.action || 'run' }}
           POSITION: ${{ inputs.position }}
-          SCHEDULED: ${{ github.event_name == 'schedule' && '--scheduled' || '' }}
+          SCHEDULED: ${{ (github.event_name == 'schedule' || inputs.scheduled == true) && '--scheduled' || '' }}
           # OPT ATM HA (opt_atm.py) reads the ATM options from Dhan: the repository's Actions secrets.
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_PIN: ${{ secrets.DHAN_PIN }}
