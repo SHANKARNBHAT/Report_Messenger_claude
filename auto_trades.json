@@ -2,55 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1797997560000-6592-S",
-   "symbol": "BANKNIFTY 29DEC 62700 CE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 402.35,
-   "sl": 650.0,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL ATM HA",
-   "stop": 571.45,
-   "time": 1797997560000,
-   "status": "open",
-   "passed": false,
-   "high": 632.0,
-   "low": 381.25,
-   "ltp": 508.25,
-   "nifty": -0.22,
-   "source": "Auto SELL ATM HA",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 29DEC 62500 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY PE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59931,
-   "expiry": "2026-12-29",
-   "strike": 62700.0,
-   "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 62500 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
-   "mirror_of": "1797997560000-6592",
-   "margin": 210357.2,
-   "hedge": {
-    "strike": 63200.0,
-    "security_id": 59939,
-    "entry": 226.75
-   }
-  },
-  {
    "id": "1797329700000-6000",
    "symbol": "RADICO 29DEC 4400 PE",
    "side": "BUY",
@@ -724,6 +675,8 @@
  ],
  "seq": 6612,
  "log": [
+  "23 Dec 09:50  BANKNIFTY 29DEC 62700 CE: Trailing SL at 571.45 (SELL ATM HA)",
+  "23 Dec 09:50  BANKNIFTY 29DEC 62700 CE / 63200: HEDGED ATM HA net \u20b9-2,405",
   "23 Dec 09:43  OPT RSI X: 0 new triggers, 0 entered",
   "23 Dec 09:43  OPT RSI: 0 entered, 5 triggers still watched",
   "23 Dec 09:43  OPT STK HA Pre open: 0 entered, 9 triggers watched",
@@ -1021,12 +974,10 @@
   "22 Dec 13:17  POWERINDIA 29DEC 31000 PE: OPT RSI X BUY 25 at 680.3 (13:15, 2H RSI 40 cross bearish at the candle's close (RSI 38.7, SMA RSI 58.3) \u2192 PE), SL 403.35",
   "22 Dec 13:17  OFSS 29DEC 9500 CE: SELL RSI X SELL 100 at 79.3, SL 97.65, margin \u20b9195,557",
   "22 Dec 13:17  OFSS 29DEC 9500 PE: OPT RSI X BUY 100 at 215.15 (13:15, 2H SMA 14 cross bearish at the candle's close (RSI 43.0, SMA RSI 44.5) \u2192 PE), SL 162.85",
-  "22 Dec 13:17  PERSISTENT 29DEC 6300 CE: SELL RSI X SELL 125 at 69.15, SL 79.25, margin \u20b9168,646",
-  "22 Dec 13:17  PERSISTENT 29DEC 6300 PE: OPT RSI X BUY 125 at 111.25 (13:15, 2H SMA 14 cross bearish at the candle's close (RSI 44.6, SMA RSI 46.8) \u2192 PE), SL 86.55",
-  "22 Dec 13:17  GVT&D 29DEC 4100 CE: SELL RSI X SELL 125 at 86.65, SL 90.2, margin \u20b9154,394"
+  "22 Dec 13:17  PERSISTENT 29DEC 6300 CE: SELL RSI X SELL 125 at 69.15, SL 79.25, margin \u20b9168,646"
  ],
- "page_run": 1797999351661,
- "updated": 1797999351661,
+ "page_run": 1797999651749,
+ "updated": 1797999651749,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1047,10 +998,10 @@
  },
  "summary_day": "2026-12-22",
  "opt_checked": {
-  "NIFTY CE": 1797999351,
-  "NIFTY PE": 1797999351,
-  "BANKNIFTY CE": 1797999351,
-  "BANKNIFTY PE": 1797999351
+  "NIFTY CE": 1797999651,
+  "NIFTY PE": 1797999651,
+  "BANKNIFTY CE": 1797999651,
+  "BANKNIFTY PE": 1797999651
  },
  "alerted": {
   "dhan": "2026-12-23"
