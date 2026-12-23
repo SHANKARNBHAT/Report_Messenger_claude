@@ -21,8 +21,8 @@
    "status": "open",
    "passed": false,
    "high": 411.95,
-   "low": 360.25,
-   "ltp": 394.4,
+   "low": 341.95,
+   "ltp": 343.5,
    "nifty": -0.39,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -54,6 +54,112 @@
     "vix_rank": 36,
     "nifty_day": -0.39,
     "nifty_sma20": -1.62,
+    "range_pct": 1.9,
+    "dte": 6
+   }
+  },
+  {
+   "id": "1798008660000-6669",
+   "symbol": "BANKNIFTY 29DEC 62700 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 30,
+   "entry": 437.6,
+   "sl": 393.8,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT ATM HA",
+   "stop": 393.8,
+   "time": 1798008660000,
+   "status": "open",
+   "passed": false,
+   "high": 454.9,
+   "low": 411.1,
+   "ltp": 453.3,
+   "nifty": -0.21,
+   "source": "Auto OPT ATM HA 15m live",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY CE",
+   "underlying": "BANKNIFTY",
+   "security_id": 59931,
+   "expiry": "2026-12-29",
+   "strike": 62700.0,
+   "otm": 1,
+   "live": true,
+   "context": {
+    "vix": 13.25,
+    "vix_rank": 36,
+    "nifty_day": -0.21,
+    "nifty_sma20": -1.46,
+    "range_pct": 1.9,
+    "dte": 6
+   }
+  },
+  {
+   "id": "1798008660000-6669-S",
+   "symbol": "BANKNIFTY 29DEC 62500 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 30,
+   "entry": 368.15,
+   "sl": 436.3,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL ATM HA",
+   "stop": 436.3,
+   "time": 1798008660000,
+   "status": "open",
+   "passed": false,
+   "high": 381.65,
+   "low": 341.95,
+   "ltp": 343.5,
+   "nifty": -0.21,
+   "source": "Auto SELL ATM HA",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "sold beside BANKNIFTY 29DEC 62700 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY CE|SELL",
+   "underlying": "BANKNIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 59928,
+   "expiry": "2026-12-29",
+   "strike": 62500.0,
+   "otm": 1,
+   "why": "sold beside BANKNIFTY 29DEC 62700 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1798008660000-6669",
+   "margin": 197394.39,
+   "hedge": {
+    "strike": 62000.0,
+    "security_id": 59918,
+    "entry": 202.75
+   },
+   "context": {
+    "vix": 13.25,
+    "vix_rank": 36,
+    "nifty_day": -0.21,
+    "nifty_sma20": -1.46,
     "range_pct": 1.9,
     "dte": 6
    }
@@ -1818,8 +1924,10 @@
    }
   }
  ],
- "seq": 6668,
+ "seq": 6669,
  "log": [
+  "23 Dec 12:24  BANKNIFTY 29DEC 62500 PE: SELL ATM HA SELL 30 at 368.15, SL 436.3, margin \u20b9197,394, hedge 62000 PE bought at 202.75",
+  "23 Dec 12:24  BANKNIFTY 29DEC 62700 CE: OPT ATM HA BUY 30 at 437.6 (12:21, above the previous HA high 437.6), SL 393.8",
   "23 Dec 12:05  OPT RSI X: 0 new triggers, 0 entered",
   "23 Dec 12:05  OPT RSI: 1 entered, 0 triggers still watched",
   "23 Dec 12:05  BAJAJ-AUTO 29DEC 10300 CE: SELL RSI SELL 75 at 119.0, SL 136.45, margin \u20b9135,850, hedge 10800 CE bought at 12.0",
@@ -2117,12 +2225,10 @@
   "23 Dec 09:24  TVSMOTOR 29DEC 4250 PE: TSL after target at 48.8 (OPT RSI X)",
   "23 Dec 09:24  TATAELXSI 29DEC 3750 CE: Stop loss at 73.9 (OPT RSI X)",
   "23 Dec 09:24  PERSISTENT 29DEC 6300 CE: TSL after target at 117.0 (OPT RSI X)",
-  "23 Dec 09:24  PETRONET 29DEC 335 CE: Stop loss at 3.95 (OPT RSI X)",
-  "23 Dec 09:24  ABB 29DEC 7500 CE: Stop loss at 91.05 (OPT RSI X)",
-  "23 Dec 09:24  BAJAJ-AUTO 29DEC 10300 CE: SL at 104.15 (OPT RSI X)"
+  "23 Dec 09:24  PETRONET 29DEC 335 CE: Stop loss at 3.95 (OPT RSI X)"
  ],
- "page_run": 1798008461417,
- "updated": 1798008461417,
+ "page_run": 1798008851865,
+ "updated": 1798008851865,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -2143,10 +2249,10 @@
  },
  "summary_day": "2026-12-22",
  "opt_checked": {
-  "NIFTY CE": 1798008461,
-  "NIFTY PE": 1798008461,
-  "BANKNIFTY CE": 1798008461,
-  "BANKNIFTY PE": 1798008461
+  "NIFTY CE": 1798008851,
+  "NIFTY PE": 1798008851,
+  "BANKNIFTY CE": 1798008851,
+  "BANKNIFTY PE": 1798008851
  },
  "alerted": {
   "dhan": "2026-12-23"
