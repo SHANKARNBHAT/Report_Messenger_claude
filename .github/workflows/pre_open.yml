@@ -44,6 +44,16 @@ jobs:
         run: |
           python gift_nifty.py data
 
+      - name: Maintenance reminders
+        # What the user has to do by hand soon (maintenance.py: the Dhan Data API renewal on the 21st, cron-job.org
+        # tokens...), on Telegram; a failure here doesn't stop the Pre open.
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python maintenance.py
+
       - name: Observation (the last day's 🔥 stocks)
         # Adds the tradeable 🔥 delivery stocks to the Observation list and drops stale auto ones (observation.py),
         # saved through GitHub's API like the page's own changes; a failure here doesn't stop the Pre open.

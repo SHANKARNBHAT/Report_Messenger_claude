@@ -76,6 +76,9 @@ if weekday and now.time() >= time(10, 30):
     health.append(("🟢" if fresh else "🟠", f"Sellers' list · {made[11:16] if fresh else 'not made today'}"
                    + ("" if fresh else " (start it on GitHub Actions)")))
 st.markdown("  \n".join(f"{dot} {text}" for dot, text in health))
+import maintenance  # noqa: E402 (the jobs the user does by hand: Dhan renewal, tokens; orange when due soon)
+
+maintenance.show(now.date())
 
 # ---- 2. The market
 st.subheader("Market")
