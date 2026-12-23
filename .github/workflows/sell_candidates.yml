@@ -1,0 +1,81 @@
+name: Option sellers' list
+
+# Which F&O stocks' options suit selling today (sell_candidates.py): ATM IV vs 20-day realized volatility, ATR / strike,
+# bid-ask spread, OI and NSE's results / dividend board meetings, into sell-candidates/latest.json on the
+# auto-trader-data branch: the Option sellers' list page. Once a trading day after the open (one Dhan option chain
+# every 3 seconds, ~11 minutes), with a backup run.
+on:
+  schedule:
+    - cron: '35 4 * * 1-5'  # 10:05 AM IST
+    - cron: '5 6 * * 1-5'   # 11:35 AM IST (backup, skipped when the 10:05 one saved today's)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sell-candidates
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check out the data branch
+        run: |
+          git fetch --depth 1 origin auto-trader-data
+          git worktree add data FETCH_HEAD
+          git -C data switch -c auto-trader-data
+
+      - name: Already made today?
+        id: done
+        run: |
+          # Skipped when a list was already made today in market hours (from 9:30 AM IST).
+          made=$(grep -o '"updated": "[^"]*' data/sell-candidates/latest.json 2>/dev/null | cut -d'"' -f4 | cut -c1-16)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ -n "$made" ] \
+             && [ "$made" \> "$(TZ=Asia/Kolkata date +%Y-%m-%d)T09:30" ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.done.outputs.skip != '1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        if: steps.done.outputs.skip != '1'
+        run: |
+          pip install pandas requests streamlit beautifulsoup4
+
+      - name: Build the list
+        if: steps.done.outputs.skip != '1'
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_PIN: ${{ secrets.DHAN_PIN }}
+          DHAN_TOTP_SECRET: ${{ secrets.DHAN_TOTP_SECRET }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python sell_candidates.py data
+
+      - name: Save the result
+        if: steps.done.outputs.skip != '1'
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sell-candidates
+          git commit -q -m "Option sellers' list $(TZ=Asia/Kolkata date '+%d %b %Y')" || exit 0
+          for i in 1 2 3 4 5; do
+            git push origin auto-trader-data && exit 0
+            git fetch origin auto-trader-data
+            git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "Option sellers' list: save"; }
+            sleep 3
+          done
+          echo "Could not save the result"
+          exit 1

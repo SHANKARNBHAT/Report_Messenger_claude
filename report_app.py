@@ -239,6 +239,7 @@ pages = {
         # st.Page("alerts_log_page.py", title="Alerts log", icon="🔔", url_path="alerts-log"),  # off the menu 15 Dec 2026 (code kept)
         st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
         st.Page("screener_options_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-fno"),
+        st.Page("sell_candidates_page.py", title="Option sellers' list", icon="🛡️", url_path="sellers-list"),
     ],
     "CASH": [
         st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers"),
