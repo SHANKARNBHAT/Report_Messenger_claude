@@ -103694,5 +103694,46 @@
   "frame": "4H",
   "mirror_of": "1798083900000-6731",
   "leg": "CIPLA|CE|SELL"
+ },
+ {
+  "id": "1798085220000-6733",
+  "symbol": "BANKNIFTY 29DEC 63000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 458.0,
+  "exit": 378.0,
+  "entry_time": 1798085220000,
+  "exit_time": 1798085760000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 301.0,
+  "tp": null,
+  "high": 468.2,
+  "low": 378.0,
+  "nifty": -0.56,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -2400.0,
+  "charges": 75.02,
+  "net": -2500.1,
+  "spread_cost": 25.08,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63000.0,
+  "otm": 1,
+  "leg": "BANKNIFTY CE",
+  "live": true
  }
 ]
