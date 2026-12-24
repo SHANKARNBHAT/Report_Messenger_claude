@@ -104850,5 +104850,54 @@
   "frame": "2H",
   "mirror_of": "1798091100000-6745",
   "leg": "MAHABANK|PE|SELL"
+ },
+ {
+  "id": "1798089180000-6736",
+  "symbol": "BANKNIFTY 29DEC 63000 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 384.5,
+  "exit": 364.2,
+  "entry_time": 1798089180000,
+  "exit_time": 1798092060000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 300.0,
+  "tp": null,
+  "high": 411.75,
+  "low": 324.55,
+  "nifty": -0.76,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -609.0,
+  "charges": 73.25,
+  "net": -704.71,
+  "spread_cost": 22.46,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63000.0,
+  "otm": 1,
+  "leg": "BANKNIFTY CE",
+  "live": true,
+  "context": {
+   "vix": 13.27,
+   "vix_rank": 35,
+   "nifty_day": -0.76,
+   "nifty_sma20": -1.59,
+   "range_pct": 1.85,
+   "dte": 5
+  }
  }
 ]

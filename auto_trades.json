@@ -2,13 +2,13 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1798089180000-6736",
-   "symbol": "BANKNIFTY 29DEC 63000 CE",
+   "id": "1798092000000-6747",
+   "symbol": "NIFTY 29DEC 25350 CE",
    "side": "BUY",
    "lots": 1,
-   "qty": 30,
-   "entry": 384.5,
-   "sl": 300.0,
+   "qty": 65,
+   "entry": 139.95,
+   "sl": 118.0,
    "tp": null,
    "tsl": {
     "on": false
@@ -16,36 +16,92 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 326.7,
-   "time": 1798089180000,
+   "stop": 118.0,
+   "time": 1798092000000,
    "status": "open",
    "passed": false,
-   "high": 411.75,
-   "low": 324.55,
-   "ltp": 377.55,
-   "nifty": -0.76,
-   "source": "Auto OPT ATM HA 15m live",
+   "high": 143.0,
+   "low": 136.05,
+   "ltp": 139.85,
+   "nifty": -0.71,
+   "source": "Auto OPT ATM HA 15m",
    "timeframes": [
     "15 MIN"
    ],
    "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+    "ATM CE/PE \u00b7 first solid green HA after red"
    ],
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "BANKNIFTY CE",
-   "underlying": "BANKNIFTY",
-   "security_id": 53246,
+   "leg": "NIFTY CE",
+   "underlying": "NIFTY",
+   "security_id": 63989,
    "expiry": "2026-12-29",
-   "strike": 63000.0,
-   "otm": 1,
-   "live": true,
+   "strike": 25350.0,
+   "otm": 0,
    "context": {
-    "vix": 13.27,
-    "vix_rank": 35,
-    "nifty_day": -0.76,
-    "nifty_sma20": -1.59,
+    "vix": 13.12,
+    "vix_rank": 34,
+    "nifty_day": -0.71,
+    "nifty_sma20": -1.55,
+    "range_pct": 1.85,
+    "dte": 5
+   }
+  },
+  {
+   "id": "1798092000000-6747-S",
+   "symbol": "NIFTY 29DEC 25350 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 65,
+   "entry": 106.5,
+   "sl": 145.8,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL ATM HA",
+   "stop": 145.8,
+   "time": 1798092000000,
+   "status": "open",
+   "passed": false,
+   "high": 111.35,
+   "low": 104.9,
+   "ltp": 108.35,
+   "nifty": -0.71,
+   "source": "Auto SELL ATM HA",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "sold beside NIFTY 29DEC 25350 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "NIFTY CE|SELL",
+   "underlying": "NIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 63990,
+   "expiry": "2026-12-29",
+   "strike": 25350.0,
+   "otm": 0,
+   "why": "sold beside NIFTY 29DEC 25350 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
+   "mirror_of": "1798092000000-6747",
+   "margin": 171055.3,
+   "hedge": {
+    "strike": 25100.0,
+    "security_id": 63788,
+    "entry": 31.85
+   },
+   "context": {
+    "vix": 13.12,
+    "vix_rank": 34,
+    "nifty_day": -0.71,
+    "nifty_sma20": -1.55,
     "range_pct": 1.85,
     "dte": 5
    }
@@ -1038,8 +1094,11 @@
    }
   }
  ],
- "seq": 6746,
+ "seq": 6747,
  "log": [
+  "24 Dec 11:32  NIFTY 29DEC 25350 PE: SELL ATM HA SELL 65 at 106.5, SL 145.8, margin \u20b9171,055, hedge 25100 PE bought at 31.85",
+  "24 Dec 11:32  NIFTY 29DEC 25350 CE: OPT ATM HA BUY 65 at 139.95 (11:30, solid green HA after red), SL 118.0",
+  "24 Dec 11:32  BANKNIFTY 29DEC 63000 CE: Below prev HA low at 364.2 (OPT ATM HA)",
   "24 Dec 11:17  OPT RSI X: 6 new triggers, 0 entered",
   "24 Dec 11:17  ULTRACEMCO 25JAN 11700 CE: SELL RSI X SELL 50 at 342.3, SL 400.0, margin \u20b9119,880, hedge 12200 CE bought at 145.0",
   "24 Dec 11:17  ULTRACEMCO 25JAN 11700 PE: OPT RSI X signal (2H SMA 14 cross bearish at the candle's close (RSI 36.3, SMA RSI 36.9) \u2192 PE): buy switched off, the sell only",
@@ -1336,13 +1395,10 @@
   "23 Dec 13:31  OPT STK HA Pre open: 1 entered, 42 triggers watched",
   "23 Dec 13:31  RADICO 29DEC 4300 CE: Trailing SL at 36.35 (OPT STK HA)",
   "23 Dec 13:31  RADICO 29DEC 4300 CE: OPT STK HA BUY 150 at 40.4 (23 Dec 13:00, VP Bullish 15m: new strong HA green between the M Low 4056.9 \u2013 VAL 4459.98 (nearest 4056.9)), SL 35.0",
-  "23 Dec 13:31  OPT STK HA Pre open: 51 triggers today, 0 new",
-  "23 Dec 13:31  OPT STK HA: 53 stocks checked, 2 entered",
-  "23 Dec 13:31  INDIGO 29DEC 5350 CE: OPT STK HA BUY 150 at 95.2 (13:30, solid green HA after red), SL 74.9",
-  "23 Dec 13:31  POLYCAB 29DEC 7100 CE: OPT STK HA BUY 125 at 84.9 (13:30, solid green HA after red), SL 75.55"
+  "23 Dec 13:31  OPT STK HA Pre open: 51 triggers today, 0 new"
  ],
- "page_run": 1798091257665,
- "updated": 1798091257665,
+ "page_run": 1798092164910,
+ "updated": 1798092164910,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1363,10 +1419,10 @@
  },
  "summary_day": "2026-12-23",
  "opt_checked": {
-  "NIFTY CE": 1798091251,
-  "NIFTY PE": 1798091251,
-  "BANKNIFTY CE": 1798091251,
-  "BANKNIFTY PE": 1798091251
+  "NIFTY CE": 1798092164,
+  "NIFTY PE": 1798092164,
+  "BANKNIFTY CE": 1798092164,
+  "BANKNIFTY PE": 1798092164
  },
  "alerted": {
   "dhan": "2026-12-23"
