@@ -2,13 +2,13 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1798083960000-6721-S",
-   "symbol": "BANKNIFTY 29DEC 63200 CE",
+   "id": "1798084080000-6725-S",
+   "symbol": "BANKNIFTY 29DEC 62900 PE",
    "side": "SELL",
    "lots": 1,
    "qty": 30,
-   "entry": 239.1,
-   "sl": 344.1,
+   "entry": 321.6,
+   "sl": 418.35,
    "tp": null,
    "tsl": {
     "on": false
@@ -16,44 +16,44 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 344.1,
-   "time": 1798083960000,
+   "stop": 418.35,
+   "time": 1798084080000,
    "status": "open",
    "passed": false,
-   "high": 323.45,
-   "low": 231.7,
-   "ltp": 283.55,
-   "nifty": -0.19,
+   "high": 388.5,
+   "low": 297.65,
+   "ltp": 305.7,
+   "nifty": -0.34,
    "source": "Auto SELL ATM HA",
    "timeframes": [
     "15 MIN"
    ],
    "strategies": [
-    "sold beside BANKNIFTY 29DEC 63000 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+    "sold beside BANKNIFTY 29DEC 63100 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
    ],
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "BANKNIFTY PE|SELL",
+   "leg": "BANKNIFTY CE|SELL",
    "underlying": "BANKNIFTY",
    "instrument": "OPTIDX",
-   "security_id": 59939,
+   "security_id": 59936,
    "expiry": "2026-12-29",
-   "strike": 63200.0,
+   "strike": 62900.0,
    "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 63000 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
-   "mirror_of": "1798083960000-6721",
-   "margin": 200397.95,
+   "why": "sold beside BANKNIFTY 29DEC 63100 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1798084080000-6725",
+   "margin": 203978.77,
    "hedge": {
-    "strike": 63700.0,
-    "security_id": 59949,
-    "entry": 111.45
+    "strike": 62400.0,
+    "security_id": 59926,
+    "entry": 161.45
    },
    "context": {
-    "vix": 13.17,
+    "vix": 13.1,
     "vix_rank": 34,
-    "nifty_day": -0.19,
-    "nifty_sma20": -1.11,
+    "nifty_day": -0.34,
+    "nifty_sma20": -1.23,
     "range_pct": 1.85,
     "dte": 5
    }
@@ -586,8 +586,13 @@
    }
   }
  ],
- "seq": 6724,
+ "seq": 6725,
  "log": [
+  "24 Dec 09:32  BANKNIFTY 29DEC 62900 PE: SELL ATM HA SELL 30 at 321.6, SL 418.35, margin \u20b9203,979, hedge 62400 PE bought at 161.45",
+  "24 Dec 09:32  BANKNIFTY 29DEC 63100 CE: Below prev HA low at 332.65 (OPT ATM HA)",
+  "24 Dec 09:32  BANKNIFTY 29DEC 63100 CE: OPT ATM HA BUY 30 at 372.0 (09:18, above the previous HA high 372.0), SL 332.65",
+  "24 Dec 09:32  BANKNIFTY 29DEC 63200 CE: SL at 344.1 (SELL ATM HA)",
+  "24 Dec 09:32  BANKNIFTY 29DEC 63200 CE / 63700: HEDGED ATM HA net \u20b9-1,605",
   "24 Dec 09:17  OPT RSI X: 7 new triggers, 0 entered",
   "24 Dec 09:17  SELL RSI X OFSS PE: no price or HA high above it at 09:15",
   "24 Dec 09:17  OFSS 25JAN 9750 CE: OPT RSI X signal (Daily SMA 14 cross bullish at the candle's close (RSI 51.9, SMA RSI 44.8) \u2192 CE): buy switched off, the sell only",
@@ -882,15 +887,10 @@
   "23 Dec 12:50  MAHABANK: 30m RSI SMA 36.4 < 40 at 89.25 (Hold \u00b7 trail)",
   "23 Dec 12:50  BAJAJ-AUTO 29DEC 10300 CE: no bars (The data feed refused a new token: Invalid TOTP. Next try in about 3 min (the page waits, so as not to keep the feed's lock on).)",
   "23 Dec 12:50  FORCEMOT 29DEC 26750 CE: no bars (The data feed refused a new token: Invalid TOTP. Next try in about 3 min (the page waits, so as not to keep the feed's lock on).)",
-  "23 Dec 12:50  BAJAJ-AUTO 29DEC 10300 PE: no bars (The data feed refused a new token: Invalid TOTP. Next try in about 3 min (the page waits, so as not to keep the feed's lock on).)",
-  "23 Dec 12:50  ULTRACEMCO 29DEC 11800 CE: no bars (The data feed refused a new token: Invalid TOTP. Next try in about 3 min (the page waits, so as not to keep the feed's lock on).)",
-  "23 Dec 12:50  ICICIBANK 29DEC 1620 CE: no bars (The data feed refused a new token: Invalid TOTP. Next try in about 3 min (the page waits, so as not to keep the feed's lock on).)",
-  "23 Dec 12:50  POLYCAB 29DEC 7200 PE: no bars (The data feed did not make a token (check its PIN and TOTP secrets; at most one token every 2 minutes): HTTP 200 Invalid TOTP)",
-  "23 Dec 12:43  OPT RSI X: 0 new triggers, 0 entered",
-  "23 Dec 12:43  OPT RSI: 0 entered, 1 triggers still watched"
+  "23 Dec 12:50  BAJAJ-AUTO 29DEC 10300 PE: no bars (The data feed refused a new token: Invalid TOTP. Next try in about 3 min (the page waits, so as not to keep the feed's lock on).)"
  ],
- "page_run": 1798084065658,
- "updated": 1798084065658,
+ "page_run": 1798084979744,
+ "updated": 1798084979744,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -911,10 +911,10 @@
  },
  "summary_day": "2026-12-23",
  "opt_checked": {
-  "NIFTY CE": 1798084065,
-  "NIFTY PE": 1798084065,
-  "BANKNIFTY CE": 1798084065,
-  "BANKNIFTY PE": 1798084065
+  "NIFTY CE": 1798084979,
+  "NIFTY PE": 1798084979,
+  "BANKNIFTY CE": 1798084979,
+  "BANKNIFTY PE": 1798084979
  },
  "alerted": {
   "dhan": "2026-12-23"
