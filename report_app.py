@@ -252,6 +252,7 @@ pages = {
     # margin for the whole combo, payoff and Greeks, and paper positions (desk/). Analysis and paper only, no orders.
     "SELLING DESK": [
         st.Page("desk_builder_page.py", title="Strategy builder", icon="📐", url_path="desk-builder"),
+        st.Page("desk_watchlist_page.py", title="Watchlist", icon="👀", url_path="desk-watchlist"),
         st.Page("desk_positions_page.py", title="Desk paper positions", icon="💼", url_path="desk-positions"),
         st.Page("desk_guide_page.py", title="How to read it", icon="📖", url_path="desk-guide"),
     ],
