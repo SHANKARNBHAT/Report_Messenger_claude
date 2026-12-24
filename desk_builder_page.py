@@ -35,16 +35,18 @@ TEMPLATES = {
     "Custom": ([], "Add, change or remove legs yourself in the table."),
 }
 COLUMNS = ["Side", "Type", "Strike", "Lots", "Price"]
+NEAR = 10  # strikes either side of the ATM offered in the legs table
 
 
 def snap(strikes: list[float], want: float) -> float:
     return min(strikes, key=lambda s: abs(s - want))
 
 
-def template_legs(name: str, atm: float, step: float, away: int, hedge: int, lots: int, strikes: list[float]) -> pd.DataFrame:
-    rows = []
+def template_legs(name: str, atm: float, away: int, hedge: int, lots: int, strikes: list[float]) -> pd.DataFrame:
+    """The template's legs, counted in listed strikes from the ATM (far expiries list fewer, wider-apart strikes)."""
+    rows, at = [], strikes.index(atm)
     for side, kind, a, h in TEMPLATES[name][0]:
-        strike = snap(strikes, atm + (a * away + h * hedge) * step)
+        strike = strikes[min(max(at + a * away + h * hedge, 0), len(strikes) - 1)]
         rows.append({"Side": side, "Type": kind, "Strike": strike, "Lots": lots, "Price": None})
     return pd.DataFrame(rows, columns=COLUMNS)
 
@@ -139,20 +141,27 @@ with st.container(border=True):
     hedge = pick[2].number_input("Hedge strikes further", 1, 40, 4, key="desk-hedge",
                                  help="How many strikes beyond the sold option the bought (protection) leg is.")
     lots = pick[3].number_input("Lots", 1, 100, 1, key="desk-lots")
-    if pick[4].button("Use this", type="primary", width="stretch") or "desk-legs" not in st.session_state:
+    # New legs on "Use this", and on a new underlying or expiry (the old strikes may not be listed there).
+    if (pick[4].button("Use this", type="primary", width="stretch") or "desk-legs" not in st.session_state
+            or st.session_state.get("desk-legs-for") != (name, expiry)):
         st.session_state["desk-legs"] = template_legs(template if TEMPLATES[template][0] else "Short strangle",
-                                                   atm, u["step"], away, hedge, lots, strikes)
+                                                   atm, away, hedge, lots, strikes)
+        st.session_state["desk-legs-for"] = (name, expiry)
         st.session_state["desk-version"] = st.session_state.get("desk-version", 0) + 1
     st.caption(TEMPLATES[template][1])
 
 st.markdown("**Legs** · edit any cell, add a row at the bottom, or select a row and delete it. Price blank = the live "
             "price (bid when selling, ask when buying).")
+# The strike list: NEAR strikes either side of the ATM, and the legs' own strikes when further out.
+at = strikes.index(atm)
+choices = sorted(set(strikes[max(at - NEAR, 0):at + NEAR + 1])
+                 | {float(s) for s in st.session_state["desk-legs"]["Strike"].dropna() if float(s) in rows})
 edited = st.container(key="editable-desk-legs").data_editor(
     st.session_state["desk-legs"], key=f"desk-editor-{st.session_state['desk-version']}", num_rows="dynamic",
     hide_index=True, width="stretch",
     column_config={"Side": st.column_config.SelectboxColumn(options=["SELL", "BUY"], required=True),
                    "Type": st.column_config.SelectboxColumn(options=["CE", "PE"], required=True),
-                   "Strike": st.column_config.SelectboxColumn(options=strikes, required=True),
+                   "Strike": st.column_config.SelectboxColumn(options=choices, required=True),
                    "Lots": st.column_config.NumberColumn(min_value=1, step=1, default=1),
                    "Price": st.column_config.NumberColumn("Price (blank = live)", min_value=0.0, format="%.2f")})
 legs, problems = build_legs(edited, rows, u["lot"], atm_iv)
