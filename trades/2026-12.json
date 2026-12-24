@@ -107256,5 +107256,54 @@
    "range_pct": 1.85,
    "dte": 32
   }
+ },
+ {
+  "id": "1797416100000-6132",
+  "symbol": "MAHABANK 29DEC 95 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 6500,
+  "entry": 3.5,
+  "exit": 6.2,
+  "entry_time": 1797416100000,
+  "exit_time": 1798103700000,
+  "reason": "Trailing SL",
+  "source": "Auto OPT STK HA Pre open D",
+  "timeframes": [
+   "D"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 0.5,
+  "tp": null,
+  "high": 10.35,
+  "low": 2.52,
+  "nifty": -0.56,
+  "strategies": [
+   "VP Bearish D: W at Y VAH, crossed below the W VAL + Low 101.7"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 17550.0,
+  "charges": 134.47,
+  "net": 16942.66,
+  "spread_cost": 472.87,
+  "underlying": "MAHABANK",
+  "expiry": "2026-12-29",
+  "strike": 95.0,
+  "frame": "D",
+  "why": "VP Bearish D: W at Y VAH, crossed below the W VAL + Low 101.7",
+  "leg": "MAHABANK|D|PE",
+  "context": {
+   "vix": 13.34,
+   "vix_rank": 38,
+   "nifty_day": -0.35,
+   "nifty_sma20": -1.56,
+   "range_pct": 1.9,
+   "dte": 13
+  }
  }
 ]
