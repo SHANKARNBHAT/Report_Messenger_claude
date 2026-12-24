@@ -16,13 +16,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 324.55,
+   "stop": 326.7,
    "time": 1798089180000,
    "status": "open",
    "passed": false,
-   "high": 404.9,
+   "high": 411.75,
    "low": 324.55,
-   "ltp": 349.35,
+   "ltp": 377.55,
    "nifty": -0.76,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -46,112 +46,6 @@
     "vix_rank": 35,
     "nifty_day": -0.76,
     "nifty_sma20": -1.59,
-    "range_pct": 1.85,
-    "dte": 5
-   }
-  },
-  {
-   "id": "1798089900000-6737",
-   "symbol": "BANKNIFTY 29DEC 62700 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 307.8,
-   "sl": 246.45,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 242.05,
-   "time": 1798089900000,
-   "status": "open",
-   "passed": false,
-   "high": 325.0,
-   "low": 282.8,
-   "ltp": 289.9,
-   "nifty": -0.89,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY PE",
-   "underlying": "BANKNIFTY",
-   "security_id": 59932,
-   "expiry": "2026-12-29",
-   "strike": 62700.0,
-   "otm": 1,
-   "live": true,
-   "context": {
-    "vix": 13.34,
-    "vix_rank": 37,
-    "nifty_day": -0.89,
-    "nifty_sma20": -1.73,
-    "range_pct": 1.85,
-    "dte": 5
-   }
-  },
-  {
-   "id": "1798089900000-6737-S",
-   "symbol": "BANKNIFTY 29DEC 62900 CE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 388.0,
-   "sl": 456.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL ATM HA",
-   "stop": 456.5,
-   "time": 1798089900000,
-   "status": "open",
-   "passed": false,
-   "high": 407.25,
-   "low": 371.35,
-   "ltp": 398.65,
-   "nifty": -0.89,
-   "source": "Auto SELL ATM HA",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 29DEC 62700 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY PE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 59935,
-   "expiry": "2026-12-29",
-   "strike": 62900.0,
-   "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 62700 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
-   "mirror_of": "1798089900000-6737",
-   "margin": 209132.1,
-   "hedge": {
-    "strike": 63400.0,
-    "security_id": 59943,
-    "entry": 188.8
-   },
-   "context": {
-    "vix": 13.34,
-    "vix_rank": 37,
-    "nifty_day": -0.89,
-    "nifty_sma20": -1.73,
     "range_pct": 1.85,
     "dte": 5
    }
@@ -742,6 +636,9 @@
  ],
  "seq": 6738,
  "log": [
+  "24 Dec 11:17  BANKNIFTY 29DEC 62900 CE: SL at 456.5 (SELL ATM HA)",
+  "24 Dec 11:17  BANKNIFTY 29DEC 62900 CE / 63400: HEDGED ATM HA net \u20b9-1,203",
+  "24 Dec 11:17  BANKNIFTY 29DEC 62700 PE: Below prev HA low at 242.05 (OPT ATM HA)",
   "24 Dec 11:02  OPT RSI X: 0 new triggers, 0 entered",
   "24 Dec 11:02  OPT RSI: 0 entered, 3 triggers still watched",
   "24 Dec 11:02  RADICO 25JAN 4250 CE: SELL RSI SELL 150 at 166.6, SL 177.65, margin \u20b9147,503, hedge 4500 CE bought at 73.7",
@@ -1038,13 +935,10 @@
   "23 Dec 13:18  TCS 29DEC 2500 PE: OPT RSI X BUY 225 at 23.75 (13:15, 2H SMA 14 cross bearish at the candle's close (RSI 37.5, SMA RSI 36.7) \u2192 PE), SL 16.25",
   "23 Dec 13:18  HAL 29DEC 5700 PE: SELL RSI X SELL 150 at 43.0, SL 64.6, margin \u20b9148,937, hedge 5450 PE bought at 1.95",
   "23 Dec 13:18  HAL 29DEC 5700 CE: OPT RSI X BUY 150 at 59.5 (13:15, 2H RSI 60 cross bullish at the candle's close (RSI 61.0, SMA RSI 64.4) \u2192 CE), SL 39.95",
-  "23 Dec 13:18  OPT RSI: 1 entered, 1 triggers still watched",
-  "23 Dec 13:18  HAL 29DEC 5700 PE: SELL RSI SELL 150 at 43.0, SL 64.6, margin \u20b9148,937, hedge 5450 PE bought at 1.95",
-  "23 Dec 13:18  HAL 29DEC 5700 CE: OPT RSI BUY 150 at 59.5 (13:15, RSI 2H bullish \u2192 CE 15m Higher high), SL 45.55",
-  "23 Dec 13:18  HA CE/PE alert (15m/30m/1H/2H/4H candles ending 13:15, 53 of 53 checked): ULTRACEMCO 29DEC 11800 CE 1H, TATAELXSI 29DEC 3750 PE 15m, HEROMOTOCO 29DEC 5250 CE 30m, TORNTPHARM 29DEC 5100 CE 30m, GLENMARK 29DEC 3340 CE 30m, ENRIN 29DEC 3350 CE 30m, ENRIN 29DEC 3350 CE 1H, PHOENIXLTD 29DEC 2280 PE 15m, DRREDDY 29DEC 1340 CE 15m, CROMPTON 29DEC 220 PE 2H"
+  "23 Dec 13:18  OPT RSI: 1 entered, 1 triggers still watched"
  ],
- "page_run": 1798090362175,
- "updated": 1798090362175,
+ "page_run": 1798091251502,
+ "updated": 1798091251502,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1065,10 +959,10 @@
  },
  "summary_day": "2026-12-23",
  "opt_checked": {
-  "NIFTY CE": 1798090362,
-  "NIFTY PE": 1798090362,
-  "BANKNIFTY CE": 1798090362,
-  "BANKNIFTY PE": 1798090362
+  "NIFTY CE": 1798091251,
+  "NIFTY PE": 1798091251,
+  "BANKNIFTY CE": 1798091251,
+  "BANKNIFTY PE": 1798091251
  },
  "alerted": {
   "dhan": "2026-12-23"
