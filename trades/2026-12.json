@@ -106548,5 +106548,108 @@
    "range_pct": 1.85,
    "dte": 32
   }
+ },
+ {
+  "id": "1798097400000-6751-S",
+  "symbol": "DIXON 25JAN 12500 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 50,
+  "entry": 388.65,
+  "exit": 389.45,
+  "entry_time": 1798097400000,
+  "exit_time": 1798101060000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 414.0,
+  "tp": null,
+  "high": 393.0,
+  "low": 377.45,
+  "nifty": -0.84,
+  "strategies": [
+   "sold beside DIXON 25JAN 12500 PE (OPT RSI): RSI 2H bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -40.0,
+  "charges": 93.06,
+  "net": -424.85,
+  "spread_cost": 291.79,
+  "underlying": "DIXON",
+  "expiry": "2027-01-25",
+  "strike": 12500.0,
+  "otm": 0,
+  "why": "sold beside DIXON 25JAN 12500 PE (OPT RSI): RSI 2H bearish \u2192 PE 15m Higher high",
+  "margin": 147014.64,
+  "mirror_of": "1798097400000-6751",
+  "leg": "DIXON|PE|SELL",
+  "context": {
+   "vix": 13.15,
+   "vix_rank": 35,
+   "nifty_day": -0.84,
+   "nifty_sma20": -1.68,
+   "range_pct": 1.85,
+   "dte": 32
+  }
+ },
+ {
+  "id": "1798098300000-6752-S",
+  "symbol": "DIXON 25JAN 12500 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 50,
+  "entry": 389.25,
+  "exit": 389.45,
+  "entry_time": 1798098300000,
+  "exit_time": 1798101060000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 414.0,
+  "tp": null,
+  "high": 390.7,
+  "low": 377.45,
+  "nifty": -0.73,
+  "strategies": [
+   "sold beside DIXON 25JAN 12500 PE (OPT RSI X): 2H RSI 40 cross bearish at the candle's close (RSI 39.1, SMA RSI 41.4) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -10.0,
+  "charges": 93.12,
+  "net": -395.13,
+  "spread_cost": 292.01,
+  "underlying": "DIXON",
+  "expiry": "2027-01-25",
+  "strike": 12500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside DIXON 25JAN 12500 PE (OPT RSI X): 2H RSI 40 cross bearish at the candle's close (RSI 39.1, SMA RSI 41.4) \u2192 PE",
+  "margin": 147015.69,
+  "mirror_of": "1798098300000-6752",
+  "leg": "DIXON|PE|SELL",
+  "context": {
+   "vix": 12.97,
+   "vix_rank": 32,
+   "nifty_day": -0.74,
+   "nifty_sma20": -1.57,
+   "range_pct": 1.85,
+   "dte": 32
+  }
  }
 ]
