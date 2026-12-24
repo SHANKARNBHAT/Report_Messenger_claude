@@ -74,6 +74,7 @@ import opt_atm
 import opt_ha_alert
 import opt_stk
 import opt_sell
+import ha_spread
 import rsi_cross
 import rsi_opt
 import telegram_alerts
@@ -491,6 +492,7 @@ def settle(files: Files, account: dict, now: datetime, note) -> None:
     settle_index(files, account, now, note)
     settle_options(files, account, now, note)
     settle_sells(files, account, now, note)
+    ha_spread.settle(account, now, lambda trade, ms: keep_trade(files, trade, ms), note)
     settle_vp(files, account, now, note)
     for module in (*HELD_MODULES, ha_weekly):
         settle_pure(files, account, now, note, module)
@@ -504,7 +506,7 @@ def settle(files: Files, account: dict, now: datetime, note) -> None:
                 position["protect"] = found
     for result in fs.check_positions([p for p in account["positions"]
                                       if p.get("system") not in (*INDEX_SYSTEMS, *ha_vp.SYSTEMS, *ha_pure.SYSTEMS, *ha_break.SYSTEMS,
-                                                                 *ha_weekly.SYSTEMS, *OPTION_SYSTEMS, *opt_sell.BUY_OF)], now, settle=False):
+                                                                 *ha_weekly.SYSTEMS, *OPTION_SYSTEMS, *opt_sell.BUY_OF, ha_spread.SYSTEM)], now, settle=False):
         position = next(p for p in account["positions"] if p["id"] == result["id"])
         # A candle that went past since the last run may have come before what the bars show.
         due = (ha_exit(position, candles, now) if position.get("style") in fs.HA_EXITS
@@ -559,7 +561,7 @@ SELL_ONLY = {"OPT RSI", "OPT RSI X"}
 # --part index (its own quick GitHub job, every run): OPT ATM HA on NIFTY / BANKNIFTY, its paper sells and the
 # 15-minute index strategies. --part stocks: everything else (the slow stock option checks). Each part settles
 # and enters only its own positions; auto_merge.py puts the two parts' saves together.
-INDEX_PART = {*INDEX_SYSTEMS, opt_atm.SYSTEM, opt_sell.SYSTEMS[opt_atm.SYSTEM]}
+INDEX_PART = {*INDEX_SYSTEMS, opt_atm.SYSTEM, opt_sell.SYSTEMS[opt_atm.SYSTEM], ha_spread.SYSTEM}
 
 
 def index_bars(note) -> dict[str, list]:
@@ -783,6 +785,12 @@ def open_wing(buy: dict, side: str, strike, entry: float, note) -> dict | None:
     return {"strike": wing, "security_id": security_id, "entry": tick(price)}
 
 
+def keep_trade(files: Files, trade: dict, when_ms: int) -> None:
+    """A closed trade made elsewhere (ha_spread.py) kept in its month's file."""
+    trades_of(files, month_of(when_ms)).append(trade)
+    files.changed.add(f"trades/{month_of(when_ms)}.json")
+
+
 def close_hedged(files: Files, position: dict, result: dict, note) -> None:
     """The hedged trade of a sell just bought back: its wing sold at the same minute (opt_sell.hedged_trade)."""
     hedge = position.get("hedge")
@@ -900,6 +908,7 @@ def enter_option_signals(files: Files, account: dict, now: datetime, trading: bo
             settle_option(files, account, position, bars, now, note)  # it may have hit its SL since
             other = opt_sell.OPPOSITE[leg]
             open_sell(files, account, position, legs.get(other), legs["strikes"].get(other), now, note)
+            ha_spread.open_pair(account, position, note)  # the same entry as a credit spread, ATR strikes, no stop
 
 
 def enter_stock_options(files: Files, account: dict, now: datetime, trading: bool, note) -> None:
@@ -2187,11 +2196,11 @@ def main() -> None:
         account["summary_day"] = today
         closed = [t for t in trades_of(files, now.strftime("%Y-%m"))
                   if datetime.fromtimestamp(t["exit_time"] / 1000, fs.IST).date() == now.date()
-                  and t.get("system") not in (*opt_sell.BUY_OF, *opt_sell.SELL_OF)]
+                  and t.get("system") not in (*opt_sell.BUY_OF, *opt_sell.SELL_OF, ha_spread.SYSTEM)]
         telegram_alerts.summary(now.strftime("%d %b"), closed, len(account["positions"]) if closed else 0)
 
     margin = sum(p["entry"] * p["qty"] * (1 if p.get("system") in OPTION_SYSTEMS else fs.MARGIN_RATE)
-                 for p in account["positions"] if p.get("system") not in opt_sell.BUY_OF)  # a bought option: its premium
+                 for p in account["positions"] if p.get("system") not in (*opt_sell.BUY_OF, ha_spread.SYSTEM))  # a bought option: its premium
     account["peak_margin"] = round(max(account.get("peak_margin", 0), margin), 2)
     account["updated"] = now_ms
     # The last runs' notes, newest first, shown on the Auto trader page.

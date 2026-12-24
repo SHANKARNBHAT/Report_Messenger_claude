@@ -11,6 +11,7 @@ import pandas as pd
 import streamlit as st
 
 import auto_trader_page as atp
+import ha_spread
 import opt_sell
 
 SELL_NAMES = {"SELL ATM HA": "OPT ATM HA", "SELL RSI": "OPT RSI", "SELL RSI X": "OPT RSI X"}
@@ -86,8 +87,14 @@ def main() -> None:
         st.caption(f"**Hedged (from 23 Dec 2026):** beside each sell, the same side's option {opt_sell.HEDGE_STEPS} "
                    "strikes further out of the money is bought (a credit spread), at its price at the sell's entry, and "
                    "sold at the minute the sell is bought back. The pair's result is shown apart: net premium taken in, "
-                   "net paid to close, both legs' charges. Its margin is the most it can lose (the strikes' gap × qty less "
-                   "the premium taken in), about what a broker blocks for the spread. The naked sells above go on as before.")
+                   "net paid to close, both legs' charges. Its margin is what Dhan blocks for the two legs together (from 24 Dec "
+                   "2026; its multi-leg calculator); its max loss, the most it can lose (the strikes' gap × qty less the "
+                   "premium taken in). The naked sells above go on as before.")
+        st.caption(f"**ATR spread (from 24 Dec 2026), for a ₹30–50k account:** on each OPT ATM HA entry of NIFTY or "
+                   f"BANKNIFTY, the opposite option is sold at least {ha_spread.ATR_SHARE:g} × the index's daily ATR from "
+                   f"the ATM (an 800-point range: 360 points out) and the one {ha_spread.PROTECT} strikes further out is "
+                   "bought. No stop loss: the bought option caps the loss. Both legs closed at 3:15 PM. 1 lot, one pair "
+                   "at a time per index.")
 
     history = atp.load_trades("trades")
     sells = history[history["System"].isin(SELL_NAMES)].copy()
@@ -171,6 +178,7 @@ def main() -> None:
                    "only; the buy may still be open (then not counted).")
 
     show_hedged(hedged, sells)
+    show_atr_spread(history, account, pick)
 
     if not sells.empty:
         st.markdown(f"**Closed ({len(sells)})**")
@@ -197,6 +205,48 @@ def main() -> None:
             column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in money})
     elif not positions:
         st.info("No sells yet: they start with the next option buy of the Auto Options Buying page.")
+
+
+def show_atr_spread(history: pd.DataFrame, account: dict, pick: str) -> None:
+    """The ATR spreads (ha_spread.py): the open pairs, the totals and the closed pairs."""
+    st.markdown(f"**ATR spread · sold {ha_spread.ATR_SHARE:g} × ATR out, protection {ha_spread.PROTECT} strikes "
+                "further, no stop**")
+    pairs = history[history["System"] == ha_spread.SYSTEM].copy()
+    open_ = [p for p in account["positions"] if p.get("system") == ha_spread.SYSTEM]
+    if pick != "All":
+        pairs = pairs[underlying_of(pairs).map(group_of) == pick] if not pairs.empty else pairs
+        open_ = [p for p in open_ if group_of(p.get("underlying", "")) == pick]
+    import row_details
+
+    if open_:
+        row_details.table(pd.DataFrame([{
+            "Opened": atp.when(p["time"]), "Pair (sold / bought)": p["symbol"], "Credit": p["entry"],
+            "Now": p.get("ltp"), "P&L ₹": round((p["entry"] - p["ltp"]) * p["qty"]) if p.get("ltp") is not None else None,
+            "Margin ₹": (p.get("hedge") or {}).get("margin"), "Max loss ₹": p.get("max_loss"), "ATR": p.get("atr")}
+            for p in open_]), "atr-open", details=open_, title=lambda r: r.get("symbol", "Pair"), width="stretch",
+            column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in ("P&L ₹", "Margin ₹", "Max loss ₹")})
+    if pairs.empty:
+        st.caption("No ATR spreads closed yet: they start with the next OPT ATM HA entry of NIFTY or BANKNIFTY.")
+        return
+    m = st.columns(5)
+    m[0].metric("Net P&L", f"₹{pairs['net'].sum():,.0f}")
+    m[1].metric("Pairs", len(pairs))
+    m[2].metric("Won", f"{100 * (pairs['net'] > 0).mean():.0f}%")
+    m[3].metric("Worst pair", f"₹{pairs['net'].min():,.0f}",
+                f"cap ₹{pairs['max_loss'].max():,.0f}" if "max_loss" in pairs and pairs["max_loss"].notna().any() else None,
+                delta_color="off", help="The worst closed pair, and below it the largest max loss a pair had")
+    margin = pairs["margin"].dropna() if "margin" in pairs else pd.Series(dtype=float)
+    m[4].metric("Avg margin", f"₹{margin.mean():,.0f}" if len(margin) else "—",
+                help="What Dhan blocked for a pair (both legs together), at the entry")
+    shown = pairs.assign(Opened=pairs["entry_time"].map(atp.when), Closed=pairs["exit_time"].map(atp.when)).iloc[::-1]
+    cols = ["Closed", "symbol", "qty", "sold_entry", "wing_entry", "entry", "sold_exit", "wing_exit", "exit", "net",
+            "margin", "max_loss", "atr", "Opened"]
+    row_details.table(shown[[c for c in cols if c in shown]].rename(columns={
+        "symbol": "Pair (sold / bought)", "sold_entry": "Sold at", "wing_entry": "Protection bought at",
+        "entry": "Net credit", "sold_exit": "Bought back at", "wing_exit": "Protection sold at", "exit": "Net to close",
+        "net": "Net ₹", "margin": "Margin ₹", "max_loss": "Max loss ₹", "atr": "ATR"}), "atr-closed",
+        details=shown.to_dict("records"), title=lambda r: r.get("symbol", "Pair"), width="stretch",
+        column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in ("Net ₹", "Margin ₹", "Max loss ₹")})
 
 
 def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
