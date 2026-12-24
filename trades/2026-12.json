@@ -105755,5 +105755,57 @@
    "range_pct": 1.85,
    "dte": 32
   }
+ },
+ {
+  "id": "1798083900000-6722-S",
+  "symbol": "PHOENIXLTD 25JAN 2300 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 350,
+  "entry": 77.55,
+  "exit": 89.1,
+  "entry_time": 1798083900000,
+  "exit_time": 1798095780000,
+  "reason": "SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 81.6,
+  "tp": null,
+  "high": 89.1,
+  "low": 77.55,
+  "nifty": -0.27,
+  "strategies": [
+   "sold beside PHOENIXLTD 25JAN 2300 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 57.0, SMA RSI 56.2) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -4042.5,
+  "charges": 113.03,
+  "net": -4592.99,
+  "spread_cost": 437.46,
+  "underlying": "PHOENIXLTD",
+  "expiry": "2027-01-25",
+  "strike": 2300.0,
+  "otm": 0,
+  "frame": "Daily",
+  "why": "sold beside PHOENIXLTD 25JAN 2300 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 57.0, SMA RSI 56.2) \u2192 CE",
+  "margin": 156048.98,
+  "mirror_of": "1798083900000-6722",
+  "leg": "PHOENIXLTD|CE|SELL",
+  "context": {
+   "vix": 13.0,
+   "vix_rank": 33,
+   "nifty_day": -0.27,
+   "nifty_sma20": -1.16,
+   "range_pct": 1.85,
+   "dte": 32
+  }
  }
 ]
