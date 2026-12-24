@@ -105653,5 +105653,107 @@
    "range_pct": 1.85,
    "dte": 5
   }
+ },
+ {
+  "id": "1798091100000-6746-S",
+  "symbol": "ULTRACEMCO 25JAN 11700 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 50,
+  "entry": 342.3,
+  "exit": 361.75,
+  "entry_time": 1798091100000,
+  "exit_time": 1798094700000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 400.0,
+  "tp": null,
+  "high": 368.0,
+  "low": 342.3,
+  "nifty": -0.68,
+  "strategies": [
+   "sold beside ULTRACEMCO 25JAN 11700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 36.3, SMA RSI 36.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -972.5,
+  "charges": 88.01,
+  "net": -1324.53,
+  "spread_cost": 264.02,
+  "underlying": "ULTRACEMCO",
+  "expiry": "2027-01-25",
+  "strike": 11700.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside ULTRACEMCO 25JAN 11700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 36.3, SMA RSI 36.9) \u2192 PE",
+  "margin": 119879.52,
+  "mirror_of": "1798091100000-6746",
+  "leg": "ULTRACEMCO|PE|SELL",
+  "context": {
+   "vix": 13.13,
+   "vix_rank": 34,
+   "nifty_day": -0.68,
+   "nifty_sma20": -1.51,
+   "range_pct": 1.85,
+   "dte": 32
+  }
+ },
+ {
+  "id": "1798091100000-6746-S-H",
+  "symbol": "ULTRACEMCO 25JAN 11700 CE / 12200",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 50,
+  "entry": 197.3,
+  "exit": 206.85,
+  "entry_time": 1798091100000,
+  "exit_time": 1798094700000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 400.0,
+  "tp": null,
+  "strategies": [
+   "sold beside ULTRACEMCO 25JAN 11700 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 36.3, SMA RSI 36.9) \u2192 PE"
+  ],
+  "gross": -477.5,
+  "charges": 153.26,
+  "net": -1007.24,
+  "spread_cost": 376.48,
+  "margin": 15135.0,
+  "wing_strike": 12200.0,
+  "wing_entry": 145.0,
+  "wing_exit": 154.9,
+  "sold_entry": 342.3,
+  "sold_exit": 361.75,
+  "underlying": "ULTRACEMCO",
+  "expiry": "2027-01-25",
+  "strike": 11700.0,
+  "otm": 0,
+  "frame": "2H",
+  "mirror_of": "1798091100000-6746",
+  "leg": "ULTRACEMCO|PE|SELL",
+  "context": {
+   "vix": 13.13,
+   "vix_rank": 34,
+   "nifty_day": -0.68,
+   "nifty_sma20": -1.51,
+   "range_pct": 1.85,
+   "dte": 32
+  }
  }
 ]
