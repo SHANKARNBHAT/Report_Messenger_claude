@@ -389,6 +389,8 @@ def option_chain(expiry: str, underlying: dict = NIFTY) -> tuple[float, list[dic
                 f"{side}_iv": leg.get("implied_volatility"),
                 f"{side}_delta": greeks.get("delta"),
                 f"{side}_theta": greeks.get("theta"),
+                f"{side}_gamma": greeks.get("gamma"),
+                f"{side}_vega": greeks.get("vega"),
                 f"{side}_bid": leg.get("top_bid_price"),
                 f"{side}_ask": leg.get("top_ask_price"),
                 f"{side}_id": leg.get("security_id"),

@@ -29,13 +29,13 @@ def _started() -> float:
 def _reload_changed() -> None:
     """Streamlit Cloud pulls new code but keeps the app's modules imported before in memory, so a page could call a
     function its module doesn't have yet (AttributeError). Each of the app's own modules whose file changed since it
-    was loaded is loaded again, the ones imported last (the helpers) first."""
+    was loaded is loaded again (also desk/, the selling desk's helpers), the ones imported last (the helpers) first."""
     here = os.path.dirname(os.path.abspath(__file__))
     started = _started()
     changed = []
     for name, module in list(sys.modules.items()):
         path = getattr(module, "__file__", None) or ""
-        if not path.endswith(".py") or os.path.dirname(os.path.abspath(path)) != here:
+        if not path.endswith(".py") or os.path.dirname(os.path.abspath(path)) not in (here, os.path.join(here, "desk")):
             continue
         try:
             if os.path.getmtime(path) > getattr(module, "_loaded_at", started):
@@ -196,8 +196,10 @@ st.html(
     """
     <style>
     /* Tables: no floating "full cell text" box on double-click (it stays put on scroll); a click opens the
-       details pop-up instead (row_details). The app has no editable tables, which need that box. */
-    .gdg-clip-region, .gdg-style, .gdg-unstyle, .gdg-d19meir1, div:has(> .gdg-clip-region) { display: none !important; }
+       details pop-up instead (row_details). Not on a page with an editable table, which needs that box to edit
+       a cell (the selling desk's legs, inside a container keyed "editable"). */
+    body:not(:has([class*="st-key-editable"])) :is(.gdg-clip-region, .gdg-style, .gdg-unstyle, .gdg-d19meir1,
+      div:has(> .gdg-clip-region)) { display: none !important; }
     .st-key-menu [data-testid="stPageLink"] a {
       justify-content: center; min-height: 2.6rem; border: 1px solid #dce6f3; border-radius: 10px;
     }
@@ -245,6 +247,13 @@ pages = {
         st.Page("quick_trade_page.py", title="Quick trade", icon="⚡", url_path="quick-trade"),
         st.Page("sell_candidates_page.py", title="Option sellers' list", icon="🛡️", url_path="sellers-list"),
         st.Page("futures_simulator.py", title="Futures simulator", icon="🧪", url_path="simulator"),
+    ],
+    # Options selling desk (24 Dec 2026, from the separate Options_Seller app): a strategy builder with Dhan's real
+    # margin for the whole combo, payoff and Greeks, and paper positions (desk/). Analysis and paper only, no orders.
+    "SELLING DESK": [
+        st.Page("desk_builder_page.py", title="Strategy builder", icon="📐", url_path="desk-builder"),
+        st.Page("desk_positions_page.py", title="Desk paper positions", icon="💼", url_path="desk-positions"),
+        st.Page("desk_guide_page.py", title="How to read it", icon="📖", url_path="desk-guide"),
     ],
     "REVIEW": [
         st.Page("scorecard_page.py", title="Strategy scorecard", icon="📒", url_path="scorecard"),
