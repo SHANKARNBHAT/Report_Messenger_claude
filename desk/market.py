@@ -42,18 +42,13 @@ def chain(name: str, expiry: str) -> tuple[float, list[dict]]:
 def margin(legs: list[dict]) -> dict | None:
     """Dhan's margin for all the legs together: {"total", "span", "exposure"} in rupees, or None (with the reason in
     "error"). Legs need "security_id", "side", "qty", "price"."""
-    scrips = [{"exchangeSegment": "NSE_FNO", "transactionType": leg["side"], "quantity": int(leg["qty"]),
-               "productType": "MARGIN", "securityId": str(leg["security_id"]), "price": float(leg["price"]),
-               "triggerPrice": 0} for leg in legs if leg.get("security_id")]
-    if not scrips:
+    legs = [leg for leg in legs if leg.get("security_id")]
+    if not legs:
         return None
     try:
-        got = dd.post("/margincalculator/multi", {"dhanClientId": dd.secret("DHAN_CLIENT_ID"),
-                                                  "includePosition": "false", "includeOrder": "false",
-                                                  "scripList": scrips[:10]})
+        got = dd.margin_multi(legs)
     except dd.DhanError as exc:
         return {"error": str(exc)}
-    got = got.get("data", got) if isinstance(got, dict) else {}
     return {"total": float(got.get("totalMargin") or 0), "span": float(got.get("spanMargin") or 0),
             "exposure": float(got.get("exposure") or 0)}
 

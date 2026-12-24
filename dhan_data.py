@@ -452,6 +452,19 @@ def margin(security_id: int | str, quantity: int, price: float, side: str = "SEL
     return data.get("data", data) if isinstance(data, dict) else {}
 
 
+def margin_multi(legs: list[dict]) -> dict:
+    """Dhan's margin for several NSE F&O legs held together (up to 10), so a hedge's benefit counts: its reply, with
+    totalMargin, spanMargin, exposure, hedgeBenefit ... in rupees. Legs: {"security_id", "side" (BUY/SELL), "qty",
+    "price"}, product MARGIN (carry forward); the account's own positions and orders are left out."""
+    data = post("/margincalculator/multi", {
+        "dhanClientId": secret("DHAN_CLIENT_ID"), "includePosition": "false", "includeOrder": "false",
+        "scripList": [{"exchangeSegment": "NSE_FNO", "transactionType": leg["side"], "quantity": int(leg["qty"]),
+                       "productType": "MARGIN", "securityId": str(leg["security_id"]), "price": float(leg["price"]),
+                       "triggerPrice": 0} for leg in legs[:10]],
+    })
+    return data.get("data", data) if isinstance(data, dict) else {}
+
+
 def underlying_candles(underlying: dict = NIFTY, minutes: int = 15, days: int = 5) -> list[tuple]:
     """Intraday candles of the index or stock itself (not an option), oldest first."""
     instrument = "INDEX" if underlying["segment"] == "IDX_I" else "EQUITY"

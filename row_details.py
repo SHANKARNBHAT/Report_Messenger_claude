@@ -203,8 +203,9 @@ def _summary(d: dict) -> list[tuple[str, list[tuple[str, str, str]]]]:
         hedged = _first(d, "hedged_margin", "Hedged margin ₹")
         if hedged is None and hedged_record:
             hedged = _num(d.get("margin"))
-        if hedged is None and None not in (wing_strike, wing_entry, entry, qty) and _num(d.get("strike")) is not None:
-            hedged = max(abs(wing_strike - _num(d["strike"])) * qty - (entry - wing_entry) * qty, 0)
+        most = _first(d, "max_loss", "Max loss ₹")  # the most the pair can lose (gap × qty less the credit)
+        if most is None and not hedged_record and None not in (wing_strike, wing_entry, entry, qty) and _num(d.get("strike")) is not None:
+            most = max(abs(wing_strike - _num(d["strike"])) * qty - (entry - wing_entry) * qty, 0)
         margin = [("Margin to sell alone (naked)", _rs(naked), "big")] if naked is not None else []
         if hedge_buy is not None:
             kind = str(d.get("symbol", "")).split(" / ")[0].split()[-1] if d.get("symbol") else ""
@@ -216,8 +217,10 @@ def _summary(d: dict) -> list[tuple[str, list[tuple[str, str, str]]]]:
                 margin.append(("Hedge price: bought / sold", f"{_price(wing_entry)} / {'open' if open_ else _price(wing_exit)}", ""))
         if hedged is not None:
             margin.append(("Margin with the hedge (sell + buy)", _rs(hedged), "big"))
-            if naked:
+            if naked and naked > hedged:
                 margin.append(("Margin saved by hedging", f"{_rs(naked - hedged)} ({100 * (naked - hedged) / naked:.0f}% less)", "good"))
+        if most is not None and (hedged is not None or hedge_buy is not None):
+            margin.append(("Most the pair can lose (strikes' gap less the credit)", _rs(most), ""))
         hedged_net = _first(d, "hedged_net", "Hedged net ₹")
         if hedged_net is not None and not hedged_record:
             margin.append(("Profit / loss if hedged", _rs(hedged_net, True), "good" if hedged_net > 0 else "bad" if hedged_net < 0 else ""))

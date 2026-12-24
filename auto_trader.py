@@ -752,10 +752,14 @@ def open_sell(files: Files, account: dict, buy: dict, security_id, strike, now: 
         **({"frame": buy["frame"]} if buy.get("frame") else {}),
     }
     position["hedge"] = open_wing(buy, side, strike, entry, note)
+    if position["hedge"]:  # what Dhan blocks for the pair (the hedge benefit counted)
+        position["hedge"]["margin"] = opt_sell.pair_margin(int(security_id), position["hedge"]["security_id"],
+                                                           buy["qty"], entry, position["hedge"]["entry"])
     account["positions"].append(position)
     note(f"{symbol}: {system} SELL {position['qty']} at {entry}, SL {sl}"
          + (f", margin ₹{position['margin']:,.0f}" if position["margin"] else "")
-         + (f", hedge {position['hedge']['strike']:g} {side} bought at {position['hedge']['entry']}" if position["hedge"] else ""))
+         + (f", hedge {position['hedge']['strike']:g} {side} bought at {position['hedge']['entry']}" if position["hedge"] else "")
+         + (f", hedged margin ₹{position['hedge']['margin']:,.0f}" if (position["hedge"] or {}).get("margin") else ""))
     settle_sell(files, account, position, bars, now, note)  # it may be out since
 
 

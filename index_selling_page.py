@@ -33,17 +33,28 @@ def underlying_of(frame: pd.DataFrame) -> pd.Series:
     return named.fillna(frame["symbol"].astype(str).str.split().str[0])
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def _pair_margin(sell_id: int, wing_id: int, qty: int, sell_price: float, wing_price: float) -> float | None:
+    """Dhan's margin for a sell and its wing together, for open sells opened before it was kept at the entry."""
+    return opt_sell.pair_margin(sell_id, wing_id, qty, sell_price, wing_price)
+
+
 def hedge_money(p: dict) -> dict:
-    """An open sell's money, both legs: the naked sell's broker margin, the hedge (wing) bought and the hedged pair's
-    margin, which is the most the pair can lose (the strikes' gap × qty less the net credit), about what a broker
-    blocks for the spread (Dhan's calculator prices one leg only)."""
+    """An open sell's money, both legs: the naked sell's broker margin, the hedge (wing) bought, the hedged pair's
+    margin (what Dhan blocks for the two legs together, kept at the entry: opt_sell.pair_margin) and the most the
+    pair can lose (the strikes' gap × qty less the net credit)."""
     h, qty = p.get("hedge"), p["qty"]
     if not h:
-        return {"Sell margin ₹": p.get("margin"), "Hedge buy ₹": None, "Hedged margin ₹": None, "Margin saved ₹": None}
-    hedged = max(abs(h["strike"] - p["strike"]) * qty - (p["entry"] - h["entry"]) * qty, 0)
+        return {"Sell margin ₹": p.get("margin"), "Hedge buy ₹": None, "Hedged margin ₹": None, "Margin saved ₹": None,
+                "Max loss ₹": None}
+    hedged = h.get("margin")
+    if hedged is None and p.get("security_id") and h.get("security_id"):
+        hedged = _pair_margin(int(p["security_id"]), int(h["security_id"]), qty, p["entry"], h["entry"])
     naked = p.get("margin")
-    return {"Sell margin ₹": naked, "Hedge buy ₹": round(h["entry"] * qty), "Hedged margin ₹": round(hedged),
-            "Margin saved ₹": round(naked - hedged) if naked else None}
+    return {"Sell margin ₹": naked, "Hedge buy ₹": round(h["entry"] * qty),
+            "Hedged margin ₹": round(hedged) if hedged else None,
+            "Margin saved ₹": round(naked - hedged) if naked and hedged else None,
+            "Max loss ₹": round(opt_sell.max_loss(abs(h["strike"] - p["strike"]), qty, p["entry"] - h["entry"]))}
 
 
 def main() -> None:
@@ -111,13 +122,13 @@ def main() -> None:
     m[4].metric("Margin blocked now", f"₹{sum(p.get('margin') or 0 for p in positions):,.0f}",
                 f"hedged ₹{hedged_now:,.0f}" if hedged_now else None, delta_color="off",
                 help="The broker's margin for the open sells, sold naked; below it, the same sells with their hedges "
-                     "(the most each pair can lose, about the broker's margin for the spread)")
+                     "(Dhan's margin for each sell and its hedge together)")
     hedged_rom = (f"hedged {100 * hedged.loc[hedged_margins.index, 'net'].sum() / hedged_margins.mean():.1f}%"
                   f" ({len(hedged_margins)} trades)" if len(hedged_margins) else None)
     m[5].metric("Return on margin", f"{100 * sells.loc[margins.index, 'net'].sum() / margins.mean():.1f}%"
                 if len(margins) else "—", hedged_rom, delta_color="off",
                 help="Naked: net of the closed sells over the average broker margin one sell blocks (one position at a "
-                     "time). Hedged: the hedged trades' net over their average hedged margin (the most a pair can lose). "
+                     "time). Hedged: the hedged trades' net over their average hedged margin (Dhan's margin for the two legs together). "
                      "The hedged trades started on 23 Dec 2026, so compare them once there are as many.")
 
     if positions:
@@ -134,12 +145,12 @@ def main() -> None:
             details=[{**p, **hedge_money(p)} for p in positions], title=lambda r: r.get("symbol", "Sell"),
             width="stretch",
             column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in
-                           ("Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Margin saved ₹")})
+                           ("Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Margin saved ₹", "Max loss ₹")})
         row_details.hint()
         st.caption("Sell margin: the broker's margin to sell the option on its own. Hedge buy: the premium paid for the "
-                   f"wing ({opt_sell.HEDGE_STEPS} strikes further out). Hedged margin: what the pair can lose at most "
-                   "(strikes' gap × qty less the net credit), about what a broker blocks for the spread. Margin saved: "
-                   "naked less hedged.")
+                   f"wing ({opt_sell.HEDGE_STEPS} strikes further out). Hedged margin: what Dhan blocks for the sell and "
+                   "the hedge together (span + exposure, less the hedge benefit). Margin saved: naked less hedged. "
+                   "Max loss: the most the pair can lose (strikes' gap × qty less the net credit).")
 
     # Buying vs selling, on the same signals: each sell next to the buy it was made beside.
     if not sells.empty and "mirror_of" in sells:
@@ -205,14 +216,16 @@ def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
                      "Naked: avg margin ₹": round(same["margin"].mean()) if len(same) and same["margin"].notna().any() else None,
                      "Hedged: net ₹": round(g["net"].sum()), "Hedged: worst ₹": round(g["net"].min()),
                      "Hedged: won %": round(100 * (g["net"] > 0).mean()),
-                     "Hedged: avg max loss ₹": round(g["margin"].mean())})
+                     "Hedged: avg margin ₹": round(g["margin"].mean()) if g["margin"].notna().any() else None,
+                     "Hedged: avg max loss ₹": round(g["max_loss"].mean()) if "max_loss" in g and g["max_loss"].notna().any() else None})
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption("Naked: the same sells without the hedge. Hedged costs the wing's premium on every trade and caps the "
-               "loss on a big move; max loss is about the margin a broker blocks for the spread.")
+               "loss on a big move. Hedged margin: what Dhan blocks for the two legs together; max loss: the most the pair "
+               "can lose (strikes' gap less the credit).")
     shown = hedged.assign(Sold=hedged["entry_time"].map(atp.when), Closed=hedged["exit_time"].map(atp.when),
                           Strategy=hedged["System"].map(opt_sell.SELL_OF))
     cols = ["Closed", "symbol", "Strategy", "qty", "sold_entry", "wing_entry", "entry", "sold_exit", "wing_exit", "exit",
-            "reason", "net", "margin", "Sold"]
+            "reason", "net", "margin", "max_loss", "Sold"]
     with st.expander(f"Hedged trades ({len(hedged)})"):
         import row_details
 
@@ -220,7 +233,7 @@ def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
         row_details.table(newest[[c for c in cols if c in newest]].rename(columns={
             "symbol": "Sold / hedge strike", "sold_entry": "Sold at", "wing_entry": "Hedge bought at",
             "entry": "Net credit", "sold_exit": "Bought back at", "wing_exit": "Hedge sold at", "exit": "Net to close",
-            "net": "Net ₹", "margin": "Max loss ₹"}), "sell-hedged", details=newest.to_dict("records"), title=lambda r: r.get("symbol", "Hedged trade"),
+            "net": "Net ₹", "margin": "Hedged margin ₹", "max_loss": "Max loss ₹"}), "sell-hedged", details=newest.to_dict("records"), title=lambda r: r.get("symbol", "Hedged trade"),
             width="stretch")
 
 

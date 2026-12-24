@@ -17,8 +17,10 @@ same underlying, expiry and quantity. The strike: the opposite side's "strikes o
 HEDGED (from 23 Dec 2026, the user's call): beside each sell, the same side's option HEDGE_STEPS strikes further out of
 the money is BOUGHT (the wing: a credit spread, the loss capped at the strikes' gap less the premium taken in), at its
 price at the sell's entry, and sold at the minute the sell is bought back. The pair is kept as one more trade, its
-system HEDGED[sell system]: entry = the net premium taken in, exit = the net paid to close, both legs' charges; its
-"margin" is the most it can lose (gap x qty - credit), about what a broker blocks for the spread. The naked sell stays
+system HEDGED[sell system]: entry = the net premium taken in, exit = the net paid to close, both legs' charges. Its
+"margin" is what Dhan blocks for the two legs together (its multi-leg calculator, at the entry: span + exposure, less
+the hedge benefit; pair_margin); "max_loss" is the most the pair can lose (gap x qty - credit). Until 24 Dec 2026
+"margin" was that max loss, about 4x below what a broker blocks (exposure margin comes on top). The naked sell stays
 as it was, so the two can be compared.
 """
 
@@ -106,6 +108,22 @@ def margin_of(security_id: int, qty: int, price: float) -> float | None:
     return round(sum(float(p) for p in parts if p), 2) if any(parts) else None
 
 
+def pair_margin(sell_id: int, wing_id: int, qty: int, sell_price: float, wing_price: float) -> float | None:
+    """What Dhan blocks for the sell and its wing held together (dhan_data.margin_multi), or None when it can't say."""
+    try:
+        got = dd.margin_multi([{"security_id": sell_id, "side": "SELL", "qty": qty, "price": sell_price},
+                               {"security_id": wing_id, "side": "BUY", "qty": qty, "price": wing_price}])
+    except dd.DhanError:
+        return None
+    total = got.get("totalMargin") or got.get("total_margin")
+    return round(float(total), 2) if total else None
+
+
+def max_loss(gap: float, qty: int, credit: float) -> float:
+    """The most a credit spread can lose: the strikes' gap less the premium taken in, times the quantity."""
+    return round(max(gap * qty - credit * qty, 0), 2)
+
+
 def wing_strike(sold: float, side: str, step: float) -> float:
     """The hedge's strike: HEDGE_STEPS strikes further out of the money than the sold one (CE above, PE below)."""
     return sold + HEDGE_STEPS * step * (1 if side == "CE" else -1)
@@ -149,7 +167,7 @@ def hedged_trade(sell: dict, exit_price: float, exit_ms: int, reason: str, wing_
         "timeframes": sell.get("timeframes", []), "system": HEDGED[sell["system"]], "style": "opt_sell",
         "passed": False, "carried": False, "sl": sell["sl"], "tp": None, "strategies": sell.get("strategies", []),
         "gross": round(gross, 2), "charges": round(cost, 2), "net": round(gross - cost - spread, 2),
-        "spread_cost": spread, "margin": round(max(gap * qty - credit * qty, 0), 2),
+        "spread_cost": spread, "margin": hedge.get("margin"), "max_loss": max_loss(gap, qty, credit),
         "wing_strike": hedge["strike"], "wing_entry": hedge["entry"], "wing_exit": round(wing_exit, 2),
         "sold_entry": sell["entry"], "sold_exit": round(exit_price, 2),
         **{k: sell[k] for k in ("underlying", "expiry", "strike", "otm", "frame", "mirror_of", "leg", "context")
