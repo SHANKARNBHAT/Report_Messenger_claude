@@ -117,7 +117,8 @@ def read_results(symbol: str, known: dict) -> dict:
         if q not in best or (row["consolidated"] == "Consolidated" and best[q]["consolidated"] != "Consolidated"):
             best[q] = row
     for q, row in best.items():
-        if q in known and known[q].get("cons") == row["consolidated"]:
+        if q in known and known[q].get("cons") == row["consolidated"] and (known[q].get("eps") is not None
+                                                                          or known[q].get("pat") is not None):
             continue
         x = nse(row["xbrl"], text=True) or ""
 
@@ -125,9 +126,17 @@ def read_results(symbol: str, known: dict) -> dict:
             m = re.findall(rf'<[\w-]+:{tag}\b[^>]*contextRef="OneD"[^>]*>\s*([-\d.]+)\s*<', x)
             return float(m[0]) if m else None
 
-        known[q] = {"eps": num("BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations")
-                    or num("BasicEarningsLossPerShareFromContinuingOperations"),
-                    "pat": num("ProfitLossForPeriod"), "rev": num("RevenueFromOperations"),
+        # Companies, banks (in-capmkt ...ExtraordinaryItems / ProfitLossForThePeriod) and insurers (no per-share figure).
+        eps = next((v for v in map(num, ("BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations",
+                                         "BasicEarningsLossPerShareFromContinuingOperations",
+                                         "BasicEarningsPerShareAfterExtraordinaryItems",
+                                         "BasicEarningsPerShareBeforeExtraordinaryItems",
+                                         "BasicAndDilutedEPSAfterExtraordinaryItemsNetOfTaxExpenseForThePeriodNotToBeAnnualized"))
+                    if v is not None), None)
+        pat = next((v for v in map(num, ("ProfitLossForPeriod", "ProfitLossForThePeriod",
+                                         "ProfitLossAfterTaxAndExtraordinaryItems", "ProfitLossAfterTax"))
+                    if v is not None), None)
+        known[q] = {"eps": eps, "pat": pat, "rev": num("RevenueFromOperations"),
                     "at": row.get("broadcast_Date"), "cons": row["consolidated"]}
     return known
 
@@ -165,10 +174,15 @@ def profit_growth(results: dict) -> tuple[float | None, str | None]:
         before = next((p for p in qs if abs((date.fromisoformat(p) - date.fromisoformat(year_ago)).days) <= 5), None)
         if not before:
             continue
-        for key in ("eps", "pat"):
-            now, then = results[q].get(key), results[before].get(key)
-            if now is not None and then:
-                return round((now - then) / abs(then), 3), q
+        now, then = results[q], results[before]
+        eps = (now.get("eps"), then.get("eps"))
+        pat = (now.get("pat"), then.get("pat"))
+        # A split or bonus changes the share count: profit per share and profit then disagree a lot; use profit.
+        if None not in eps + pat and min(eps + pat) > 0 and not 0.67 <= (eps[0] / eps[1]) / (pat[0] / pat[1]) <= 1.5:
+            eps = (None, None)
+        for a, b in (eps, pat):
+            if a is not None and b:
+                return round((a - b) / abs(b), 3), q
     return None, None
 
 
@@ -205,7 +219,7 @@ def write_up(row: dict) -> str:
     if c["retail_down"]:
         parts.append(f"small investors cut their holding ({row['Retail chg']:+.2f} points)")
     if c["profit_up"]:
-        parts.append(f"profit per share was {pct(row['Profit growth'])} on a year before in the {row['Profit quarter']} quarter")
+        parts.append(f"profit was {pct(row['Profit growth'])} on a year before in the {row['Profit quarter']} quarter")
     if c["beats_sector"]:
         parts.append(f"it rose {pct(row['6m'])} in 6 months, ahead of its sector ({row['Sector'] or 'its index'} "
                      f"{pct(row['Sector 6m'])})")
