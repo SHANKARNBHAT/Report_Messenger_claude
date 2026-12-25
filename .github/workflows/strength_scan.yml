@@ -1,0 +1,67 @@
+name: What's going for it scan
+
+# The F&O stocks that have something going for them (strength_scan.py): big money (FII + DII) adding, retail
+# cutting, profit growing, beating a rising sector, near the 52-week high. NSE's shareholding and results filings
+# plus Dhan prices, into strength/ on the auto-trader-data branch (latest.json, days/, history.json): the
+# "What's going for it" page. Once a trading day in the evening; the first run reads every stock's filings (slow),
+# later ones only re-read each stock's filings lists every few days.
+on:
+  schedule:
+    - cron: '0 13 * * 1-5'  # 6:30 PM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strength-scan
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check out the data branch
+        run: |
+          git fetch --depth 1 origin auto-trader-data
+          git worktree add data FETCH_HEAD
+          git -C data switch -c auto-trader-data
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas requests streamlit
+
+      - name: Scan
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_PIN: ${{ secrets.DHAN_PIN }}
+          DHAN_TOTP_SECRET: ${{ secrets.DHAN_TOTP_SECRET }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python strength_scan.py data
+
+      - name: Save the result
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add strength
+          git commit -q -m "What's going for it $(TZ=Asia/Kolkata date '+%d %b %Y')" || exit 0
+          for i in 1 2 3 4 5; do
+            git push origin auto-trader-data && exit 0
+            git fetch origin auto-trader-data
+            git rebase FETCH_HEAD || { git rebase --abort || true; git reset --soft FETCH_HEAD; git commit -q -m "What's going for it: save"; }
+            sleep 3
+          done
+          echo "Could not save the result"
+          exit 1

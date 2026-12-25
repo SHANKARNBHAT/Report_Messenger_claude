@@ -267,6 +267,8 @@ pages = {
         st.Page("chartink_dashboard.py", title="Technical Triggers", icon="📊", url_path="triggers"),
         # One Screener.in page with F&O / cash tabs from 23 Dec 2026 (screener_page.py); the two old pages' code kept.
         st.Page("screener_page.py", title="Screener.in stocks", icon="🧾", url_path="screener-fno"),
+        # The F&O stocks with something going for them (25 Dec 2026, strength_scan.py each evening), with why.
+        st.Page("strength_page.py", title="What's going for it", icon="🌱", url_path="going-for-it"),
         st.Page("fundamentals_page.py", title="Fundamentals", icon="🏛️", url_path="fundamentals"),
         st.Page("commodities_page.py", title="Commodities", icon="🌍", url_path="commodities"),
         # st.Page("reports_page.py", title="Market reports", icon="📰", url_path="reports"),
