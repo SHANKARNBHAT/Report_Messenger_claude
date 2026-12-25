@@ -146,6 +146,9 @@ try:
 except dd.DhanError as exc:
     st.error(f"Dhan: {exc}")
     st.stop()
+for note in (market.stale(name), market.stale(name, expiry)):
+    if note:
+        st.warning(note, icon="⚠️")
 rows = {r["strike"]: r for r in chain_rows if r.get("ce_id") or r.get("pe_id")}
 strikes = sorted(rows)
 if not strikes or not spot:

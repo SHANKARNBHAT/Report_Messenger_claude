@@ -358,6 +358,14 @@ def post(path: str, body: dict, _retry: bool = True) -> dict:
                     credentials(fresh=True)
                     return post(path, body, _retry=False)
             raise DhanError(f"The data feed refused the access token (expired? it lasts 24 hours): {detail or reply.text[:200]}")
+        if reply.status_code >= 500:
+            # Dhan's own server down (502 / 503: often maintenance at night or at weekends): one more try,
+            # then a short message, not its HTML error page.
+            if _retry:
+                time.sleep(2)
+                return post(path, body, _retry=False)
+            raise DhanError(f"Dhan's server is not answering (HTTP {reply.status_code} on {path}). This is on "
+                            "Dhan's side, often maintenance at night or at weekends: try again later.")
         raise DhanError(f"Data feed {path}: HTTP {reply.status_code} {detail or reply.text[:200]}")
     return data
 

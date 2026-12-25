@@ -26,17 +26,55 @@ def _pace() -> None:
         _last[0] = time.monotonic()
 
 
+# The last answers Dhan gave, kept while the app runs: shown (with stale() saying so) when Dhan is down.
+_good: dict[tuple, tuple[float, object]] = {}
+_stale: dict[tuple, str] = {}
+
+
+def _kept(key: tuple, fetch):
+    try:
+        got = fetch()
+    except dd.DhanError as exc:
+        if key not in _good:
+            raise
+        _stale[key] = str(exc)
+        return _good[key][1]
+    _good[key] = (time.time(), got)
+    _stale.pop(key, None)
+    return got
+
+
+def stale(*key) -> str | None:
+    """When the last expiries(name) / chain(name, expiry) call fell back on an earlier answer: a note saying from
+    when, and why."""
+    if key not in _stale:
+        return None
+    return f"Dhan is not answering, so this is its answer of {time.strftime('%d %b %H:%M', time.localtime(_good[key][0]))}: {_stale[key]}"
+
+
 @st.cache_data(ttl=3600, show_spinner=False)
-def expiries(name: str) -> list[str]:
+def _expiries(name: str) -> list[str]:
     _pace()
     return dd.expiries(instruments.underlying(name))
 
 
 @st.cache_data(ttl=20, show_spinner=False)
-def chain(name: str, expiry: str) -> tuple[float, list[dict]]:
-    """(spot, rows by strike with ce_* / pe_* ltp, bid, ask, iv, delta, theta, gamma, vega, oi, id)."""
+def _chain(name: str, expiry: str) -> tuple[float, list[dict]]:
     _pace()
     return dd.option_chain(expiry, instruments.underlying(name))
+
+
+def expiries(name: str) -> list[str]:
+    return _kept((name,), lambda: _expiries(name))
+
+
+def chain(name: str, expiry: str) -> tuple[float, list[dict]]:
+    """(spot, rows by strike with ce_* / pe_* ltp, bid, ask, iv, delta, theta, gamma, vega, oi, id)."""
+    return _kept((name, expiry), lambda: _chain(name, expiry))
+
+
+chain.clear = _chain.clear
+expiries.clear = _expiries.clear
 
 
 def margin(legs: list[dict]) -> dict | None:
