@@ -340,7 +340,7 @@ def main() -> None:
 
 
 def trader_body(account: dict | None, error: str) -> None:
-    """The Autotrader tab: the OPT ATM HA strategy, OPT RSI, OPT RSI X and the retired HA IDX trades."""
+    """The Autotrader tab: the OPT ATM HA strategy and the retired HA IDX trades."""
     if account is None:
         st.info(error)
         return
@@ -368,8 +368,8 @@ def trader_body(account: dict | None, error: str) -> None:
                    link_column=linked(pd.DataFrame(columns=["Symbol"]), "Symbol")["Symbol"])
     option_charts(name)
     show_otm_compare(history, name)
-    show_rsi_opt(history, account)
-    show_rsi_cross(history, account)
+    # OPT RSI and OPT RSI X: their buys were switched off on 23 Dec 2026 and removed from this page on 26 Dec 2026;
+    # their signals still open the SELL / HEDGED trades (Auto Options selling page). show_rsi_opt / show_rsi_cross kept.
 
     # The retired HA IDX strategies (24 Nov 2026): their trades, and any position until its exit.
     retired = history[history["System"].isin(list(atp.INDEX_SYSTEMS))]

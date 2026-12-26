@@ -83,7 +83,8 @@ from chartink_dashboard import NO_VALUE
 TIMEFRAMES = ("2 HOUR", "4 HOUR", "DAILY", "WEEKLY")
 # The timeframes whose signals are traded; the others are only recorded, as "Timeframe not traded".
 # HA and HA MTF ("HA": ("2 HOUR",), "HA MTF": ("2 HOUR", "4 HOUR", "DAILY")) take no new trades: HA VP replaced them.
-TRADED_TIMEFRAMES = {"RSI": ("2 HOUR",), "RSI 4H": ("4 HOUR",), "RSI Daily": ("DAILY",), "RSI Weekly": ("WEEKLY",)}
+# RSI Weekly removed on 26 Dec 2026 (retired 23 Dec): its signals are only recorded, as "Timeframe not traded".
+TRADED_TIMEFRAMES = {"RSI": ("2 HOUR",), "RSI 4H": ("4 HOUR",), "RSI Daily": ("DAILY",)}
 # The RSI dashboard's signals go to the strategy of their timeframe.
 RSI_SYSTEMS = {tf: system for system, (tf,) in TRADED_TIMEFRAMES.items()}
 MTF_SL_PCT = 3.0  # HA MTF: the initial SL; the HA exit of the exit timeframe trails from there
@@ -555,7 +556,7 @@ RETIRED = {"HA PURE 2H", "HA PURE Daily", "HA BRK 2H", "HA BRK 4H", "HA BRK Dail
            "HA IDX", "HA IDX PURE", "HA IDX BRK",  # the 15-minute index strategies, also on 24 Nov 2026
            "RSI", "RSI 4H",  # RSI 2H and 4H on 27 Nov 2026 (RSI Daily kept); the page still shows them
            "OPT STK HA", "RSI Weekly"}  # 23 Dec 2026, for their losses (OPT STK HA's Pre open VP rule too)
-# Option buys switched off on 23 Dec 2026 (losing) while their paper sells go on: the signal is still found and the
+# Option buys switched off on 23 Dec 2026 (losing) and removed from the pages on 26 Dec 2026, while their paper sells go on: the signal is still found and the
 # SELL / HEDGED mirror opened beside where the buy would have been, but the buy itself isn't taken.
 SELL_ONLY = {"OPT RSI", "OPT RSI X"}
 # --part index (its own quick GitHub job, every run): OPT ATM HA on NIFTY / BANKNIFTY, its paper sells and the

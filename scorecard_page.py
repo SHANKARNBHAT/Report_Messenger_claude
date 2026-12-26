@@ -31,6 +31,9 @@ if history.empty:
 # find signals for their sells, but buy nothing.
 SWITCHED_OFF = {"OPT STK HA", "RSI Weekly", "OPT RSI", "OPT RSI X"}
 RETIRED = {*atp.RETIRED_SYSTEMS, *atp.HIDDEN_SYSTEMS, *atp.INDEX_SYSTEMS, *SWITCHED_OFF}
+# Removed on 26 Dec 2026: not shown at all, even with "Show retired strategies" (their trades stay in the data).
+REMOVED = {"RSI Weekly", "OPT RSI", "OPT RSI X"}
+history = history[~history["System"].isin(REMOVED)]
 live_col = history["live"] if "live" in history else pd.Series(False, index=history.index)
 mirror = history["mirror_of"] if "mirror_of" in history else pd.Series(None, index=history.index)
 live_ids = set(history.loc[live_col == True, "id"])  # noqa: E712 (NaN-safe)

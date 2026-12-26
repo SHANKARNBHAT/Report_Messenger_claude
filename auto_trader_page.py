@@ -1054,7 +1054,7 @@ def main() -> None:
     # The strategies written out, closed by default to keep the page short.
     st.expander("ℹ️ How it works").caption(
         f"Paper-trades the RSI signals as **RSI Daily** (RSI 2H and 4H retired on 27 Nov 2026; they and "
-        f"RSI Weekly are hidden from this page; only the entry signal's timeframe differs between them, "
+        f"RSI Weekly (removed 26 Dec 2026) are hidden from this page; only the entry signal's timeframe differs between them, "
         f"the SL and exits are all 2H), 1 lot, SL at the previous 2H candle (Heikin Ashi: the previous HA "
         f"candle's low / high; RSI: the candle's low / high or {fs.AUTO_SL_PCT}%, whichever is further), in its exit styles "
         f"side by side: **Hold · trail** (held "
