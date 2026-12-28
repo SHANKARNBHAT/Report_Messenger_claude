@@ -8,6 +8,9 @@ st.markdown("""
 shows what the trade can make or lose, the margin your broker would block, and how it behaves as the price, time
 and volatility change. Save a plan as a **paper position** to follow it without real money. It never places orders.
 
+**Futures strategy builder.** Estimate Dhan's margin for a bought or sold futures contract plus a bought option
+hedge. Enter the futures price if the live LTP cannot be read; the option's live LTP is filled from the option chain.
+
 | Term | Meaning |
 |---|---|
 | **Premium received** | Cash you collect when the trade opens (sold options minus bought ones). It's the most a credit trade can make. |

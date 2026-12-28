@@ -88,10 +88,18 @@ def margin(legs: list[dict]) -> dict | None:
     except dd.DhanError as exc:
         return {"error": str(exc)}
     return {"total": float(got.get("totalMargin") or 0), "span": float(got.get("spanMargin") or 0),
-            "exposure": float(got.get("exposure") or 0)}
+            "exposure": float(got.get("exposure") or 0),
+            "hedge_benefit": float(got.get("hedgeBenefit") or 0)}
 
 
 @st.cache_data(ttl=60, show_spinner=False)
 def margin_cached(key: tuple) -> dict | None:
     """margin() cached on the legs: key = tuple of (security_id, side, qty, price) per leg."""
     return margin([{"security_id": s, "side": side, "qty": q, "price": p} for s, side, q, p in key])
+
+
+@st.cache_data(ttl=20, show_spinner=False)
+def future_price(security_id: int, instrument: str) -> float | None:
+    """The latest futures close from Dhan, for the margin calculator's price."""
+    bars = dd.candles(security_id, minutes=1, days=2, instrument=instrument)
+    return float(bars[-1][4]) if bars else None
