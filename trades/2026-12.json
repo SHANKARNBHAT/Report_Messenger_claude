@@ -109853,5 +109853,106 @@
    "range_pct": 1.79,
    "dte": 1
   }
+ },
+ {
+  "id": "1798437600000-6788-S",
+  "symbol": "EICHERMOT 25JAN 8400 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 100,
+  "entry": 182.0,
+  "exit": 187.75,
+  "entry_time": 1798437600000,
+  "exit_time": 1798439760000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 222.7,
+  "tp": null,
+  "high": 187.75,
+  "low": 166.4,
+  "nifty": 0.3,
+  "strategies": [
+   "sold beside EICHERMOT 25JAN 8400 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -575.0,
+  "charges": 90.39,
+  "net": -942.7,
+  "spread_cost": 277.31,
+  "underlying": "EICHERMOT",
+  "expiry": "2027-01-25",
+  "strike": 8400.0,
+  "otm": 0,
+  "why": "sold beside EICHERMOT 25JAN 8400 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high",
+  "margin": 146332.0,
+  "mirror_of": "1798437600000-6788",
+  "leg": "EICHERMOT|CE|SELL",
+  "context": {
+   "vix": 13.01,
+   "vix_rank": 32,
+   "nifty_day": 0.3,
+   "nifty_sma20": -1.45,
+   "range_pct": 1.79,
+   "dte": 28
+  }
+ },
+ {
+  "id": "1798437600000-6788-S-H",
+  "symbol": "EICHERMOT 25JAN 8400 PE / 7900",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 100,
+  "entry": 135.85,
+  "exit": 140.4,
+  "entry_time": 1798437600000,
+  "exit_time": 1798439760000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "HEDGED RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 222.7,
+  "tp": null,
+  "strategies": [
+   "sold beside EICHERMOT 25JAN 8400 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "gross": -455.0,
+  "charges": 148.71,
+  "net": -951.15,
+  "spread_cost": 347.44,
+  "margin": 79551.5,
+  "max_loss": 36415.0,
+  "wing_strike": 7900.0,
+  "wing_entry": 46.15,
+  "wing_exit": 47.35,
+  "sold_entry": 182.0,
+  "sold_exit": 187.75,
+  "underlying": "EICHERMOT",
+  "expiry": "2027-01-25",
+  "strike": 8400.0,
+  "otm": 0,
+  "mirror_of": "1798437600000-6788",
+  "leg": "EICHERMOT|CE|SELL",
+  "context": {
+   "vix": 13.01,
+   "vix_rank": 32,
+   "nifty_day": 0.3,
+   "nifty_sma20": -1.45,
+   "range_pct": 1.79,
+   "dte": 28
+  }
  }
 ]
