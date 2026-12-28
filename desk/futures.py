@@ -20,7 +20,7 @@ def contracts() -> list[dict]:
     response = requests.get(MASTER_URL, stream=True, timeout=60)
     response.raise_for_status()
     rows = []
-    reader = csv.DictReader(line for line in response.iter_lines(decode_unicode=True) if line)
+    reader = csv.DictReader(line.decode("utf-8-sig") for line in response.iter_lines() if line)
     for row in reader:
         if row.get("SEM_EXM_EXCH_ID") != "NSE" or row.get("SEM_SEGMENT") != "D":
             continue
