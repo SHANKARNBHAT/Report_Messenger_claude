@@ -98,8 +98,13 @@ def margin_cached(key: tuple) -> dict | None:
     return margin([{"security_id": s, "side": side, "qty": q, "price": p} for s, side, q, p in key])
 
 
-@st.cache_data(ttl=20, show_spinner=False)
+@st.cache_data(ttl=5, show_spinner=False)
 def future_price(security_id: int, instrument: str) -> float | None:
-    """The latest futures close from Dhan, for the margin calculator's price."""
+    """The live futures LTP from Dhan, for the margin calculator's price."""
+    data = dd.post("/marketfeed/quote", {"NSE_FNO": [security_id]})
+    got = data.get("data") or {}
+    quote = (got.get("NSE_FNO") or {}).get(str(security_id)) or {}
+    if quote.get("last_price") is not None:
+        return float(quote["last_price"])
     bars = dd.candles(security_id, minutes=1, days=2, instrument=instrument)
     return float(bars[-1][4]) if bars else None

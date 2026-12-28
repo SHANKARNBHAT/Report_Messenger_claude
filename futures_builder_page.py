@@ -18,6 +18,11 @@ from desk.helpers import rs
 st.title("Futures strategy builder")
 st.caption("Estimate the Dhan margin for a bought or sold futures contract with a bought option hedge.")
 
+if st.button("↻ Refresh prices", key="futures-builder-refresh"):
+    market.future_price.clear()
+    market.chain.clear()
+    st.rerun()
+
 names = instruments.names()
 name = st.selectbox("Underlying", names, key="futures-builder-name")
 try:
@@ -51,7 +56,7 @@ future_price = st.number_input(
     value=float(default_future_price or 0),
     step=0.05,
     format="%.2f",
-    key="futures-builder-price",
+    key=f"futures-builder-price-{future['security_id']}",
 )
 
 hedge = st.toggle("Buy option hedge", value=True, key="futures-builder-hedge")
@@ -95,7 +100,7 @@ if hedge:
         value=float(option.get(f"{option_kind.lower()}_ltp") or 0),
         step=0.05,
         format="%.2f",
-        key="futures-builder-option-price",
+        key=f"futures-builder-option-price-{option[f'{option_kind.lower()}_id']}",
     )
 
 if st.button("Estimate margin", type="primary", key="futures-builder-estimate"):
