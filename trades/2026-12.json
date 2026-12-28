@@ -109196,5 +109196,108 @@
    "range_pct": 1.79,
    "dte": 28
   }
+ },
+ {
+  "id": "1798429500000-6773-S",
+  "symbol": "ALKEM 25JAN 5300 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 144.95,
+  "exit": 137.35,
+  "entry_time": 1798429500000,
+  "exit_time": 1798435500000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 160.0,
+  "tp": null,
+  "high": 144.95,
+  "low": 135.0,
+  "nifty": -0.3,
+  "strategies": [
+   "sold beside ALKEM 25JAN 5300 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 53.2, SMA RSI 58.8) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 950.0,
+  "charges": 89.52,
+  "net": 595.82,
+  "spread_cost": 264.66,
+  "underlying": "ALKEM",
+  "expiry": "2027-01-25",
+  "strike": 5300.0,
+  "otm": 0,
+  "frame": "4H",
+  "why": "sold beside ALKEM 25JAN 5300 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 53.2, SMA RSI 58.8) \u2192 PE",
+  "margin": 118732.91,
+  "mirror_of": "1798429500000-6773",
+  "leg": "ALKEM|PE|SELL",
+  "context": {
+   "vix": 13.43,
+   "vix_rank": 41,
+   "nifty_day": -0.3,
+   "nifty_sma20": -1.95,
+   "range_pct": 1.79,
+   "dte": 28
+  }
+ },
+ {
+  "id": "1798429500000-6773-S-H",
+  "symbol": "ALKEM 25JAN 5300 CE / 5550",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 89.7,
+  "exit": 87.95,
+  "entry_time": 1798429500000,
+  "exit_time": 1798435500000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 160.0,
+  "tp": null,
+  "strategies": [
+   "sold beside ALKEM 25JAN 5300 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's close (RSI 53.2, SMA RSI 58.8) \u2192 PE"
+  ],
+  "gross": 218.75,
+  "charges": 151.61,
+  "net": -295.63,
+  "spread_cost": 362.77,
+  "margin": 60330.31,
+  "max_loss": 20037.5,
+  "wing_strike": 5550.0,
+  "wing_entry": 55.25,
+  "wing_exit": 49.4,
+  "sold_entry": 144.95,
+  "sold_exit": 137.35,
+  "underlying": "ALKEM",
+  "expiry": "2027-01-25",
+  "strike": 5300.0,
+  "otm": 0,
+  "frame": "4H",
+  "mirror_of": "1798429500000-6773",
+  "leg": "ALKEM|PE|SELL",
+  "context": {
+   "vix": 13.43,
+   "vix_rank": 41,
+   "nifty_day": -0.3,
+   "nifty_sma20": -1.95,
+   "range_pct": 1.79,
+   "dte": 28
+  }
  }
 ]
