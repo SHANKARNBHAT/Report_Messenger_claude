@@ -111882,5 +111882,54 @@
   "leg": "BANKNIFTY CE|ATR",
   "atr": 827.9,
   "spot": 62459.3
+ },
+ {
+  "id": "1797588900000-6392",
+  "symbol": "WAAREEENER 29DEC 2100 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 175,
+  "entry": 55.5,
+  "exit": 140.35,
+  "entry_time": 1797588900000,
+  "exit_time": 1798451258163,
+  "reason": "Day before expiry",
+  "source": "Auto OPT STK HA Pre open D",
+  "timeframes": [
+   "D"
+  ],
+  "system": "OPT STK HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 2.0,
+  "tp": null,
+  "high": 210.0,
+  "low": 36.1,
+  "nifty": -0.35,
+  "strategies": [
+   "VP Bearish D: closed below the 6M VAL + 3M VAL 2287.18"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 14848.75,
+  "charges": 98.54,
+  "net": 14493.16,
+  "spread_cost": 257.05,
+  "underlying": "WAAREEENER",
+  "expiry": "2026-12-29",
+  "strike": 2100.0,
+  "frame": "D",
+  "why": "VP Bearish D: closed below the 6M VAL + 3M VAL 2287.18",
+  "leg": "WAAREEENER|D|PE",
+  "context": {
+   "vix": 13.34,
+   "vix_rank": 38,
+   "nifty_day": -0.35,
+   "nifty_sma20": -1.56,
+   "range_pct": 1.9,
+   "dte": 11
+  }
  }
 ]
