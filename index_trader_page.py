@@ -119,6 +119,8 @@ def table(frame: pd.DataFrame, *columns: str, key: str | None = None, details: l
     `details` the full records behind the rows."""
     frame = frame.copy()
     config = linked(frame, *columns)
+    if "Required ₹" in frame:
+        config["Required ₹"] = st.column_config.NumberColumn(format="₹%.2f", help="Entry × Qty + Charges")
     if key:
         import row_details
 
@@ -150,7 +152,9 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
     if positions:
         st.markdown(f"**Open ({len(positions)})**")
         table(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "Why": p.get("why"),
-                                    "Qty": p["qty"], "Entry": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
+                                    "Qty": p["qty"], "Entry": p["entry"],
+                                    "Required ₹": atp.required_money(p["entry"], p["qty"], p.get("charges")),
+                                    "SL now": p.get("stop"), "LTP": p.get("ltp"),
                                     "P&L ₹": round((p["ltp"] - p["entry"]) * p["qty"]) if p.get("ltp") else None}
                                    for p in positions]), "Option", width="stretch", key="rsi-open", details=positions)
     watch = (account.get("rsi_opt") or {}).get("watch") or {}
@@ -163,7 +167,9 @@ def show_rsi_opt(history: pd.DataFrame, account: dict) -> None:
         st.markdown(f"**Closed ({len(trades)})**")
         table(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
                                    Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
-                     [["Exited", "symbol", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
+                     [["Exited", "symbol", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]]
+                     .assign(**{"Required ₹": [atp.required_money(e, q, c) for e, q, c in
+                                                zip(trades["entry"], trades["qty"], trades["charges"])]}),
                      "symbol", width="stretch", key="rsi-closed", details=trades.to_dict("records"))
         dte_split(trades)
 
@@ -196,6 +202,7 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
         st.markdown(f"**Open ({len(positions)})**")
         table(pd.DataFrame([{"Entered": atp.when(p["time"]), "Option": p["symbol"], "TF": p.get("frame"),
                                     "Why": p.get("why"), "Qty": p["qty"], "Entry": p["entry"], "SL now": p.get("stop"),
+                                    "Required ₹": atp.required_money(p["entry"], p["qty"], p.get("charges")),
                                     "LTP": p.get("ltp"),
                                     "P&L ₹": round((p["ltp"] - p["entry"]) * p["qty"]) if p.get("ltp") else None,
                                     "Days to expiry": rsi_cross.days_left(p.get("expiry"), p["time"])}
@@ -213,7 +220,9 @@ def show_rsi_cross(history: pd.DataFrame, account: dict) -> None:
         frames = trades.get("frame", pd.Series(index=trades.index, dtype="object"))
         table(trades.assign(Entered=trades["entry_time"].map(atp.when), Exited=trades["exit_time"].map(atp.when),
                                    TF=frames, Why=trades["strategies"].map(lambda v: v[0] if isinstance(v, list) and v else None))
-                     [["Exited", "symbol", "TF", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]],
+                     [["Exited", "symbol", "TF", "Why", "qty", "entry", "exit", "reason", "net", "Entered"]]
+                     .assign(**{"Required ₹": [atp.required_money(e, q, c) for e, q, c in
+                                                zip(trades["entry"], trades["qty"], trades["charges"])]}),
                      "symbol", width="stretch", key="rsix-closed", details=trades.to_dict("records"))
         by = trades.assign(TF=frames).groupby("TF")["net"].agg(Trades="count", Won=lambda n: int((n > 0).sum()),
                                                               Net="sum").reset_index()
@@ -443,10 +452,13 @@ def stocks_body(account: dict) -> None:
     if positions:
         table = pd.DataFrame([{"Option": p["symbol"], "From": f"Pre open {p['frame']}" if p.get("frame") else "Picked",
                                "Qty": p["qty"], "Entry": p["entry"], "LTP": p.get("ltp"),
+                               "Required ₹": atp.required_money(p["entry"], p["qty"], p.get("charges")),
                                "Initial SL": p["sl"], "Trailing SL": p.get("stop"), "Unrealized ₹": unrealized(p),
                                "Entered": atp.when(p["time"]), "Why": p.get("why", "")} for p in positions])
         picked = st.dataframe(table, hide_index=True, width="stretch", on_select="rerun",
-                              selection_mode="single-row", key="stk-open")
+                              selection_mode="single-row", key="stk-open",
+                              column_config={"Required ₹": st.column_config.NumberColumn(
+                                  format="₹%.2f", help="Entry × Qty + Charges")})
         if picked.selection.rows:
             position = positions[picked.selection.rows[0]]
             label = atp.REQUESTS["exit"]
@@ -473,9 +485,14 @@ def stocks_body(account: dict) -> None:
             done = (trades.assign(Exited=trades["exit_time"].map(atp.when), Entered=trades["entry_time"].map(atp.when),
                                   From=frame.map(lambda f: f"Pre open {f}" if isinstance(f, str) and f else "Picked"))
                     .sort_values("exit_time", ascending=False))
-            row_details.table(done[["Exited", "symbol", "From", "qty", "entry", "exit", "sl", "reason", "gross", "charges",
-                                    "net", "Entered"]], "stk-closed", details=done.to_dict("records"),
-                              title=lambda r: r.get("symbol", "Trade"), width="stretch")
+            done["Required ₹"] = [atp.required_money(e, q, c) for e, q, c in
+                                  zip(done["entry"], done["qty"], done["charges"])]
+            row_details.table(done[["Exited", "symbol", "From", "qty", "entry", "Required ₹", "exit", "sl", "reason",
+                                    "gross", "charges", "net", "Entered"]], "stk-closed",
+                              details=done.to_dict("records"),
+                              title=lambda r: r.get("symbol", "Trade"), width="stretch",
+                              column_config={"Required ₹": st.column_config.NumberColumn(
+                                  format="₹%.2f", help="Entry × Qty + Charges")})
         with right:
             st.markdown("**By stock**")
             st.dataframe(by_stock.groupby("Stock").agg(Trades=("net", "size"), Won=("net", lambda x: int((x > 0).sum())),

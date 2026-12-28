@@ -171,6 +171,14 @@ COLUMNS = ["id", "symbol", "side", "qty", "entry", "exit", "entry_time", "exit_t
 DERIVED = ["Date", "Week", "Exited at", "System", "Style", "Timeframes", "Best %", "Worst %", "Made %", "Held", "Mood"]
 
 
+def required_money(entry, qty, charges=0) -> float | None:
+    """Entry × qty, plus charges (the money needed to execute one option trade)."""
+    if pd.isna(entry) or pd.isna(qty):
+        return None
+    charge = 0 if pd.isna(charges) else charges
+    return round(float(entry) * float(qty) + float(charge), 2)
+
+
 def prepare(trades: pd.DataFrame) -> pd.DataFrame:
     """Closed trades with the columns the results use."""
     trades = trades.reindex(columns=list(dict.fromkeys(COLUMNS + list(trades.columns))))
@@ -954,7 +962,8 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
         table = pd.DataFrame([{
             "Symbol": link(p["symbol"]), "Strategy": strategy(p.get("system"), p.get("live")),
             "Side": "LONG" if p["side"] == "BUY" else "SHORT", "Qty": p["qty"],
-            "Entry": p["entry"], "LTP": ((quotes or {}).get(p["symbol"]) or {}).get("price"),
+            "Entry": p["entry"], "Required ₹": required_money(p["entry"], p["qty"], p.get("charges")),
+            "LTP": ((quotes or {}).get(p["symbol"]) or {}).get("price"),
             "Prev close": ((quotes or {}).get(p["symbol"]) or {}).get("prev"),
             "Initial SL": p["sl"], "Trailing SL": p.get("stop"),
             "Unrealized ₹": unrealized(p), "Entered": when(p["time"]),
@@ -962,6 +971,8 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
         picked = st.dataframe(table, hide_index=True, width="stretch", on_select="rerun",
                               selection_mode="single-row", key="index-open",
                               column_config={"Symbol": link_column,
+                                             "Required ₹": st.column_config.NumberColumn(format="₹%.2f",
+                                                                                         help="Entry × Qty + Charges"),
                                              "Unrealized ₹": st.column_config.NumberColumn(format="%.2f")})
         if picked.selection.rows:
             position = positions[picked.selection.rows[0]]
@@ -989,13 +1000,18 @@ def show_index(trades: pd.DataFrame, positions: list[dict], unrealized, quotes: 
         shown = trades.assign(Exited=trades["exit_time"].map(when), Entered=trades["entry_time"].map(when),
                               Symbol=trades["symbol"].map(link),
                               Strategy=[strategy(s, l) for s, l in zip(trades["system"], trades.get("live", [None] * len(trades)))],
-                              Side=trades["side"].map({"BUY": "LONG", "SELL": "SHORT"}))
+                              Side=trades["side"].map({"BUY": "LONG", "SELL": "SHORT"}),
+                              **{"Required ₹": [required_money(e, q, c) for e, q, c in
+                                                zip(trades["entry"], trades["qty"], trades["charges"])]})
         import row_details
 
-        row_details.table(shown[["Exited", "Symbol", "Strategy", "Side", "qty", "entry", "exit", "sl", "reason", "Held",
-                                 "gross", "charges", "net", "Entered"]], f"index-closed-{symbol}",
+        row_details.table(shown[["Exited", "Symbol", "Strategy", "Side", "qty", "entry", "Required ₹", "exit", "sl",
+                                 "reason", "Held", "gross", "charges", "net", "Entered"]],
+                          f"index-closed-{symbol}",
                           details=trades.to_dict("records"), title=lambda r: r.get("symbol", "Trade"), width="stretch",
-                          column_config={"Symbol": link_column})
+                          column_config={"Symbol": link_column,
+                                         "Required ₹": st.column_config.NumberColumn(format="₹%.2f",
+                                                                                     help="Entry × Qty + Charges")})
         row_details.hint()
         st.download_button("⬇ Index trades (CSV)", csv(trades), file_name="index_trades.csv", mime="text/csv",
                            on_click="ignore")

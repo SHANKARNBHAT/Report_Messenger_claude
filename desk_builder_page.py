@@ -271,7 +271,8 @@ m[3].metric("Breakeven" + ("s" if len(be) > 1 else ""), " / ".join(f"{b:,.0f}" f
             help=" · ".join(f"{b:,.0f} is {b / spot - 1:+.1%} from now" for b in be))
 
 c = st.columns([1, 1, 3])
-days_ahead = c[0].slider("Show the P&L in … days", 0.0, float(max(np.floor(days), 0)), 0.0, 0.5)
+max_days = max(float(np.floor(days)), 0.5)
+days_ahead = c[0].slider("Show the P&L in … days", 0.0, max_days, 0.0, 0.5)
 iv_shift = c[1].slider("IV change (points)", -10.0, 10.0, 0.0, 0.5)
 st.plotly_chart(chart(legs, spot, t, days_ahead, iv_shift, be), width="stretch")
 

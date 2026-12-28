@@ -144,7 +144,9 @@ def main() -> None:
 
         row_details.table(pd.DataFrame([{
             "Sold": atp.when(p["time"]), "Option": p["symbol"], "Strategy": strategy(p["system"], p.get("mirror_of"), live_buys),
-            "Qty": p["qty"], "Sold at": p["entry"], "SL now": p.get("stop"), "LTP": p.get("ltp"),
+            "Qty": p["qty"], "Sold at": p["entry"],
+            "Required ₹": atp.required_money(p["entry"], p["qty"], p.get("charges")),
+            "SL now": p.get("stop"), "LTP": p.get("ltp"),
             "P&L ₹": round((p["entry"] - p["ltp"]) * p["qty"]) if p.get("ltp") else None,
             **hedge_money(p),
             "Hedge": f"{p['hedge']['strike']:g} bought at {p['hedge']['entry']}" if p.get("hedge") else "—",
@@ -152,7 +154,8 @@ def main() -> None:
             details=[{**p, **hedge_money(p)} for p in positions], title=lambda r: r.get("symbol", "Sell"),
             width="stretch",
             column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in
-                           ("Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Margin saved ₹", "Max loss ₹")})
+                           ("Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Margin saved ₹", "Max loss ₹")}
+            | {"Required ₹": st.column_config.NumberColumn(format="₹%.2f", help="Entry × Qty + Charges")})
         row_details.hint()
         st.caption("Sell margin: the broker's margin to sell the option on its own. Hedge buy: the premium paid for the "
                    f"wing ({opt_sell.HEDGE_STEPS} strikes further out). Hedged margin: what Dhan blocks for the sell and "
@@ -183,6 +186,8 @@ def main() -> None:
     if not sells.empty:
         st.markdown(f"**Closed ({len(sells)})**")
         shown = sells.assign(Sold=sells["entry_time"].map(atp.when), Bought_back=sells["exit_time"].map(atp.when))
+        shown["Required ₹"] = [atp.required_money(e, q, c) for e, q, c in
+                               zip(shown["entry"], shown["qty"], shown["charges"])]
         # Each sell's hedged twin (id "<sell id>-H"): the wing's cost and the pair's margin beside the naked margin.
         if not hedged.empty:
             twin = hedged.assign(id=hedged["id"].str.removesuffix("-H")).set_index("id")
@@ -192,8 +197,8 @@ def main() -> None:
             for col, src in (("hedge_strike", "wing_strike"), ("hedge_entry", "wing_entry"), ("hedge_exit", "wing_exit")):
                 if src in twin:
                     shown[col] = shown["id"].map(twin[src])  # the pop-up's hedge lines
-        cols = ["Bought_back", "symbol", "Strategy", "qty", "entry", "exit", "reason", "net", "margin", "hedge_buy",
-                "hedged_margin", "hedged_net", "Sold"]
+        cols = ["Bought_back", "symbol", "Strategy", "qty", "entry", "Required ₹", "exit", "reason", "net", "margin",
+                "hedge_buy", "hedged_margin", "hedged_net", "Sold"]
         money = ("Net ₹", "Sell margin ₹", "Hedge buy ₹", "Hedged margin ₹", "Hedged net ₹")
         import row_details
 
@@ -202,7 +207,8 @@ def main() -> None:
             "net": "Net ₹", "margin": "Sell margin ₹", "hedge_buy": "Hedge buy ₹", "hedged_margin": "Hedged margin ₹",
             "hedged_net": "Hedged net ₹"}), "sell-closed", details=shown.to_dict("records"),
             title=lambda r: r.get("symbol", "Sell"), width="stretch",
-            column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in money})
+            column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in money}
+            | {"Required ₹": st.column_config.NumberColumn(format="₹%.2f", help="Entry × Qty + Charges")})
     elif not positions:
         st.info("No sells yet: they start with the next option buy of the Auto Options Buying page.")
 
@@ -221,10 +227,12 @@ def show_atr_spread(history: pd.DataFrame, account: dict, pick: str) -> None:
     if open_:
         row_details.table(pd.DataFrame([{
             "Opened": atp.when(p["time"]), "Pair (sold / bought)": p["symbol"], "Credit": p["entry"],
+            "Required ₹": atp.required_money(p["entry"], p["qty"], p.get("charges")),
             "Now": p.get("ltp"), "P&L ₹": round((p["entry"] - p["ltp"]) * p["qty"]) if p.get("ltp") is not None else None,
             "Margin ₹": (p.get("hedge") or {}).get("margin"), "Max loss ₹": p.get("max_loss"), "ATR": p.get("atr")}
             for p in open_]), "atr-open", details=open_, title=lambda r: r.get("symbol", "Pair"), width="stretch",
-            column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in ("P&L ₹", "Margin ₹", "Max loss ₹")})
+            column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in ("P&L ₹", "Margin ₹", "Max loss ₹")}
+            | {"Required ₹": st.column_config.NumberColumn(format="₹%.2f", help="Entry × Qty + Charges")})
     if pairs.empty:
         st.caption("No ATR spreads closed yet: they start with the next OPT ATM HA entry of NIFTY or BANKNIFTY.")
         return
@@ -239,14 +247,17 @@ def show_atr_spread(history: pd.DataFrame, account: dict, pick: str) -> None:
     m[4].metric("Avg margin", f"₹{margin.mean():,.0f}" if len(margin) else "—",
                 help="What Dhan blocked for a pair (both legs together), at the entry")
     shown = pairs.assign(Opened=pairs["entry_time"].map(atp.when), Closed=pairs["exit_time"].map(atp.when)).iloc[::-1]
-    cols = ["Closed", "symbol", "qty", "sold_entry", "wing_entry", "entry", "sold_exit", "wing_exit", "exit", "net",
-            "margin", "max_loss", "atr", "Opened"]
+    shown["Required ₹"] = [atp.required_money(e, q, c) for e, q, c in
+                           zip(shown["entry"], shown["qty"], shown["charges"])]
+    cols = ["Closed", "symbol", "qty", "sold_entry", "wing_entry", "entry", "Required ₹", "sold_exit", "wing_exit",
+            "exit", "net", "margin", "max_loss", "atr", "Opened"]
     row_details.table(shown[[c for c in cols if c in shown]].rename(columns={
         "symbol": "Pair (sold / bought)", "sold_entry": "Sold at", "wing_entry": "Protection bought at",
         "entry": "Net credit", "sold_exit": "Bought back at", "wing_exit": "Protection sold at", "exit": "Net to close",
         "net": "Net ₹", "margin": "Margin ₹", "max_loss": "Max loss ₹", "atr": "ATR"}), "atr-closed",
         details=shown.to_dict("records"), title=lambda r: r.get("symbol", "Pair"), width="stretch",
-        column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in ("Net ₹", "Margin ₹", "Max loss ₹")})
+        column_config={c: st.column_config.NumberColumn(c, format="₹%d") for c in ("Net ₹", "Margin ₹", "Max loss ₹")}
+        | {"Required ₹": st.column_config.NumberColumn(format="₹%.2f", help="Entry × Qty + Charges")})
 
 
 def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
@@ -274,8 +285,10 @@ def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
                "can lose (strikes' gap less the credit).")
     shown = hedged.assign(Sold=hedged["entry_time"].map(atp.when), Closed=hedged["exit_time"].map(atp.when),
                           Strategy=hedged["System"].map(opt_sell.SELL_OF))
-    cols = ["Closed", "symbol", "Strategy", "qty", "sold_entry", "wing_entry", "entry", "sold_exit", "wing_exit", "exit",
-            "reason", "net", "margin", "max_loss", "Sold"]
+    shown["Required ₹"] = [atp.required_money(e, q, c) for e, q, c in
+                           zip(shown["entry"], shown["qty"], shown["charges"])]
+    cols = ["Closed", "symbol", "Strategy", "qty", "sold_entry", "wing_entry", "entry", "Required ₹", "sold_exit",
+            "wing_exit", "exit", "reason", "net", "margin", "max_loss", "Sold"]
     with st.expander(f"Hedged trades ({len(hedged)})"):
         import row_details
 
@@ -283,8 +296,10 @@ def show_hedged(hedged: pd.DataFrame, sells: pd.DataFrame) -> None:
         row_details.table(newest[[c for c in cols if c in newest]].rename(columns={
             "symbol": "Sold / hedge strike", "sold_entry": "Sold at", "wing_entry": "Hedge bought at",
             "entry": "Net credit", "sold_exit": "Bought back at", "wing_exit": "Hedge sold at", "exit": "Net to close",
-            "net": "Net ₹", "margin": "Hedged margin ₹", "max_loss": "Max loss ₹"}), "sell-hedged", details=newest.to_dict("records"), title=lambda r: r.get("symbol", "Hedged trade"),
-            width="stretch")
+            "net": "Net ₹", "margin": "Hedged margin ₹", "max_loss": "Max loss ₹"}), "sell-hedged",
+            details=newest.to_dict("records"), title=lambda r: r.get("symbol", "Hedged trade"), width="stretch",
+            column_config={"Required ₹": st.column_config.NumberColumn(format="₹%.2f",
+                                                                       help="Entry × Qty + Charges")})
 
 
 if __name__ == "__main__":
