@@ -136,8 +136,9 @@ if hedge:
             st.error(f"Could not load the option chain: {exc}")
             st.stop()
     current_spot = spot
-    option_kind = st.segmented_control("Option type", ["CE", "PE"], default="CE",
-                                       key="futures-builder-option-kind") or "CE"
+    default_kind = "PE" if side == "SELL" else "CE"
+    option_kind = st.segmented_control("Option type", ["CE", "PE"], default=default_kind,
+                                       key=f"futures-builder-option-kind-{side}") or default_kind
     strike_rows = {r["strike"]: r for r in rows if r.get(f"{option_kind.lower()}_id")}
     if not strike_rows:
         st.error(f"No {option_kind} contracts are available.")
