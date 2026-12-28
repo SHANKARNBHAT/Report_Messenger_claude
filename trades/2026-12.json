@@ -111484,5 +111484,107 @@
    "range_pct": 1.79,
    "dte": 28
   }
+ },
+ {
+  "id": "1798443900000-6794-S",
+  "symbol": "FORCEMOT 25JAN 26500 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 25,
+  "entry": 1075.0,
+  "exit": 1047.55,
+  "entry_time": 1798443900000,
+  "exit_time": 1798449480000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 1198.8,
+  "tp": null,
+  "high": 1088.8,
+  "low": 1000.0,
+  "nifty": 0.07,
+  "strategies": [
+   "sold beside FORCEMOT 25JAN 26500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 61.8, SMA RSI 65.9) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 686.25,
+  "charges": 110.29,
+  "net": 177.98,
+  "spread_cost": 397.98,
+  "underlying": "FORCEMOT",
+  "expiry": "2027-01-25",
+  "strike": 26500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside FORCEMOT 25JAN 26500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 61.8, SMA RSI 65.9) \u2192 CE",
+  "mirror_of": "1798443900000-6794",
+  "leg": "FORCEMOT|CE|SELL",
+  "context": {
+   "vix": 13.19,
+   "vix_rank": 35,
+   "nifty_day": 0.06,
+   "nifty_sma20": -1.69,
+   "range_pct": 1.79,
+   "dte": 28
+  }
+ },
+ {
+  "id": "1798443900000-6794-S-H",
+  "symbol": "FORCEMOT 25JAN 26500 PE / 25250",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 25,
+  "entry": 428.75,
+  "exit": 461.0,
+  "entry_time": 1798443900000,
+  "exit_time": 1798449480000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 1198.8,
+  "tp": null,
+  "strategies": [
+   "sold beside FORCEMOT 25JAN 26500 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 61.8, SMA RSI 65.9) \u2192 CE"
+  ],
+  "gross": -806.25,
+  "charges": 192.75,
+  "net": -1628.13,
+  "spread_cost": 629.13,
+  "margin": null,
+  "max_loss": 20531.25,
+  "wing_strike": 25250.0,
+  "wing_entry": 646.25,
+  "wing_exit": 586.55,
+  "sold_entry": 1075.0,
+  "sold_exit": 1047.55,
+  "underlying": "FORCEMOT",
+  "expiry": "2027-01-25",
+  "strike": 26500.0,
+  "otm": 0,
+  "frame": "2H",
+  "mirror_of": "1798443900000-6794",
+  "leg": "FORCEMOT|CE|SELL",
+  "context": {
+   "vix": 13.19,
+   "vix_rank": 35,
+   "nifty_day": 0.06,
+   "nifty_sma20": -1.69,
+   "range_pct": 1.79,
+   "dte": 28
+  }
  }
 ]
