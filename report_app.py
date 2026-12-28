@@ -250,7 +250,7 @@ pages = {
     ],
     # Options selling desk (24 Dec 2026, from the separate Options_Seller app): a strategy builder with Dhan's real
     # margin for the whole combo, payoff and Greeks, and paper positions (desk/). Analysis and paper only, no orders.
-    "SELLING DESK": [
+    "STRATEGY BUILDER": [
         st.Page("desk_builder_page.py", title="Strategy builder", icon="📐", url_path="desk-builder"),
         st.Page("futures_builder_page.py", title="Futures strategy builder", icon="📊",
                 url_path="futures-builder"),
