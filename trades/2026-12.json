@@ -108533,5 +108533,54 @@
   "why": "sold beside BOSCHLTD 25JAN 2800 CE (OPT RSI X): 4H SMA 14 cross bullish at the candle's close (RSI 53.4, SMA RSI 63.9) \u2192 CE",
   "mirror_of": "1798429500000-6772",
   "leg": "BOSCHLTD|CE|SELL"
+ },
+ {
+  "id": "1798429560000-6767",
+  "symbol": "BANKNIFTY 29DEC 62400 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 133.85,
+  "exit": 159.5,
+  "entry_time": 1798429560000,
+  "exit_time": 1798433160000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 118.9,
+  "tp": null,
+  "high": 263.5,
+  "low": 127.85,
+  "nifty": -0.31,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 769.5,
+  "charges": 58.15,
+  "net": 702.55,
+  "spread_cost": 8.8,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 62400.0,
+  "otm": 1,
+  "leg": "BANKNIFTY PE",
+  "live": true,
+  "context": {
+   "vix": 13.7,
+   "vix_rank": 46,
+   "nifty_day": -0.31,
+   "nifty_sma20": -2.05,
+   "range_pct": 1.79,
+   "dte": 1
+  }
  }
 ]
