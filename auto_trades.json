@@ -22,7 +22,7 @@
    "passed": false,
    "high": 125.64999999999998,
    "low": 58.44999999999999,
-   "ltp": 92.1,
+   "ltp": 94.0,
    "nifty": -0.31,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.79,
     "dte": 1
    },
-   "sold_ltp": 293.55,
-   "hedge_ltp": 201.45
+   "sold_ltp": 288.15,
+   "hedge_ltp": 194.15
   },
   {
    "id": "1798439340000-6792",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 179.2,
+   "stop": 223.75,
    "time": 1798439340000,
    "status": "open",
    "passed": false,
    "high": 384.95,
    "low": 184.95,
-   "ltp": 275.95,
+   "ltp": 247.15,
    "nifty": 0.09,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 283.25,
+   "stop": 245.65,
    "time": 1798439340000,
    "status": "open",
    "passed": false,
    "high": 265.0,
    "low": 144.0,
-   "ltp": 201.45,
+   "ltp": 194.15,
    "nifty": 0.09,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1009,8 +1009,8 @@
   "24 Dec 11:17  CANBK 25JAN 124 PE: OPT RSI X signal (2H RSI 40 cross bearish at the candle's open (RSI 39.8, SMA RSI 35.9) \u2192 PE): buy switched off, the sell only",
   "24 Dec 11:17  RADICO 25JAN 4250 CE: SELL RSI X SELL 150 at 166.5, SL 172.8, margin \u20b9147,502, hedge 4500 CE bought at 72.75"
  ],
- "page_run": 1798440460823,
- "updated": 1798440460823,
+ "page_run": 1798441362784,
+ "updated": 1798441362784,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1031,10 +1031,10 @@
  },
  "summary_day": "2026-12-25",
  "opt_checked": {
-  "NIFTY CE": 1798440460,
-  "NIFTY PE": 1798440460,
-  "BANKNIFTY CE": 1798440460,
-  "BANKNIFTY PE": 1798440460
+  "NIFTY CE": 1798441362,
+  "NIFTY PE": 1798441362,
+  "BANKNIFTY CE": 1798441362,
+  "BANKNIFTY PE": 1798441362
  },
  "alerted": {
   "dhan": "2026-12-23"
