@@ -234,7 +234,7 @@ st.html(
 )
 
 # The pages by section, as the menu shows them: by what you're doing (23 Dec 2026), no longer by market.
-# MORNING: the first look of the day; TRADE: the tools to act; REVIEW: how the paper strategies are doing;
+# MORNING: the first look of the day; TRADE: the tools to act; TESTING: how the paper strategies are doing;
 # RESEARCH: scans and lists to dig in. A section opens on its first page.
 pages = {
     "MORNING": [
@@ -256,7 +256,7 @@ pages = {
         st.Page("desk_positions_page.py", title="Desk paper positions", icon="💼", url_path="desk-positions"),
         st.Page("desk_guide_page.py", title="How to read it", icon="📖", url_path="desk-guide"),
     ],
-    "REVIEW": [
+    "TESTING": [
         st.Page("scorecard_page.py", title="Strategy scorecard", icon="📒", url_path="scorecard"),
         st.Page("index_trader_page.py", title="Auto Options Buying", icon="📈", url_path="auto-index"),
         st.Page("index_selling_page.py", title="Auto Options selling", icon="📉", url_path="auto-index-selling"),
