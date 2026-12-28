@@ -22,7 +22,7 @@
    "passed": false,
    "high": 147.89999999999998,
    "low": 58.44999999999999,
-   "ltp": 147.9,
+   "ltp": 147.55,
    "nifty": -0.31,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.79,
     "dte": 1
    },
-   "sold_ltp": 509.75,
-   "hedge_ltp": 361.85
+   "sold_ltp": 517.9,
+   "hedge_ltp": 370.35
   },
   {
    "id": "1798443060000-6793-S",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 152.9,
+   "stop": 134.5,
    "time": 1798443060000,
    "status": "open",
    "passed": false,
    "high": 254.45,
-   "low": 88.35,
-   "ltp": 101.95,
+   "low": 80.45,
+   "ltp": 95.95,
    "nifty": 0.14,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -135,13 +135,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 139.3,
+   "stop": 161.2,
    "time": 1798448580000,
    "status": "open",
    "passed": false,
-   "high": 221.75,
+   "high": 250.0,
    "low": 152.9,
-   "ltp": 194.25,
+   "ltp": 197.0,
    "nifty": 0.24,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -184,13 +184,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 275.05,
+   "stop": 246.05,
    "time": 1798448580000,
    "status": "open",
    "passed": false,
    "high": 243.8,
-   "low": 170.45,
-   "ltp": 192.9,
+   "low": 154.05,
+   "ltp": 183.2,
    "nifty": 0.24,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -794,8 +794,8 @@
   "24 Dec 13:32  GVT&D 25JAN 4100 CE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "24 Dec 13:32  BANKNIFTY 29DEC 63100 CE: SELL ATM HA SELL 30 at 363.25, SL 452.15, margin \u20b9203,292, hedge 63600 CE bought at 167.05"
  ],
- "page_run": 1798449460199,
- "updated": 1798449460199,
+ "page_run": 1798450359647,
+ "updated": 1798450359647,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -816,10 +816,10 @@
  },
  "summary_day": "2026-12-25",
  "opt_checked": {
-  "NIFTY CE": 1798449455,
-  "NIFTY PE": 1798449455,
-  "BANKNIFTY CE": 1798449455,
-  "BANKNIFTY PE": 1798449455
+  "NIFTY CE": 1798450359,
+  "NIFTY PE": 1798450359,
+  "BANKNIFTY CE": 1798450359,
+  "BANKNIFTY PE": 1798450359
  },
  "alerted": {
   "dhan": "2026-12-23"
