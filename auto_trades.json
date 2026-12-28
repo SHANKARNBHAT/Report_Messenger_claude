@@ -22,7 +22,7 @@
    "passed": false,
    "high": 125.64999999999998,
    "low": 58.44999999999999,
-   "ltp": 121.6,
+   "ltp": 125.15,
    "nifty": -0.31,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.79,
     "dte": 1
    },
-   "sold_ltp": 397.95,
-   "hedge_ltp": 276.35
+   "sold_ltp": 421.95,
+   "hedge_ltp": 296.8
   },
   {
    "id": "1798443060000-6793",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 207.15,
+   "stop": 229.85,
    "time": 1798443060000,
    "status": "open",
    "passed": false,
-   "high": 297.1,
+   "high": 337.45,
    "low": 186.95,
-   "ltp": 276.35,
+   "ltp": 296.8,
    "nifty": 0.14,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 239.4,
+   "stop": 212.0,
    "time": 1798443060000,
    "status": "open",
    "passed": false,
    "high": 254.45,
-   "low": 152.8,
-   "ltp": 163.7,
+   "low": 134.9,
+   "ltp": 150.0,
    "nifty": 0.14,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1304,8 +1304,8 @@
   "24 Dec 13:02  DIXON 25JAN 12500 PE: OPT RSI signal (RSI 2H bearish \u2192 PE 15m Higher high): buy switched off, the sell only",
   "24 Dec 13:02  HA CE/PE alert (15m candles ending 13:00, 49 of 49 checked): PERSISTENT 29DEC 6000 PE 15m, DRREDDY 29DEC 1340 CE 15m"
  ],
- "page_run": 1798444962174,
- "updated": 1798444962174,
+ "page_run": 1798445854761,
+ "updated": 1798445854761,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1326,10 +1326,10 @@
  },
  "summary_day": "2026-12-25",
  "opt_checked": {
-  "NIFTY CE": 1798444962,
-  "NIFTY PE": 1798444962,
-  "BANKNIFTY CE": 1798444962,
-  "BANKNIFTY PE": 1798444962
+  "NIFTY CE": 1798445854,
+  "NIFTY PE": 1798445854,
+  "BANKNIFTY CE": 1798445854,
+  "BANKNIFTY PE": 1798445854
  },
  "alerted": {
   "dhan": "2026-12-23"
