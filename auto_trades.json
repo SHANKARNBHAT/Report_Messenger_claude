@@ -22,7 +22,7 @@
    "passed": false,
    "high": 125.64999999999998,
    "low": 58.44999999999999,
-   "ltp": 107.9,
+   "ltp": 92.1,
    "nifty": -0.31,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.79,
     "dte": 1
    },
-   "sold_ltp": 337.0,
-   "hedge_ltp": 229.1
+   "sold_ltp": 293.55,
+   "hedge_ltp": 201.45
   },
   {
    "id": "1798439340000-6792",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 161.5,
+   "stop": 179.2,
    "time": 1798439340000,
    "status": "open",
    "passed": false,
-   "high": 210.5,
+   "high": 384.95,
    "low": 184.95,
-   "ltp": 209.55,
+   "ltp": 275.95,
    "nifty": 0.09,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 300.0,
+   "stop": 283.25,
    "time": 1798439340000,
    "status": "open",
    "passed": false,
    "high": 265.0,
-   "low": 229.1,
-   "ltp": 229.1,
+   "low": 144.0,
+   "ltp": 201.45,
    "nifty": 0.09,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1067,8 +1067,8 @@
   "24 Dec 11:17  OPT RSI: 0 entered, 1 triggers still watched",
   "24 Dec 11:17  SOLARINDS 25JAN 19500 CE: SELL RSI SELL 50 at 740.0, SL 785.75, margin \u20b9227,947, hedge 20750 CE bought at 307.8"
  ],
- "page_run": 1798439577739,
- "updated": 1798439577739,
+ "page_run": 1798440460806,
+ "updated": 1798440460806,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1089,10 +1089,10 @@
  },
  "summary_day": "2026-12-25",
  "opt_checked": {
-  "NIFTY CE": 1798439563,
-  "NIFTY PE": 1798439563,
-  "BANKNIFTY CE": 1798439563,
-  "BANKNIFTY PE": 1798439563
+  "NIFTY CE": 1798440460,
+  "NIFTY PE": 1798440460,
+  "BANKNIFTY CE": 1798440460,
+  "BANKNIFTY PE": 1798440460
  },
  "alerted": {
   "dhan": "2026-12-23"
