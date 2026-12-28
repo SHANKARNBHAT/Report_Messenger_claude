@@ -62,10 +62,13 @@ lazy_tabs.persist_widgets()
 
 # Choices made on one page, kept while another page is open (see page_settings.py).
 restore(["segment", "refresh", "charts", "snapshot", "atr-min-ratio", "atr-search"])
-if "charts" not in st.session_state:  # "Open charts on" starts on the site saved (chart_choice.py), else DM Charts
-    import chart_choice  # noqa: E402
-
-    st.session_state["charts"] = chart_choice.saved()
+if "charts" not in st.session_state:
+    # The saved chart site is fetched by chart_choice.picker() when a chart page opens, not on every app startup.
+    st.session_state["charts"] = "DM Charts"
+    st.session_state["_chart_site_loaded"] = False
+elif "_chart_site_loaded" not in st.session_state:
+    # A choice restored by page_settings.py is already this visit's value; don't replace it with GitHub.
+    st.session_state["_chart_site_loaded"] = True
 
 # A second sideways scrollbar above every table, moving with the table's own at the bottom:
 # Streamlit's tables only have the bottom one. Checked every second, as tables come and go.

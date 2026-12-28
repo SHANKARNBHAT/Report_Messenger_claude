@@ -73,6 +73,9 @@ def picker(key: str) -> None:
     """The three sites side by side and a Save button; `key`: the page's, for the button."""
     from chartink_dashboard import CHART_SITES
 
+    if not st.session_state.get("_chart_site_loaded", False):
+        st.session_state["_chart_site_loaded"] = True
+        st.session_state["charts"] = saved()
     if st.session_state.get("charts") not in CHART_SITES:
         st.session_state["charts"] = saved()
     sites, button = st.columns([4, 1], vertical_alignment="bottom")
