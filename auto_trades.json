@@ -16,13 +16,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 117.0,
+   "stop": 127.85,
    "time": 1798429560000,
    "status": "open",
    "passed": false,
    "high": 263.5,
-   "low": 133.85,
-   "ltp": 190.45,
+   "low": 127.85,
+   "ltp": 156.45,
    "nifty": -0.31,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -65,13 +65,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 588.95,
+   "stop": 503.45,
    "time": 1798429560000,
    "status": "open",
    "passed": false,
-   "high": 351.5,
+   "high": 478.7,
    "low": 239.0,
-   "ltp": 309.15,
+   "ltp": 399.95,
    "nifty": -0.31,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -127,9 +127,9 @@
    "time": 1798429560000,
    "status": "open",
    "passed": false,
-   "high": 58.44999999999999,
+   "high": 77.55000000000001,
    "low": 58.44999999999999,
-   "ltp": 58.45,
+   "ltp": 77.55,
    "nifty": -0.31,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -166,8 +166,8 @@
     "range_pct": 1.79,
     "dte": 1
    },
-   "sold_ltp": 171.7,
-   "hedge_ltp": 113.25
+   "sold_ltp": 235.0,
+   "hedge_ltp": 157.45
   },
   {
    "id": "1797502500000-6263",
@@ -1023,8 +1023,8 @@
   "24 Dec 09:32  BANKNIFTY 29DEC 63100 CE: OPT ATM HA BUY 30 at 372.0 (09:18, above the previous HA high 372.0), SL 332.65",
   "24 Dec 09:32  BANKNIFTY 29DEC 63200 CE: SL at 344.1 (SELL ATM HA)"
  ],
- "page_run": 1798430559581,
- "updated": 1798430559581,
+ "page_run": 1798431453210,
+ "updated": 1798431453210,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1045,10 +1045,10 @@
  },
  "summary_day": "2026-12-25",
  "opt_checked": {
-  "NIFTY CE": 1798430559,
-  "NIFTY PE": 1798430559,
-  "BANKNIFTY CE": 1798430559,
-  "BANKNIFTY PE": 1798430559
+  "NIFTY CE": 1798431453,
+  "NIFTY PE": 1798431453,
+  "BANKNIFTY CE": 1798431453,
+  "BANKNIFTY PE": 1798431453
  },
  "alerted": {
   "dhan": "2026-12-23"
