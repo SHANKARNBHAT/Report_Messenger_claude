@@ -109752,5 +109752,106 @@
    "range_pct": 1.79,
    "dte": 28
   }
+ },
+ {
+  "id": "1798433280000-6779-S",
+  "symbol": "BANKNIFTY 29DEC 62900 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 30,
+  "entry": 319.65,
+  "exit": 188.65,
+  "entry_time": 1798433280000,
+  "exit_time": 1798439340000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL ATM HA",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "SELL ATM HA",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 472.25,
+  "tp": null,
+  "high": 321.2,
+  "low": 147.15,
+  "nifty": 0.13,
+  "strategies": [
+   "sold beside BANKNIFTY 29DEC 63100 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 3930.0,
+  "charges": 68.08,
+  "net": 3846.67,
+  "spread_cost": 15.25,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 62900.0,
+  "otm": 1,
+  "why": "sold beside BANKNIFTY 29DEC 63100 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+  "margin": 210137.19,
+  "mirror_of": "1798433280000-6779",
+  "leg": "BANKNIFTY CE|SELL",
+  "context": {
+   "vix": 13.2,
+   "vix_rank": 35,
+   "nifty_day": 0.13,
+   "nifty_sma20": -1.61,
+   "range_pct": 1.79,
+   "dte": 1
+  }
+ },
+ {
+  "id": "1798433280000-6779-S-H",
+  "symbol": "BANKNIFTY 29DEC 62900 PE / 62400",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 30,
+  "entry": 198.4,
+  "exit": 120.1,
+  "entry_time": 1798433280000,
+  "exit_time": 1798439340000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL ATM HA",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "HEDGED ATM HA",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 472.25,
+  "tp": null,
+  "strategies": [
+   "sold beside BANKNIFTY 29DEC 63100 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "gross": 2349.0,
+  "charges": 120.83,
+  "net": 2207.23,
+  "spread_cost": 20.94,
+  "margin": 55864.2,
+  "max_loss": 9048.0,
+  "wing_strike": 62400.0,
+  "wing_entry": 121.25,
+  "wing_exit": 68.55,
+  "sold_entry": 319.65,
+  "sold_exit": 188.65,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 62900.0,
+  "otm": 1,
+  "mirror_of": "1798433280000-6779",
+  "leg": "BANKNIFTY CE|SELL",
+  "context": {
+   "vix": 13.2,
+   "vix_rank": 35,
+   "nifty_day": 0.13,
+   "nifty_sma20": -1.61,
+   "range_pct": 1.79,
+   "dte": 1
+  }
  }
 ]
