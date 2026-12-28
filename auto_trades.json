@@ -22,7 +22,7 @@
    "passed": false,
    "high": 125.64999999999998,
    "low": 58.44999999999999,
-   "ltp": 93.3,
+   "ltp": 110.75,
    "nifty": -0.31,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.79,
     "dte": 1
    },
-   "sold_ltp": 291.0,
-   "hedge_ltp": 197.7
+   "sold_ltp": 359.7,
+   "hedge_ltp": 248.95
   },
   {
    "id": "1798443060000-6793",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 175.4,
+   "stop": 186.95,
    "time": 1798443060000,
    "status": "open",
    "passed": false,
-   "high": 201.25,
-   "low": 191.6,
-   "ltp": 197.7,
+   "high": 262.8,
+   "low": 186.95,
+   "ltp": 248.95,
    "nifty": 0.14,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 277.95,
+   "stop": 257.25,
    "time": 1798443060000,
    "status": "open",
    "passed": false,
-   "high": 253.5,
-   "low": 244.0,
-   "ltp": 246.8,
+   "high": 254.45,
+   "low": 183.0,
+   "ltp": 189.1,
    "nifty": 0.14,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -896,8 +896,8 @@
   "24 Dec 11:32  RADICO 25JAN 4250 CE: Trailing SL at 168.4 (SELL RSI X)",
   "24 Dec 11:32  RADICO 25JAN 4250 CE / 4500: HEDGED RSI X net \u20b9-930"
  ],
- "page_run": 1798443164172,
- "updated": 1798443164172,
+ "page_run": 1798444052378,
+ "updated": 1798444052378,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -918,10 +918,10 @@
  },
  "summary_day": "2026-12-25",
  "opt_checked": {
-  "NIFTY CE": 1798443158,
-  "NIFTY PE": 1798443158,
-  "BANKNIFTY CE": 1798443158,
-  "BANKNIFTY PE": 1798443158
+  "NIFTY CE": 1798444052,
+  "NIFTY PE": 1798444052,
+  "BANKNIFTY CE": 1798444052,
+  "BANKNIFTY PE": 1798444052
  },
  "alerted": {
   "dhan": "2026-12-23"
