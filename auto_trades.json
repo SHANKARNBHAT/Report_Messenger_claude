@@ -16,13 +16,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 118.9,
+   "stop": 117.0,
    "time": 1798429560000,
    "status": "open",
    "passed": false,
-   "high": 255.15,
+   "high": 263.5,
    "low": 133.85,
-   "ltp": 215.3,
+   "ltp": 190.45,
    "nifty": -0.31,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -65,13 +65,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 610.1,
+   "stop": 588.95,
    "time": 1798429560000,
    "status": "open",
    "passed": false,
    "high": 351.5,
-   "low": 281.75,
-   "ltp": 310.5,
+   "low": 239.0,
+   "ltp": 309.15,
    "nifty": -0.31,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -127,9 +127,9 @@
    "time": 1798429560000,
    "status": "open",
    "passed": false,
-   "high": null,
-   "low": null,
-   "ltp": null,
+   "high": 58.44999999999999,
+   "low": 58.44999999999999,
+   "ltp": 58.45,
    "nifty": -0.31,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -165,7 +165,9 @@
     "nifty_sma20": -2.05,
     "range_pct": 1.79,
     "dte": 1
-   }
+   },
+   "sold_ltp": 171.7,
+   "hedge_ltp": 113.25
   },
   {
    "id": "1797502500000-6263",
@@ -895,8 +897,8 @@
   "23 Dec 15:17  APOLLOHOSP 29DEC 9500 PE / 9000: HEDGED RSI net \u20b9-350",
   "23 Dec 15:17  PETRONET 29DEC 335 PE: 3:15 PM square-off at 2.05 (SELL RSI)"
  ],
- "page_run": 1798429660738,
- "updated": 1798429660738,
+ "page_run": 1798430559581,
+ "updated": 1798430559581,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -917,10 +919,10 @@
  },
  "summary_day": "2026-12-25",
  "opt_checked": {
-  "NIFTY CE": 1798429657,
-  "NIFTY PE": 1798429657,
-  "BANKNIFTY CE": 1798429657,
-  "BANKNIFTY PE": 1798429657
+  "NIFTY CE": 1798430559,
+  "NIFTY PE": 1798430559,
+  "BANKNIFTY CE": 1798430559,
+  "BANKNIFTY PE": 1798430559
  },
  "alerted": {
   "dhan": "2026-12-23"
