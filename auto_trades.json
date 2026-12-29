@@ -1,162 +1,12 @@
 {
  "capital": 1000000,
- "positions": [
-  {
-   "id": "1798003979695-6638",
-   "symbol": "PHOENIXLTD",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 350,
-   "entry": 2310.3,
-   "sl": 2196.4,
-   "tp": 2379.6,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 34.65,
-    "step": 11.55
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 2196.4,
-   "time": 1798003979695,
-   "status": "open",
-   "passed": false,
-   "high": 2362.3,
-   "low": 2268.4,
-   "nifty": -0.42,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1798003979695,
-    "price": 2310.3
-   },
-   "protect": {
-    "atr": 70.36,
-    "cost": 1.49,
-    "since": 1798003979695
-   },
-   "context": {
-    "vix": 13.32,
-    "vix_rank": 37,
-    "nifty_day": -0.42,
-    "nifty_sma20": -1.65,
-    "range_pct": 1.9
-   }
-  },
-  {
-   "id": "1798012908408-6694",
-   "symbol": "PETRONET",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 1900,
-   "entry": 335.05,
-   "sl": 330.0,
-   "tp": 345.1,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 5.05,
-    "step": 1.7
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 335.31,
-   "time": 1798012908408,
-   "status": "open",
-   "passed": false,
-   "high": 345.0,
-   "low": 335.05,
-   "nifty": -1.24,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1798012908408,
-    "price": 335.05
-   },
-   "protect": {
-    "atr": 9.1,
-    "cost": 0.26,
-    "since": 1798012908408
-   },
-   "context": {
-    "vix": 13.18,
-    "vix_rank": 35,
-    "nifty_day": -1.24,
-    "nifty_sma20": -1.44,
-    "range_pct": 1.9
-   }
-  },
-  {
-   "id": "1798436855176-6781",
-   "symbol": "DRREDDY",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 625,
-   "entry": 1357.0,
-   "sl": 1313.1,
-   "tp": 1397.7,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 20.35,
-    "step": 6.8
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 1313.1,
-   "time": 1798436855176,
-   "status": "open",
-   "passed": false,
-   "high": 1365.5,
-   "low": 1347.7,
-   "nifty": 0.32,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1798436855176,
-    "price": 1357.0
-   },
-   "protect": {
-    "atr": 37.26,
-    "cost": 0.89,
-    "since": 1798436855176
-   },
-   "context": {
-    "vix": 13.06,
-    "vix_rank": 34,
-    "nifty_day": 0.36,
-    "nifty_sma20": -1.41,
-    "range_pct": 1.79
-   }
-  }
- ],
+ "positions": [],
  "seq": 6854,
  "log": [
+  "29 Dec 15:17  HA CE/PE alert (15m/30m/1H/2H/3H candles ending 15:15, 46 of 46 checked): NIFTY 05JAN 25150 PE 3H, BANKNIFTY 25JAN 62600 PE 3H, POWERINDIA 25JAN 30500 PE 2H, POWERINDIA 25JAN 30500 PE 3H, DIVISLAB 25JAN 13200 CE 15m, DIVISLAB 25JAN 13200 CE 30m, ABB 25JAN 7600 CE 15m, APOLLOHOSP 25JAN 9400 PE 3H, HAL 25JAN 5450 CE 15m, GVT&D 25JAN 4100 PE 2H, LTM 25JAN 4100 PE 2H, KEI 25JAN 3500 CE 3H, GLENMARK 25JAN 3300 PE 1H, LAURUSLABS 25JAN 2860 PE 1H, ATHERENERG 25JAN 2160 PE 30m, DRREDDY 25JAN 1350 PE 2H, PATANJALI 25JAN 295 PE 1H, MAHABANK 25JAN 86 PE 30m, MAHABANK 25JAN 86 PE 1H, CANBK 25JAN 121 CE 15m",
+  "29 Dec 15:17  DRREDDY: Expiry 3:15 PM at 1351.7 (Hold \u00b7 trail)",
+  "29 Dec 15:17  PETRONET: Expiry 3:15 PM at 340.3 (Hold \u00b7 trail)",
+  "29 Dec 15:17  PHOENIXLTD: Expiry 3:15 PM at 2354.0 (Hold \u00b7 trail)",
   "29 Dec 15:17  NIFTY 29DEC 25250 PE / 25150: ATR SPREAD closed at 3:15 PM, net to close 77.75",
   "29 Dec 15:17  BANKNIFTY 29DEC 62900 PE / 62700: ATR SPREAD closed at 3:15 PM, net to close 199.60",
   "29 Dec 15:17  BANKNIFTY 29DEC 63200 CE: 3:15 PM square-off at 0.2 (SELL ATM HA)",
@@ -452,14 +302,10 @@
   "28 Dec 15:17  BANKNIFTY 29DEC 63200 PE / 62700: HEDGED ATM HA net \u20b9927",
   "28 Dec 15:17  BANKNIFTY 29DEC 62900 PE: 3:15 PM square-off at 92.5 (SELL ATM HA)",
   "28 Dec 15:17  BANKNIFTY 29DEC 62900 PE / 62400: HEDGED ATM HA net \u20b92,877",
-  "28 Dec 15:17  BANKNIFTY 29DEC 63400 CE: 3:15 PM square-off at 196.1 (OPT ATM HA)",
-  "28 Dec 15:02  OPT RSI X: 0 new triggers, 0 entered",
-  "28 Dec 15:02  HA CE/PE alert (15m candles ending 15:00, 46 of 46 checked): none",
-  "28 Dec 15:02  FORCEMOT 25JAN 26500 PE: Trailing SL at 1047.55 (SELL RSI X)",
-  "28 Dec 15:02  FORCEMOT 25JAN 26500 PE / 25250: HEDGED RSI X net \u20b9-1,628"
+  "28 Dec 15:17  BANKNIFTY 29DEC 63400 CE: 3:15 PM square-off at 196.1 (OPT ATM HA)"
  ],
- "page_run": 1798537656262,
- "updated": 1798537656262,
+ "page_run": 1798537657143,
+ "updated": 1798537657143,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1085,7 +931,8 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1798528656.816,
     "checked": 0,
@@ -1155,7 +1002,8 @@
     "bias": "Bearish",
     "timeframes": [
      "2H",
-     "4H"
+     "4H",
+     "Daily"
     ],
     "since": 1798530459.345,
     "checked": 0,
@@ -1222,7 +1070,8 @@
     "leg": "CE",
     "bias": "Bullish",
     "timeframes": [
-     "2H"
+     "2H",
+     "4H"
     ],
     "since": 1798536763.7,
     "checked": 0,
@@ -1260,6 +1109,73 @@
     "since": 1798536763.7,
     "checked": 0,
     "status": "ATR 84: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "PETRONET|CE": {
+    "symbol": "PETRONET",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1798537657.143,
+    "checked": 0,
+    "status": "ATR 9: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "CHOLAFIN|PE": {
+    "symbol": "CHOLAFIN",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "4H"
+    ],
+    "since": 1798537657.143,
+    "checked": 0,
+    "status": "ATR 41: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "GVT&D|PE": {
+    "symbol": "GVT&D",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1798537657.143,
+    "checked": 0,
+    "status": "watching"
+   },
+   "HEROMOTOCO|PE": {
+    "symbol": "HEROMOTOCO",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H",
+     "Daily"
+    ],
+    "since": 1798537657.143,
+    "checked": 0,
+    "status": "watching"
+   },
+   "SOLARINDS|CE": {
+    "symbol": "SOLARINDS",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1798537657.143,
+    "checked": 0,
+    "status": "watching"
+   },
+   "JUBLFOOD|PE": {
+    "symbol": "JUBLFOOD",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "Daily"
+    ],
+    "since": 1798537657.143,
+    "checked": 0,
+    "status": "ATR 13: \u2264 100 and \u2264 3.5\u00d7 strike"
    }
   }
  },
@@ -2046,9 +1962,13 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1798536600,
+  "end": 1798537500,
   "frames": [
-   "15m"
+   "15m",
+   "30m",
+   "1H",
+   "2H",
+   "3H"
   ],
   "checked": [
    "NIFTY",
@@ -2159,112 +2079,112 @@
   "CANBK"
  ],
  "stk_checked": {
-  "POWERINDIA CE": 1798536763,
-  "POWERINDIA PE": 1798536763,
-  "BOSCHLTD CE": 1798536763,
-  "BOSCHLTD PE": 1798536763,
-  "FORCEMOT CE": 1798536763,
-  "FORCEMOT PE": 1798536763,
-  "PAGEIND CE": 1798536763,
-  "PAGEIND PE": 1798536763,
-  "SHREECEM CE": 1798536763,
-  "SHREECEM PE": 1798536763,
-  "SOLARINDS CE": 1798536763,
-  "SOLARINDS PE": 1798536763,
-  "DIXON CE": 1798536763,
-  "DIXON PE": 1798536763,
-  "MARUTI CE": 1798536763,
-  "MARUTI PE": 1798536763,
-  "DIVISLAB CE": 1798536763,
-  "DIVISLAB PE": 1798536763,
-  "AMBER CE": 1798536763,
-  "AMBER PE": 1798536763,
-  "ULTRACEMCO CE": 1798536763,
-  "ULTRACEMCO PE": 1798536763,
-  "OFSS CE": 1798536763,
-  "OFSS PE": 1798536763,
-  "BAJAJ-AUTO CE": 1798536763,
-  "BAJAJ-AUTO PE": 1798536763,
-  "POLYCAB CE": 1798536763,
-  "POLYCAB PE": 1798536763,
-  "EICHERMOT CE": 1798536763,
-  "EICHERMOT PE": 1798536763,
-  "APOLLOHOSP CE": 1798536763,
-  "APOLLOHOSP PE": 1798536763,
-  "PERSISTENT CE": 1798536763,
-  "PERSISTENT PE": 1798536763,
-  "ABB CE": 1798536763,
-  "ABB PE": 1798536763,
-  "GVT&D CE": 1798536763,
-  "GVT&D PE": 1798536763,
-  "HEROMOTOCO CE": 1798536763,
-  "HEROMOTOCO PE": 1798536763,
-  "MCX CE": 1798536763,
-  "MCX PE": 1798536763,
-  "KAYNES CE": 1798536763,
-  "KAYNES PE": 1798536763,
-  "INDIGO CE": 1798536763,
-  "INDIGO PE": 1798536763,
-  "KEI CE": 1798536763,
-  "KEI PE": 1798536763,
-  "BRITANNIA CE": 1798536763,
-  "BRITANNIA PE": 1798536763,
-  "ENRIN CE": 1798536763,
-  "ENRIN PE": 1798536763,
-  "CUMMINSIND CE": 1798536763,
-  "CUMMINSIND PE": 1798536763,
-  "LTM CE": 1798536763,
-  "LTM PE": 1798536763,
-  "BSE CE": 1798536763,
-  "BSE PE": 1798536763,
-  "TVSMOTOR CE": 1798536763,
-  "TVSMOTOR PE": 1798536763,
-  "HAL CE": 1798536763,
-  "HAL PE": 1798536763,
-  "TITAN CE": 1798536763,
-  "TITAN PE": 1798536763,
-  "ALKEM CE": 1798536763,
-  "ALKEM PE": 1798536763,
-  "TATAELXSI CE": 1798536763,
-  "TATAELXSI PE": 1798536763,
-  "APLAPOLLO CE": 1798536763,
-  "APLAPOLLO PE": 1798536763,
-  "RADICO CE": 1798536763,
-  "RADICO PE": 1798536763,
-  "TORNTPHARM CE": 1798536763,
-  "TORNTPHARM PE": 1798536763,
-  "SIEMENS CE": 1798536763,
-  "SIEMENS PE": 1798536763,
-  "PHOENIXLTD CE": 1798536763,
-  "PHOENIXLTD PE": 1798536763,
-  "LAURUSLABS CE": 1798536763,
-  "LAURUSLABS PE": 1798536763,
-  "COFORGE CE": 1798536763,
-  "COFORGE PE": 1798536763,
-  "HDFCAMC CE": 1798536763,
-  "HDFCAMC PE": 1798536763,
-  "TCS CE": 1798536763,
-  "TCS PE": 1798536763,
-  "GRASIM CE": 1798536763,
-  "GRASIM PE": 1798536763,
-  "PAYTM CE": 1798536763,
-  "PAYTM PE": 1798536763,
-  "WAAREEENER CE": 1798536763,
-  "WAAREEENER PE": 1798536763,
-  "ICICIBANK CE": 1798536763,
-  "ICICIBANK PE": 1798536763,
-  "AXISBANK CE": 1798536763,
-  "AXISBANK PE": 1798536763,
-  "LICHSGFIN CE": 1798536763,
-  "LICHSGFIN PE": 1798536763,
-  "UPL CE": 1798536763,
-  "UPL PE": 1798536763,
-  "ANGELONE CE": 1798536763,
-  "ANGELONE PE": 1798536763,
-  "PNB CE": 1798536763,
-  "PNB PE": 1798536763,
-  "CANBK CE": 1798536763,
-  "CANBK PE": 1798536763
+  "POWERINDIA CE": 1798537657,
+  "POWERINDIA PE": 1798537657,
+  "BOSCHLTD CE": 1798537657,
+  "BOSCHLTD PE": 1798537657,
+  "FORCEMOT CE": 1798537657,
+  "FORCEMOT PE": 1798537657,
+  "PAGEIND CE": 1798537657,
+  "PAGEIND PE": 1798537657,
+  "SHREECEM CE": 1798537657,
+  "SHREECEM PE": 1798537657,
+  "SOLARINDS CE": 1798537657,
+  "SOLARINDS PE": 1798537657,
+  "DIXON CE": 1798537657,
+  "DIXON PE": 1798537657,
+  "MARUTI CE": 1798537657,
+  "MARUTI PE": 1798537657,
+  "DIVISLAB CE": 1798537657,
+  "DIVISLAB PE": 1798537657,
+  "AMBER CE": 1798537657,
+  "AMBER PE": 1798537657,
+  "ULTRACEMCO CE": 1798537657,
+  "ULTRACEMCO PE": 1798537657,
+  "OFSS CE": 1798537657,
+  "OFSS PE": 1798537657,
+  "BAJAJ-AUTO CE": 1798537657,
+  "BAJAJ-AUTO PE": 1798537657,
+  "POLYCAB CE": 1798537657,
+  "POLYCAB PE": 1798537657,
+  "EICHERMOT CE": 1798537657,
+  "EICHERMOT PE": 1798537657,
+  "APOLLOHOSP CE": 1798537657,
+  "APOLLOHOSP PE": 1798537657,
+  "PERSISTENT CE": 1798537657,
+  "PERSISTENT PE": 1798537657,
+  "ABB CE": 1798537657,
+  "ABB PE": 1798537657,
+  "GVT&D CE": 1798537657,
+  "GVT&D PE": 1798537657,
+  "HEROMOTOCO CE": 1798537657,
+  "HEROMOTOCO PE": 1798537657,
+  "MCX CE": 1798537657,
+  "MCX PE": 1798537657,
+  "KAYNES CE": 1798537657,
+  "KAYNES PE": 1798537657,
+  "INDIGO CE": 1798537657,
+  "INDIGO PE": 1798537657,
+  "KEI CE": 1798537657,
+  "KEI PE": 1798537657,
+  "BRITANNIA CE": 1798537657,
+  "BRITANNIA PE": 1798537657,
+  "ENRIN CE": 1798537657,
+  "ENRIN PE": 1798537657,
+  "CUMMINSIND CE": 1798537657,
+  "CUMMINSIND PE": 1798537657,
+  "LTM CE": 1798537657,
+  "LTM PE": 1798537657,
+  "BSE CE": 1798537657,
+  "BSE PE": 1798537657,
+  "TVSMOTOR CE": 1798537657,
+  "TVSMOTOR PE": 1798537657,
+  "HAL CE": 1798537657,
+  "HAL PE": 1798537657,
+  "TITAN CE": 1798537657,
+  "TITAN PE": 1798537657,
+  "ALKEM CE": 1798537657,
+  "ALKEM PE": 1798537657,
+  "TATAELXSI CE": 1798537657,
+  "TATAELXSI PE": 1798537657,
+  "APLAPOLLO CE": 1798537657,
+  "APLAPOLLO PE": 1798537657,
+  "RADICO CE": 1798537657,
+  "RADICO PE": 1798537657,
+  "TORNTPHARM CE": 1798537657,
+  "TORNTPHARM PE": 1798537657,
+  "SIEMENS CE": 1798537657,
+  "SIEMENS PE": 1798537657,
+  "PHOENIXLTD CE": 1798537657,
+  "PHOENIXLTD PE": 1798537657,
+  "LAURUSLABS CE": 1798537657,
+  "LAURUSLABS PE": 1798537657,
+  "COFORGE CE": 1798537657,
+  "COFORGE PE": 1798537657,
+  "HDFCAMC CE": 1798537657,
+  "HDFCAMC PE": 1798537657,
+  "TCS CE": 1798537657,
+  "TCS PE": 1798537657,
+  "GRASIM CE": 1798537657,
+  "GRASIM PE": 1798537657,
+  "PAYTM CE": 1798537657,
+  "PAYTM PE": 1798537657,
+  "WAAREEENER CE": 1798537657,
+  "WAAREEENER PE": 1798537657,
+  "ICICIBANK CE": 1798537657,
+  "ICICIBANK PE": 1798537657,
+  "AXISBANK CE": 1798537657,
+  "AXISBANK PE": 1798537657,
+  "LICHSGFIN CE": 1798537657,
+  "LICHSGFIN PE": 1798537657,
+  "UPL CE": 1798537657,
+  "UPL PE": 1798537657,
+  "ANGELONE CE": 1798537657,
+  "ANGELONE PE": 1798537657,
+  "PNB CE": 1798537657,
+  "PNB PE": 1798537657,
+  "CANBK CE": 1798537657,
+  "CANBK PE": 1798537657
  },
  "stk_vp": {
   "day": "2026-12-29",
