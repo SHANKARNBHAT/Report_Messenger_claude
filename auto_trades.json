@@ -83,7 +83,7 @@
    "passed": false,
    "high": 45.5,
    "low": 8.399999999999999,
-   "ltp": 45.5,
+   "ltp": 43.05,
    "nifty": -0.04,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 58.75,
-   "hedge_ltp": 13.25
+   "sold_ltp": 53.6,
+   "hedge_ltp": 10.55
   },
   {
    "id": "1798519560000-6821-S",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 26.4,
+   "stop": 19.4,
    "time": 1798519560000,
    "status": "open",
    "passed": false,
    "high": 117.1,
    "low": 8.25,
-   "ltp": 9.2,
+   "ltp": 10.85,
    "nifty": -0.17,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -196,13 +196,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 125.25,
+   "stop": 154.5,
    "time": 1798522560000,
    "status": "open",
    "passed": false,
    "high": 277.25,
    "low": 54.45,
-   "ltp": 251.8,
+   "ltp": 224.05,
    "nifty": -0.33,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -796,6 +796,8 @@
  ],
  "seq": 6843,
  "log": [
+  "29 Dec 12:47  BANKNIFTY 29DEC 62900 PE / 62700: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
+  "29 Dec 12:47  BANKNIFTY 29DEC 63200 CE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "29 Dec 12:32  OPT RSI X: 0 new triggers, 0 entered",
   "29 Dec 12:32  OPT RSI: 0 entered, 0 triggers still watched",
   "29 Dec 12:32  TATAELXSI 25JAN 3700 CE: SELL RSI SELL 125 at 164.8, SL 169.4, hedge 3950 CE bought at 71.1",
@@ -1093,12 +1095,10 @@
   "28 Dec 12:17  EICHERMOT 25JAN 8400 PE / 7900: HEDGED RSI net \u20b9-951",
   "28 Dec 12:02  OPT RSI X: 0 new triggers, 0 entered",
   "28 Dec 12:02  OPT RSI: 0 entered, 0 triggers still watched",
-  "28 Dec 12:02  SELL RSI SOLARINDS PE: no price or HA high above it at 12:00",
-  "28 Dec 12:02  SOLARINDS 25JAN 19750 CE: OPT RSI signal (RSI 4H bullish \u2192 CE 15m Higher high): buy switched off, the sell only",
-  "28 Dec 12:02  HA CE/PE alert (15m candles ending 12:00, 46 of 46 checked): DIXON 29DEC 12250 CE 15m, GVT&D 29DEC 4100 CE 15m, GLENMARK 29DEC 3260 PE 15m, CIPLA 29DEC 1540 PE 15m"
+  "28 Dec 12:02  SELL RSI SOLARINDS PE: no price or HA high above it at 12:00"
  ],
- "page_run": 1798527762328,
- "updated": 1798527762328,
+ "page_run": 1798528658844,
+ "updated": 1798528658844,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1119,10 +1119,10 @@
  },
  "summary_day": "2026-12-28",
  "opt_checked": {
-  "NIFTY CE": 1798527753,
-  "NIFTY PE": 1798527753,
-  "BANKNIFTY CE": 1798527753,
-  "BANKNIFTY PE": 1798527753
+  "NIFTY CE": 1798528658,
+  "NIFTY PE": 1798528658,
+  "BANKNIFTY CE": 1798528658,
+  "BANKNIFTY PE": 1798528658
  },
  "alerted": {
   "dhan": "2026-12-23"
