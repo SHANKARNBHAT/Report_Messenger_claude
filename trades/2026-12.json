@@ -113532,5 +113532,106 @@
    "range_pct": 1.8,
    "dte": 27
   }
+ },
+ {
+  "id": "1798521300000-6823-S",
+  "symbol": "ABB 25JAN 7600 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 213.0,
+  "exit": 206.6,
+  "entry_time": 1798521300000,
+  "exit_time": 1798523820000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 216.4,
+  "tp": null,
+  "high": 214.35,
+  "low": 188.6,
+  "nifty": -0.23,
+  "strategies": [
+   "sold beside ABB 25JAN 7600 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 800.0,
+  "charges": 109.65,
+  "net": 296.97,
+  "spread_cost": 393.38,
+  "underlying": "ABB",
+  "expiry": "2027-01-25",
+  "strike": 7600.0,
+  "otm": 0,
+  "why": "sold beside ABB 25JAN 7600 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high",
+  "margin": 184425.62,
+  "mirror_of": "1798521300000-6823",
+  "leg": "ABB|CE|SELL",
+  "context": {
+   "vix": 12.88,
+   "vix_rank": 31,
+   "nifty_day": -0.23,
+   "nifty_sma20": -1.4,
+   "range_pct": 1.8,
+   "dte": 27
+  }
+ },
+ {
+  "id": "1798521300000-6823-S-H",
+  "symbol": "ABB 25JAN 7600 PE / 7100",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 155.4,
+  "exit": 151.0,
+  "entry_time": 1798521300000,
+  "exit_time": 1798523820000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "HEDGED RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 216.4,
+  "tp": null,
+  "strategies": [
+   "sold beside ABB 25JAN 7600 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high"
+  ],
+  "gross": 550.0,
+  "charges": 173.36,
+  "net": -122.86,
+  "spread_cost": 499.5,
+  "margin": 96878.75,
+  "max_loss": 43075.0,
+  "wing_strike": 7100.0,
+  "wing_entry": 57.6,
+  "wing_exit": 55.6,
+  "sold_entry": 213.0,
+  "sold_exit": 206.6,
+  "underlying": "ABB",
+  "expiry": "2027-01-25",
+  "strike": 7600.0,
+  "otm": 0,
+  "mirror_of": "1798521300000-6823",
+  "leg": "ABB|CE|SELL",
+  "context": {
+   "vix": 12.88,
+   "vix_rank": 31,
+   "nifty_day": -0.23,
+   "nifty_sma20": -1.4,
+   "range_pct": 1.8,
+   "dte": 27
+  }
  }
 ]
