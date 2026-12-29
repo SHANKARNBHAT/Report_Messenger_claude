@@ -22,7 +22,7 @@
    "passed": false,
    "high": 130.85,
    "low": 11.450000000000001,
-   "ltp": 130.85,
+   "ltp": 128.4,
    "nifty": -0.22,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 227.0,
-   "hedge_ltp": 96.15
+   "sold_ltp": 211.7,
+   "hedge_ltp": 83.3
   },
   {
    "id": "1798518600000-6819-ATR-H",
@@ -83,7 +83,7 @@
    "passed": false,
    "high": 53.400000000000006,
    "low": 8.399999999999999,
-   "ltp": 53.4,
+   "ltp": 51.3,
    "nifty": -0.04,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 69.2,
-   "hedge_ltp": 15.8
+   "sold_ltp": 64.15,
+   "hedge_ltp": 12.85
   },
   {
    "id": "1798519560000-6821-S",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 14.7,
+   "stop": 12.25,
    "time": 1798519560000,
    "status": "open",
    "passed": false,
    "high": 117.1,
-   "low": 8.25,
-   "ltp": 8.65,
+   "low": 5.75,
+   "ltp": 6.65,
    "nifty": -0.17,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -196,13 +196,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 192.45,
+   "stop": 225.25,
    "time": 1798522560000,
    "status": "open",
    "passed": false,
-   "high": 313.4,
+   "high": 353.1,
    "low": 54.45,
-   "ltp": 310.65,
+   "ltp": 297.35,
    "nifty": -0.33,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -245,13 +245,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 22.6,
+   "stop": 17.75,
    "time": 1798522560000,
    "status": "open",
    "passed": false,
    "high": 100.75,
-   "low": 10.4,
-   "ltp": 10.8,
+   "low": 7.25,
+   "ltp": 8.55,
    "nifty": -0.33,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1097,8 +1097,8 @@
   "28 Dec 12:32  HA CE/PE alert (15m candles ending 12:30, 46 of 46 checked): OFSS 29DEC 9250 PE 15m, PERSISTENT 29DEC 6100 CE 15m, TATAELXSI 29DEC 3700 PE 15m, EICHERMOT 29DEC 8400 PE 15m, CANBK 29DEC 123 CE 15m",
   "28 Dec 12:32  SOLARINDS 25JAN 19500 PE: Trailing SL at 583.9 (SELL RSI X)"
  ],
- "page_run": 1798529568707,
- "updated": 1798529568707,
+ "page_run": 1798530458672,
+ "updated": 1798530458672,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1119,10 +1119,10 @@
  },
  "summary_day": "2026-12-28",
  "opt_checked": {
-  "NIFTY CE": 1798529557,
-  "NIFTY PE": 1798529557,
-  "BANKNIFTY CE": 1798529557,
-  "BANKNIFTY PE": 1798529557
+  "NIFTY CE": 1798530458,
+  "NIFTY PE": 1798530458,
+  "BANKNIFTY CE": 1798530458,
+  "BANKNIFTY PE": 1798530458
  },
  "alerted": {
   "dhan": "2026-12-23"
