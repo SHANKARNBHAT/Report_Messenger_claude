@@ -114653,5 +114653,57 @@
    "range_pct": 1.8,
    "dte": 27
   }
+ },
+ {
+  "id": "1798523100000-6832-S",
+  "symbol": "GLENMARK 25JAN 3340 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 375,
+  "entry": 123.3,
+  "exit": 117.05,
+  "entry_time": 1798523100000,
+  "exit_time": 1798527660000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 134.65,
+  "tp": null,
+  "high": 123.3,
+  "low": 112.1,
+  "nifty": -0.4,
+  "strategies": [
+   "sold beside GLENMARK 25JAN 3340 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 62.8, SMA RSI 61.6) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2343.75,
+  "charges": 155.24,
+  "net": 1512.53,
+  "spread_cost": 675.98,
+  "underlying": "GLENMARK",
+  "expiry": "2027-01-25",
+  "strike": 3340.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside GLENMARK 25JAN 3340 CE (OPT RSI X): 2H SMA 14 cross bullish at the candle's close (RSI 62.8, SMA RSI 61.6) \u2192 CE",
+  "margin": 454267.7,
+  "mirror_of": "1798523100000-6832",
+  "leg": "GLENMARK|CE|SELL",
+  "context": {
+   "vix": 12.94,
+   "vix_rank": 31,
+   "nifty_day": -0.4,
+   "nifty_sma20": -1.59,
+   "range_pct": 1.8,
+   "dte": 27
+  }
  }
 ]
