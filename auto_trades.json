@@ -20,9 +20,9 @@
    "time": 1798515960000,
    "status": "open",
    "passed": false,
-   "high": 47.3,
+   "high": 53.5,
    "low": 11.450000000000001,
-   "ltp": 47.3,
+   "ltp": 53.5,
    "nifty": -0.22,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 71.6,
-   "hedge_ltp": 24.3
+   "sold_ltp": 79.8,
+   "hedge_ltp": 26.3
   },
   {
    "id": "1798518600000-6819-ATR-H",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 79.2,
+   "stop": 59.95,
    "time": 1798519560000,
    "status": "open",
    "passed": false,
    "high": 117.1,
-   "low": 27.5,
-   "ltp": 28.6,
+   "low": 18.5,
+   "ltp": 23.25,
    "nifty": -0.17,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -196,13 +196,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 59.45,
+   "stop": 72.35,
    "time": 1798522560000,
    "status": "open",
    "passed": false,
-   "high": 121.8,
+   "high": 167.65,
    "low": 54.45,
-   "ltp": 113.4,
+   "ltp": 126.1,
    "nifty": -0.33,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -245,13 +245,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 119.35,
+   "stop": 93.0,
    "time": 1798522560000,
    "status": "open",
    "passed": false,
    "high": 100.75,
-   "low": 45.0,
-   "ltp": 46.8,
+   "low": 30.25,
+   "ltp": 38.05,
    "nifty": -0.33,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1378,6 +1378,7 @@
  ],
  "seq": 6842,
  "log": [
+  "29 Dec 11:47  NIFTY 29DEC 25250 PE / 25150: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "29 Dec 11:32  OPT RSI X: 0 new triggers, 0 entered",
   "29 Dec 11:32  OPT RSI: 0 entered, 1 triggers still watched",
   "29 Dec 11:32  CANBK 25JAN 121 CE: SELL RSI SELL 6750 at 5.05, SL 5.4, margin \u20b9315,895, hedge 126 CE bought at 2.8, hedged margin \u20b9206,355",
@@ -1676,11 +1677,10 @@
   "28 Dec 11:17  PHOENIXLTD 25JAN 2320 CE: OPT RSI X signal (2H RSI 60 cross bullish at the candle's close (RSI 63.0, SMA RSI 49.6) \u2192 CE): buy switched off, the sell only",
   "28 Dec 11:17  SOLARINDS 25JAN 19500 PE: SELL RSI X SELL 50 at 605.85, SL 725.0, margin \u20b9211,432",
   "28 Dec 11:17  SOLARINDS 25JAN 19500 CE: OPT RSI X signal (2H SMA 14 cross bullish at the candle's open (RSI 45.1, SMA RSI 42.1) \u2192 CE): buy switched off, the sell only",
-  "28 Dec 11:17  OPT RSI: 0 entered, 4 triggers still watched",
-  "28 Dec 11:17  TATAELXSI 25JAN 3700 CE: SELL RSI SELL 125 at 146.95, SL 152.3, hedge 3950 CE bought at 70.15"
+  "28 Dec 11:17  OPT RSI: 0 entered, 4 triggers still watched"
  ],
- "page_run": 1798524162413,
- "updated": 1798524162413,
+ "page_run": 1798525060683,
+ "updated": 1798525060683,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1701,10 +1701,10 @@
  },
  "summary_day": "2026-12-28",
  "opt_checked": {
-  "NIFTY CE": 1798524160,
-  "NIFTY PE": 1798524160,
-  "BANKNIFTY CE": 1798524160,
-  "BANKNIFTY PE": 1798524160
+  "NIFTY CE": 1798525060,
+  "NIFTY PE": 1798525060,
+  "BANKNIFTY CE": 1798525060,
+  "BANKNIFTY PE": 1798525060
  },
  "alerted": {
   "dhan": "2026-12-23"
