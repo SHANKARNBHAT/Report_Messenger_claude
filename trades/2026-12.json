@@ -111972,5 +111972,46 @@
   "otm": 1,
   "leg": "BANKNIFTY CE",
   "live": true
+ },
+ {
+  "id": "1798516080000-6812",
+  "symbol": "BANKNIFTY 29DEC 63200 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 193.65,
+  "exit": 163.1,
+  "entry_time": 1798516080000,
+  "exit_time": 1798516140000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 163.1,
+  "tp": null,
+  "high": 193.65,
+  "low": 163.1,
+  "nifty": -0.04,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -916.5,
+  "charges": 59.15,
+  "net": -986.35,
+  "spread_cost": 10.7,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63200.0,
+  "otm": 1,
+  "leg": "BANKNIFTY PE",
+  "live": true
  }
 ]

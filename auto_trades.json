@@ -16,13 +16,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 173.3,
+   "stop": 171.75,
    "time": 1798515960000,
    "status": "open",
    "passed": false,
-   "high": 143.65,
-   "low": 102.0,
-   "ltp": 135.95,
+   "high": 171.75,
+   "low": 82.3,
+   "ltp": 82.45,
    "nifty": -0.22,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -78,9 +78,9 @@
    "time": 1798515960000,
    "status": "open",
    "passed": false,
-   "high": null,
-   "low": null,
-   "ltp": null,
+   "high": 21.249999999999996,
+   "low": 21.249999999999996,
+   "ltp": 21.25,
    "nifty": -0.22,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -114,6 +114,66 @@
     "vix_rank": 33,
     "nifty_day": -0.22,
     "nifty_sma20": -1.32,
+    "range_pct": 1.8,
+    "dte": 0
+   },
+   "sold_ltp": 41.05,
+   "hedge_ltp": 19.8
+  },
+  {
+   "id": "1798516080000-6812-S",
+   "symbol": "BANKNIFTY 29DEC 63400 CE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 30,
+   "entry": 118.95,
+   "sl": 220.3,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL ATM HA",
+   "stop": 220.3,
+   "time": 1798516080000,
+   "status": "open",
+   "passed": false,
+   "high": 145.6,
+   "low": 77.1,
+   "ltp": 143.7,
+   "nifty": -0.04,
+   "source": "Auto SELL ATM HA",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "sold beside BANKNIFTY 29DEC 63200 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY PE|SELL",
+   "underlying": "BANKNIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 59943,
+   "expiry": "2026-12-29",
+   "strike": 63400.0,
+   "otm": 1,
+   "why": "sold beside BANKNIFTY 29DEC 63200 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1798516080000-6812",
+   "margin": 250358.64,
+   "hedge": {
+    "strike": 63900.0,
+    "security_id": 59953,
+    "entry": 25.55,
+    "margin": 90652.8
+   },
+   "context": {
+    "vix": 13.0,
+    "vix_rank": 33,
+    "nifty_day": -0.04,
+    "nifty_sma20": -1.21,
     "range_pct": 1.8,
     "dte": 0
    }
@@ -390,8 +450,11 @@
    }
   }
  ],
- "seq": 6811,
+ "seq": 6812,
  "log": [
+  "29 Dec 09:32  BANKNIFTY 29DEC 63400 CE: SELL ATM HA SELL 30 at 118.95, SL 220.3, margin \u20b9250,359, hedge 63900 CE bought at 25.55, hedged margin \u20b990,653",
+  "29 Dec 09:32  BANKNIFTY 29DEC 63200 PE: Below prev HA low at 163.1 (OPT ATM HA)",
+  "29 Dec 09:32  BANKNIFTY 29DEC 63200 PE: OPT ATM HA BUY 30 at 193.65 (09:18, above the previous HA high 193.65), SL 163.1",
   "29 Dec 09:17  OPT RSI X: 5 new triggers, 0 entered",
   "29 Dec 09:17  SELL RSI X TORNTPHARM PE: no price or HA high above it at 09:15",
   "29 Dec 09:17  TORNTPHARM 25JAN 5150 CE: OPT RSI X signal (Daily RSI 60 cross bullish at the candle's close (RSI 60.6, SMA RSI 60.5) \u2192 CE): buy switched off, the sell only",
@@ -688,13 +751,10 @@
   "24 Dec 14:17  PERSISTENT 25JAN 6200 CE: Trailing SL at 158.5 (SELL RSI X)",
   "24 Dec 14:17  PERSISTENT 25JAN 6200 CE / 6700: HEDGED RSI X net \u20b95,471",
   "24 Dec 14:17  BANKNIFTY 29DEC 63100 CE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
-  "24 Dec 14:17  NIFTY 29DEC 25300 PE: Trailing SL at 106.15 (OPT ATM HA)",
-  "24 Dec 14:17  BANKNIFTY 29DEC 62900 PE: Below prev HA low at 269.35 (OPT ATM HA)",
-  "24 Dec 14:02  OPT RSI X: 0 new triggers, 0 entered",
-  "24 Dec 14:02  OPT RSI: 0 entered, 2 triggers still watched"
+  "24 Dec 14:17  NIFTY 29DEC 25300 PE: Trailing SL at 106.15 (OPT ATM HA)"
  ],
- "page_run": 1798516058828,
- "updated": 1798516058828,
+ "page_run": 1798516961727,
+ "updated": 1798516961727,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -715,10 +775,10 @@
  },
  "summary_day": "2026-12-28",
  "opt_checked": {
-  "NIFTY CE": 1798516058,
-  "NIFTY PE": 1798516058,
-  "BANKNIFTY CE": 1798516058,
-  "BANKNIFTY PE": 1798516058
+  "NIFTY CE": 1798516961,
+  "NIFTY PE": 1798516961,
+  "BANKNIFTY CE": 1798516961,
+  "BANKNIFTY PE": 1798516961
  },
  "alerted": {
   "dhan": "2026-12-23"
