@@ -114705,5 +114705,54 @@
    "range_pct": 1.8,
    "dte": 27
   }
+ },
+ {
+  "id": "1798522560000-6825",
+  "symbol": "BANKNIFTY 29DEC 63000 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 70.1,
+  "exit": 272.5,
+  "entry_time": 1798522560000,
+  "exit_time": 1798532220000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 47.75,
+  "tp": null,
+  "high": 353.1,
+  "low": 54.45,
+  "nifty": -0.33,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 6072.0,
+  "charges": 63.79,
+  "net": 5997.93,
+  "spread_cost": 10.28,
+  "underlying": "BANKNIFTY",
+  "expiry": "2026-12-29",
+  "strike": 63000.0,
+  "otm": 1,
+  "leg": "BANKNIFTY PE",
+  "live": true,
+  "context": {
+   "vix": 12.89,
+   "vix_rank": 31,
+   "nifty_day": -0.33,
+   "nifty_sma20": -1.48,
+   "range_pct": 1.8,
+   "dte": 0
+  }
  }
 ]

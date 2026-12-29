@@ -22,7 +22,7 @@
    "passed": false,
    "high": 135.9,
    "low": 11.450000000000001,
-   "ltp": 135.9,
+   "ltp": 117.65,
    "nifty": -0.22,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 223.25,
-   "hedge_ltp": 87.35
+   "sold_ltp": 171.2,
+   "hedge_ltp": 53.55
   },
   {
    "id": "1798518600000-6819-ATR-H",
@@ -83,7 +83,7 @@
    "passed": false,
    "high": 53.400000000000006,
    "low": 8.399999999999999,
-   "ltp": 52.4,
+   "ltp": 50.85,
    "nifty": -0.04,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 65.0,
-   "hedge_ltp": 12.6
+   "sold_ltp": 60.0,
+   "hedge_ltp": 9.15
   },
   {
    "id": "1798519560000-6821-S",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 9.85,
+   "stop": 8.15,
    "time": 1798519560000,
    "status": "open",
    "passed": false,
    "high": 117.1,
-   "low": 5.6,
-   "ltp": 6.6,
+   "low": 3.8,
+   "ltp": 4.75,
    "nifty": -0.17,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -182,55 +182,6 @@
    }
   },
   {
-   "id": "1798522560000-6825",
-   "symbol": "BANKNIFTY 29DEC 63000 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 70.1,
-   "sl": 47.75,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 264.45,
-   "time": 1798522560000,
-   "status": "open",
-   "passed": false,
-   "high": 353.1,
-   "low": 54.45,
-   "ltp": 310.55,
-   "nifty": -0.33,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY PE",
-   "underlying": "BANKNIFTY",
-   "security_id": 53247,
-   "expiry": "2026-12-29",
-   "strike": 63000.0,
-   "otm": 1,
-   "live": true,
-   "context": {
-    "vix": 12.89,
-    "vix_rank": 31,
-    "nifty_day": -0.33,
-    "nifty_sma20": -1.48,
-    "range_pct": 1.8,
-    "dte": 0
-   }
-  },
-  {
    "id": "1798522560000-6825-S",
    "symbol": "BANKNIFTY 29DEC 63200 CE",
    "side": "SELL",
@@ -245,13 +196,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 13.7,
+   "stop": 10.85,
    "time": 1798522560000,
    "status": "open",
    "passed": false,
    "high": 100.75,
-   "low": 6.85,
-   "ltp": 7.85,
+   "low": 4.65,
+   "ltp": 6.25,
    "nifty": -0.33,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1386,6 +1337,7 @@
  ],
  "seq": 6853,
  "log": [
+  "29 Dec 13:47  BANKNIFTY 29DEC 63000 PE: Below prev HA low at 272.5 (OPT ATM HA)",
   "29 Dec 13:32  OPT RSI X: 0 new triggers, 0 entered",
   "29 Dec 13:32  OPT RSI: 0 entered, 0 triggers still watched",
   "29 Dec 13:32  HA CE/PE alert (15m candles ending 13:30, 46 of 46 checked): SOLARINDS 25JAN 19500 PE 15m, AMBER 25JAN 6300 CE 15m, PERSISTENT 25JAN 6100 PE 15m, MCX 25JAN 3850 CE 15m",
@@ -1684,11 +1636,10 @@
   "28 Dec 13:17  TVSMOTOR 25JAN 4250 CE: SELL RSI X SELL 175 at 137.05, SL 138.6, margin \u20b9139,329, hedge 4500 CE bought at 51.0, hedged margin \u20b974,865",
   "28 Dec 13:17  TVSMOTOR 25JAN 4250 PE: OPT RSI X signal (2H SMA 14 cross bearish at the candle's close (RSI 38.7, SMA RSI 39.4) \u2192 PE): buy switched off, the sell only",
   "28 Dec 13:17  DIVISLAB 25JAN 12900 PE: SELL RSI X SELL 100 at 361.35, SL 379.3, margin \u20b9227,073, hedge 12400 PE bought at 180.2, hedged margin \u20b9111,130",
-  "28 Dec 13:17  DIVISLAB 25JAN 12900 CE: OPT RSI X signal (2H RSI 60 cross bullish at the candle's close (RSI 62.0, SMA RSI 58.9) \u2192 CE): buy switched off, the sell only",
-  "28 Dec 13:17  ATHERENERG 25JAN 2160 PE: SELL RSI X SELL 375 at 98.7, SL 101.2, margin \u20b9395,192"
+  "28 Dec 13:17  DIVISLAB 25JAN 12900 CE: OPT RSI X signal (2H RSI 60 cross bullish at the candle's close (RSI 62.0, SMA RSI 58.9) \u2192 CE): buy switched off, the sell only"
  ],
- "page_run": 1798531360784,
- "updated": 1798531360784,
+ "page_run": 1798532257791,
+ "updated": 1798532257791,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1709,10 +1660,10 @@
  },
  "summary_day": "2026-12-28",
  "opt_checked": {
-  "NIFTY CE": 1798531359,
-  "NIFTY PE": 1798531359,
-  "BANKNIFTY CE": 1798531359,
-  "BANKNIFTY PE": 1798531359
+  "NIFTY CE": 1798532257,
+  "NIFTY PE": 1798532257,
+  "BANKNIFTY CE": 1798532257,
+  "BANKNIFTY PE": 1798532257
  },
  "alerted": {
   "dhan": "2026-12-23"
