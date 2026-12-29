@@ -2,6 +2,333 @@
  "capital": 1000000,
  "positions": [
   {
+   "id": "1798003979695-6638",
+   "symbol": "PHOENIXLTD",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 350,
+   "entry": 2310.3,
+   "sl": 2196.4,
+   "tp": 2379.6,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 34.65,
+    "step": 11.55
+   },
+   "style": "trail",
+   "system": "RSI Daily",
+   "stop": 2196.4,
+   "time": 1798003979695,
+   "status": "open",
+   "passed": false,
+   "high": 2360.0,
+   "low": 2268.4,
+   "nifty": -0.42,
+   "source": "Auto Daily",
+   "timeframes": [
+    "DAILY"
+   ],
+   "strategies": [
+    "DAILY RSI  BULLISH STRATEGY"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1798003979695,
+    "price": 2310.3
+   },
+   "protect": {
+    "atr": 70.36,
+    "cost": 1.49,
+    "since": 1798003979695
+   },
+   "context": {
+    "vix": 13.32,
+    "vix_rank": 37,
+    "nifty_day": -0.42,
+    "nifty_sma20": -1.65,
+    "range_pct": 1.9
+   }
+  },
+  {
+   "id": "1798012908408-6694",
+   "symbol": "PETRONET",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 1900,
+   "entry": 335.05,
+   "sl": 330.0,
+   "tp": 345.1,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 5.05,
+    "step": 1.7
+   },
+   "style": "trail",
+   "system": "RSI Daily",
+   "stop": 335.31,
+   "time": 1798012908408,
+   "status": "open",
+   "passed": false,
+   "high": 345.0,
+   "low": 335.05,
+   "nifty": -1.24,
+   "source": "Auto Daily",
+   "timeframes": [
+    "DAILY"
+   ],
+   "strategies": [
+    "DAILY RSI  BULLISH STRATEGY"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1798012908408,
+    "price": 335.05
+   },
+   "protect": {
+    "atr": 9.1,
+    "cost": 0.26,
+    "since": 1798012908408
+   },
+   "context": {
+    "vix": 13.18,
+    "vix_rank": 35,
+    "nifty_day": -1.24,
+    "nifty_sma20": -1.44,
+    "range_pct": 1.9
+   }
+  },
+  {
+   "id": "1798436855176-6781",
+   "symbol": "DRREDDY",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 625,
+   "entry": 1357.0,
+   "sl": 1313.1,
+   "tp": 1397.7,
+   "tsl": {
+    "on": false
+   },
+   "run": {
+    "trail": 20.35,
+    "step": 6.8
+   },
+   "style": "trail",
+   "system": "RSI Daily",
+   "stop": 1313.1,
+   "time": 1798436855176,
+   "status": "open",
+   "passed": false,
+   "high": 1366,
+   "low": 1347.7,
+   "nifty": 0.32,
+   "source": "Auto Daily",
+   "timeframes": [
+    "DAILY"
+   ],
+   "strategies": [
+    "DAILY RSI  BULLISH STRATEGY"
+   ],
+   "agrees": "Not on watchlist",
+   "sma_rsi": null,
+   "first_seen": {
+    "time": 1798436855176,
+    "price": 1357.0
+   },
+   "protect": {
+    "atr": 37.26,
+    "cost": 0.89,
+    "since": 1798436855176
+   },
+   "context": {
+    "vix": 13.06,
+    "vix_rank": 34,
+    "nifty_day": 0.36,
+    "nifty_sma20": -1.41,
+    "range_pct": 1.79
+   }
+  },
+  {
+   "id": "1798520400000-6822-S",
+   "symbol": "APOLLOHOSP 25JAN 9600 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 125,
+   "entry": 205.4,
+   "sl": 236.15,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI",
+   "stop": 216.0,
+   "time": 1798520400000,
+   "status": "open",
+   "passed": false,
+   "high": 218.25,
+   "low": 205.4,
+   "ltp": 214.0,
+   "nifty": -0.26,
+   "source": "Auto SELL RSI",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "sold beside APOLLOHOSP 25JAN 9600 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "APOLLOHOSP|CE|SELL",
+   "underlying": "APOLLOHOSP",
+   "instrument": "OPTSTK",
+   "security_id": 72076,
+   "expiry": "2027-01-25",
+   "strike": 9600.0,
+   "otm": 0,
+   "why": "sold beside APOLLOHOSP 25JAN 9600 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
+   "mirror_of": "1798520400000-6822",
+   "margin": null,
+   "hedge": {
+    "strike": 9100.0,
+    "security_id": 83880,
+    "entry": 51.0,
+    "margin": null
+   },
+   "context": {
+    "vix": 12.91,
+    "vix_rank": 32,
+    "nifty_day": -0.26,
+    "nifty_sma20": -1.41,
+    "range_pct": 1.8,
+    "dte": 27
+   }
+  },
+  {
+   "id": "1798521300000-6823-S",
+   "symbol": "ABB 25JAN 7600 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 125,
+   "entry": 213.0,
+   "sl": 216.4,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI",
+   "stop": 214.35,
+   "time": 1798521300000,
+   "status": "open",
+   "passed": false,
+   "high": 214.35,
+   "low": 188.6,
+   "ltp": 189.15,
+   "nifty": -0.23,
+   "source": "Auto SELL RSI",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "sold beside ABB 25JAN 7600 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "ABB|CE|SELL",
+   "underlying": "ABB",
+   "instrument": "OPTSTK",
+   "security_id": 68045,
+   "expiry": "2027-01-25",
+   "strike": 7600.0,
+   "otm": 0,
+   "why": "sold beside ABB 25JAN 7600 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high",
+   "mirror_of": "1798521300000-6823",
+   "margin": 184425.62,
+   "hedge": {
+    "strike": 7100.0,
+    "security_id": 78186,
+    "entry": 57.6,
+    "margin": 96878.75
+   },
+   "context": {
+    "vix": 12.88,
+    "vix_rank": 31,
+    "nifty_day": -0.23,
+    "nifty_sma20": -1.4,
+    "range_pct": 1.8,
+    "dte": 27
+   }
+  },
+  {
+   "id": "1798522200000-6824-S",
+   "symbol": "ATHERENERG 25JAN 2180 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 375,
+   "entry": 101.0,
+   "sl": 102.0,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL RSI",
+   "stop": 102.0,
+   "time": 1798522200000,
+   "status": "open",
+   "passed": false,
+   "high": 101.0,
+   "low": 101.0,
+   "ltp": 101.0,
+   "nifty": -0.3,
+   "source": "Auto SELL RSI",
+   "timeframes": [
+    "15m"
+   ],
+   "strategies": [
+    "sold beside ATHERENERG 25JAN 2180 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "ATHERENERG|CE|SELL",
+   "underlying": "ATHERENERG",
+   "instrument": "OPTSTK",
+   "security_id": 85641,
+   "expiry": "2027-01-25",
+   "strike": 2180.0,
+   "otm": 0,
+   "why": "sold beside ATHERENERG 25JAN 2180 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
+   "mirror_of": "1798522200000-6824",
+   "margin": 403700.62,
+   "hedge": {
+    "strike": 2080.0,
+    "security_id": 72956,
+    "entry": 58.5,
+    "margin": 88511.25
+   },
+   "context": {
+    "vix": 12.87,
+    "vix_rank": 31,
+    "nifty_day": -0.3,
+    "nifty_sma20": -1.45,
+    "range_pct": 1.8,
+    "dte": 27
+   }
+  },
+  {
    "id": "1798515960000-6808-ATR-H",
    "symbol": "BANKNIFTY 29DEC 62900 PE / 62700",
    "side": "SELL",
@@ -180,279 +507,15 @@
     "range_pct": 1.8,
     "dte": 0
    }
-  },
-  {
-   "id": "1798003979695-6638",
-   "symbol": "PHOENIXLTD",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 350,
-   "entry": 2310.3,
-   "sl": 2196.4,
-   "tp": 2379.6,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 34.65,
-    "step": 11.55
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 2196.4,
-   "time": 1798003979695,
-   "status": "open",
-   "passed": false,
-   "high": 2360.0,
-   "low": 2268.4,
-   "nifty": -0.42,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1798003979695,
-    "price": 2310.3
-   },
-   "protect": {
-    "atr": 70.36,
-    "cost": 1.49,
-    "since": 1798003979695
-   },
-   "context": {
-    "vix": 13.32,
-    "vix_rank": 37,
-    "nifty_day": -0.42,
-    "nifty_sma20": -1.65,
-    "range_pct": 1.9
-   }
-  },
-  {
-   "id": "1798012908408-6694",
-   "symbol": "PETRONET",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 1900,
-   "entry": 335.05,
-   "sl": 330.0,
-   "tp": 345.1,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 5.05,
-    "step": 1.7
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 335.31,
-   "time": 1798012908408,
-   "status": "open",
-   "passed": false,
-   "high": 345.0,
-   "low": 335.05,
-   "nifty": -1.24,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1798012908408,
-    "price": 335.05
-   },
-   "protect": {
-    "atr": 9.1,
-    "cost": 0.26,
-    "since": 1798012908408
-   },
-   "context": {
-    "vix": 13.18,
-    "vix_rank": 35,
-    "nifty_day": -1.24,
-    "nifty_sma20": -1.44,
-    "range_pct": 1.9
-   }
-  },
-  {
-   "id": "1798436855176-6781",
-   "symbol": "DRREDDY",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 625,
-   "entry": 1357.0,
-   "sl": 1313.1,
-   "tp": 1397.7,
-   "tsl": {
-    "on": false
-   },
-   "run": {
-    "trail": 20.35,
-    "step": 6.8
-   },
-   "style": "trail",
-   "system": "RSI Daily",
-   "stop": 1313.1,
-   "time": 1798436855176,
-   "status": "open",
-   "passed": false,
-   "high": 1366,
-   "low": 1347.7,
-   "nifty": 0.32,
-   "source": "Auto Daily",
-   "timeframes": [
-    "DAILY"
-   ],
-   "strategies": [
-    "DAILY RSI  BULLISH STRATEGY"
-   ],
-   "agrees": "Not on watchlist",
-   "sma_rsi": null,
-   "first_seen": {
-    "time": 1798436855176,
-    "price": 1357.0
-   },
-   "protect": {
-    "atr": 37.26,
-    "cost": 0.89,
-    "since": 1798436855176
-   },
-   "context": {
-    "vix": 13.06,
-    "vix_rank": 34,
-    "nifty_day": 0.36,
-    "nifty_sma20": -1.41,
-    "range_pct": 1.79
-   }
-  },
-  {
-   "id": "1798520400000-6822-S",
-   "symbol": "APOLLOHOSP 25JAN 9600 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 125,
-   "entry": 205.4,
-   "sl": 236.15,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL RSI",
-   "stop": 220.6,
-   "time": 1798520400000,
-   "status": "open",
-   "passed": false,
-   "high": 218.25,
-   "low": 205.4,
-   "ltp": 215.0,
-   "nifty": -0.26,
-   "source": "Auto SELL RSI",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "sold beside APOLLOHOSP 25JAN 9600 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "APOLLOHOSP|CE|SELL",
-   "underlying": "APOLLOHOSP",
-   "instrument": "OPTSTK",
-   "security_id": 72076,
-   "expiry": "2027-01-25",
-   "strike": 9600.0,
-   "otm": 0,
-   "why": "sold beside APOLLOHOSP 25JAN 9600 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m Higher high",
-   "mirror_of": "1798520400000-6822",
-   "margin": null,
-   "hedge": {
-    "strike": 9100.0,
-    "security_id": 83880,
-    "entry": 51.0,
-    "margin": null
-   },
-   "context": {
-    "vix": 12.91,
-    "vix_rank": 32,
-    "nifty_day": -0.26,
-    "nifty_sma20": -1.41,
-    "range_pct": 1.8,
-    "dte": 27
-   }
-  },
-  {
-   "id": "1798521300000-6823-S",
-   "symbol": "ABB 25JAN 7600 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 125,
-   "entry": 213.0,
-   "sl": 216.4,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL RSI",
-   "stop": 216.4,
-   "time": 1798521300000,
-   "status": "open",
-   "passed": false,
-   "high": 214.35,
-   "low": 213.0,
-   "ltp": 214.35,
-   "nifty": -0.23,
-   "source": "Auto SELL RSI",
-   "timeframes": [
-    "15m"
-   ],
-   "strategies": [
-    "sold beside ABB 25JAN 7600 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "ABB|CE|SELL",
-   "underlying": "ABB",
-   "instrument": "OPTSTK",
-   "security_id": 68045,
-   "expiry": "2027-01-25",
-   "strike": 7600.0,
-   "otm": 0,
-   "why": "sold beside ABB 25JAN 7600 CE (OPT RSI): RSI 2H/4H bullish \u2192 CE 15m Higher high",
-   "mirror_of": "1798521300000-6823",
-   "margin": 184425.62,
-   "hedge": {
-    "strike": 7100.0,
-    "security_id": 78186,
-    "entry": 57.6,
-    "margin": 96878.75
-   },
-   "context": {
-    "vix": 12.88,
-    "vix_rank": 31,
-    "nifty_day": -0.23,
-    "nifty_sma20": -1.4,
-    "range_pct": 1.8,
-    "dte": 27
-   }
   }
  ],
- "seq": 6823,
+ "seq": 6824,
  "log": [
+  "29 Dec 11:03  OPT RSI X: 0 new triggers, 0 entered",
+  "29 Dec 11:03  OPT RSI: 0 entered, 5 triggers still watched",
+  "29 Dec 11:03  ATHERENERG 25JAN 2180 PE: SELL RSI SELL 375 at 101.0, SL 102.0, margin \u20b9403,701, hedge 2080 PE bought at 58.5, hedged margin \u20b988,511",
+  "29 Dec 11:03  ATHERENERG 25JAN 2180 CE: OPT RSI signal (RSI 2H bullish \u2192 CE 15m Higher high): buy switched off, the sell only",
+  "29 Dec 11:03  HA CE/PE alert (15m candles ending 11:00, 46 of 46 checked): TATAELXSI 25JAN 3700 PE 15m, DRREDDY 25JAN 1360 CE 15m",
   "29 Dec 10:47  OPT RSI X: 0 new triggers, 0 entered",
   "29 Dec 10:47  OPT RSI: 0 entered, 4 triggers still watched",
   "29 Dec 10:47  ABB 25JAN 7600 PE: SELL RSI SELL 125 at 213.0, SL 216.4, margin \u20b9184,426, hedge 7100 PE bought at 57.6, hedged margin \u20b996,879",
@@ -747,15 +810,10 @@
   "28 Dec 09:32  TVSMOTOR 25JAN 4200 CE: SELL RSI X SELL 175 at 160.1, SL 172.15, margin \u20b9146,103, hedge 4450 CE bought at 69.05, hedged margin \u20b977,840",
   "28 Dec 09:32  TVSMOTOR 25JAN 4200 PE: OPT RSI X signal (4H RSI 40 cross bearish at the candle's close (RSI 39.4, SMA RSI 42.0) \u2192 PE): buy switched off, the sell only",
   "28 Dec 09:32  DIXON 25JAN 12250 CE: SELL RSI X SELL 50 at 470.9, SL 482.0, margin \u20b9153,777, hedge 13500 CE bought at 126.4, hedged margin \u20b979,942",
-  "28 Dec 09:32  DIXON 25JAN 12250 PE: OPT RSI X signal (4H RSI 40 cross bearish at the candle's close (RSI 38.1, SMA RSI 43.7) \u2192 PE): buy switched off, the sell only",
-  "28 Dec 09:32  SELL RSI X TATAELXSI CE: no price or HA high above it at 09:15",
-  "28 Dec 09:32  TATAELXSI 25JAN 3650 PE: OPT RSI X signal (4H SMA 14 cross bearish at the candle's close (RSI 44.2, SMA RSI 45.0) \u2192 PE): buy switched off, the sell only",
-  "28 Dec 09:32  SELL RSI X ALKEM PE: no price or HA high above it at 09:15",
-  "28 Dec 09:32  ALKEM 25JAN 5300 CE: OPT RSI X signal (4H SMA 14 cross bullish at the candle's open (RSI 55.4, SMA RSI 58.8) \u2192 CE): buy switched off, the sell only",
-  "28 Dec 09:32  ALKEM 25JAN 5300 CE: SELL RSI X SELL 125 at 144.95, SL 160.0, margin \u20b9118,733, hedge 5550 CE bought at 55.25, hedged margin \u20b960,330"
+  "28 Dec 09:32  DIXON 25JAN 12250 PE: OPT RSI X signal (4H RSI 40 cross bearish at the candle's close (RSI 38.1, SMA RSI 43.7) \u2192 PE): buy switched off, the sell only"
  ],
- "page_run": 1798522361438,
- "updated": 1798522361438,
+ "page_run": 1798522412420,
+ "updated": 1798522412420,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -803,6 +861,7 @@
     "leg": "PE",
     "bias": "Bearish",
     "timeframes": [
+     "2H",
      "4H"
     ],
     "since": 1798516056.256,
@@ -839,8 +898,8 @@
      "2H"
     ],
     "since": 1798517860.795,
-    "checked": 1798521458,
-    "status": "watching"
+    "checked": 1798522412,
+    "status": "entered"
    },
    "MAZDOCK|PE": {
     "symbol": "MAZDOCK",
@@ -930,7 +989,7 @@
      "2H"
     ],
     "since": 1798519655.856,
-    "checked": 1798521458,
+    "checked": 1798522412,
     "status": "watching"
    },
    "VBL|PE": {
@@ -963,7 +1022,7 @@
      "2H"
     ],
     "since": 1798520556.204,
-    "checked": 1798521458,
+    "checked": 1798522412,
     "status": "watching"
    },
    "M&M|CE": {
@@ -1062,7 +1121,7 @@
      "2H"
     ],
     "since": 1798521458.534,
-    "checked": 1798521458,
+    "checked": 1798522412,
     "status": "watching"
    },
    "IDFCFIRSTB|PE": {
@@ -1075,6 +1134,61 @@
     "since": 1798521458.534,
     "checked": 0,
     "status": "ATR 2: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "GLENMARK|CE": {
+    "symbol": "GLENMARK",
+    "leg": "CE",
+    "bias": "Bullish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1798522412.42,
+    "checked": 1798522412,
+    "status": "watching"
+   },
+   "BPCL|PE": {
+    "symbol": "BPCL",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1798522412.42,
+    "checked": 0,
+    "status": "ATR 6: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "NESTLEIND|PE": {
+    "symbol": "NESTLEIND",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1798522412.42,
+    "checked": 0,
+    "status": "ATR 25: \u2264 100 and \u2264 3.5\u00d7 strike"
+   },
+   "TATAELXSI|PE": {
+    "symbol": "TATAELXSI",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1798522412.42,
+    "checked": 1798522412,
+    "status": "watching"
+   },
+   "PIIND|PE": {
+    "symbol": "PIIND",
+    "leg": "PE",
+    "bias": "Bearish",
+    "timeframes": [
+     "2H"
+    ],
+    "since": 1798522412.42,
+    "checked": 0,
+    "status": "ATR 61: \u2264 100 and \u2264 3.5\u00d7 strike"
    }
   }
  },
@@ -1523,10 +1637,9 @@
   }
  },
  "opt_ha_alert": {
-  "end": 1798521300,
+  "end": 1798522200,
   "frames": [
-   "15m",
-   "30m"
+   "15m"
   ],
   "checked": [
    "NIFTY",
@@ -1637,112 +1750,112 @@
   "CANBK"
  ],
  "stk_checked": {
-  "POWERINDIA CE": 1798521458,
-  "POWERINDIA PE": 1798521458,
-  "BOSCHLTD CE": 1798521458,
-  "BOSCHLTD PE": 1798521458,
-  "FORCEMOT CE": 1798521458,
-  "FORCEMOT PE": 1798521458,
-  "PAGEIND CE": 1798521458,
-  "PAGEIND PE": 1798521458,
-  "SHREECEM CE": 1798521458,
-  "SHREECEM PE": 1798521458,
-  "SOLARINDS CE": 1798521458,
-  "SOLARINDS PE": 1798521458,
-  "DIXON CE": 1798521458,
-  "DIXON PE": 1798521458,
-  "MARUTI CE": 1798521458,
-  "MARUTI PE": 1798521458,
-  "DIVISLAB CE": 1798521458,
-  "DIVISLAB PE": 1798521458,
-  "AMBER CE": 1798521458,
-  "AMBER PE": 1798521458,
-  "ULTRACEMCO CE": 1798521458,
-  "ULTRACEMCO PE": 1798521458,
-  "OFSS CE": 1798521458,
-  "OFSS PE": 1798521458,
-  "BAJAJ-AUTO CE": 1798521458,
-  "BAJAJ-AUTO PE": 1798521458,
-  "POLYCAB CE": 1798521458,
-  "POLYCAB PE": 1798521458,
-  "EICHERMOT CE": 1798521458,
-  "EICHERMOT PE": 1798521458,
-  "APOLLOHOSP CE": 1798521458,
-  "APOLLOHOSP PE": 1798521458,
-  "PERSISTENT CE": 1798521458,
-  "PERSISTENT PE": 1798521458,
-  "ABB CE": 1798521458,
-  "ABB PE": 1798521458,
-  "GVT&D CE": 1798521458,
-  "GVT&D PE": 1798521458,
-  "HEROMOTOCO CE": 1798521458,
-  "HEROMOTOCO PE": 1798521458,
-  "MCX CE": 1798521458,
-  "MCX PE": 1798521458,
-  "KAYNES CE": 1798521458,
-  "KAYNES PE": 1798521458,
-  "INDIGO CE": 1798521458,
-  "INDIGO PE": 1798521458,
-  "KEI CE": 1798521458,
-  "KEI PE": 1798521458,
-  "BRITANNIA CE": 1798521458,
-  "BRITANNIA PE": 1798521458,
-  "ENRIN CE": 1798521458,
-  "ENRIN PE": 1798521458,
-  "CUMMINSIND CE": 1798521458,
-  "CUMMINSIND PE": 1798521458,
-  "LTM CE": 1798521458,
-  "LTM PE": 1798521458,
-  "BSE CE": 1798521458,
-  "BSE PE": 1798521458,
-  "TVSMOTOR CE": 1798521458,
-  "TVSMOTOR PE": 1798521458,
-  "HAL CE": 1798521458,
-  "HAL PE": 1798521458,
-  "TITAN CE": 1798521458,
-  "TITAN PE": 1798521458,
-  "ALKEM CE": 1798521458,
-  "ALKEM PE": 1798521458,
-  "TATAELXSI CE": 1798521458,
-  "TATAELXSI PE": 1798521458,
-  "APLAPOLLO CE": 1798521458,
-  "APLAPOLLO PE": 1798521458,
-  "RADICO CE": 1798521458,
-  "RADICO PE": 1798521458,
-  "TORNTPHARM CE": 1798521458,
-  "TORNTPHARM PE": 1798521458,
-  "SIEMENS CE": 1798521458,
-  "SIEMENS PE": 1798521458,
-  "PHOENIXLTD CE": 1798521458,
-  "PHOENIXLTD PE": 1798521458,
-  "LAURUSLABS CE": 1798521458,
-  "LAURUSLABS PE": 1798521458,
-  "COFORGE CE": 1798521458,
-  "COFORGE PE": 1798521458,
-  "HDFCAMC CE": 1798521458,
-  "HDFCAMC PE": 1798521458,
-  "TCS CE": 1798521458,
-  "TCS PE": 1798521458,
-  "GRASIM CE": 1798521458,
-  "GRASIM PE": 1798521458,
-  "PAYTM CE": 1798521458,
-  "PAYTM PE": 1798521458,
-  "WAAREEENER CE": 1798521458,
-  "WAAREEENER PE": 1798521458,
-  "ICICIBANK CE": 1798521458,
-  "ICICIBANK PE": 1798521458,
-  "AXISBANK CE": 1798521458,
-  "AXISBANK PE": 1798521458,
-  "LICHSGFIN CE": 1798521458,
-  "LICHSGFIN PE": 1798521458,
-  "UPL CE": 1798521458,
-  "UPL PE": 1798521458,
-  "ANGELONE CE": 1798521458,
-  "ANGELONE PE": 1798521458,
-  "PNB CE": 1798521458,
-  "PNB PE": 1798521458,
-  "CANBK CE": 1798521458,
-  "CANBK PE": 1798521458
+  "POWERINDIA CE": 1798522412,
+  "POWERINDIA PE": 1798522412,
+  "BOSCHLTD CE": 1798522412,
+  "BOSCHLTD PE": 1798522412,
+  "FORCEMOT CE": 1798522412,
+  "FORCEMOT PE": 1798522412,
+  "PAGEIND CE": 1798522412,
+  "PAGEIND PE": 1798522412,
+  "SHREECEM CE": 1798522412,
+  "SHREECEM PE": 1798522412,
+  "SOLARINDS CE": 1798522412,
+  "SOLARINDS PE": 1798522412,
+  "DIXON CE": 1798522412,
+  "DIXON PE": 1798522412,
+  "MARUTI CE": 1798522412,
+  "MARUTI PE": 1798522412,
+  "DIVISLAB CE": 1798522412,
+  "DIVISLAB PE": 1798522412,
+  "AMBER CE": 1798522412,
+  "AMBER PE": 1798522412,
+  "ULTRACEMCO CE": 1798522412,
+  "ULTRACEMCO PE": 1798522412,
+  "OFSS CE": 1798522412,
+  "OFSS PE": 1798522412,
+  "BAJAJ-AUTO CE": 1798522412,
+  "BAJAJ-AUTO PE": 1798522412,
+  "POLYCAB CE": 1798522412,
+  "POLYCAB PE": 1798522412,
+  "EICHERMOT CE": 1798522412,
+  "EICHERMOT PE": 1798522412,
+  "APOLLOHOSP CE": 1798522412,
+  "APOLLOHOSP PE": 1798522412,
+  "PERSISTENT CE": 1798522412,
+  "PERSISTENT PE": 1798522412,
+  "ABB CE": 1798522412,
+  "ABB PE": 1798522412,
+  "GVT&D CE": 1798522412,
+  "GVT&D PE": 1798522412,
+  "HEROMOTOCO CE": 1798522412,
+  "HEROMOTOCO PE": 1798522412,
+  "MCX CE": 1798522412,
+  "MCX PE": 1798522412,
+  "KAYNES CE": 1798522412,
+  "KAYNES PE": 1798522412,
+  "INDIGO CE": 1798522412,
+  "INDIGO PE": 1798522412,
+  "KEI CE": 1798522412,
+  "KEI PE": 1798522412,
+  "BRITANNIA CE": 1798522412,
+  "BRITANNIA PE": 1798522412,
+  "ENRIN CE": 1798522412,
+  "ENRIN PE": 1798522412,
+  "CUMMINSIND CE": 1798522412,
+  "CUMMINSIND PE": 1798522412,
+  "LTM CE": 1798522412,
+  "LTM PE": 1798522412,
+  "BSE CE": 1798522412,
+  "BSE PE": 1798522412,
+  "TVSMOTOR CE": 1798522412,
+  "TVSMOTOR PE": 1798522412,
+  "HAL CE": 1798522412,
+  "HAL PE": 1798522412,
+  "TITAN CE": 1798522412,
+  "TITAN PE": 1798522412,
+  "ALKEM CE": 1798522412,
+  "ALKEM PE": 1798522412,
+  "TATAELXSI CE": 1798522412,
+  "TATAELXSI PE": 1798522412,
+  "APLAPOLLO CE": 1798522412,
+  "APLAPOLLO PE": 1798522412,
+  "RADICO CE": 1798522412,
+  "RADICO PE": 1798522412,
+  "TORNTPHARM CE": 1798522412,
+  "TORNTPHARM PE": 1798522412,
+  "SIEMENS CE": 1798522412,
+  "SIEMENS PE": 1798522412,
+  "PHOENIXLTD CE": 1798522412,
+  "PHOENIXLTD PE": 1798522412,
+  "LAURUSLABS CE": 1798522412,
+  "LAURUSLABS PE": 1798522412,
+  "COFORGE CE": 1798522412,
+  "COFORGE PE": 1798522412,
+  "HDFCAMC CE": 1798522412,
+  "HDFCAMC PE": 1798522412,
+  "TCS CE": 1798522412,
+  "TCS PE": 1798522412,
+  "GRASIM CE": 1798522412,
+  "GRASIM PE": 1798522412,
+  "PAYTM CE": 1798522412,
+  "PAYTM PE": 1798522412,
+  "WAAREEENER CE": 1798522412,
+  "WAAREEENER PE": 1798522412,
+  "ICICIBANK CE": 1798522412,
+  "ICICIBANK PE": 1798522412,
+  "AXISBANK CE": 1798522412,
+  "AXISBANK PE": 1798522412,
+  "LICHSGFIN CE": 1798522412,
+  "LICHSGFIN PE": 1798522412,
+  "UPL CE": 1798522412,
+  "UPL PE": 1798522412,
+  "ANGELONE CE": 1798522412,
+  "ANGELONE PE": 1798522412,
+  "PNB CE": 1798522412,
+  "PNB PE": 1798522412,
+  "CANBK CE": 1798522412,
+  "CANBK PE": 1798522412
  },
  "stk_vp": {
   "day": "2026-12-29",
