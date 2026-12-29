@@ -22,7 +22,7 @@
    "passed": false,
    "high": 26.349999999999998,
    "low": 11.450000000000001,
-   "ltp": 18.4,
+   "ltp": 20.55,
    "nifty": -0.22,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 29.7,
-   "hedge_ltp": 11.3
+   "sold_ltp": 32.05,
+   "hedge_ltp": 11.5
   },
   {
    "id": "1798518600000-6819-ATR-H",
@@ -81,9 +81,9 @@
    "time": 1798518600000,
    "status": "open",
    "passed": false,
-   "high": 11.200000000000001,
+   "high": 11.850000000000001,
    "low": 8.399999999999999,
-   "ltp": 8.4,
+   "ltp": 11.85,
    "nifty": -0.04,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 10.85,
-   "hedge_ltp": 2.45
+   "sold_ltp": 14.9,
+   "hedge_ltp": 3.05
   },
   {
    "id": "1798519560000-6821-S",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 152.9,
+   "stop": 114.2,
    "time": 1798519560000,
    "status": "open",
    "passed": false,
    "high": 117.1,
-   "low": 62.2,
-   "ltp": 85.35,
+   "low": 58.5,
+   "ltp": 71.4,
    "nifty": -0.17,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -754,8 +754,8 @@
   "28 Dec 09:32  ALKEM 25JAN 5300 CE: OPT RSI X signal (4H SMA 14 cross bullish at the candle's open (RSI 55.4, SMA RSI 58.8) \u2192 CE): buy switched off, the sell only",
   "28 Dec 09:32  ALKEM 25JAN 5300 CE: SELL RSI X SELL 125 at 144.95, SL 160.0, margin \u20b9118,733, hedge 5550 CE bought at 55.25, hedged margin \u20b960,330"
  ],
- "page_run": 1798521458534,
- "updated": 1798521458534,
+ "page_run": 1798522361438,
+ "updated": 1798522361438,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -776,10 +776,10 @@
  },
  "summary_day": "2026-12-28",
  "opt_checked": {
-  "NIFTY CE": 1798521455,
-  "NIFTY PE": 1798521455,
-  "BANKNIFTY CE": 1798521455,
-  "BANKNIFTY PE": 1798521455
+  "NIFTY CE": 1798522361,
+  "NIFTY PE": 1798522361,
+  "BANKNIFTY CE": 1798522361,
+  "BANKNIFTY PE": 1798522361
  },
  "alerted": {
   "dhan": "2026-12-23"
