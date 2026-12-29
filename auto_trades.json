@@ -16,13 +16,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 138.45,
+   "stop": 110.75,
    "time": 1798515960000,
    "status": "open",
    "passed": false,
    "high": 171.75,
-   "low": 46.3,
-   "ltp": 50.45,
+   "low": 34.4,
+   "ltp": 50.25,
    "nifty": -0.22,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -79,8 +79,8 @@
    "status": "open",
    "passed": false,
    "high": 21.249999999999996,
-   "low": 11.899999999999999,
-   "ltp": 11.9,
+   "low": 11.450000000000001,
+   "ltp": 11.45,
    "nifty": -0.22,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -117,17 +117,65 @@
     "range_pct": 1.8,
     "dte": 0
    },
-   "sold_ltp": 23.9,
-   "hedge_ltp": 12.0
+   "sold_ltp": 22.8,
+   "hedge_ltp": 11.35
   },
   {
-   "id": "1798516080000-6812-S",
-   "symbol": "BANKNIFTY 29DEC 63400 CE",
+   "id": "1798518600000-6819",
+   "symbol": "NIFTY 29DEC 25400 CE",
+   "side": "BUY",
+   "lots": 1,
+   "qty": 65,
+   "entry": 56.4,
+   "sl": 30.25,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_ha",
+   "system": "OPT ATM HA",
+   "stop": 30.25,
+   "time": 1798518600000,
+   "status": "open",
+   "passed": false,
+   "high": 58.55,
+   "low": 44.55,
+   "ltp": 46.15,
+   "nifty": -0.04,
+   "source": "Auto OPT ATM HA 15m",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "ATM CE/PE \u00b7 first solid green HA after red"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "NIFTY CE",
+   "underlying": "NIFTY",
+   "security_id": 64019,
+   "expiry": "2026-12-29",
+   "strike": 25400.0,
+   "otm": 0,
+   "context": {
+    "vix": 12.9,
+    "vix_rank": 31,
+    "nifty_day": -0.04,
+    "nifty_sma20": -1.23,
+    "range_pct": 1.8,
+    "dte": 0
+   }
+  },
+  {
+   "id": "1798518600000-6819-S",
+   "symbol": "NIFTY 29DEC 25400 PE",
    "side": "SELL",
    "lots": 1,
-   "qty": 30,
-   "entry": 118.95,
-   "sl": 220.3,
+   "qty": 65,
+   "entry": 41.5,
+   "sl": 95.05,
    "tp": null,
    "tsl": {
     "on": false
@@ -135,45 +183,162 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 177.4,
-   "time": 1798516080000,
+   "stop": 95.05,
+   "time": 1798518600000,
    "status": "open",
    "passed": false,
-   "high": 177.4,
-   "low": 77.1,
-   "ltp": 156.7,
+   "high": 51.75,
+   "low": 39.15,
+   "ltp": 50.15,
    "nifty": -0.04,
    "source": "Auto SELL ATM HA",
    "timeframes": [
     "15 MIN"
    ],
    "strategies": [
-    "sold beside BANKNIFTY 29DEC 63200 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+    "sold beside NIFTY 29DEC 25400 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red"
    ],
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "BANKNIFTY PE|SELL",
-   "underlying": "BANKNIFTY",
+   "leg": "NIFTY CE|SELL",
+   "underlying": "NIFTY",
    "instrument": "OPTIDX",
-   "security_id": 59943,
+   "security_id": 64020,
    "expiry": "2026-12-29",
-   "strike": 63400.0,
-   "otm": 1,
-   "why": "sold beside BANKNIFTY 29DEC 63200 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
-   "mirror_of": "1798516080000-6812",
-   "margin": 250358.64,
+   "strike": 25400.0,
+   "otm": 0,
+   "why": "sold beside NIFTY 29DEC 25400 CE (OPT ATM HA): ATM CE/PE \u00b7 first solid green HA after red",
+   "mirror_of": "1798518600000-6819",
+   "margin": 220032.16,
    "hedge": {
-    "strike": 63900.0,
-    "security_id": 59953,
-    "entry": 25.55,
-    "margin": 90652.8
+    "strike": 25150.0,
+    "security_id": 63793,
+    "entry": 2.9,
+    "margin": 82141.93
    },
    "context": {
-    "vix": 13.0,
-    "vix_rank": 33,
+    "vix": 12.9,
+    "vix_rank": 31,
     "nifty_day": -0.04,
-    "nifty_sma20": -1.21,
+    "nifty_sma20": -1.23,
+    "range_pct": 1.8,
+    "dte": 0
+   }
+  },
+  {
+   "id": "1798518600000-6819-ATR-H",
+   "symbol": "NIFTY 29DEC 25250 PE / 25150",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 65,
+   "entry": 4.75,
+   "sl": null,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "atr_spread",
+   "system": "ATR SPREAD",
+   "stop": null,
+   "time": 1798518600000,
+   "status": "open",
+   "passed": false,
+   "high": null,
+   "low": null,
+   "ltp": null,
+   "nifty": -0.04,
+   "source": "Auto ATR SPREAD",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "beside NIFTY 29DEC 25400 CE (OPT ATM HA): sold 0.45 x ATR 266 out"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "NIFTY PE|ATR",
+   "underlying": "NIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 63828,
+   "expiry": "2026-12-29",
+   "strike": 25250.0,
+   "mirror_of": "1798518600000-6819",
+   "atr": 266.3,
+   "spot": 25379.25,
+   "sold_entry": 7.65,
+   "hedge": {
+    "strike": 25150.0,
+    "security_id": 63793,
+    "entry": 2.9,
+    "margin": 72415.98
+   },
+   "max_loss": 6191.25,
+   "context": {
+    "vix": 12.9,
+    "vix_rank": 31,
+    "nifty_day": -0.04,
+    "nifty_sma20": -1.23,
+    "range_pct": 1.8,
+    "dte": 0
+   }
+  },
+  {
+   "id": "1798518000000-6820-S",
+   "symbol": "BANKNIFTY 29DEC 63200 PE",
+   "side": "SELL",
+   "lots": 1,
+   "qty": 30,
+   "entry": 54.25,
+   "sl": 222.9,
+   "tp": null,
+   "tsl": {
+    "on": false
+   },
+   "run": null,
+   "style": "opt_sell",
+   "system": "SELL ATM HA",
+   "stop": 143.95,
+   "time": 1798518000000,
+   "status": "open",
+   "passed": false,
+   "high": 78.45,
+   "low": 50.05,
+   "ltp": 74.2,
+   "nifty": -0.04,
+   "source": "Auto SELL ATM HA",
+   "timeframes": [
+    "15 MIN"
+   ],
+   "strategies": [
+    "sold beside BANKNIFTY 29DEC 63400 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+   ],
+   "agrees": "\u2014",
+   "sma_rsi": null,
+   "first_seen": null,
+   "leg": "BANKNIFTY CE|SELL",
+   "underlying": "BANKNIFTY",
+   "instrument": "OPTIDX",
+   "security_id": 59940,
+   "expiry": "2026-12-29",
+   "strike": 63200.0,
+   "otm": 1,
+   "why": "sold beside BANKNIFTY 29DEC 63400 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1798518000000-6820",
+   "margin": 246837.6,
+   "hedge": {
+    "strike": 62700.0,
+    "security_id": 59932,
+    "entry": 9.45,
+    "margin": 90900.9
+   },
+   "context": {
+    "vix": 12.9,
+    "vix_rank": 31,
+    "nifty_day": -0.04,
+    "nifty_sma20": -1.23,
     "range_pct": 1.8,
     "dte": 0
    }
@@ -509,8 +674,16 @@
    }
   }
  ],
- "seq": 6818,
+ "seq": 6820,
  "log": [
+  "29 Dec 10:02  BANKNIFTY 29DEC 63200 PE: SELL ATM HA SELL 30 at 54.25, SL 222.9, margin \u20b9246,838, hedge 62700 PE bought at 9.45, hedged margin \u20b990,901",
+  "29 Dec 10:02  BANKNIFTY 29DEC 63400 CE: Below prev HA low at 137.65 (OPT ATM HA)",
+  "29 Dec 10:02  BANKNIFTY 29DEC 63400 CE: OPT ATM HA BUY 30 at 177.4 (09:50, above the previous HA high 177.4), SL 102.55",
+  "29 Dec 10:02  NIFTY 29DEC 25250 PE / 25150: ATR SPREAD sold 25250 PE at 7.65, bought 25150 at 2.9 (ATR 266), credit 4.75, max loss \u20b96,191, margin \u20b972,416",
+  "29 Dec 10:02  NIFTY 29DEC 25400 PE: SELL ATM HA SELL 65 at 41.5, SL 95.05, margin \u20b9220,032, hedge 25150 PE bought at 2.9, hedged margin \u20b982,142",
+  "29 Dec 10:02  NIFTY 29DEC 25400 CE: OPT ATM HA BUY 65 at 56.4 (10:00, solid green HA after red), SL 30.25",
+  "29 Dec 10:02  BANKNIFTY 29DEC 63400 CE: Trailing SL at 177.4 (SELL ATM HA)",
+  "29 Dec 10:02  BANKNIFTY 29DEC 63400 CE / 63900: HEDGED ATM HA net \u20b9-1,774",
   "29 Dec 09:47  OPT RSI X: 0 new triggers, 0 entered",
   "29 Dec 09:47  OPT RSI: 0 entered, 1 triggers still watched",
   "29 Dec 09:47  HA CE/PE alert (15m/30m candles ending 09:45, 46 of 46 checked): NIFTY 05JAN 25400 CE 15m, BANKNIFTY 25JAN 63400 CE 15m, DIXON 25JAN 12250 PE 30m, DIVISLAB 25JAN 13100 CE 30m, INDIGO 25JAN 5350 CE 30m, KEI 25JAN 3500 CE 15m, TVSMOTOR 25JAN 4350 CE 30m, GLENMARK 25JAN 3300 CE 30m, LAURUSLABS 25JAN 2860 CE 30m, ATHERENERG 25JAN 2200 CE 30m, PHOENIXLTD 25JAN 2360 CE 30m",
@@ -802,18 +975,10 @@
   "24 Dec 15:17  EICHERMOT 25JAN 8400 CE / 8900: HEDGED RSI X net \u20b9949",
   "24 Dec 15:17  INDIGO 25JAN 5400 CE: 3:15 PM square-off at 136.55 (SELL RSI X)",
   "24 Dec 15:17  INDIGO 25JAN 5400 CE / 5650: HEDGED RSI X net \u20b91,413",
-  "24 Dec 15:17  BANKNIFTY 29DEC 63100 CE: 3:15 PM square-off at 284.15 (SELL ATM HA)",
-  "24 Dec 15:17  BANKNIFTY 29DEC 63100 CE / 63600: HEDGED ATM HA net \u20b910",
-  "24 Dec 15:17  NIFTY 29DEC 25300 CE: 3:15 PM square-off at 120.4 (SELL ATM HA)",
-  "24 Dec 15:17  NIFTY 29DEC 25300 CE / 25550: HEDGED ATM HA net \u20b9-8",
-  "24 Dec 15:17  BANKNIFTY 29DEC 63100 CE: 3:15 PM square-off at 284.15 (SELL ATM HA)",
-  "24 Dec 15:17  BANKNIFTY 29DEC 63100 CE / 63600: HEDGED ATM HA net \u20b9805",
-  "24 Dec 15:17  BANKNIFTY 29DEC 62900 PE: 3:15 PM square-off at 285.0 (OPT ATM HA)",
-  "24 Dec 15:02  OPT RSI X: 0 new triggers, 0 entered",
-  "24 Dec 15:02  HA CE/PE alert (15m candles ending 15:00, 49 of 49 checked): ABB 29DEC 7600 CE 15m, LAURUSLABS 29DEC 2920 CE 15m, BANKBARODA 29DEC 292.5 PE 15m"
+  "24 Dec 15:17  BANKNIFTY 29DEC 63100 CE: 3:15 PM square-off at 284.15 (SELL ATM HA)"
  ],
- "page_run": 1798517860795,
- "updated": 1798517860795,
+ "page_run": 1798518759112,
+ "updated": 1798518759112,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -834,10 +999,10 @@
  },
  "summary_day": "2026-12-28",
  "opt_checked": {
-  "NIFTY CE": 1798517855,
-  "NIFTY PE": 1798517855,
-  "BANKNIFTY CE": 1798517855,
-  "BANKNIFTY PE": 1798517855
+  "NIFTY CE": 1798518759,
+  "NIFTY PE": 1798518759,
+  "BANKNIFTY CE": 1798518759,
+  "BANKNIFTY PE": 1798518759
  },
  "alerted": {
   "dhan": "2026-12-23"
