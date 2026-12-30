@@ -117706,5 +117706,106 @@
    "range_pct": 1.83,
    "dte": 26
   }
+ },
+ {
+  "id": "1798609500000-6868-S",
+  "symbol": "GLENMARK 25JAN 3320 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 375,
+  "entry": 107.55,
+  "exit": 108.0,
+  "entry_time": 1798609500000,
+  "exit_time": 1798609920000,
+  "reason": "SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 108.0,
+  "tp": null,
+  "high": 108.0,
+  "low": 107.55,
+  "nifty": -0.05,
+  "strategies": [
+   "sold beside GLENMARK 25JAN 3320 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m After green doji"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -168.75,
+  "charges": 142.42,
+  "net": -917.4,
+  "spread_cost": 606.23,
+  "underlying": "GLENMARK",
+  "expiry": "2027-01-25",
+  "strike": 3320.0,
+  "otm": 0,
+  "why": "sold beside GLENMARK 25JAN 3320 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m After green doji",
+  "margin": 432201.28,
+  "mirror_of": "1798609500000-6868",
+  "leg": "GLENMARK|CE|SELL",
+  "context": {
+   "vix": 12.88,
+   "vix_rank": 31,
+   "nifty_day": -0.05,
+   "nifty_sma20": -1.54,
+   "range_pct": 1.83,
+   "dte": 26
+  }
+ },
+ {
+  "id": "1798609500000-6868-S-H",
+  "symbol": "GLENMARK 25JAN 3320 PE / 3220",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 375,
+  "entry": 41.55,
+  "exit": 42.0,
+  "entry_time": 1798609500000,
+  "exit_time": 1798609920000,
+  "reason": "SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "HEDGED RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 108.0,
+  "tp": null,
+  "strategies": [
+   "sold beside GLENMARK 25JAN 3320 CE (OPT RSI): RSI 2H bullish \u2192 CE 15m After green doji"
+  ],
+  "gross": -168.75,
+  "charges": 248.01,
+  "net": -1394.24,
+  "spread_cost": 977.48,
+  "margin": 289408.69,
+  "max_loss": 21918.75,
+  "wing_strike": 3220.0,
+  "wing_entry": 66.0,
+  "wing_exit": 66.0,
+  "sold_entry": 107.55,
+  "sold_exit": 108.0,
+  "underlying": "GLENMARK",
+  "expiry": "2027-01-25",
+  "strike": 3320.0,
+  "otm": 0,
+  "mirror_of": "1798609500000-6868",
+  "leg": "GLENMARK|CE|SELL",
+  "context": {
+   "vix": 12.88,
+   "vix_rank": 31,
+   "nifty_day": -0.05,
+   "nifty_sma20": -1.54,
+   "range_pct": 1.83,
+   "dte": 26
+  }
  }
 ]
