@@ -20,9 +20,9 @@
    "time": 1798602360000,
    "status": "open",
    "passed": false,
-   "high": 85.80000000000007,
+   "high": 87.70000000000005,
    "low": 63.39999999999998,
-   "ltp": 85.8,
+   "ltp": 87.7,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.83,
     "dte": 26
    },
-   "sold_ltp": 892.2,
-   "hedge_ltp": 806.4
+   "sold_ltp": 945.2,
+   "hedge_ltp": 857.5
   },
   {
    "id": "1798612560000-6882",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 719.0,
+   "stop": 755.95,
    "time": 1798612560000,
    "status": "open",
    "passed": false,
-   "high": 831.85,
+   "high": 889.0,
    "low": 719.25,
-   "ltp": 806.4,
+   "ltp": 857.5,
    "nifty": -0.23,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1262.1,
+   "stop": 1214.15,
    "time": 1798612560000,
    "status": "open",
    "passed": false,
    "high": 1252.1,
-   "low": 1123.2,
-   "ltp": 1144.05,
+   "low": 1061.7,
+   "ltp": 1081.0,
    "nifty": -0.23,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -825,8 +825,8 @@
   "29 Dec 11:17  TVSMOTOR 25JAN 4300 PE: SELL RSI X SELL 175 at 115.8, SL 121.2, margin \u20b9139,985, hedge 4050 PE bought at 34.75, hedged margin \u20b973,593",
   "29 Dec 11:17  TVSMOTOR 25JAN 4300 CE: OPT RSI X signal (2H SMA 14 cross bullish at the candle's close (RSI 55.3, SMA RSI 41.5) \u2192 CE): buy switched off, the sell only"
  ],
- "page_run": 1798614169182,
- "updated": 1798614169182,
+ "page_run": 1798615057842,
+ "updated": 1798615057842,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -847,10 +847,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798614160,
-  "NIFTY PE": 1798614160,
-  "BANKNIFTY CE": 1798614160,
-  "BANKNIFTY PE": 1798614160
+  "NIFTY CE": 1798615057,
+  "NIFTY PE": 1798615057,
+  "BANKNIFTY CE": 1798615057,
+  "BANKNIFTY PE": 1798615057
  },
  "alerted": {
   "dhan": "2026-12-23"
