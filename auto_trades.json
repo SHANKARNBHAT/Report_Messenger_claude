@@ -20,9 +20,9 @@
    "time": 1798602360000,
    "status": "open",
    "passed": false,
-   "high": 72.95000000000005,
+   "high": 78.45000000000005,
    "low": 63.39999999999998,
-   "ltp": 69.85,
+   "ltp": 78.45,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.83,
     "dte": 26
    },
-   "sold_ltp": 735.2,
-   "hedge_ltp": 665.35
+   "sold_ltp": 820.0,
+   "hedge_ltp": 741.55
   },
   {
    "id": "1798606980000-6866",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 776.8,
+   "stop": 800.1,
    "time": 1798606980000,
    "status": "open",
    "passed": false,
-   "high": 860.0,
+   "high": 953.9,
    "low": 766.8,
-   "ltp": 857.0,
+   "ltp": 950.1,
    "nifty": 0.39,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1138.6,
+   "stop": 1112.0,
    "time": 1798606980000,
    "status": "open",
    "passed": false,
    "high": 1145.0,
-   "low": 1038.85,
-   "ltp": 1038.85,
+   "low": 951.1,
+   "ltp": 954.85,
    "nifty": 0.39,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -531,8 +531,8 @@
   "29 Dec 10:17  BANKNIFTY 29DEC 63100 PE: Trailing SL at 78.7 (SELL ATM HA)",
   "29 Dec 10:17  BANKNIFTY 29DEC 63100 PE / 62600: HEDGED ATM HA net \u20b9544"
  ],
- "page_run": 1798608763209,
- "updated": 1798608763209,
+ "page_run": 1798609657663,
+ "updated": 1798609657663,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -553,10 +553,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798608763,
-  "NIFTY PE": 1798608763,
-  "BANKNIFTY CE": 1798608763,
-  "BANKNIFTY PE": 1798608763
+  "NIFTY CE": 1798609657,
+  "NIFTY PE": 1798609657,
+  "BANKNIFTY CE": 1798609657,
+  "BANKNIFTY PE": 1798609657
  },
  "alerted": {
   "dhan": "2026-12-23"
