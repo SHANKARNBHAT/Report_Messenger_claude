@@ -118652,5 +118652,108 @@
    "range_pct": 1.83,
    "dte": 26
   }
+ },
+ {
+  "id": "1798609500000-6875-S",
+  "symbol": "ABB 25JAN 7500 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 266.7,
+  "exit": 260.55,
+  "entry_time": 1798609500000,
+  "exit_time": 1798613580000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 301.85,
+  "tp": null,
+  "high": 269.3,
+  "low": 245.0,
+  "nifty": -0.05,
+  "strategies": [
+   "sold beside ABB 25JAN 7500 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 48.9, SMA RSI 56.5) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 768.75,
+  "charges": 125.5,
+  "net": 148.95,
+  "spread_cost": 494.3,
+  "underlying": "ABB",
+  "expiry": "2027-01-25",
+  "strike": 7500.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside ABB 25JAN 7500 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 48.9, SMA RSI 56.5) \u2192 PE",
+  "margin": 207734.31,
+  "mirror_of": "1798609500000-6875",
+  "leg": "ABB|PE|SELL",
+  "context": {
+   "vix": 12.88,
+   "vix_rank": 31,
+   "nifty_day": -0.05,
+   "nifty_sma20": -1.54,
+   "range_pct": 1.83,
+   "dte": 26
+  }
+ },
+ {
+  "id": "1798609500000-6875-S-H",
+  "symbol": "ABB 25JAN 7500 CE / 8000",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 180.85,
+  "exit": 179.2,
+  "entry_time": 1798609500000,
+  "exit_time": 1798613580000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 301.85,
+  "tp": null,
+  "strategies": [
+   "sold beside ABB 25JAN 7500 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 48.9, SMA RSI 56.5) \u2192 PE"
+  ],
+  "gross": 206.25,
+  "charges": 196.94,
+  "net": -641.74,
+  "spread_cost": 651.05,
+  "margin": 104771.88,
+  "max_loss": 39893.75,
+  "wing_strike": 8000.0,
+  "wing_entry": 85.85,
+  "wing_exit": 81.35,
+  "sold_entry": 266.7,
+  "sold_exit": 260.55,
+  "underlying": "ABB",
+  "expiry": "2027-01-25",
+  "strike": 7500.0,
+  "otm": 0,
+  "frame": "2H",
+  "mirror_of": "1798609500000-6875",
+  "leg": "ABB|PE|SELL",
+  "context": {
+   "vix": 12.88,
+   "vix_rank": 31,
+   "nifty_day": -0.05,
+   "nifty_sma20": -1.54,
+   "range_pct": 1.83,
+   "dte": 26
+  }
  }
 ]
