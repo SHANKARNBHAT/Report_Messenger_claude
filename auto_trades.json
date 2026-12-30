@@ -16,13 +16,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 882.35,
+   "stop": 913.35,
    "time": 1798602360000,
    "status": "open",
    "passed": false,
-   "high": 1148.3,
+   "high": 1219.0,
    "low": 943.8,
-   "ltp": 1127.2,
+   "ltp": 1162.25,
    "nifty": 0.42,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -65,13 +65,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1121.0,
+   "stop": 1077.5,
    "time": 1798602360000,
    "status": "open",
    "passed": false,
    "high": 895.15,
-   "low": 840.0,
-   "ltp": 843.0,
+   "low": 746.1,
+   "ltp": 770.7,
    "nifty": 0.42,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -127,9 +127,9 @@
    "time": 1798602360000,
    "status": "open",
    "passed": false,
-   "high": null,
-   "low": null,
-   "ltp": null,
+   "high": 66.09999999999991,
+   "low": 66.09999999999991,
+   "ltp": 66.1,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -165,7 +165,9 @@
     "nifty_sma20": -1.05,
     "range_pct": 1.83,
     "dte": 26
-   }
+   },
+   "sold_ltp": 661.55,
+   "hedge_ltp": 595.45
   },
   {
    "id": "1798602300000-6856-S",
@@ -530,8 +532,8 @@
   "29 Dec 09:17  BSE 25JAN 4250 PE: SELL RSI X SELL 200 at 166.2, SL 166.25, margin \u20b9207,961, hedge 4000 PE bought at 63.95, hedged margin \u20b989,676",
   "29 Dec 09:17  BSE 25JAN 4250 CE: OPT RSI X signal (Daily RSI 60 cross bullish at the candle's open (RSI 60.5, SMA RSI 61.7) \u2192 CE): buy switched off, the sell only"
  ],
- "page_run": 1798602462108,
- "updated": 1798602462108,
+ "page_run": 1798603360368,
+ "updated": 1798603360368,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -552,10 +554,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798602462,
-  "NIFTY PE": 1798602462,
-  "BANKNIFTY CE": 1798602462,
-  "BANKNIFTY PE": 1798602462
+  "NIFTY CE": 1798603360,
+  "NIFTY PE": 1798603360,
+  "BANKNIFTY CE": 1798603360,
+  "BANKNIFTY PE": 1798603360
  },
  "alerted": {
   "dhan": "2026-12-23"
