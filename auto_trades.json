@@ -22,7 +22,7 @@
    "passed": false,
    "high": 72.95000000000005,
    "low": 63.39999999999998,
-   "ltp": 69.5,
+   "ltp": 69.85,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.83,
     "dte": 26
    },
-   "sold_ltp": 670.1,
-   "hedge_ltp": 600.6
+   "sold_ltp": 735.2,
+   "hedge_ltp": 665.35
   },
   {
    "id": "1798606980000-6866",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 766.8,
+   "stop": 776.8,
    "time": 1798606980000,
    "status": "open",
    "passed": false,
-   "high": 806.25,
+   "high": 860.0,
    "low": 766.8,
-   "ltp": 782.0,
+   "ltp": 857.0,
    "nifty": 0.39,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1151.2,
+   "stop": 1138.6,
    "time": 1798606980000,
    "status": "open",
    "passed": false,
    "high": 1145.0,
-   "low": 1102.0,
-   "ltp": 1124.8,
+   "low": 1038.85,
+   "ltp": 1038.85,
    "nifty": 0.39,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -473,8 +473,8 @@
   "29 Dec 10:02  HA CE/PE alert (15m candles ending 10:00, 46 of 46 checked): NIFTY 05JAN 25350 CE 15m, SOLARINDS 25JAN 19750 CE 15m, SHREECEM 25JAN 22000 CE 15m, ULTRACEMCO 25JAN 11800 CE 15m, BSE 25JAN 4200 CE 15m",
   "29 Dec 10:02  BANKNIFTY 29DEC 63200 PE: SELL ATM HA SELL 30 at 54.25, SL 222.9, margin \u20b9246,838, hedge 62700 PE bought at 9.45, hedged margin \u20b990,901"
  ],
- "page_run": 1798607875255,
- "updated": 1798607875255,
+ "page_run": 1798608763209,
+ "updated": 1798608763209,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -495,10 +495,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798607859,
-  "NIFTY PE": 1798607859,
-  "BANKNIFTY CE": 1798607859,
-  "BANKNIFTY PE": 1798607859
+  "NIFTY CE": 1798608763,
+  "NIFTY PE": 1798608763,
+  "BANKNIFTY CE": 1798608763,
+  "BANKNIFTY PE": 1798608763
  },
  "alerted": {
   "dhan": "2026-12-23"
