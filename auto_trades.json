@@ -22,7 +22,7 @@
    "passed": false,
    "high": 87.70000000000005,
    "low": 63.39999999999998,
-   "ltp": 87.7,
+   "ltp": 83.05,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.83,
     "dte": 26
    },
-   "sold_ltp": 945.2,
-   "hedge_ltp": 857.5
+   "sold_ltp": 936.0,
+   "hedge_ltp": 852.95
   },
   {
    "id": "1798612560000-6882",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 755.95,
+   "stop": 799.2,
    "time": 1798612560000,
    "status": "open",
    "passed": false,
    "high": 889.0,
    "low": 719.25,
-   "ltp": 857.5,
+   "ltp": 852.95,
    "nifty": -0.23,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1214.15,
+   "stop": 1160.95,
    "time": 1798612560000,
    "status": "open",
    "passed": false,
    "high": 1252.1,
    "low": 1061.7,
-   "ltp": 1081.0,
+   "ltp": 1100.4,
    "nifty": -0.23,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -883,8 +883,8 @@
   "29 Dec 11:17  OPT RSI X: 13 new triggers, 0 entered",
   "29 Dec 11:17  AMBER 25JAN 6300 CE: SELL RSI X SELL 100 at 189.0, SL 198.45, margin \u20b9167,654, hedge 6800 CE bought at 52.5, hedged margin \u20b970,175"
  ],
- "page_run": 1798615060093,
- "updated": 1798615060093,
+ "page_run": 1798615963631,
+ "updated": 1798615963631,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -905,10 +905,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798615057,
-  "NIFTY PE": 1798615057,
-  "BANKNIFTY CE": 1798615057,
-  "BANKNIFTY PE": 1798615057
+  "NIFTY CE": 1798615963,
+  "NIFTY PE": 1798615963,
+  "BANKNIFTY CE": 1798615963,
+  "BANKNIFTY PE": 1798615963
  },
  "alerted": {
   "dhan": "2026-12-23"
