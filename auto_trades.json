@@ -22,7 +22,7 @@
    "passed": false,
    "high": 92.20000000000005,
    "low": 63.39999999999998,
-   "ltp": 89.05,
+   "ltp": 83.75,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.83,
     "dte": 26
    },
-   "sold_ltp": 998.8,
-   "hedge_ltp": 909.75
+   "sold_ltp": 933.35,
+   "hedge_ltp": 849.6
   },
   {
    "id": "1798619460000-6900",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1130.65,
+   "stop": 1163.45,
    "time": 1798619460000,
    "status": "open",
    "passed": false,
-   "high": 1209.1,
-   "low": 1175.4,
-   "ltp": 1197.75,
+   "high": 1274.95,
+   "low": 1164.15,
+   "ltp": 1245.0,
    "nifty": -1.19,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 895.0,
+   "stop": 858.7,
    "time": 1798619460000,
    "status": "open",
    "passed": false,
-   "high": 839.4,
-   "low": 814.45,
-   "ltp": 825.0,
+   "high": 858.0,
+   "low": 740.45,
+   "ltp": 771.05,
    "nifty": -1.19,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -590,8 +590,8 @@
   "29 Dec 13:47  CANBK 25JAN 121 CE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "29 Dec 13:47  PNB 25JAN 141 CE: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)"
  ],
- "page_run": 1798619563271,
- "updated": 1798619563271,
+ "page_run": 1798620457911,
+ "updated": 1798620457911,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -612,10 +612,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798619560,
-  "NIFTY PE": 1798619560,
-  "BANKNIFTY CE": 1798619560,
-  "BANKNIFTY PE": 1798619560
+  "NIFTY CE": 1798620457,
+  "NIFTY PE": 1798620457,
+  "BANKNIFTY CE": 1798620457,
+  "BANKNIFTY PE": 1798620457
  },
  "alerted": {
   "dhan": "2026-12-23"
