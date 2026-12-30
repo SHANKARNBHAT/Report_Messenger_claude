@@ -120904,5 +120904,50 @@
    "range_pct": 1.83,
    "dte": 26
   }
+ },
+ {
+  "id": "1798602360000-6855-ATR-H",
+  "symbol": "BANKNIFTY 25JAN 62800 PE / 62600",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 30,
+  "entry": 74.9,
+  "exit": 99.8,
+  "entry_time": 1798602360000,
+  "exit_time": 1798623900000,
+  "reason": "3:15 PM square-off",
+  "source": "Auto ATR SPREAD",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "ATR SPREAD",
+  "style": "atr_spread",
+  "passed": false,
+  "carried": false,
+  "sl": null,
+  "tp": null,
+  "strategies": [
+   "beside BANKNIFTY 25JAN 63300 CE (OPT ATM HA): sold 0.45 x ATR 882 out"
+  ],
+  "gross": -747.0,
+  "charges": 212.02,
+  "net": -1059.2,
+  "spread_cost": 100.18,
+  "margin": 63674.1,
+  "max_loss": 3753.0,
+  "wing_strike": 62600.0,
+  "wing_entry": 693.75,
+  "wing_exit": 888.6,
+  "sold_entry": 768.65,
+  "sold_exit": 988.4,
+  "high": 99.79999999999995,
+  "low": 63.39999999999998,
+  "underlying": "BANKNIFTY",
+  "expiry": "2027-01-25",
+  "strike": 62800.0,
+  "mirror_of": "1798602360000-6855",
+  "leg": "BANKNIFTY PE|ATR",
+  "atr": 882.0,
+  "spot": 63250.0
  }
 ]
