@@ -117399,5 +117399,108 @@
    "range_pct": 1.83,
    "dte": 26
   }
+ },
+ {
+  "id": "1798602300000-6856-S",
+  "symbol": "BAJAJ-AUTO 25JAN 10500 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 75,
+  "entry": 290.15,
+  "exit": 249.9,
+  "entry_time": 1798602300000,
+  "exit_time": 1798606260000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 310.4,
+  "tp": null,
+  "high": 291.75,
+  "low": 220.9,
+  "nifty": 0.49,
+  "strategies": [
+   "sold beside BAJAJ-AUTO 25JAN 10500 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 49.9, SMA RSI 48.2) \u2192 CE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 3018.75,
+  "charges": 97.19,
+  "net": 2617.78,
+  "spread_cost": 303.78,
+  "underlying": "BAJAJ-AUTO",
+  "expiry": "2027-01-25",
+  "strike": 10500.0,
+  "otm": 0,
+  "frame": "Daily",
+  "why": "sold beside BAJAJ-AUTO 25JAN 10500 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 49.9, SMA RSI 48.2) \u2192 CE",
+  "margin": 139805.64,
+  "mirror_of": "1798602300000-6856",
+  "leg": "BAJAJ-AUTO|CE|SELL",
+  "context": {
+   "vix": 12.8,
+   "vix_rank": 30,
+   "nifty_day": 0.49,
+   "nifty_sma20": -1.03,
+   "range_pct": 1.83,
+   "dte": 26
+  }
+ },
+ {
+  "id": "1798602300000-6856-S-H",
+  "symbol": "BAJAJ-AUTO 25JAN 10500 PE / 10000",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 75,
+  "entry": 178.8,
+  "exit": 161.6,
+  "entry_time": 1798602300000,
+  "exit_time": 1798606260000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "Daily"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 310.4,
+  "tp": null,
+  "strategies": [
+   "sold beside BAJAJ-AUTO 25JAN 10500 CE (OPT RSI X): Daily SMA 14 cross bullish at the candle's close (RSI 49.9, SMA RSI 48.2) \u2192 CE"
+  ],
+  "gross": 1290.0,
+  "charges": 160.79,
+  "net": 713.13,
+  "spread_cost": 416.08,
+  "margin": 72097.13,
+  "max_loss": 24090.0,
+  "wing_strike": 10000.0,
+  "wing_entry": 111.35,
+  "wing_exit": 88.3,
+  "sold_entry": 290.15,
+  "sold_exit": 249.9,
+  "underlying": "BAJAJ-AUTO",
+  "expiry": "2027-01-25",
+  "strike": 10500.0,
+  "otm": 0,
+  "frame": "Daily",
+  "mirror_of": "1798602300000-6856",
+  "leg": "BAJAJ-AUTO|CE|SELL",
+  "context": {
+   "vix": 12.8,
+   "vix_rank": 30,
+   "nifty_day": 0.49,
+   "nifty_sma20": -1.03,
+   "range_pct": 1.83,
+   "dte": 26
+  }
  }
 ]
