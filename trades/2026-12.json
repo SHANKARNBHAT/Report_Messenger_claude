@@ -118755,5 +118755,106 @@
    "range_pct": 1.83,
    "dte": 26
   }
+ },
+ {
+  "id": "1798614900000-6883-S",
+  "symbol": "CUMMINSIND 25JAN 4150 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 200,
+  "entry": 148.1,
+  "exit": 156.05,
+  "entry_time": 1798614900000,
+  "exit_time": 1798615860000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 167.15,
+  "tp": null,
+  "high": 156.05,
+  "low": 148.1,
+  "nifty": -0.48,
+  "strategies": [
+   "sold beside CUMMINSIND 25JAN 4150 PE (OPT RSI): RSI 2H/Daily bearish \u2192 PE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1590.0,
+  "charges": 117.78,
+  "net": -2164.0,
+  "spread_cost": 456.22,
+  "underlying": "CUMMINSIND",
+  "expiry": "2027-01-25",
+  "strike": 4150.0,
+  "otm": 0,
+  "why": "sold beside CUMMINSIND 25JAN 4150 PE (OPT RSI): RSI 2H/Daily bearish \u2192 PE 15m Higher high",
+  "margin": 208236.7,
+  "mirror_of": "1798614900000-6883",
+  "leg": "CUMMINSIND|PE|SELL",
+  "context": {
+   "vix": 13.14,
+   "vix_rank": 34,
+   "nifty_day": -0.48,
+   "nifty_sma20": -1.94,
+   "range_pct": 1.83,
+   "dte": 26
+  }
+ },
+ {
+  "id": "1798614900000-6883-S-H",
+  "symbol": "CUMMINSIND 25JAN 4150 CE / 4400",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 200,
+  "entry": 91.1,
+  "exit": 94.85,
+  "entry_time": 1798614900000,
+  "exit_time": 1798615860000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "HEDGED RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 167.15,
+  "tp": null,
+  "strategies": [
+   "sold beside CUMMINSIND 25JAN 4150 PE (OPT RSI): RSI 2H/Daily bearish \u2192 PE 15m Higher high"
+  ],
+  "gross": -750.0,
+  "charges": 193.48,
+  "net": -1577.0,
+  "spread_cost": 633.52,
+  "margin": 90348.8,
+  "max_loss": 31780.0,
+  "wing_strike": 4400.0,
+  "wing_entry": 57.0,
+  "wing_exit": 61.2,
+  "sold_entry": 148.1,
+  "sold_exit": 156.05,
+  "underlying": "CUMMINSIND",
+  "expiry": "2027-01-25",
+  "strike": 4150.0,
+  "otm": 0,
+  "mirror_of": "1798614900000-6883",
+  "leg": "CUMMINSIND|PE|SELL",
+  "context": {
+   "vix": 13.14,
+   "vix_rank": 34,
+   "nifty_day": -0.48,
+   "nifty_sma20": -1.94,
+   "range_pct": 1.83,
+   "dte": 26
+  }
  }
 ]
