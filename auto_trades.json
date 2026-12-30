@@ -22,7 +22,7 @@
    "passed": false,
    "high": 78.45000000000005,
    "low": 63.39999999999998,
-   "ltp": 78.45,
+   "ltp": 76.25,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.83,
     "dte": 26
    },
-   "sold_ltp": 820.0,
-   "hedge_ltp": 741.55
+   "sold_ltp": 802.35,
+   "hedge_ltp": 726.1
   },
   {
    "id": "1798606980000-6866",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 800.1,
+   "stop": 841.5,
    "time": 1798606980000,
    "status": "open",
    "passed": false,
-   "high": 953.9,
+   "high": 962.9,
    "low": 766.8,
-   "ltp": 950.1,
+   "ltp": 929.9,
    "nifty": 0.39,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1112.0,
+   "stop": 1065.1,
    "time": 1798606980000,
    "status": "open",
    "passed": false,
    "high": 1145.0,
-   "low": 951.1,
-   "ltp": 954.85,
+   "low": 943.15,
+   "ltp": 984.55,
    "nifty": 0.39,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1114,8 +1114,8 @@
   "29 Dec 10:47  LAURUSLABS 25JAN 2860 PE: Trailing SL at 112.6 (SELL RSI X)",
   "29 Dec 10:47  LAURUSLABS 25JAN 2860 PE / 2760: HEDGED RSI X net \u20b9-2,380"
  ],
- "page_run": 1798609661033,
- "updated": 1798609661033,
+ "page_run": 1798610571427,
+ "updated": 1798610571427,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1136,10 +1136,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798609657,
-  "NIFTY PE": 1798609657,
-  "BANKNIFTY CE": 1798609657,
-  "BANKNIFTY PE": 1798609657
+  "NIFTY CE": 1798610571,
+  "NIFTY PE": 1798610571,
+  "BANKNIFTY CE": 1798610571,
+  "BANKNIFTY PE": 1798610571
  },
  "alerted": {
   "dhan": "2026-12-23"
