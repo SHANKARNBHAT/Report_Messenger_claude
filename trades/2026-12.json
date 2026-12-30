@@ -120754,5 +120754,54 @@
    "range_pct": 1.83,
    "dte": 26
   }
+ },
+ {
+  "id": "1798619460000-6900",
+  "symbol": "BANKNIFTY 25JAN 62600 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1175.4,
+  "exit": 1213.95,
+  "entry_time": 1798619460000,
+  "exit_time": 1798622220000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1130.65,
+  "tp": null,
+  "high": 1274.95,
+  "low": 1164.15,
+  "nifty": -1.19,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1156.5,
+  "charges": 132.6,
+  "net": 952.22,
+  "spread_cost": 71.68,
+  "underlying": "BANKNIFTY",
+  "expiry": "2027-01-25",
+  "strike": 62600.0,
+  "otm": 1,
+  "leg": "BANKNIFTY CE",
+  "live": true,
+  "context": {
+   "vix": 13.6,
+   "vix_rank": 44,
+   "nifty_day": -1.19,
+   "nifty_sma20": -2.2,
+   "range_pct": 1.83,
+   "dte": 26
+  }
  }
 ]

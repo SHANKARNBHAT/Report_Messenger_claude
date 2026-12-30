@@ -22,7 +22,7 @@
    "passed": false,
    "high": 92.20000000000005,
    "low": 63.39999999999998,
-   "ltp": 80.7,
+   "ltp": 87.2,
    "nifty": 0.42,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,57 +59,8 @@
     "range_pct": 1.83,
     "dte": 26
    },
-   "sold_ltp": 922.25,
-   "hedge_ltp": 841.55
-  },
-  {
-   "id": "1798619460000-6900",
-   "symbol": "BANKNIFTY 25JAN 62600 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 1175.4,
-   "sl": 1130.65,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 1187.5,
-   "time": 1798619460000,
-   "status": "open",
-   "passed": false,
-   "high": 1274.95,
-   "low": 1164.15,
-   "ltp": 1242.9,
-   "nifty": -1.19,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE",
-   "underlying": "BANKNIFTY",
-   "security_id": 56527,
-   "expiry": "2027-01-25",
-   "strike": 62600.0,
-   "otm": 1,
-   "live": true,
-   "context": {
-    "vix": 13.6,
-    "vix_rank": 44,
-    "nifty_day": -1.19,
-    "nifty_sma20": -2.2,
-    "range_pct": 1.83,
-    "dte": 26
-   }
+   "sold_ltp": 942.1,
+   "hedge_ltp": 854.9
   },
   {
    "id": "1798619460000-6900-S",
@@ -126,13 +77,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 830.2,
+   "stop": 800.55,
    "time": 1798619460000,
    "status": "open",
    "passed": false,
    "high": 858.0,
    "low": 735.0,
-   "ltp": 765.1,
+   "ltp": 776.75,
    "nifty": -1.19,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -289,6 +240,7 @@
  ],
  "seq": 6900,
  "log": [
+  "30 Dec 14:47  BANKNIFTY 25JAN 62600 CE: Below prev HA low at 1213.95 (OPT ATM HA)",
   "30 Dec 14:32  OPT RSI X: 0 new triggers, 0 entered",
   "30 Dec 14:32  OPT RSI: 0 entered, 2 triggers still watched",
   "30 Dec 14:32  HA CE/PE alert (15m candles ending 14:30 + the 14:15 ones left, 49 of 49 checked): DIVISLAB 25JAN 13200 CE 15m, POLYCAB 25JAN 6800 PE 15m, DRREDDY 25JAN 1340 CE 15m",
@@ -587,11 +539,10 @@
   "29 Dec 13:47  TITAN 25JAN 4750 CE / 5000: HEDGED RSI X net \u20b9-1,080",
   "29 Dec 13:47  ATHERENERG 25JAN 2160 PE: Trailing SL at 96.2 (SELL RSI X)",
   "29 Dec 13:47  ATHERENERG 25JAN 2160 PE / 2060: HEDGED RSI X net \u20b9-1,308",
-  "29 Dec 13:47  TVSMOTOR 25JAN 4300 PE: Trailing SL at 124.0 (SELL RSI X)",
-  "29 Dec 13:47  TVSMOTOR 25JAN 4300 PE / 4050: HEDGED RSI X net \u20b9-774"
+  "29 Dec 13:47  TVSMOTOR 25JAN 4300 PE: Trailing SL at 124.0 (SELL RSI X)"
  ],
- "page_run": 1798621362799,
- "updated": 1798621362799,
+ "page_run": 1798622259771,
+ "updated": 1798622259771,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -612,10 +563,10 @@
  },
  "summary_day": "2026-12-29",
  "opt_checked": {
-  "NIFTY CE": 1798621362,
-  "NIFTY PE": 1798621362,
-  "BANKNIFTY CE": 1798621362,
-  "BANKNIFTY PE": 1798621362
+  "NIFTY CE": 1798622259,
+  "NIFTY PE": 1798622259,
+  "BANKNIFTY CE": 1798622259,
+  "BANKNIFTY PE": 1798622259
  },
  "alerted": {
   "dhan": "2026-12-23"
