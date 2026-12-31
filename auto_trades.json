@@ -22,7 +22,7 @@
    "passed": false,
    "high": 102.0,
    "low": 77.04999999999995,
-   "ltp": 84.6,
+   "ltp": 99.0,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 983.15,
-   "hedge_ltp": 898.55
+   "sold_ltp": 1023.0,
+   "hedge_ltp": 924.0
   },
   {
    "id": "1798701240000-6939",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1010.0,
+   "stop": 1056.1,
    "time": 1798701240000,
    "status": "open",
    "passed": false,
-   "high": 1170.0,
+   "high": 1198.35,
    "low": 1076.3,
-   "ltp": 1149.8,
+   "ltp": 1191.3,
    "nifty": 0.16,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 914.2,
+   "stop": 874.25,
    "time": 1798701240000,
    "status": "open",
    "passed": false,
    "high": 840.0,
-   "low": 778.85,
-   "ltp": 797.65,
+   "low": 745.8,
+   "ltp": 751.0,
    "nifty": 0.16,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -591,8 +591,8 @@
   "30 Dec 13:17  PNB 25JAN 141 PE: OPT RSI X signal (2H SMA 14 cross bearish at the candle's close (RSI 46.6, SMA RSI 45.7) \u2192 PE): buy switched off, the sell only",
   "30 Dec 13:17  SELL RSI X OFSS CE: no price or HA high above it at 13:15"
  ],
- "page_run": 1798701470971,
- "updated": 1798701470971,
+ "page_run": 1798702372191,
+ "updated": 1798702372191,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -613,10 +613,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798701454,
-  "NIFTY PE": 1798701454,
-  "BANKNIFTY CE": 1798701454,
-  "BANKNIFTY PE": 1798701454
+  "NIFTY CE": 1798702372,
+  "NIFTY PE": 1798702372,
+  "BANKNIFTY CE": 1798702372,
+  "BANKNIFTY PE": 1798702372
  },
  "alerted": {
   "dhan": "2026-12-23"
