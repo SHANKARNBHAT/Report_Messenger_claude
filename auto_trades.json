@@ -21,8 +21,8 @@
    "status": "open",
    "passed": false,
    "high": 102.0,
-   "low": 89.79999999999995,
-   "ltp": 95.4,
+   "low": 77.04999999999995,
+   "ltp": 77.05,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,115 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 949.65,
-   "hedge_ltp": 854.25
-  },
-  {
-   "id": "1798694700000-6924",
-   "symbol": "BANKNIFTY 25JAN 62600 CE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 1160.85,
-   "sl": 1033.5,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 1094.35,
-   "time": 1798694700000,
-   "status": "open",
-   "passed": false,
-   "high": 1192.1,
-   "low": 1132.25,
-   "ltp": 1163.45,
-   "nifty": 0.19,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE",
-   "underlying": "BANKNIFTY",
-   "security_id": 56527,
-   "expiry": "2027-01-25",
-   "strike": 62600.0,
-   "otm": 1,
-   "live": true,
-   "context": {
-    "vix": 13.55,
-    "vix_rank": 44,
-    "nifty_day": 0.19,
-    "nifty_sma20": -1.93,
-    "range_pct": 1.92,
-    "dte": 25
-   }
-  },
-  {
-   "id": "1798694700000-6924-S",
-   "symbol": "BANKNIFTY 25JAN 62400 PE",
-   "side": "SELL",
-   "lots": 1,
-   "qty": 30,
-   "entry": 827.25,
-   "sl": 936.35,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_sell",
-   "system": "SELL ATM HA",
-   "stop": 871.95,
-   "time": 1798694700000,
-   "status": "open",
-   "passed": false,
-   "high": 830.1,
-   "low": 771.85,
-   "ltp": 796.15,
-   "nifty": 0.19,
-   "source": "Auto SELL ATM HA",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "sold beside BANKNIFTY 25JAN 62600 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY CE|SELL",
-   "underlying": "BANKNIFTY",
-   "instrument": "OPTIDX",
-   "security_id": 56524,
-   "expiry": "2027-01-25",
-   "strike": 62400.0,
-   "otm": 1,
-   "why": "sold beside BANKNIFTY 25JAN 62600 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
-   "mirror_of": "1798694700000-6924",
-   "margin": 191635.05,
-   "hedge": {
-    "strike": 61900.0,
-    "security_id": 56510,
-    "entry": 633.0,
-    "margin": 70467.54
-   },
-   "context": {
-    "vix": 13.55,
-    "vix_rank": 44,
-    "nifty_day": 0.19,
-    "nifty_sma20": -1.93,
-    "range_pct": 1.92,
-    "dte": 25
-   }
+   "sold_ltp": 902.0,
+   "hedge_ltp": 824.95
   },
   {
    "id": "1798688700000-6915-S",
@@ -285,6 +178,9 @@
  ],
  "seq": 6924,
  "log": [
+  "31 Dec 11:17  BANKNIFTY 25JAN 62400 PE: Trailing SL at 837.55 (SELL ATM HA)",
+  "31 Dec 11:17  BANKNIFTY 25JAN 62400 PE / 61900: HEDGED ATM HA net \u20b9-311",
+  "31 Dec 11:17  BANKNIFTY 25JAN 62600 CE: Below prev HA low at 1113.45 (OPT ATM HA)",
   "31 Dec 11:02  OPT RSI X: 0 new triggers, 0 entered",
   "31 Dec 11:02  OPT RSI: 0 entered, 3 triggers still watched",
   "31 Dec 11:02  HA CE/PE alert (15m candles ending 11:00, 52 of 52 checked): PAGEIND 25JAN 29000 CE 15m, TORNTPHARM 25JAN 5100 PE 15m, LAURUSLABS 25JAN 2640 CE 15m",
@@ -581,13 +477,10 @@
   "30 Dec 11:17  KEI 25JAN 3450 PE: OPT RSI X signal (2H SMA 14 cross bearish at the candle's close (RSI 32.3, SMA RSI 30.4) \u2192 PE): buy switched off, the sell only",
   "30 Dec 11:17  BSE 25JAN 4100 CE: SELL RSI X SELL 200 at 167.2, SL 202.35, margin \u20b9234,254, hedge 4350 CE bought at 73.0, hedged margin \u20b992,917",
   "30 Dec 11:17  BSE 25JAN 4100 PE: OPT RSI X signal (2H RSI 40 cross bearish at the candle's close (RSI 33.2, SMA RSI 51.6) \u2192 PE): buy switched off, the sell only",
-  "30 Dec 11:17  POWERINDIA 25JAN 30000 CE: SELL RSI X SELL 25 at 1309.0, SL 1560.55, margin \u20b9217,981, hedge 32500 CE bought at 431.3, hedged margin \u20b996,452",
-  "30 Dec 11:17  POWERINDIA 25JAN 30000 PE: OPT RSI X signal (2H RSI 40 cross bearish at the candle's close (RSI 32.0, SMA RSI 40.1) \u2192 PE): buy switched off, the sell only",
-  "30 Dec 11:17  LAURUSLABS 25JAN 2650 CE: SELL RSI X SELL 850 at 150.25, SL 170.3, margin \u20b91,417,170",
-  "30 Dec 11:17  LAURUSLABS 25JAN 2650 PE: OPT RSI X signal (2H RSI 40 cross bearish at the candle's close (RSI 31.4, SMA RSI 58.7) \u2192 PE): buy switched off, the sell only"
+  "30 Dec 11:17  POWERINDIA 25JAN 30000 CE: SELL RSI X SELL 25 at 1309.0, SL 1560.55, margin \u20b9217,981, hedge 32500 CE bought at 431.3, hedged margin \u20b996,452"
  ],
- "page_run": 1798695162447,
- "updated": 1798695162447,
+ "page_run": 1798696057585,
+ "updated": 1798696057585,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -608,10 +501,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798695151,
-  "NIFTY PE": 1798695151,
-  "BANKNIFTY CE": 1798695151,
-  "BANKNIFTY PE": 1798695151
+  "NIFTY CE": 1798696057,
+  "NIFTY PE": 1798696057,
+  "BANKNIFTY CE": 1798696057,
+  "BANKNIFTY PE": 1798696057
  },
  "alerted": {
   "dhan": "2026-12-23"
