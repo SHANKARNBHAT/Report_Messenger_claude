@@ -21,8 +21,8 @@
    "status": "open",
    "passed": false,
    "high": 102.0,
-   "low": 102.0,
-   "ltp": 102.0,
+   "low": 98.34999999999991,
+   "ltp": 98.35,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 999.65,
-   "hedge_ltp": 897.65
+   "sold_ltp": 979.55,
+   "hedge_ltp": 881.2
   },
   {
    "id": "1798689120000-6910",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1000.8,
+   "stop": 1106.25,
    "time": 1798689120000,
    "status": "open",
    "passed": false,
    "high": 1214.0,
-   "low": 1130.8,
-   "ltp": 1156.85,
+   "low": 1106.25,
+   "ltp": 1140.0,
    "nifty": 0.18,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 910.3,
+   "stop": 861.35,
    "time": 1798689120000,
    "status": "open",
    "passed": false,
-   "high": 834.95,
+   "high": 861.35,
    "low": 768.45,
-   "ltp": 811.7,
+   "ltp": 813.35,
    "nifty": 0.18,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -1117,8 +1117,8 @@
   "30 Dec 09:32  ALKEM 25JAN 5300 CE: OPT RSI X signal (4H SMA 14 cross bullish at the candle's open (RSI 55.0, SMA RSI 56.7) \u2192 CE): buy switched off, the sell only",
   "30 Dec 09:32  SELL RSI X ALKEM CE: no price or HA high above it at 09:15"
  ],
- "page_run": 1798689768315,
- "updated": 1798689768315,
+ "page_run": 1798690678582,
+ "updated": 1798690678582,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1139,10 +1139,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798689768,
-  "NIFTY PE": 1798689768,
-  "BANKNIFTY CE": 1798689768,
-  "BANKNIFTY PE": 1798689768
+  "NIFTY CE": 1798690678,
+  "NIFTY PE": 1798690678,
+  "BANKNIFTY CE": 1798690678,
+  "BANKNIFTY PE": 1798690678
  },
  "alerted": {
   "dhan": "2026-12-23"
