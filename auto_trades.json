@@ -20,9 +20,9 @@
    "time": 1798688760000,
    "status": "open",
    "passed": false,
-   "high": 102.0,
+   "high": 102.45000000000005,
    "low": 77.04999999999995,
-   "ltp": 99.0,
+   "ltp": 102.45,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 1023.0,
-   "hedge_ltp": 924.0
+   "sold_ltp": 1072.45,
+   "hedge_ltp": 970.0
   },
   {
    "id": "1798701240000-6939",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1056.1,
+   "stop": 1103.3,
    "time": 1798701240000,
    "status": "open",
    "passed": false,
-   "high": 1198.35,
+   "high": 1280.0,
    "low": 1076.3,
-   "ltp": 1191.3,
+   "ltp": 1249.15,
    "nifty": 0.16,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 874.25,
+   "stop": 833.85,
    "time": 1798701240000,
    "status": "open",
    "passed": false,
    "high": 840.0,
-   "low": 745.8,
-   "ltp": 751.0,
+   "low": 692.5,
+   "ltp": 715.8,
    "nifty": 0.16,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -591,8 +591,8 @@
   "30 Dec 13:17  GLENMARK 25JAN 3320 PE: SELL RSI X SELL 375 at 105.45, SL 112.95, margin \u20b9432,056, hedge 3220 PE bought at 75.25, hedged margin \u20b9292,877",
   "30 Dec 13:17  GLENMARK 25JAN 3320 CE: OPT RSI X signal (2H RSI 60 cross bullish at the candle's close (RSI 62.1, SMA RSI 58.4) \u2192 CE): buy switched off, the sell only"
  ],
- "page_run": 1798702372191,
- "updated": 1798702372191,
+ "page_run": 1798703257978,
+ "updated": 1798703257978,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -613,10 +613,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798702372,
-  "NIFTY PE": 1798702372,
-  "BANKNIFTY CE": 1798702372,
-  "BANKNIFTY PE": 1798702372
+  "NIFTY CE": 1798703257,
+  "NIFTY PE": 1798703257,
+  "BANKNIFTY CE": 1798703257,
+  "BANKNIFTY PE": 1798703257
  },
  "alerted": {
   "dhan": "2026-12-23"
