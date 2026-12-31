@@ -124875,5 +124875,108 @@
    "range_pct": 1.92,
    "dte": 25
   }
+ },
+ {
+  "id": "1798695900000-6928-S",
+  "symbol": "SRF 25JAN 2440 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 200,
+  "entry": 86.25,
+  "exit": 84.15,
+  "entry_time": 1798695900000,
+  "exit_time": 1798703160000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 97.3,
+  "tp": null,
+  "high": 86.25,
+  "low": 80.0,
+  "nifty": 0.04,
+  "strategies": [
+   "sold beside SRF 25JAN 2440 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 39.3, SMA RSI 35.7) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 420.0,
+  "charges": 87.71,
+  "net": 76.69,
+  "spread_cost": 255.6,
+  "underlying": "SRF",
+  "expiry": "2027-01-25",
+  "strike": 2440.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside SRF 25JAN 2440 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 39.3, SMA RSI 35.7) \u2192 PE",
+  "margin": 96215.75,
+  "mirror_of": "1798695900000-6928",
+  "leg": "SRF|PE|SELL",
+  "context": {
+   "vix": 13.62,
+   "vix_rank": 45,
+   "nifty_day": 0.05,
+   "nifty_sma20": -2.05,
+   "range_pct": 1.92,
+   "dte": 25
+  }
+ },
+ {
+  "id": "1798695900000-6928-S-H",
+  "symbol": "SRF 25JAN 2440 CE / 2540",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 200,
+  "entry": 40.25,
+  "exit": 42.7,
+  "entry_time": 1798695900000,
+  "exit_time": 1798703160000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 97.3,
+  "tp": null,
+  "strategies": [
+   "sold beside SRF 25JAN 2440 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's close (RSI 39.3, SMA RSI 35.7) \u2192 PE"
+  ],
+  "gross": -490.0,
+  "charges": 154.87,
+  "net": -1031.64,
+  "spread_cost": 386.77,
+  "margin": 46063.0,
+  "max_loss": 11950.0,
+  "wing_strike": 2540.0,
+  "wing_entry": 46.0,
+  "wing_exit": 41.45,
+  "sold_entry": 86.25,
+  "sold_exit": 84.15,
+  "underlying": "SRF",
+  "expiry": "2027-01-25",
+  "strike": 2440.0,
+  "otm": 0,
+  "frame": "2H",
+  "mirror_of": "1798695900000-6928",
+  "leg": "SRF|PE|SELL",
+  "context": {
+   "vix": 13.62,
+   "vix_rank": 45,
+   "nifty_day": 0.05,
+   "nifty_sma20": -2.05,
+   "range_pct": 1.92,
+   "dte": 25
+  }
  }
 ]
