@@ -22,7 +22,7 @@
    "passed": false,
    "high": 102.45000000000005,
    "low": 77.04999999999995,
-   "ltp": 102.45,
+   "ltp": 98.3,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 1072.45,
-   "hedge_ltp": 970.0
+   "sold_ltp": 1022.2,
+   "hedge_ltp": 923.9
   },
   {
    "id": "1798701240000-6939",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1103.3,
+   "stop": 1153.9,
    "time": 1798701240000,
    "status": "open",
    "passed": false,
-   "high": 1280.0,
+   "high": 1285.5,
    "low": 1076.3,
-   "ltp": 1249.15,
+   "ltp": 1191.75,
    "nifty": 0.16,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 833.85,
+   "stop": 789.65,
    "time": 1798701240000,
    "status": "open",
    "passed": false,
    "high": 840.0,
-   "low": 692.5,
-   "ltp": 715.8,
+   "low": 691.6,
+   "ltp": 754.55,
    "nifty": 0.16,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -945,8 +945,8 @@
   "30 Dec 13:32  CUMMINSIND 25JAN 4200 CE: Trailing SL at 131.05 (SELL RSI X)",
   "30 Dec 13:32  CUMMINSIND 25JAN 4200 CE / 4450: HEDGED RSI X net \u20b92,543"
  ],
- "page_run": 1798703259437,
- "updated": 1798703259437,
+ "page_run": 1798704165131,
+ "updated": 1798704165131,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -967,10 +967,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798703257,
-  "NIFTY PE": 1798703257,
-  "BANKNIFTY CE": 1798703257,
-  "BANKNIFTY PE": 1798703257
+  "NIFTY CE": 1798704165,
+  "NIFTY PE": 1798704165,
+  "BANKNIFTY CE": 1798704165,
+  "BANKNIFTY PE": 1798704165
  },
  "alerted": {
   "dhan": "2026-12-23"
