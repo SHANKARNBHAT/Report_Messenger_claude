@@ -125794,5 +125794,56 @@
    "range_pct": 1.92,
    "dte": 25
   }
+ },
+ {
+  "id": "1798704240000-6948-S",
+  "symbol": "BANKNIFTY 25JAN 62700 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1145.7,
+  "exit": 1169.15,
+  "entry_time": 1798704240000,
+  "exit_time": 1798706880000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL ATM HA",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "SELL ATM HA",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 1285.5,
+  "tp": null,
+  "high": 1212.9,
+  "low": 1102.0,
+  "nifty": -0.53,
+  "strategies": [
+   "sold beside BANKNIFTY 25JAN 62500 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -703.5,
+  "charges": 128.6,
+  "net": -901.55,
+  "spread_cost": 69.45,
+  "underlying": "BANKNIFTY",
+  "expiry": "2027-01-25",
+  "strike": 62700.0,
+  "otm": 1,
+  "why": "sold beside BANKNIFTY 25JAN 62500 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+  "margin": 215128.31,
+  "mirror_of": "1798704240000-6948",
+  "leg": "BANKNIFTY PE|SELL",
+  "context": {
+   "vix": 13.45,
+   "vix_rank": 42,
+   "nifty_day": -0.53,
+   "nifty_sma20": -1.87,
+   "range_pct": 1.92,
+   "dte": 25
+  }
  }
 ]
