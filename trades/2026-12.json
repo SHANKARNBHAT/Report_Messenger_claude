@@ -125745,5 +125745,54 @@
    "range_pct": 1.92,
    "dte": 25
   }
+ },
+ {
+  "id": "1798704240000-6948",
+  "symbol": "BANKNIFTY 25JAN 62500 PE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 789.65,
+  "exit": 766.45,
+  "entry_time": 1798704240000,
+  "exit_time": 1798706820000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 691.6,
+  "tp": null,
+  "high": 818.7,
+  "low": 735.7,
+  "nifty": -0.53,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -696.0,
+  "charges": 101.75,
+  "net": -844.43,
+  "spread_cost": 46.68,
+  "underlying": "BANKNIFTY",
+  "expiry": "2027-01-25",
+  "strike": 62500.0,
+  "otm": 1,
+  "leg": "BANKNIFTY PE",
+  "live": true,
+  "context": {
+   "vix": 13.45,
+   "vix_rank": 42,
+   "nifty_day": -0.53,
+   "nifty_sma20": -1.87,
+   "range_pct": 1.92,
+   "dte": 25
+  }
  }
 ]
