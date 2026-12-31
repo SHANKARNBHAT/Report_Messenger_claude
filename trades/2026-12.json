@@ -124774,5 +124774,106 @@
    "range_pct": 1.92,
    "dte": 25
   }
+ },
+ {
+  "id": "1798699500000-6937-S",
+  "symbol": "HEROMOTOCO 25JAN 5250 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 150,
+  "entry": 169.35,
+  "exit": 172.45,
+  "entry_time": 1798699500000,
+  "exit_time": 1798700580000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 175.7,
+  "tp": null,
+  "high": 172.45,
+  "low": 167.0,
+  "nifty": -0.06,
+  "strategies": [
+   "sold beside HEROMOTOCO 25JAN 5250 PE (OPT RSI): RSI 4H bearish \u2192 PE 30m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -465.0,
+  "charges": 107.33,
+  "net": -956.85,
+  "spread_cost": 384.52,
+  "underlying": "HEROMOTOCO",
+  "expiry": "2027-01-25",
+  "strike": 5250.0,
+  "otm": 0,
+  "why": "sold beside HEROMOTOCO 25JAN 5250 PE (OPT RSI): RSI 4H bearish \u2192 PE 30m Higher high",
+  "margin": 142399.1,
+  "mirror_of": "1798699500000-6937",
+  "leg": "HEROMOTOCO|PE|SELL",
+  "context": {
+   "vix": 13.56,
+   "vix_rank": 44,
+   "nifty_day": -0.06,
+   "nifty_sma20": -2.16,
+   "range_pct": 1.92,
+   "dte": 25
+  }
+ },
+ {
+  "id": "1798699500000-6937-S-H",
+  "symbol": "HEROMOTOCO 25JAN 5250 CE / 5500",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 150,
+  "entry": 99.1,
+  "exit": 99.75,
+  "entry_time": 1798699500000,
+  "exit_time": 1798700580000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "30m"
+  ],
+  "system": "HEDGED RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 175.7,
+  "tp": null,
+  "strategies": [
+   "sold beside HEROMOTOCO 25JAN 5250 PE (OPT RSI): RSI 4H bearish \u2192 PE 30m Higher high"
+  ],
+  "gross": -97.5,
+  "charges": 180.1,
+  "net": -822.94,
+  "spread_cost": 545.34,
+  "margin": 73885.5,
+  "max_loss": 22635.0,
+  "wing_strike": 5500.0,
+  "wing_entry": 70.25,
+  "wing_exit": 72.7,
+  "sold_entry": 169.35,
+  "sold_exit": 172.45,
+  "underlying": "HEROMOTOCO",
+  "expiry": "2027-01-25",
+  "strike": 5250.0,
+  "otm": 0,
+  "mirror_of": "1798699500000-6937",
+  "leg": "HEROMOTOCO|PE|SELL",
+  "context": {
+   "vix": 13.56,
+   "vix_rank": 44,
+   "nifty_day": -0.06,
+   "nifty_sma20": -2.16,
+   "range_pct": 1.92,
+   "dte": 25
+  }
  }
 ]
