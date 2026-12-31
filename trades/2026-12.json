@@ -125642,5 +125642,108 @@
    "range_pct": 1.92,
    "dte": 25
   }
+ },
+ {
+  "id": "1798703100000-6944-S",
+  "symbol": "LAURUSLABS 25JAN 2640 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 850,
+  "entry": 142.45,
+  "exit": 144.8,
+  "entry_time": 1798703100000,
+  "exit_time": 1798705080000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 147.4,
+  "tp": null,
+  "high": 145.95,
+  "low": 142.0,
+  "nifty": 0.52,
+  "strategies": [
+   "sold beside LAURUSLABS 25JAN 2640 PE (OPT RSI X): 4H RSI 40 cross bearish at the candle's close (RSI 39.2, SMA RSI 58.6) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -1997.5,
+  "charges": 333.73,
+  "net": -4162.45,
+  "spread_cost": 1831.22,
+  "underlying": "LAURUSLABS",
+  "expiry": "2027-01-25",
+  "strike": 2640.0,
+  "otm": 0,
+  "frame": "4H",
+  "why": "sold beside LAURUSLABS 25JAN 2640 PE (OPT RSI X): 4H RSI 40 cross bearish at the candle's close (RSI 39.2, SMA RSI 58.6) \u2192 PE",
+  "margin": 1159574.9,
+  "mirror_of": "1798703100000-6944",
+  "leg": "LAURUSLABS|PE|SELL",
+  "context": {
+   "vix": 13.39,
+   "vix_rank": 39,
+   "nifty_day": 0.46,
+   "nifty_sma20": -1.68,
+   "range_pct": 1.92,
+   "dte": 25
+  }
+ },
+ {
+  "id": "1798703100000-6944-S-H",
+  "symbol": "LAURUSLABS 25JAN 2640 CE / 2740",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 850,
+  "entry": 44.8,
+  "exit": 44.8,
+  "entry_time": 1798703100000,
+  "exit_time": 1798705080000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 147.4,
+  "tp": null,
+  "strategies": [
+   "sold beside LAURUSLABS 25JAN 2640 PE (OPT RSI X): 4H RSI 40 cross bearish at the candle's close (RSI 39.2, SMA RSI 58.6) \u2192 PE"
+  ],
+  "gross": -0.0,
+  "charges": 580.56,
+  "net": -3671.8,
+  "spread_cost": 3091.24,
+  "margin": 248952.68,
+  "max_loss": 46920.0,
+  "wing_strike": 2740.0,
+  "wing_entry": 97.65,
+  "wing_exit": 100.0,
+  "sold_entry": 142.45,
+  "sold_exit": 144.8,
+  "underlying": "LAURUSLABS",
+  "expiry": "2027-01-25",
+  "strike": 2640.0,
+  "otm": 0,
+  "frame": "4H",
+  "mirror_of": "1798703100000-6944",
+  "leg": "LAURUSLABS|PE|SELL",
+  "context": {
+   "vix": 13.39,
+   "vix_rank": 39,
+   "nifty_day": 0.46,
+   "nifty_sma20": -1.68,
+   "range_pct": 1.92,
+   "dte": 25
+  }
  }
 ]
