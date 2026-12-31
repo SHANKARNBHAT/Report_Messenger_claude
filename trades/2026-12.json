@@ -123203,5 +123203,108 @@
    "range_pct": 1.92,
    "dte": 25
   }
+ },
+ {
+  "id": "1798688700000-6919-S",
+  "symbol": "PERSISTENT 25JAN 6100 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 236.55,
+  "exit": 218.5,
+  "entry_time": 1798688700000,
+  "exit_time": 1798694520000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 277.85,
+  "tp": null,
+  "high": 239.35,
+  "low": 190.7,
+  "nifty": 0.05,
+  "strategies": [
+   "sold beside PERSISTENT 25JAN 6100 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's open (RSI 46.6, SMA RSI 43.9) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 2256.25,
+  "charges": 115.95,
+  "net": 1713.69,
+  "spread_cost": 426.61,
+  "underlying": "PERSISTENT",
+  "expiry": "2027-01-25",
+  "strike": 6100.0,
+  "otm": 0,
+  "frame": "4H",
+  "why": "sold beside PERSISTENT 25JAN 6100 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's open (RSI 46.6, SMA RSI 43.9) \u2192 PE",
+  "margin": 171759.9,
+  "mirror_of": "1798688700000-6919",
+  "leg": "PERSISTENT|PE|SELL",
+  "context": {
+   "vix": 13.72,
+   "vix_rank": 47,
+   "nifty_day": 0.05,
+   "nifty_sma20": -2.0,
+   "range_pct": 1.92,
+   "dte": 25
+  }
+ },
+ {
+  "id": "1798688700000-6919-S-H",
+  "symbol": "PERSISTENT 25JAN 6100 CE / 6600",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 125,
+  "entry": 171.55,
+  "exit": 165.05,
+  "entry_time": 1798688700000,
+  "exit_time": 1798694520000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "4H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 277.85,
+  "tp": null,
+  "strategies": [
+   "sold beside PERSISTENT 25JAN 6100 PE (OPT RSI X): 4H SMA 14 cross bearish at the candle's open (RSI 46.6, SMA RSI 43.9) \u2192 PE"
+  ],
+  "gross": 812.5,
+  "charges": 179.56,
+  "net": 95.28,
+  "spread_cost": 537.66,
+  "margin": 93095.63,
+  "max_loss": 41056.25,
+  "wing_strike": 6600.0,
+  "wing_entry": 65.0,
+  "wing_exit": 53.45,
+  "sold_entry": 236.55,
+  "sold_exit": 218.5,
+  "underlying": "PERSISTENT",
+  "expiry": "2027-01-25",
+  "strike": 6100.0,
+  "otm": 0,
+  "frame": "4H",
+  "mirror_of": "1798688700000-6919",
+  "leg": "PERSISTENT|PE|SELL",
+  "context": {
+   "vix": 13.72,
+   "vix_rank": 47,
+   "nifty_day": 0.05,
+   "nifty_sma20": -2.0,
+   "range_pct": 1.92,
+   "dte": 25
+  }
  }
 ]
