@@ -22,7 +22,7 @@
    "passed": false,
    "high": 102.0,
    "low": 93.14999999999998,
-   "ltp": 93.15,
+   "ltp": 99.2,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 902.0,
-   "hedge_ltp": 808.85
+   "sold_ltp": 959.05,
+   "hedge_ltp": 859.85
   },
   {
    "id": "1798691160000-6923",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 720.0,
+   "stop": 725.2,
    "time": 1798691160000,
    "status": "open",
    "passed": false,
    "high": 820.0,
-   "low": 773.65,
-   "ltp": 813.65,
+   "low": 725.2,
+   "ltp": 750.0,
    "nifty": 0.07,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1277.25,
+   "stop": 1259.75,
    "time": 1798691160000,
    "status": "open",
    "passed": false,
-   "high": 1199.5,
+   "high": 1259.75,
    "low": 1150.0,
-   "ltp": 1162.4,
+   "ltp": 1230.05,
    "nifty": 0.07,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -816,8 +816,8 @@
   "30 Dec 10:32  OPT RSI X: 0 new triggers, 0 entered",
   "30 Dec 10:32  OPT RSI: 0 entered, 1 triggers still watched"
  ],
- "page_run": 1798691574566,
- "updated": 1798691574566,
+ "page_run": 1798692460416,
+ "updated": 1798692460416,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -838,10 +838,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798691574,
-  "NIFTY PE": 1798691574,
-  "BANKNIFTY CE": 1798691574,
-  "BANKNIFTY PE": 1798691574
+  "NIFTY CE": 1798692460,
+  "NIFTY PE": 1798692460,
+  "BANKNIFTY CE": 1798692460,
+  "BANKNIFTY PE": 1798692460
  },
  "alerted": {
   "dhan": "2026-12-23"
