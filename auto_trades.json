@@ -21,8 +21,8 @@
    "status": "open",
    "passed": false,
    "high": 102.0,
-   "low": 93.14999999999998,
-   "ltp": 99.2,
+   "low": 89.79999999999995,
+   "ltp": 89.8,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 959.05,
-   "hedge_ltp": 859.85
+   "sold_ltp": 880.0,
+   "hedge_ltp": 790.2
   },
   {
    "id": "1798691160000-6923",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 725.2,
+   "stop": 732.5,
    "time": 1798691160000,
    "status": "open",
    "passed": false,
-   "high": 820.0,
+   "high": 836.9,
    "low": 725.2,
-   "ltp": 750.0,
+   "ltp": 835.05,
    "nifty": 0.07,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1259.75,
+   "stop": 1257.3,
    "time": 1798691160000,
    "status": "open",
    "passed": false,
    "high": 1259.75,
-   "low": 1150.0,
-   "ltp": 1230.05,
+   "low": 1135.0,
+   "ltp": 1135.1,
    "nifty": 0.07,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -698,8 +698,8 @@
   "30 Dec 10:47  HA CE/PE alert (15m/30m candles ending 10:45, 49 of 49 checked): FORCEMOT 25JAN 26750 CE 30m, POWERINDIA 25JAN 30500 PE 30m, SOLARINDS 25JAN 19750 PE 15m, DIXON 25JAN 11750 CE 15m, MARUTI 25JAN 13100 PE 15m, TATAELXSI 25JAN 3700 PE 15m, HEROMOTOCO 25JAN 5300 PE 15m, GVT&D 25JAN 4100 PE 30m, BSE 25JAN 4150 PE 30m, LTM 25JAN 4100 PE 30m, TITAN 25JAN 4750 PE 30m, CUMMINSIND 25JAN 4250 PE 30m, ALKEM 25JAN 5300 CE 30m, GLENMARK 25JAN 3320 CE 15m, GLENMARK 25JAN 3320 CE 30m, CIPLA 25JAN 1520 CE 15m, PATANJALI 25JAN 290 PE 30m, LICHSGFIN 25JAN 560 PE 30m",
   "30 Dec 10:47  HEROMOTOCO 25JAN 5300 PE: Trailing SL at 130.0 (SELL RSI X)"
  ],
- "page_run": 1798692460416,
- "updated": 1798692460416,
+ "page_run": 1798693373742,
+ "updated": 1798693373742,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -720,10 +720,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798692460,
-  "NIFTY PE": 1798692460,
-  "BANKNIFTY CE": 1798692460,
-  "BANKNIFTY PE": 1798692460
+  "NIFTY CE": 1798693373,
+  "NIFTY PE": 1798693373,
+  "BANKNIFTY CE": 1798693373,
+  "BANKNIFTY PE": 1798693373
  },
  "alerted": {
   "dhan": "2026-12-23"
