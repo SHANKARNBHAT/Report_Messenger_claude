@@ -22,7 +22,7 @@
    "passed": false,
    "high": 102.0,
    "low": 89.79999999999995,
-   "ltp": 89.8,
+   "ltp": 91.75,
    "nifty": 0.07,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.92,
     "dte": 25
    },
-   "sold_ltp": 880.0,
-   "hedge_ltp": 790.2
+   "sold_ltp": 909.3,
+   "hedge_ltp": 817.55
   },
   {
    "id": "1798691160000-6923",
@@ -77,13 +77,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 732.5,
+   "stop": 764.4,
    "time": 1798691160000,
    "status": "open",
    "passed": false,
-   "high": 836.9,
+   "high": 892.45,
    "low": 725.2,
-   "ltp": 835.05,
+   "ltp": 806.45,
    "nifty": 0.07,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -126,13 +126,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1257.3,
+   "stop": 1218.9,
    "time": 1798691160000,
    "status": "open",
    "passed": false,
    "high": 1259.75,
-   "low": 1135.0,
-   "ltp": 1135.1,
+   "low": 1088.0,
+   "ltp": 1175.0,
    "nifty": 0.07,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -640,8 +640,8 @@
   "30 Dec 11:02  GVT&D 25JAN 4000 CE: SELL RSI SELL 125 at 204.95, SL 228.9, margin \u20b9145,818, hedge 4500 CE bought at 37.25, hedged margin \u20b978,233",
   "30 Dec 11:02  GVT&D 25JAN 4000 PE: OPT RSI signal (RSI 2H bearish \u2192 PE 15m Higher high): buy switched off, the sell only"
  ],
- "page_run": 1798693373742,
- "updated": 1798693373742,
+ "page_run": 1798694258349,
+ "updated": 1798694258349,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -662,10 +662,10 @@
  },
  "summary_day": "2026-12-30",
  "opt_checked": {
-  "NIFTY CE": 1798693373,
-  "NIFTY PE": 1798693373,
-  "BANKNIFTY CE": 1798693373,
-  "BANKNIFTY PE": 1798693373
+  "NIFTY CE": 1798694258,
+  "NIFTY PE": 1798694258,
+  "BANKNIFTY CE": 1798694258,
+  "BANKNIFTY PE": 1798694258
  },
  "alerted": {
   "dhan": "2026-12-23"
