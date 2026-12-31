@@ -124372,5 +124372,105 @@
    "range_pct": 1.92,
    "dte": 25
   }
+ },
+ {
+  "id": "1798698720000-6936",
+  "symbol": "BANKNIFTY 25JAN 62500 CE",
+  "side": "BUY",
+  "lots": 1,
+  "qty": 30,
+  "entry": 1168.5,
+  "exit": 1138.0,
+  "entry_time": 1798698720000,
+  "exit_time": 1798699860000,
+  "reason": "Below prev HA low",
+  "source": "Auto OPT ATM HA 15m live",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "OPT ATM HA",
+  "style": "opt_ha",
+  "passed": false,
+  "carried": false,
+  "sl": 1120.3,
+  "tp": null,
+  "high": 1190.45,
+  "low": 1138.0,
+  "nifty": 0.04,
+  "strategies": [
+   "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -915.0,
+  "charges": 128.15,
+  "net": -1112.35,
+  "spread_cost": 69.2,
+  "underlying": "BANKNIFTY",
+  "expiry": "2027-01-25",
+  "strike": 62500.0,
+  "otm": 1,
+  "leg": "BANKNIFTY CE",
+  "live": true,
+  "context": {
+   "vix": 13.55,
+   "vix_rank": 43,
+   "nifty_day": 0.04,
+   "nifty_sma20": -2.06,
+   "range_pct": 1.92,
+   "dte": 25
+  }
+ },
+ {
+  "id": "1798698720000-6936-S",
+  "symbol": "BANKNIFTY 25JAN 62300 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 30,
+  "entry": 804.55,
+  "exit": 823.2,
+  "entry_time": 1798698720000,
+  "exit_time": 1798699920000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL ATM HA",
+  "timeframes": [
+   "15 MIN"
+  ],
+  "system": "SELL ATM HA",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 869.55,
+  "tp": null,
+  "high": 823.2,
+  "low": 765.65,
+  "nifty": 0.04,
+  "strategies": [
+   "sold beside BANKNIFTY 25JAN 62500 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": -559.5,
+  "charges": 104.39,
+  "net": -712.72,
+  "spread_cost": 48.83,
+  "underlying": "BANKNIFTY",
+  "expiry": "2027-01-25",
+  "strike": 62300.0,
+  "otm": 1,
+  "why": "sold beside BANKNIFTY 25JAN 62500 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+  "margin": 188560.23,
+  "mirror_of": "1798698720000-6936",
+  "leg": "BANKNIFTY CE|SELL",
+  "context": {
+   "vix": 13.55,
+   "vix_rank": 43,
+   "nifty_day": 0.04,
+   "nifty_sma20": -2.06,
+   "range_pct": 1.92,
+   "dte": 25
+  }
  }
 ]
