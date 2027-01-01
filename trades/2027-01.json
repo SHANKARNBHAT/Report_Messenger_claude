@@ -1157,5 +1157,108 @@
    "range_pct": 1.91,
    "dte": 4
   }
+ },
+ {
+  "id": "1798775100000-6963-S",
+  "symbol": "NIFTY 05JAN 25200 CE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 65,
+  "entry": 164.7,
+  "exit": 145.1,
+  "entry_time": 1798775100000,
+  "exit_time": 1798777140000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "SELL RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 178.0,
+  "tp": null,
+  "high": 164.7,
+  "low": 105.9,
+  "nifty": -0.53,
+  "strategies": [
+   "sold beside NIFTY 05JAN 25200 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 43.8, SMA RSI 39.4) \u2192 PE"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 1274.0,
+  "charges": 71.89,
+  "net": 1181.97,
+  "spread_cost": 20.14,
+  "underlying": "NIFTY",
+  "expiry": "2027-01-05",
+  "strike": 25200.0,
+  "otm": 0,
+  "frame": "2H",
+  "why": "sold beside NIFTY 05JAN 25200 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 43.8, SMA RSI 39.4) \u2192 PE",
+  "margin": 187802.16,
+  "mirror_of": "1798775100000-6963",
+  "leg": "NIFTY|PE|SELL",
+  "context": {
+   "vix": 13.46,
+   "vix_rank": 41,
+   "nifty_day": -0.44,
+   "nifty_sma20": -1.59,
+   "range_pct": 1.91,
+   "dte": 4
+  }
+ },
+ {
+  "id": "1798775100000-6963-S-H",
+  "symbol": "NIFTY 05JAN 25200 CE / 25450",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 65,
+  "entry": 108.75,
+  "exit": 97.75,
+  "entry_time": 1798775100000,
+  "exit_time": 1798777140000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI X",
+  "timeframes": [
+   "2H"
+  ],
+  "system": "HEDGED RSI X",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 178.0,
+  "tp": null,
+  "strategies": [
+   "sold beside NIFTY 05JAN 25200 PE (OPT RSI X): 2H SMA 14 cross bearish at the candle's open (RSI 43.8, SMA RSI 39.4) \u2192 PE"
+  ],
+  "gross": 715.0,
+  "charges": 126.6,
+  "net": 561.55,
+  "spread_cost": 26.85,
+  "margin": 52054.6,
+  "max_loss": 9181.25,
+  "wing_strike": 25450.0,
+  "wing_entry": 55.95,
+  "wing_exit": 47.35,
+  "sold_entry": 164.7,
+  "sold_exit": 145.1,
+  "underlying": "NIFTY",
+  "expiry": "2027-01-05",
+  "strike": 25200.0,
+  "otm": 0,
+  "frame": "2H",
+  "mirror_of": "1798775100000-6963",
+  "leg": "NIFTY|PE|SELL",
+  "context": {
+   "vix": 13.46,
+   "vix_rank": 41,
+   "nifty_day": -0.44,
+   "nifty_sma20": -1.59,
+   "range_pct": 1.91,
+   "dte": 4
+  }
  }
 ]
