@@ -22,7 +22,7 @@
    "passed": false,
    "high": 107.30000000000007,
    "low": 96.04999999999995,
-   "ltp": 102.9,
+   "ltp": 103.8,
    "nifty": -0.4,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.91,
     "dte": 24
    },
-   "sold_ltp": 925.6,
-   "hedge_ltp": 822.7
+   "sold_ltp": 942.1,
+   "hedge_ltp": 838.3
   },
   {
    "id": "1798776000000-6960-ATR-H",
@@ -83,7 +83,7 @@
    "passed": false,
    "high": 42.85000000000001,
    "low": 27.049999999999997,
-   "ltp": 35.8,
+   "ltp": 38.55,
    "nifty": -0.5,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.91,
     "dte": 4
    },
-   "sold_ltp": 80.3,
-   "hedge_ltp": 44.5
+   "sold_ltp": 86.95,
+   "hedge_ltp": 48.4
   },
   {
    "id": "1798794960000-7007",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 993.75,
+   "stop": 1021.2,
    "time": 1798794960000,
    "status": "open",
    "passed": false,
-   "high": 1041.15,
-   "low": 1028.0,
-   "ltp": 1032.9,
+   "high": 1085.05,
+   "low": 1024.2,
+   "ltp": 1050.0,
    "nifty": 0.79,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -187,13 +187,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 809.8,
+   "stop": 786.8,
    "time": 1798794960000,
    "status": "open",
    "passed": false,
-   "high": 772.65,
-   "low": 764.25,
-   "ltp": 766.0,
+   "high": 774.9,
+   "low": 722.9,
+   "ltp": 753.8,
    "nifty": 0.79,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -592,8 +592,8 @@
   "01 Jan 09:32  SOLARINDS 25JAN 20250 CE: OPT RSI X signal (4H RSI 60 cross bullish at the candle's close (RSI 61.0, SMA RSI 47.8) \u2192 CE): buy switched off, the sell only",
   "01 Jan 09:32  INDIGO 25JAN 5350 CE: SELL RSI X SELL 150 at 175.7, SL 180.6, margin \u20b9166,384, hedge 5600 CE bought at 76.7, hedged margin \u20b975,299"
  ],
- "page_run": 1798795056405,
- "updated": 1798795056405,
+ "page_run": 1798795953205,
+ "updated": 1798795953205,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -614,10 +614,10 @@
  },
  "summary_day": "2026-12-31",
  "opt_checked": {
-  "NIFTY CE": 1798795052,
-  "NIFTY PE": 1798795052,
-  "BANKNIFTY CE": 1798795052,
-  "BANKNIFTY PE": 1798795052
+  "NIFTY CE": 1798795953,
+  "NIFTY PE": 1798795953,
+  "BANKNIFTY CE": 1798795953,
+  "BANKNIFTY PE": 1798795953
  },
  "alerted": {
   "dhan": "2026-12-23"
