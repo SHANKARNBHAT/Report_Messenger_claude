@@ -2,55 +2,6 @@
  "capital": 1000000,
  "positions": [
   {
-   "id": "1798775160000-6952",
-   "symbol": "BANKNIFTY 25JAN 62500 PE",
-   "side": "BUY",
-   "lots": 1,
-   "qty": 30,
-   "entry": 753.55,
-   "sl": 706.2,
-   "tp": null,
-   "tsl": {
-    "on": false
-   },
-   "run": null,
-   "style": "opt_ha",
-   "system": "OPT ATM HA",
-   "stop": 738.0,
-   "time": 1798775160000,
-   "status": "open",
-   "passed": false,
-   "high": 909.0,
-   "low": 749.0,
-   "ltp": 764.2,
-   "nifty": -0.4,
-   "source": "Auto OPT ATM HA 15m live",
-   "timeframes": [
-    "15 MIN"
-   ],
-   "strategies": [
-    "OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
-   ],
-   "agrees": "\u2014",
-   "sma_rsi": null,
-   "first_seen": null,
-   "leg": "BANKNIFTY PE",
-   "underlying": "BANKNIFTY",
-   "security_id": 56526,
-   "expiry": "2027-01-25",
-   "strike": 62500.0,
-   "otm": 1,
-   "live": true,
-   "context": {
-    "vix": 13.66,
-    "vix_rank": 46,
-    "nifty_day": -0.4,
-    "nifty_sma20": -1.64,
-    "range_pct": 1.91,
-    "dte": 24
-   }
-  },
-  {
    "id": "1798775160000-6952-S",
    "symbol": "BANKNIFTY 25JAN 62700 CE",
    "side": "SELL",
@@ -65,13 +16,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1195.3,
+   "stop": 1182.9,
    "time": 1798775160000,
    "status": "open",
    "passed": false,
-   "high": 1150.0,
+   "high": 1182.9,
    "low": 1000.6,
-   "ltp": 1131.35,
+   "ltp": 1131.05,
    "nifty": -0.4,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -128,8 +79,8 @@
    "status": "open",
    "passed": false,
    "high": 101.14999999999998,
-   "low": 101.14999999999998,
-   "ltp": 101.15,
+   "low": 98.25,
+   "ltp": 98.25,
    "nifty": -0.4,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -166,8 +117,8 @@
     "range_pct": 1.91,
     "dte": 24
    },
-   "sold_ltp": 915.0,
-   "hedge_ltp": 813.85
+   "sold_ltp": 916.25,
+   "hedge_ltp": 818.0
   },
   {
    "id": "1798776000000-6960",
@@ -184,13 +135,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 94.65,
+   "stop": 106.5,
    "time": 1798776000000,
    "status": "open",
    "passed": false,
-   "high": 126.0,
-   "low": 113.0,
-   "ltp": 123.1,
+   "high": 129.75,
+   "low": 106.5,
+   "ltp": 113.6,
    "nifty": -0.5,
    "source": "Auto OPT ATM HA 15m",
    "timeframes": [
@@ -232,13 +183,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 178.0,
+   "stop": 145.1,
    "time": 1798776000000,
    "status": "open",
    "passed": false,
-   "high": 136.45,
-   "low": 122.75,
-   "ltp": 126.1,
+   "high": 140.5,
+   "low": 119.75,
+   "ltp": 129.2,
    "nifty": -0.5,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -294,9 +245,9 @@
    "time": 1798776000000,
    "status": "open",
    "passed": false,
-   "high": null,
-   "low": null,
-   "ltp": null,
+   "high": 27.049999999999997,
+   "low": 27.049999999999997,
+   "ltp": 27.05,
    "nifty": -0.5,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -332,7 +283,9 @@
     "nifty_sma20": -1.62,
     "range_pct": 1.91,
     "dte": 4
-   }
+   },
+   "sold_ltp": 64.75,
+   "hedge_ltp": 37.7
   },
   {
    "id": "1798775100000-6952-S",
@@ -1281,6 +1234,7 @@
  ],
  "seq": 6977,
  "log": [
+  "01 Jan 09:47  BANKNIFTY 25JAN 62500 PE: Below prev HA low at 738.0 (OPT ATM HA)",
   "01 Jan 09:32  OPT RSI X: 28 new triggers, 0 entered",
   "01 Jan 09:32  SIEMENS 25JAN 3750 PE: SL at 100.4 (SELL RSI X)",
   "01 Jan 09:32  SIEMENS 25JAN 3750 PE / 3500: HEDGED RSI X net \u20b9-1,775",
@@ -1579,11 +1533,10 @@
   "31 Dec 10:02  BANKNIFTY 25JAN 62300 PE: OPT ATM HA BUY 30 at 781.25 (09:56, above the previous HA high 781.25), SL 706.0",
   "31 Dec 10:02  BANKNIFTY 25JAN 62500 PE: Trailing SL at 861.35 (SELL ATM HA)",
   "31 Dec 10:02  BANKNIFTY 25JAN 62500 PE / 62000: HEDGED ATM HA net \u20b9-702",
-  "31 Dec 10:02  BANKNIFTY 25JAN 62700 CE: Below prev HA low at 1106.25 (OPT ATM HA)",
-  "31 Dec 09:47  OPT RSI X: 0 new triggers, 0 entered"
+  "31 Dec 10:02  BANKNIFTY 25JAN 62700 CE: Below prev HA low at 1106.25 (OPT ATM HA)"
  ],
- "page_run": 1798776156389,
- "updated": 1798776156389,
+ "page_run": 1798777053000,
+ "updated": 1798777053000,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -1604,10 +1557,10 @@
  },
  "summary_day": "2026-12-31",
  "opt_checked": {
-  "NIFTY CE": 1798776156,
-  "NIFTY PE": 1798776156,
-  "BANKNIFTY CE": 1798776156,
-  "BANKNIFTY PE": 1798776156
+  "NIFTY CE": 1798777053,
+  "NIFTY PE": 1798777053,
+  "BANKNIFTY CE": 1798777053,
+  "BANKNIFTY PE": 1798777053
  },
  "alerted": {
   "dhan": "2026-12-23"
