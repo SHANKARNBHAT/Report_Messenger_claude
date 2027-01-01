@@ -21,8 +21,8 @@
    "status": "open",
    "passed": false,
    "high": 107.30000000000007,
-   "low": 98.25,
-   "ltp": 105.85,
+   "low": 96.04999999999995,
+   "ltp": 96.05,
    "nifty": -0.4,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.91,
     "dte": 24
    },
-   "sold_ltp": 915.35,
-   "hedge_ltp": 809.5
+   "sold_ltp": 884.0,
+   "hedge_ltp": 787.95
   },
   {
    "id": "1798776000000-6960-ATR-H",
@@ -83,7 +83,7 @@
    "passed": false,
    "high": 42.85000000000001,
    "low": 27.049999999999997,
-   "ltp": 34.15,
+   "ltp": 30.9,
    "nifty": -0.5,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.91,
     "dte": 4
    },
-   "sold_ltp": 78.15,
-   "hedge_ltp": 44.0
+   "sold_ltp": 69.25,
+   "hedge_ltp": 38.35
   },
   {
    "id": "1798790640000-7005",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 703.7,
+   "stop": 728.6,
    "time": 1798790640000,
    "status": "open",
    "passed": false,
-   "high": 775.0,
+   "high": 815.2,
    "low": 703.7,
-   "ltp": 761.0,
+   "ltp": 783.0,
    "nifty": 0.7,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -187,13 +187,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1155.3,
+   "stop": 1126.55,
    "time": 1798790640000,
    "status": "open",
    "passed": false,
    "high": 1155.3,
-   "low": 1057.55,
-   "ltp": 1071.65,
+   "low": 1010.7,
+   "ltp": 1035.8,
    "nifty": 0.7,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -769,8 +769,8 @@
   "01 Jan 09:17  HEROMOTOCO 25JAN 5350 PE: SELL RSI X SELL 150 at 139.35, SL 147.9, margin \u20b9141,555, hedge 5100 PE bought at 54.0, hedged margin \u20b971,097",
   "01 Jan 09:17  HEROMOTOCO 25JAN 5350 CE: OPT RSI X signal (Daily SMA 14 cross bullish at the candle's close (RSI 49.5, SMA RSI 45.4) \u2192 CE): buy switched off, the sell only"
  ],
- "page_run": 1798791455855,
- "updated": 1798791455855,
+ "page_run": 1798792356738,
+ "updated": 1798792356738,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -791,10 +791,10 @@
  },
  "summary_day": "2026-12-31",
  "opt_checked": {
-  "NIFTY CE": 1798791455,
-  "NIFTY PE": 1798791455,
-  "BANKNIFTY CE": 1798791455,
-  "BANKNIFTY PE": 1798791455
+  "NIFTY CE": 1798792356,
+  "NIFTY PE": 1798792356,
+  "BANKNIFTY CE": 1798792356,
+  "BANKNIFTY PE": 1798792356
  },
  "alerted": {
   "dhan": "2026-12-23"
