@@ -22,7 +22,7 @@
    "passed": false,
    "high": 107.30000000000007,
    "low": 98.25,
-   "ltp": 98.8,
+   "ltp": 102.9,
    "nifty": -0.4,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.91,
     "dte": 24
    },
-   "sold_ltp": 948.0,
-   "hedge_ltp": 849.2
+   "sold_ltp": 988.9,
+   "hedge_ltp": 886.0
   },
   {
    "id": "1798776000000-6960-ATR-H",
@@ -124,13 +124,13 @@
    "hedge_ltp": 57.0
   },
   {
-   "id": "1798788480000-6996",
-   "symbol": "BANKNIFTY 25JAN 62700 PE",
+   "id": "1798789620000-6997",
+   "symbol": "BANKNIFTY 25JAN 63000 CE",
    "side": "BUY",
    "lots": 1,
    "qty": 30,
-   "entry": 766.5,
-   "sl": 742.8,
+   "entry": 1041.6,
+   "sl": 979.3,
    "tp": null,
    "tsl": {
     "on": false
@@ -138,14 +138,14 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 730.85,
-   "time": 1798788480000,
+   "stop": 979.3,
+   "time": 1798789620000,
    "status": "open",
    "passed": false,
-   "high": 794.25,
-   "low": 763.15,
-   "ltp": 786.9,
-   "nifty": -0.01,
+   "high": 1041.6,
+   "low": 1041.6,
+   "ltp": 1041.6,
+   "nifty": 0.08,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
     "15 MIN"
@@ -156,30 +156,30 @@
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "BANKNIFTY PE",
+   "leg": "BANKNIFTY CE",
    "underlying": "BANKNIFTY",
-   "security_id": 56550,
+   "security_id": 56563,
    "expiry": "2027-01-25",
-   "strike": 62700.0,
+   "strike": 63000.0,
    "otm": 1,
    "live": true,
    "context": {
-    "vix": 13.35,
+    "vix": 13.33,
     "vix_rank": 37,
-    "nifty_day": -0.01,
-    "nifty_sma20": -1.2,
+    "nifty_day": 0.08,
+    "nifty_sma20": -1.11,
     "range_pct": 1.91,
     "dte": 24
    }
   },
   {
-   "id": "1798788480000-6996-S",
-   "symbol": "BANKNIFTY 25JAN 62900 CE",
+   "id": "1798789620000-6997-S",
+   "symbol": "BANKNIFTY 25JAN 62800 PE",
    "side": "SELL",
    "lots": 1,
    "qty": 30,
-   "entry": 1081.9,
-   "sl": 1148.35,
+   "entry": 778.3,
+   "sl": 846.65,
    "tp": null,
    "tsl": {
     "on": false
@@ -187,45 +187,45 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 1131.6,
-   "time": 1798788480000,
+   "stop": 846.65,
+   "time": 1798789620000,
    "status": "open",
    "passed": false,
-   "high": 1091.35,
-   "low": 1050.0,
-   "ltp": 1055.65,
-   "nifty": -0.01,
+   "high": 778.3,
+   "low": 778.3,
+   "ltp": 778.3,
+   "nifty": 0.08,
    "source": "Auto SELL ATM HA",
    "timeframes": [
     "15 MIN"
    ],
    "strategies": [
-    "sold beside BANKNIFTY 25JAN 62700 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
+    "sold beside BANKNIFTY 25JAN 63000 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low"
    ],
    "agrees": "\u2014",
    "sma_rsi": null,
    "first_seen": null,
-   "leg": "BANKNIFTY PE|SELL",
+   "leg": "BANKNIFTY CE|SELL",
    "underlying": "BANKNIFTY",
    "instrument": "OPTIDX",
-   "security_id": 56557,
+   "security_id": 56556,
    "expiry": "2027-01-25",
-   "strike": 62900.0,
+   "strike": 62800.0,
    "otm": 1,
-   "why": "sold beside BANKNIFTY 25JAN 62700 PE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
-   "mirror_of": "1798788480000-6996",
-   "margin": 215940.55,
+   "why": "sold beside BANKNIFTY 25JAN 63000 CE (OPT ATM HA): OTM CE/PE \u00b7 live: above the previous HA high, out below the previous HA low",
+   "mirror_of": "1798789620000-6997",
+   "margin": 196084.08,
    "hedge": {
-    "strike": 63400.0,
-    "security_id": 56619,
-    "entry": 826.8,
-    "margin": 77786.4
+    "strike": 62300.0,
+    "security_id": 56522,
+    "entry": 592.65,
+    "margin": 69786.3
    },
    "context": {
-    "vix": 13.35,
+    "vix": 13.33,
     "vix_rank": 37,
-    "nifty_day": -0.01,
-    "nifty_sma20": -1.2,
+    "nifty_day": 0.08,
+    "nifty_sma20": -1.11,
     "range_pct": 1.91,
     "dte": 24
    }
@@ -582,8 +582,14 @@
    }
   }
  ],
- "seq": 6996,
+ "seq": 6997,
  "log": [
+  "01 Jan 13:17  BANKNIFTY 25JAN 62800 PE: SELL ATM HA SELL 30 at 778.3, SL 846.65, margin \u20b9196,084, hedge 62300 PE bought at 592.65, hedged margin \u20b969,786",
+  "01 Jan 13:17  BANKNIFTY 25JAN 63000 CE: OPT ATM HA BUY 30 at 1041.6 (13:17, above the previous HA high 1041.6), SL 979.3",
+  "01 Jan 13:17  NIFTY 05JAN 25350 CE / 25450: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
+  "01 Jan 13:17  BANKNIFTY 25JAN 62900 CE: Trailing SL at 1096.4 (SELL ATM HA)",
+  "01 Jan 13:17  BANKNIFTY 25JAN 62900 CE / 63400: HEDGED ATM HA net \u20b9-666",
+  "01 Jan 13:17  BANKNIFTY 25JAN 62700 PE: Below prev HA low at 757.75 (OPT ATM HA)",
   "01 Jan 13:02  OPT RSI X: 0 new triggers, 0 entered",
   "01 Jan 13:02  OPT RSI: 0 entered, 0 triggers still watched",
   "01 Jan 13:02  HA CE/PE alert (15m candles ending 13:00, 52 of 52 checked): BAJAJ-AUTO 25JAN 10900 PE 15m, POLYCAB 25JAN 7200 PE 15m, CIPLA 25JAN 1490 PE 15m",
@@ -877,16 +883,10 @@
   "31 Dec 13:47  OPT RSI X: 0 new triggers, 0 entered",
   "31 Dec 13:47  OPT RSI: 0 entered, 2 triggers still watched",
   "31 Dec 13:47  HA CE/PE alert (15m/30m candles ending 13:45, 52 of 52 checked): HAL 25JAN 5350 PE 15m, POLYCAB 25JAN 7300 PE 15m, EICHERMOT 25JAN 8500 PE 15m, GVT&D 25JAN 3900 PE 15m, BSE 25JAN 4100 PE 15m, HEROMOTOCO 25JAN 5300 PE 15m, CUMMINSIND 25JAN 4200 PE 15m, KEI 25JAN 3700 PE 15m, BRITANNIA 25JAN 4550 PE 15m",
-  "31 Dec 13:47  APOLLOHOSP 25JAN 9500 PE: Trailing SL at 188.0 (SELL RSI X)",
-  "31 Dec 13:47  APOLLOHOSP 25JAN 9500 PE / 9000: HEDGED RSI X net \u20b9-2,014",
-  "31 Dec 13:47  EICHERMOT 25JAN 8500 PE: Trailing SL at 201.75 (SELL RSI X)",
-  "31 Dec 13:47  EICHERMOT 25JAN 8500 PE / 8000: HEDGED RSI X net \u20b9-625",
-  "31 Dec 13:47  BAJAJ-AUTO 25JAN 10600 PE: Trailing SL at 234.55 (SELL RSI X)",
-  "31 Dec 13:47  BAJAJ-AUTO 25JAN 10600 PE / 10100: HEDGED RSI X net \u20b91,123",
-  "31 Dec 13:47  BANKNIFTY 25JAN 62700 CE: SELL ATM HA SELL 30 at 1145.7, SL 1285.5, margin \u20b9215,128"
+  "31 Dec 13:47  APOLLOHOSP 25JAN 9500 PE: Trailing SL at 188.0 (SELL RSI X)"
  ],
- "page_run": 1798788760179,
- "updated": 1798788760179,
+ "page_run": 1798789652866,
+ "updated": 1798789652866,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -907,10 +907,10 @@
  },
  "summary_day": "2026-12-31",
  "opt_checked": {
-  "NIFTY CE": 1798788760,
-  "NIFTY PE": 1798788760,
-  "BANKNIFTY CE": 1798788760,
-  "BANKNIFTY PE": 1798788760
+  "NIFTY CE": 1798789652,
+  "NIFTY PE": 1798789652,
+  "BANKNIFTY CE": 1798789652,
+  "BANKNIFTY PE": 1798789652
  },
  "alerted": {
   "dhan": "2026-12-23"
