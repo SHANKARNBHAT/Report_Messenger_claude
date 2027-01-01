@@ -81,9 +81,9 @@
    "time": 1798776000000,
    "status": "open",
    "passed": false,
-   "high": 40.45,
+   "high": 40.599999999999994,
    "low": 27.049999999999997,
-   "ltp": 36.1,
+   "ltp": 40.6,
    "nifty": -0.5,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.91,
     "dte": 4
    },
-   "sold_ltp": 90.2,
-   "hedge_ltp": 54.1
+   "sold_ltp": 100.6,
+   "hedge_ltp": 60.0
   },
   {
    "id": "1798785420000-6992",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1002.0,
+   "stop": 1027.65,
    "time": 1798785420000,
    "status": "open",
    "passed": false,
-   "high": 1066.65,
+   "high": 1087.3,
    "low": 1039.0,
-   "ltp": 1053.75,
+   "ltp": 1045.5,
    "nifty": 0.0,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -187,13 +187,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 837.0,
+   "stop": 813.4,
    "time": 1798785420000,
    "status": "open",
    "passed": false,
    "high": 804.8,
-   "low": 777.7,
-   "ltp": 788.3,
+   "low": 762.15,
+   "ltp": 798.6,
    "nifty": 0.0,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -637,6 +637,7 @@
  ],
  "seq": 6994,
  "log": [
+  "01 Jan 12:32  BANKNIFTY 25JAN 63100 CE / 63300: no bars (Data feed /charts/intraday: HTTP 429 Too many requests on server from single user breaching rate limits. Try throttling API calls.)",
   "01 Jan 12:17  OPT RSI X: 0 new triggers, 0 entered",
   "01 Jan 12:17  OPT RSI: 0 entered, 1 triggers still watched",
   "01 Jan 12:17  MCX 25JAN 4050 PE: SELL RSI SELL 225 at 144.65, SL 157.9, margin \u20b9240,490, hedge 3800 PE bought at 52.85, hedged margin \u20b999,125",
@@ -935,11 +936,10 @@
   "31 Dec 13:17  EICHERMOT 25JAN 8500 PE: SELL RSI X SELL 100 at 195.9, SL 213.2, margin \u20b9151,893, hedge 8000 PE bought at 58.5, hedged margin \u20b980,283",
   "31 Dec 13:17  EICHERMOT 25JAN 8500 CE: OPT RSI X signal (4H RSI 60 cross bullish at the candle's close (RSI 62.7, SMA RSI 56.5) \u2192 CE): buy switched off, the sell only",
   "31 Dec 13:17  LAURUSLABS 25JAN 2640 CE: SELL RSI X SELL 850 at 142.45, SL 147.4, margin \u20b91,159,575, hedge 2740 CE bought at 97.65, hedged margin \u20b9248,953",
-  "31 Dec 13:17  LAURUSLABS 25JAN 2640 PE: OPT RSI X signal (4H RSI 40 cross bearish at the candle's close (RSI 39.2, SMA RSI 58.6) \u2192 PE): buy switched off, the sell only",
-  "31 Dec 13:17  TORNTPHARM 25JAN 5100 CE: SELL RSI X SELL 125 at 148.55, SL 151.0, margin \u20b9123,981, hedge 5350 CE bought at 51.85, hedged margin \u20b956,743"
+  "31 Dec 13:17  LAURUSLABS 25JAN 2640 PE: OPT RSI X signal (4H RSI 40 cross bearish at the candle's close (RSI 39.2, SMA RSI 58.6) \u2192 PE): buy switched off, the sell only"
  ],
- "page_run": 1798786053021,
- "updated": 1798786053021,
+ "page_run": 1798786970666,
+ "updated": 1798786970666,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -960,10 +960,10 @@
  },
  "summary_day": "2026-12-31",
  "opt_checked": {
-  "NIFTY CE": 1798786052,
-  "NIFTY PE": 1798786052,
-  "BANKNIFTY CE": 1798786052,
-  "BANKNIFTY PE": 1798786052
+  "NIFTY CE": 1798786970,
+  "NIFTY PE": 1798786970,
+  "BANKNIFTY CE": 1798786970,
+  "BANKNIFTY PE": 1798786970
  },
  "alerted": {
   "dhan": "2026-12-23"
