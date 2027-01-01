@@ -3988,5 +3988,106 @@
    "range_pct": 1.91,
    "dte": 24
   }
+ },
+ {
+  "id": "1798785900000-6994-S",
+  "symbol": "MCX 25JAN 4050 PE",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 225,
+  "entry": 144.65,
+  "exit": 142.55,
+  "entry_time": 1798785900000,
+  "exit_time": 1798788840000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "SELL RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 157.9,
+  "tp": null,
+  "high": 146.0,
+  "low": 138.0,
+  "nifty": 0.04,
+  "strategies": [
+   "sold beside MCX 25JAN 4050 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "first_seen": null,
+  "agrees": "\u2014",
+  "sma_rsi": null,
+  "gross": 472.5,
+  "charges": 123.77,
+  "net": -135.92,
+  "spread_cost": 484.65,
+  "underlying": "MCX",
+  "expiry": "2027-01-25",
+  "strike": 4050.0,
+  "otm": 0,
+  "why": "sold beside MCX 25JAN 4050 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high",
+  "margin": 240489.62,
+  "mirror_of": "1798785900000-6994",
+  "leg": "MCX|CE|SELL",
+  "context": {
+   "vix": 13.41,
+   "vix_rank": 41,
+   "nifty_day": 0.04,
+   "nifty_sma20": -1.15,
+   "range_pct": 1.91,
+   "dte": 24
+  }
+ },
+ {
+  "id": "1798785900000-6994-S-H",
+  "symbol": "MCX 25JAN 4050 PE / 3800",
+  "side": "SELL",
+  "lots": 1,
+  "qty": 225,
+  "entry": 91.8,
+  "exit": 89.8,
+  "entry_time": 1798785900000,
+  "exit_time": 1798788840000,
+  "reason": "Trailing SL",
+  "source": "Auto SELL RSI",
+  "timeframes": [
+   "15m"
+  ],
+  "system": "HEDGED RSI",
+  "style": "opt_sell",
+  "passed": false,
+  "carried": false,
+  "sl": 157.9,
+  "tp": null,
+  "strategies": [
+   "sold beside MCX 25JAN 4050 CE (OPT RSI): RSI Daily bullish \u2192 CE 15m Higher high"
+  ],
+  "gross": 450.0,
+  "charges": 198.98,
+  "net": -411.83,
+  "spread_cost": 662.85,
+  "margin": 99125.44,
+  "max_loss": 35595.0,
+  "wing_strike": 3800.0,
+  "wing_entry": 52.85,
+  "wing_exit": 52.75,
+  "sold_entry": 144.65,
+  "sold_exit": 142.55,
+  "underlying": "MCX",
+  "expiry": "2027-01-25",
+  "strike": 4050.0,
+  "otm": 0,
+  "mirror_of": "1798785900000-6994",
+  "leg": "MCX|CE|SELL",
+  "context": {
+   "vix": 13.41,
+   "vix_rank": 41,
+   "nifty_day": 0.04,
+   "nifty_sma20": -1.15,
+   "range_pct": 1.91,
+   "dte": 24
+  }
  }
 ]
