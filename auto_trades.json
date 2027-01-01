@@ -22,7 +22,7 @@
    "passed": false,
    "high": 107.30000000000007,
    "low": 98.25,
-   "ltp": 107.3,
+   "ltp": 101.5,
    "nifty": -0.4,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -59,8 +59,8 @@
     "range_pct": 1.91,
     "dte": 24
    },
-   "sold_ltp": 1007.45,
-   "hedge_ltp": 900.15
+   "sold_ltp": 1009.75,
+   "hedge_ltp": 908.25
   },
   {
    "id": "1798776000000-6960-ATR-H",
@@ -81,9 +81,9 @@
    "time": 1798776000000,
    "status": "open",
    "passed": false,
-   "high": 36.55,
+   "high": 37.699999999999996,
    "low": 27.049999999999997,
-   "ltp": 36.55,
+   "ltp": 37.7,
    "nifty": -0.5,
    "source": "Auto ATR SPREAD",
    "timeframes": [
@@ -120,8 +120,8 @@
     "range_pct": 1.91,
     "dte": 4
    },
-   "sold_ltp": 95.6,
-   "hedge_ltp": 59.05
+   "sold_ltp": 97.55,
+   "hedge_ltp": 59.85
   },
   {
    "id": "1798777440000-6978",
@@ -138,13 +138,13 @@
    "run": null,
    "style": "opt_ha",
    "system": "OPT ATM HA",
-   "stop": 1067.45,
+   "stop": 1074.0,
    "time": 1798777440000,
    "status": "open",
    "passed": false,
-   "high": 1157.8,
+   "high": 1158.0,
    "low": 1033.25,
-   "ltp": 1116.0,
+   "ltp": 1119.05,
    "nifty": -0.29,
    "source": "Auto OPT ATM HA 15m live",
    "timeframes": [
@@ -187,13 +187,13 @@
    "run": null,
    "style": "opt_sell",
    "system": "SELL ATM HA",
-   "stop": 808.4,
+   "stop": 789.9,
    "time": 1798777440000,
    "status": "open",
    "passed": false,
    "high": 836.75,
-   "low": 750.65,
-   "ltp": 757.65,
+   "low": 728.35,
+   "ltp": 752.25,
    "nifty": -0.29,
    "source": "Auto SELL ATM HA",
    "timeframes": [
@@ -829,8 +829,8 @@
   "31 Dec 11:17  SELL RSI X ATHERENERG CE: no price or HA high above it at 11:15",
   "31 Dec 11:17  ATHERENERG 25JAN 2060 PE: OPT RSI X signal (2H RSI 40 cross bearish at the candle's close (RSI 33.7, SMA RSI 50.6) \u2192 PE): buy switched off, the sell only"
  ],
- "page_run": 1798780656031,
- "updated": 1798780656031,
+ "page_run": 1798781554566,
+ "updated": 1798781554566,
  "unattended": true,
  "peak_margin": 123141526.22,
  "wk_armed": {
@@ -851,10 +851,10 @@
  },
  "summary_day": "2026-12-31",
  "opt_checked": {
-  "NIFTY CE": 1798780650,
-  "NIFTY PE": 1798780650,
-  "BANKNIFTY CE": 1798780650,
-  "BANKNIFTY PE": 1798780650
+  "NIFTY CE": 1798781554,
+  "NIFTY PE": 1798781554,
+  "BANKNIFTY CE": 1798781554,
+  "BANKNIFTY PE": 1798781554
  },
  "alerted": {
   "dhan": "2026-12-23"
